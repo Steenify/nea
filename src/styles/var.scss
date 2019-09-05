@@ -1,0 +1,37 @@
+// size
+$fullWidth: 100%;
+
+// font
+$font: 'Avenir';
+$title: 'Avenir';
+
+// base color
+$nocolor: transparent;
+$white: #ffffff;
+$black: #000000;
+
+
+// web color
+$main_color: #0BA5D3;
+$second_color: #4BADF3;
+$text_color: #000000;
+$title_color: #333333;
+$border_color: #E9F3F5;
+$border_color_1: #C9C9C9;
+$place_holder: #494949;
+$web_bg: #FAFAFA;
+$modal_border: #EEEEEE;
+
+$font_size: 14px;
+$font_size_sm: 13px;
+$font_size_xm: 12px;
+$font_size_xxm: 11px;
+
+$screen-xs: 400px;
+$screen-sm: 576px;
+$screen-md: 767px;
+$screen-lg: 991px;
+$screen-ml: 1024px;
+$screen-xl: 1200px;
+
+@import './mixin.scss';
