@@ -5,14 +5,14 @@ export const GLOGAL_ACTIONS = {
   UPDATE_USER_INFO: 'UPDATE_USER_INFO',
   UPDATE_APP_LOADING: 'UPDATE_APP_LOADING',
 };
-export const updateAppLoading = payload => (dispatch) => {
+export const updateAppLoading = (payload) => (dispatch) => {
   dispatch({
     type: GLOGAL_ACTIONS.UPDATE_APP_LOADING,
     payload,
   });
 };
 
-export const updateUserInfo = payload => (dispatch) => {
+export const updateUserInfo = (payload) => (dispatch) => {
   dispatch({
     type: GLOGAL_ACTIONS.UPDATE_USER_INFO,
     payload,
@@ -20,7 +20,7 @@ export const updateUserInfo = payload => (dispatch) => {
 };
 
 export const AUTHENTICATE_TOKEN = actionCreator('AUTHENTICATE_TOKEN');
-export const authenticateTokenAction = token => async (dispatch) => {
+export const authenticateTokenAction = (token) => async (dispatch) => {
   try {
     dispatch({
       type: AUTHENTICATE_TOKEN.PENDING,

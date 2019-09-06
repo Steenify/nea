@@ -1,9 +1,5 @@
 import update from 'react-addons-update';
 import { combineReducers } from 'redux';
-import familyPasses from 'pages/family_passes/reducer';
-import booking from 'pages/booking/reducer';
-import bookingConfirm from 'pages/booking-confirm/reducer';
-import bookingHistory from 'pages/booking-history/reducer';
 import { GLOGAL_ACTIONS, AUTHENTICATE_TOKEN } from './actions';
 
 const initialState = {
@@ -53,8 +49,4 @@ const global = (state = initialState, action) => {
 
 export default combineReducers({
   global,
-  familyPasses,
-  booking,
-  bookingConfirm,
-  bookingHistory,
 });
