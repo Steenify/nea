@@ -16,11 +16,6 @@ const ServiceUnavailable = () => (
         </p>
       </div>
 
-      <div className="service_navailable__footer">
-        <Link to="/" className="steenify__btn service_navailable__btn">
-          BACK HOME
-        </Link>
-      </div>
     </main>
   </div>
 );
