@@ -1,47 +1,30 @@
+/* eslint-disable react/jsx-props-no-spreading */
 import React from 'react';
 import { Route, Redirect } from 'react-router-dom';
 import { connect } from 'react-redux';
 import { getData } from 'utils';
 
 const PrivateRoute = ({
-  hasFamilyPass,
-  requireUser,
   component: Component,
-  redirect,
-  stage1,
-  stage2,
   ...rest
 }) => (
   <Route
     {...rest}
-    render={props => ((stage1 && false) || stage2 ? (
+    render={(props) => (
       getData('token') ? (
         <Component {...props} />
       ) : (
         <Redirect
-          to={{
-            pathname: redirect || '/',
-            state: { from: props.location },
-          }}
+          to="/login"
         />
-      )
-    ) : (
-      <Redirect
-        to={{
-          pathname: 'blocked',
-          state: { from: props.location },
-        }}
-      />
-    ))
-    }
+      ))}
   />
 );
 
 const mapStateToProps = ({ global }, ownProps) => {
   const { user } = global.data;
-  const { hasFamilyPass } = user;
 
-  return { hasFamilyPass, ...ownProps };
+  return { user, ...ownProps };
 };
 
 const mapDispatchToProps = {};
