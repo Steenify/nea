@@ -1,7 +1,7 @@
 import React from 'react';
 import './style.scss';
 
-const Loading = props => {
+const Loading = (props) => {
   const text = props.text || 'Loading...';
   return (
     <div

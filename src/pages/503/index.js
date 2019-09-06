@@ -1,6 +1,6 @@
 import React from 'react';
-import { ReactComponent as ErrorIcon } from 'assets/img/error.svg';
-import { ReactComponent as ServiceUnavailableIcon } from 'assets/img/503.svg';
+import { ReactComponent as ErrorIcon } from 'assets/svg/error.svg';
+import { ReactComponent as ServiceUnavailableIcon } from 'assets/svg/503.svg';
 import { Link } from 'react-router-dom';
 import './style.scss';
 

@@ -2,7 +2,7 @@ import moment from 'moment-timezone';
 
 const storeData = (key, value) => {
   try {
-    sessionStorage.setItem(key, value);
+    localStorage.setItem(key, value);
   } catch (error) {
     console.log('storeData', error);
   }
@@ -11,7 +11,7 @@ const storeData = (key, value) => {
 const getData = (key) => {
   let res = '';
   try {
-    res = sessionStorage.getItem(key);
+    res = localStorage.getItem(key);
   } catch (error) {
     console.log('getData', error);
   }
@@ -35,7 +35,7 @@ const actionCreator = (actionName, extraField = []) => {
 export const dateFormatString = 'DD MMM YYYY';
 export const timeFormatString = 'hh:mm A';
 
-export const dateStringFromDate = date => moment(date).format(dateFormatString);
-export const timeStringFromDate = date => moment(date).format(timeFormatString);
+export const dateStringFromDate = (date) => moment(date).format(dateFormatString);
+export const timeStringFromDate = (date) => moment(date).format(timeFormatString);
 
 export { getData, storeData, actionCreator };
