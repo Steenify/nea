@@ -12,7 +12,7 @@ const Header = (props) => {
   const { className } = props;
 
   return (
-    <header className={`header__main ${className}`}>
+    <header className={`header__main ${className || ''}`}>
       <div className="bg-light-grey govtSite">
         <div className="container">
           <div className="row">

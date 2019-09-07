@@ -1,0 +1,8 @@
+@import 'styles/var.scss';
+
+.showlist {
+	&__main {
+		font-size: $font_size;
+		position: relative;
+	}
+}

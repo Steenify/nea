@@ -110,9 +110,9 @@
 }
 
 .leftNavCont {
-	float: left;
-	width: 15%;
+	width: 220px;
 	position: fixed;
+	min-height: 100vh;
 }
 
 .leftNav {
@@ -351,8 +351,8 @@
 	font-size: 16px;
 }
 
-.filterWrapper .sortCont img,
-.filterWrapper .filterCont img {
+.filterWrapper .sortCont svg,
+.filterWrapper .filterCont svg {
 	padding-left: 10px;
 	width: 30px;
 }
@@ -405,6 +405,10 @@
 	font-size: 16px;
 	margin-bottom: 50px;
 	overflow-x: auto;
+}
+
+.tblCompo .actionBtns {
+	display: flex;
 }
 
 .tblCompo table {

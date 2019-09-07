@@ -6,7 +6,7 @@ import NotFound from 'pages/404';
 import FlashScreen from 'pages/flashscreen';
 // import Home from 'pages/home';
 import Login from 'pages/login';
-import Identity from 'pages/identity';
+import Ui from 'pages/ui';
 
 const App = () => (
   <Router>
@@ -15,12 +15,11 @@ const App = () => (
         <Route exact path="/blocked" component={Blocked} />
         <Route exact path="/" component={FlashScreen} />
         <Route exact path="/login" component={Login} />
-        <Route exact path="/identity-samples" component={Identity} />
+        <Route exact path="/ui" component={Ui} />
         <Route component={NotFound} />
       </Switch>
     </div>
   </Router>
 );
-
 
 export default App;

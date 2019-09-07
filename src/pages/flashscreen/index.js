@@ -6,9 +6,7 @@ import { getData } from 'utils';
 import { Redirect } from 'react-router-dom';
 import { connect } from 'react-redux';
 
-
 class FlashScreen extends Component {
-
   constructor() {
     super();
     this.state = {
@@ -16,16 +14,15 @@ class FlashScreen extends Component {
     };
   }
 
-
   async componentDidMount() {
     const url_string = window.location.href;
     const url = new URL(url_string);
     const token = url.searchParams.get('token') || getData('userId');
 
     if (!token) {
-      this.setState({ redirectLink: '/login' });
+      this.setState({ redirectLink: '/blocked' });
     } else {
-      this.setState({ redirectLink: '/identity-samples' });
+      this.setState({ redirectLink: '/ui' });
     }
   }
 
@@ -57,8 +54,7 @@ class FlashScreen extends Component {
 const mapStateToProps = ({ global }) => ({
   redirectLink: global.ui.redirectLink,
 });
-const mapDispatchToProps = {
-};
+const mapDispatchToProps = {};
 
 export default connect(
   mapStateToProps,
