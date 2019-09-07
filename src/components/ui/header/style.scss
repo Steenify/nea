@@ -5,4 +5,10 @@
 		font-size: $font_size;
 		position: relative;
 	}
+
+	&__toggle {
+		background: none;
+		border: none;
+		outline: none;
+	}
 }

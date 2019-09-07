@@ -1,15 +1,16 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
-/* eslint-disable no-script-url */
 import React from 'react';
 import { connect } from 'react-redux';
-// import { Link } from 'react-router-dom';
 import { ReactComponent as Avatar } from 'assets/svg/avatar.svg';
 import { ReactComponent as Bell } from 'assets/svg/bell.svg';
 import { common } from 'assets';
+
+import { toggleMenu } from 'store/actions';
+
 import './style.scss';
 
-const Header = (props) => {
-  const { className } = props;
+const Header = props => {
+  const { className, toggleMenuAction, showMenu } = props;
 
   return (
     <header className={`header__main ${className || ''}`}>
@@ -35,22 +36,42 @@ const Header = (props) => {
               <ul className="headerRHS">
                 <li>
                   <ul className="fontIncrease">
-                    <li><a className="smallFont" href="#">A</a></li>
-                    <li><a className="mediumFont" href="#">A</a></li>
-                    <li><a className="bigFont" href="#">A</a></li>
+                    <li>
+                      <a className="smallFont" href="#">
+                        A
+                      </a>
+                    </li>
+                    <li>
+                      <a className="mediumFont" href="#">
+                        A
+                      </a>
+                    </li>
+                    <li>
+                      <a className="bigFont" href="#">
+                        A
+                      </a>
+                    </li>
                   </ul>
                 </li>
                 <li>
                   <Avatar style={{ width: '35px', paddingRight: '5px' }} />
                   <div className="userName">Ben Wong</div>
                 </li>
-                <li><Bell style={{ width: '25px' }} /></li>
+                <li>
+                  <Bell style={{ width: '25px' }} />
+                </li>
                 <li className="ipadNavCont">
-                  <div className="ipadNav">
-                    <span />
-                    <span />
-                    <span />
-                  </div>
+                  <button
+                    type="button"
+                    className="btn-link header__toggle"
+                    onClick={toggleMenuAction}
+                  >
+                    <div className={`ipadNav ${showMenu ? 'on' : ''}`}>
+                      <span />
+                      <span />
+                      <span />
+                    </div>
+                  </button>
                 </li>
               </ul>
             </div>
@@ -61,9 +82,13 @@ const Header = (props) => {
   );
 };
 
-const mapStateToProps = () => ({});
-
-const mapDispatchToProps = {};
+const mapStateToProps = ({ global }, ownProps) => ({
+  ...ownProps,
+  showMenu: global.ui.showMenu,
+});
+const mapDispatchToProps = {
+  toggleMenuAction: toggleMenu,
+};
 
 export default connect(
   mapStateToProps,
