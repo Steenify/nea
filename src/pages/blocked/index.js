@@ -8,7 +8,9 @@ const Blocked = () => (
     {/* <Header /> */}
     <main className="blocked__content container-fluid">
       <h1 className="blocked__title"> We&apos;re sorry!</h1>
-      <p className="blocked__des">You do not have access to view this section.</p>
+      <p className="blocked__des">
+        You do not have access to view this section.
+      </p>
     </main>
   </div>
 );

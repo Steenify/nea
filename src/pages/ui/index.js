@@ -8,7 +8,7 @@ import Filter from 'components/ui/filter';
 import ShowList from 'components/ui/showlist';
 import Tables from 'components/ui/tables';
 import Footer from 'components/ui/footer';
-import './style.scss';
+// import './style.scss';
 
 const Ui = () => (
   <Fragment>

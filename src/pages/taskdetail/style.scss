@@ -1,0 +1,8 @@
+@import 'styles/var.scss';
+
+.task_detail {
+	&__page {
+		position: relative;
+		font-size: $font-size;
+	}
+}
