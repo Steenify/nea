@@ -7,6 +7,7 @@ const initialState = {
   ui: {
     loading: false,
     showMenu: false,
+    fontSize: 16,
   },
   data: {},
 };
@@ -17,6 +18,12 @@ const global = (state = initialState, action) => {
       return update(state, {
         ui: {
           showMenu: { $set: !state.ui.showMenu },
+        },
+      });
+    case GLOGAL_ACTIONS.CHANGE_FONT_SIZE:
+      return update(state, {
+        ui: {
+          fontSize: { $set: action.payload },
         },
       });
 

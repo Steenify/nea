@@ -7,11 +7,10 @@ import TabNav from 'components/ui/tabnav';
 import Filter from 'components/ui/filter';
 import ShowList from 'components/ui/showlist';
 import Tables from 'components/ui/tables';
+import Table from 'components/ui/table';
 import Footer from 'components/ui/footer';
 // import './style.scss';
 import { connect } from 'react-redux';
-import ReactTable from 'react-table';
-import 'react-table/react-table.css';
 import { fetchListTasksClaim } from './action';
 
 const columns = [
@@ -54,8 +53,6 @@ const Ui = (props) => {
 
   const { listTasksClaim } = uiReducer;
 
-  console.log(props);
-
   useEffect(() => {
     props.fetchListTasksClaim();
   }, []);
@@ -74,7 +71,11 @@ const Ui = (props) => {
           <Filter />
           <ShowList />
           {/* <Tables /> */}
-          <ReactTable data={listTasksClaim} columns={columns} />
+          <Table
+            data={listTasksClaim}
+            columns={columns}
+            keyField="id"
+          />
           <Footer />
         </div>
       </div>
