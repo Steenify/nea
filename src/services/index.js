@@ -9,6 +9,7 @@ const API = {
   VIEW_TRANSACTION_DETAIL: '/api/transactions',
   BOOKING_TICKET: '/api/booking',
   BOOKING_HISTORY: '/api/booking/history',
+  GET_LIST_TASKS_CLAIM: '/starhub-nea-vcs2/api-documentation/EHI-GraviTrapAudit/gtAudit/auditTasks/commonPool/search',
 };
 
 export const authenticateTokenService = token => request({
@@ -49,4 +50,15 @@ export const getBookingHistory = (page, size) => request({
 
 export const getAttractionDetail = id => request({
   url: `${API.VIEW_TRANSACTION_DETAIL}/${id}`,
+});
+
+export const getListTasksClaim = (data = {
+  pageSize: 0,
+  pageIndex: 0,
+  sortOrder: 'string',
+  sortColumn: 'string',
+}) => request({
+  url: API.GET_LIST_TASKS_CLAIM,
+  method: 'POST',
+  data,
 });

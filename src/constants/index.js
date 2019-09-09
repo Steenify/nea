@@ -4,7 +4,7 @@ const defautToken = '';
 
 const hostConfigs = {
   development: {
-    HostAPI: 'https://cag.steenify.com',
+    HostAPI: 'https://virtserver.swaggerhub.com',
     grantType: 'Bearer',
     defautToken: '',
   },
