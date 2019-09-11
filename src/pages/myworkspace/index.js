@@ -14,6 +14,7 @@ import 'react-table/react-table.css';
 import { debounce } from 'lodash';
 import { analystTaskSearchAction, analystTaskFilterAction } from './action';
 import { ReactComponent as SearchIcon } from 'assets/svg/search.svg';
+import { Link } from 'react-router-dom';
 
 const columns = [
   {
@@ -27,6 +28,11 @@ const columns = [
   {
     Header: 'Task ID',
     accessor: 'vcs2CaseId',
+    Cell: cellInfo => (
+      <Link to={'/task/' + cellInfo.row.vcs2CaseId}>
+        {cellInfo.row.vcs2CaseId}
+      </Link>
+    ),
   },
   {
     Header: 'Address',
