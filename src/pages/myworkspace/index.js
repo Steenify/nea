@@ -1,20 +1,22 @@
 /* eslint-disable react/jsx-fragments */
 import React, { Fragment, Component } from 'react';
+import { Link } from 'react-router-dom';
+
 import Header from 'components/ui/header';
-import NavBar from 'components/ui/navbar';
+import NavBar from 'components/layout/navbar';
 import ShowList from 'components/ui/showlist';
 import Footer from 'components/ui/footer';
 import Sort from 'components/common/sort';
 import Paging from 'components/common/pagination';
 import AuditTaskFilter from 'components/common/audit-task-filter';
-// import './style.scss';
 import { connect } from 'react-redux';
 import ReactTable from 'react-table';
-import 'react-table/react-table.css';
 import { debounce } from 'lodash';
-import { analystTaskSearchAction, analystTaskFilterAction } from './action';
 import { ReactComponent as SearchIcon } from 'assets/svg/search.svg';
-import { Link } from 'react-router-dom';
+import { analystTaskSearch, analystTaskFilter } from './action';
+import 'react-table/react-table.css';
+
+import './style.scss';
 
 const columns = [
   {
@@ -29,7 +31,7 @@ const columns = [
     Header: 'Task ID',
     accessor: 'vcs2CaseId',
     Cell: cellInfo => (
-      <Link to={'/task/' + cellInfo.row.vcs2CaseId}>
+      <Link to={`/task/${cellInfo.row.vcs2CaseId}`}>
         {cellInfo.row.vcs2CaseId}
       </Link>
     ),
@@ -81,10 +83,13 @@ class MyWorkspace extends Component {
       searchType: 'vcs2CaseId',
       searchText: '',
     };
+
+    this.filterTaskList = debounce(this.filterTaskList, 500);
   }
 
   componentDidMount() {
-    this.props.analystTaskSearchAction();
+    const { analystTaskSearchAction } = this.props;
+    analystTaskSearchAction();
   }
 
   filterTaskList = () => {
@@ -97,19 +102,27 @@ class MyWorkspace extends Component {
   };
 
   onChangeSearchType = event => {
-    this.setState({
-      searchType: event.target.value,
-    });
-    this.filterTaskList();
+    this.setState(
+      {
+        searchType: event.target.value,
+      },
+      () => {
+        this.filterTaskList();
+      },
+    );
   };
 
-  onChangeSearchText = debounce(text => {
-    console.log(text);
-    this.setState({
-      searchText: text,
-    });
-    this.filterTaskList();
-  }, 500);
+  onChangeSearchText = event => {
+    const text = event.target.value;
+    this.setState(
+      {
+        searchText: text,
+      },
+      () => {
+        this.filterTaskList();
+      },
+    );
+  };
 
   onChangePageSize = event => {
     this.setState({
@@ -124,33 +137,39 @@ class MyWorkspace extends Component {
   };
 
   toggleFilter = () => {
-    this.setState({
-      isShowFilter: !this.state.isShowFilter,
+    this.setState(preState => ({
+      isShowFilter: !preState.isShowFilter,
       isShowSort: false,
-    });
+    }));
   };
 
   onChangeFilter = data => {
-    this.setState({
-      filterValue: data,
-    });
-    setTimeout(() => {
-      this.filterTaskList();
-    }, 500);
+    this.setState(
+      {
+        filterValue: data,
+      },
+      () => {
+        this.filterTaskList();
+      },
+    );
   };
 
   toggleSort = () => {
-    this.setState({
+    this.setState(preState => ({
       isShowFilter: false,
-      isShowSort: !this.state.isShowSort,
-    });
+      isShowSort: !preState.isShowSort,
+    }));
   };
 
   onChangeSort = sortValue => {
-    this.setState({
-      sortValue,
-    });
-    this.filterTaskList();
+    this.setState(
+      {
+        sortValue,
+      },
+      () => {
+        this.filterTaskList();
+      },
+    );
   };
 
   render() {
@@ -169,7 +188,7 @@ class MyWorkspace extends Component {
             <div className="main-title">
               <h1>My Workspace</h1>
             </div>
-            <div className={`filter__main`}>
+            <div className="filter__main">
               <div className="filterWrapper">
                 <div className="row">
                   <div className="col-lg-1">
@@ -190,7 +209,7 @@ class MyWorkspace extends Component {
                         type="text"
                         className="searchTextfield"
                         placeholder="Search by keyword"
-                        onChange={e => this.onChangeSearchText(e.target.value)}
+                        onChange={this.onChangeSearchText}
                       />
                       <SearchIcon className="searchIcon" />
                     </div>
@@ -266,8 +285,8 @@ class MyWorkspace extends Component {
 const mapStateToProps = state => state.myWorkspaceReducer;
 
 const mapDispatchToProps = {
-  analystTaskSearchAction,
-  analystTaskFilterAction,
+  analystTaskSearchAction: analystTaskSearch,
+  analystTaskFilterAction: analystTaskFilter,
 };
 
 export default connect(

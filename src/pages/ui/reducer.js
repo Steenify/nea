@@ -8,11 +8,11 @@ const initialState = {
 export default (state = initialState, action) => {
   switch (action.type) {
     case GLOBAL_ACTIONS.GET_LIST_TASKS_CLAIM: {
-      return {
-        ...state,
-        listTasksClaim: action.payload,
-      };
+      return update(state, {
+        listTasksClaim: { $set: action.payload },
+      });
     }
-    default: return state;
+    default:
+      return state;
   }
 };

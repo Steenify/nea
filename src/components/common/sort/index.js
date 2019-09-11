@@ -5,7 +5,7 @@ import { connect } from 'react-redux';
 import { ReactComponent as SortDesc } from 'assets/svg/sort.svg';
 import { ReactComponent as SortAsc } from 'assets/svg/sort-asc.svg';
 
-import { Button, Popover, PopoverHeader, PopoverBody } from 'reactstrap';
+import { Button, Popover, PopoverBody } from 'reactstrap';
 
 // import './style.scss';
 
@@ -13,36 +13,42 @@ const Sort = props => {
   const { className, value, desc, data, isShowSort, toggle, onChange } = props;
 
   return (
-    <div className="sortCont">
-      <div id="SortPopover" onClick={toggle}>
+    <div className={`sortCont ${className}`}>
+      <button
+        type="button"
+        className="btn btn-link"
+        id="SortPopover"
+        onClick={toggle}
+      >
         Sort: {value.label}
         {desc ? <SortDesc /> : <SortAsc />}
-      </div>
+      </button>
       <Popover placement="bottom" isOpen={isShowSort} target="SortPopover">
         <PopoverBody>
           {data.map((item, index) => {
             return (
-              <p
-                key={index}
+              <button
+                type="button"
+                className="btn btn-link d-block"
+                key={`popup_sort__${index.toString()}`}
                 style={
                   value && value.id === item.accessor
                     ? { color: '#007bff' }
                     : {}
                 }
                 onClick={() =>
-                  onChange &&
                   onChange({ id: item.accessor, label: item.Header, desc })
                 }
               >
                 {item.Header}
-              </p>
+              </button>
             );
           })}
           <Button
             outline={desc}
             size="sm"
             color="primary"
-            onClick={() => onChange && onChange({ ...value, desc: false })}
+            onClick={() => onChange({ ...value, desc: false })}
           >
             Ascending
           </Button>
@@ -50,7 +56,7 @@ const Sort = props => {
             outline={!desc}
             size="sm"
             color="primary"
-            onClick={() => onChange && onChange({ ...value, desc: true })}
+            onClick={() => onChange({ ...value, desc: true })}
           >
             Descending
           </Button>
@@ -58,6 +64,10 @@ const Sort = props => {
       </Popover>
     </div>
   );
+};
+
+Sort.defaultProps = {
+  onChange: () => {},
 };
 
 const mapStateToProps = () => ({});

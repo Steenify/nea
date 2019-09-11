@@ -1,11 +1,10 @@
-import { fakeRequest } from 'utils/request';
+// import { fakeRequest } from 'utils/request';
 import { searchAnalystTasks } from 'services';
 import { actionCreator } from 'utils';
-import store from 'store';
 import { dataSuccess, dataError } from 'constants/fake-analyst-tasks';
 
 export const ANALYST_TASK_SEARCH = actionCreator('ANALYST_TASK_SEARCH');
-export const analystTaskSearchAction = () => async dispatch => {
+export const analystTaskSearch = () => async dispatch => {
   try {
     dispatch({
       type: ANALYST_TASK_SEARCH.PENDING,
@@ -36,15 +35,15 @@ export const analystTaskSearchAction = () => async dispatch => {
 };
 
 export const ANALYST_TASK_FILTER = 'ANALYST_TASK_FILTER';
-export const analystTaskFilterAction = data => dispatch => {
+export const analystTaskFilter = data => (dispatch, getState) => {
   const {
     myWorkspaceReducer: {
       data: { taskList },
     },
-  } = store.getState();
-  var filteredList = taskList
+  } = getState();
+  const filteredList = taskList
     .filter(item => {
-      var checkSearch = item[data.searchType]
+      let checkSearch = item[data.searchType]
         .toLowerCase()
         .includes(data.searchText.toLowerCase());
       const { statuses, divisions, premises } = data.filterValue;
@@ -62,9 +61,8 @@ export const analystTaskFilterAction = data => dispatch => {
     .sort((a, b) => {
       if (data.sortValue.desc) {
         return a[data.id] > b[data.id];
-      } else {
-        return a[data.id] < b[data.id];
       }
+      return a[data.id] < b[data.id];
     });
   dispatch({
     type: ANALYST_TASK_FILTER,

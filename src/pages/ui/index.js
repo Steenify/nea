@@ -1,7 +1,7 @@
 /* eslint-disable react/jsx-fragments */
 import React, { Fragment, useEffect } from 'react';
 import Header from 'components/ui/header';
-import NavBar from 'components/ui/navbar';
+import NavBar from 'components/layout/navbar';
 import BreadCrumb from 'components/ui/breadcrumb';
 import TabNav from 'components/ui/tabnav';
 import Filter from 'components/ui/filter';
@@ -49,7 +49,7 @@ const columns = [
   },
 ];
 
-const Ui = (props) => {
+const Ui = props => {
   const { uiReducer } = props;
 
   const { listTasksClaim } = uiReducer;
@@ -82,11 +82,11 @@ const Ui = (props) => {
   );
 };
 
-const mapStateToProps = (state) => ({
+const mapStateToProps = state => ({
   uiReducer: state.uiReducer,
 });
 
-const mapDispatchToProps = (dispatch) => ({
+const mapDispatchToProps = dispatch => ({
   fetchListTasksClaim: () => fetchListTasksClaim()(dispatch),
 });
 

@@ -2,7 +2,7 @@ import React from 'react';
 import { TabContent, TabPane, Nav, NavItem, NavLink } from 'reactstrap';
 
 import Header from 'components/ui/header';
-import NavBar from 'components/ui/navbar';
+import NavBar from 'components/layout/navbar';
 import BreadCrumb from 'components/ui/breadcrumb';
 
 import TrapInfo from 'components/pages/taskdetail/trapinfo';
@@ -16,7 +16,7 @@ class TaskDetail extends React.PureComponent {
   constructor(props) {
     super(props);
     this.state = {
-      activeTab: '3',
+      activeTab: '1',
     };
   }
 

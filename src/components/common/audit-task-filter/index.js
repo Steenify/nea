@@ -1,3 +1,4 @@
+/* eslint-disable react/sort-comp */
 /* eslint-disable jsx-a11y/anchor-is-valid */
 /* eslint-disable no-script-url */
 import React, { Component } from 'react';
@@ -9,14 +10,14 @@ import { debounce } from 'lodash';
 import {
   Button,
   Modal,
-  ModalHeader,
+  // ModalHeader,
   ModalBody,
   ModalFooter,
-  Form,
+  // Form,
   FormGroup,
   Label,
   Input,
-  FormText,
+  // FormText,
 } from 'reactstrap';
 
 // import './style.scss';
@@ -57,8 +58,8 @@ class AuditTaskFilter extends Component {
 
   onChangePremise = id => {
     const { premises } = this.state;
-    var temp = premises;
-    var i = temp.indexOf(id);
+    const temp = premises;
+    const i = temp.indexOf(id);
     if (i >= 0) {
       temp.splice(i, 1);
     } else {
@@ -71,8 +72,8 @@ class AuditTaskFilter extends Component {
 
   onChangeDivision = id => {
     const { divisions } = this.state;
-    var temp = divisions;
-    var i = temp.indexOf(id);
+    const temp = divisions;
+    const i = temp.indexOf(id);
     if (i >= 0) {
       temp.splice(i, 1);
     } else {
@@ -85,8 +86,8 @@ class AuditTaskFilter extends Component {
 
   onChangeStatus = id => {
     const { statuses } = this.state;
-    var temp = statuses;
-    var i = temp.indexOf(id);
+    const temp = statuses;
+    const i = temp.indexOf(id);
     if (i >= 0) {
       temp.splice(i, 1);
     } else {
@@ -162,7 +163,7 @@ class AuditTaskFilter extends Component {
                           type="checkbox"
                           checked={premises.includes(item)}
                           onChange={() => this.onChangePremise(item)}
-                        />{' '}
+                        />
                         {item}
                       </Label>
                     </FormGroup>
@@ -188,7 +189,7 @@ class AuditTaskFilter extends Component {
                           type="checkbox"
                           checked={divisions.includes(item)}
                           onChange={() => this.onChangeDivision(item)}
-                        />{' '}
+                        />
                         {item}
                       </Label>
                     </FormGroup>
@@ -204,7 +205,7 @@ class AuditTaskFilter extends Component {
                         type="checkbox"
                         checked={statuses.includes(item)}
                         onChange={() => this.onChangeStatus(item)}
-                      />{' '}
+                      />
                       {item}
                     </Label>
                   </FormGroup>
@@ -215,7 +216,7 @@ class AuditTaskFilter extends Component {
           <ModalFooter>
             <Button color="secondary" onClick={this.onClear} size="lg">
               Clear
-            </Button>{' '}
+            </Button>
             <Button color="primary" onClick={this.onApply} size="lg">
               Apply
             </Button>
