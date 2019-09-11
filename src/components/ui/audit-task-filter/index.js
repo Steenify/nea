@@ -21,42 +21,11 @@ import {
 
 // import './style.scss';
 
-const Premises = [
-  {
-    id: 'all',
-    label: 'All',
-  },
-  {
-    id: 'apartment',
-    label: 'Apartment (condominium, private flat)',
-  },
-];
+const Premises = ['All', 'Apartment'];
 
-const Divisions = [
-  {
-    id: 'ang-mo-kio',
-    label: 'Ang Mo Kio',
-  },
-  {
-    id: 'aljunied',
-    label: 'Aljunied',
-  },
-];
+const Divisions = ['Ang Mo Kio', 'Aljunied', 'Eunos'];
 
-const Statuses = [
-  {
-    id: 'all',
-    label: 'All',
-  },
-  {
-    id: 'pending-audit',
-    label: 'Pending Audit',
-  },
-  {
-    id: 'show-cause',
-    label: 'Show Cause',
-  },
-];
+const Statuses = ['All', 'Pending Audit', 'Show Cause'];
 
 class AuditTaskFilter extends Component {
   constructor(props) {
@@ -73,7 +42,7 @@ class AuditTaskFilter extends Component {
   filterPremises = debounce(text => {
     this.setState({
       filteredPremises: Premises.filter(item =>
-        item.label.toLowerCase().includes(text.toLowerCase()),
+        item.toLowerCase().includes(text.toLowerCase()),
       ),
     });
   }, 500);
@@ -81,7 +50,7 @@ class AuditTaskFilter extends Component {
   filterDivisions = debounce(text => {
     this.setState({
       filteredDivisions: Divisions.filter(item =>
-        item.label.toLowerCase().includes(text.toLowerCase()),
+        item.toLowerCase().includes(text.toLowerCase()),
       ),
     });
   }, 500);
@@ -191,10 +160,10 @@ class AuditTaskFilter extends Component {
                       <Label check>
                         <Input
                           type="checkbox"
-                          checked={premises.includes(item.id)}
-                          onChange={() => this.onChangePremise(item.id)}
+                          checked={premises.includes(item)}
+                          onChange={() => this.onChangePremise(item)}
                         />{' '}
-                        {item.label}
+                        {item}
                       </Label>
                     </FormGroup>
                   ))}
@@ -217,10 +186,10 @@ class AuditTaskFilter extends Component {
                       <Label check>
                         <Input
                           type="checkbox"
-                          checked={divisions.includes(item.id)}
-                          onChange={() => this.onChangeDivision(item.id)}
+                          checked={divisions.includes(item)}
+                          onChange={() => this.onChangeDivision(item)}
                         />{' '}
-                        {item.label}
+                        {item}
                       </Label>
                     </FormGroup>
                   ))}
@@ -233,10 +202,10 @@ class AuditTaskFilter extends Component {
                     <Label check>
                       <Input
                         type="checkbox"
-                        checked={statuses.includes(item.id)}
-                        onChange={() => this.onChangeStatus(item.id)}
+                        checked={statuses.includes(item)}
+                        onChange={() => this.onChangeStatus(item)}
                       />{' '}
-                      {item.label}
+                      {item}
                     </Label>
                   </FormGroup>
                 ))}

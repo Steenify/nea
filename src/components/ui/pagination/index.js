@@ -41,7 +41,7 @@ const Pagination = props => {
             </a>
           </li>
           {renderPagers()}
-          <li hidden={number === totalPages - 1}>
+          <li hidden={number === totalPages - 1 || totalPages <= 1}>
             <a href="#" onClick={e => handleClick(e, number + 1)}>
               Next
             </a>

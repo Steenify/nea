@@ -9,6 +9,7 @@ import ShowList from 'components/ui/showlist';
 import Tables from 'components/ui/tables';
 import Footer from 'components/ui/footer';
 import Sort from 'components/ui/sort';
+import Loading from 'components/common/loading';
 import Paging from 'components/ui/pagination';
 import AuditTaskFilter from 'components/ui/audit-task-filter';
 // import './style.scss';
@@ -16,7 +17,7 @@ import { connect } from 'react-redux';
 import ReactTable from 'react-table';
 import 'react-table/react-table.css';
 import { debounce } from 'lodash';
-
+import { analystTaskSearchAction, analystTaskFilterAction } from './action';
 import { ReactComponent as SearchIcon } from 'assets/svg/search.svg';
 
 const columns = [
@@ -66,22 +67,36 @@ class MyWorkspace extends Component {
       isShowSort: false,
       page: 0,
       pageSize: 10,
-      totalItems: 50,
       sortValue: {
         id: 'premise',
         label: 'Premise',
         desc: true,
       },
       filterValue: {},
-      searchType: '',
+      searchType: 'vcs2CaseId',
       searchText: '',
     };
   }
+
+  componentDidMount() {
+    this.props.analystTaskSearchAction();
+  }
+
+  filterTaskList = () => {
+    this.setState({
+      page: 0,
+    });
+
+    const { analystTaskFilterAction } = this.props;
+    const { sortValue, filterValue, searchType, searchText } = this.state;
+    analystTaskFilterAction({ sortValue, filterValue, searchType, searchText });
+  };
 
   onChangeSearchType = event => {
     this.setState({
       searchType: event.target.value,
     });
+    this.filterTaskList();
   };
 
   onChangeSearchText = debounce(text => {
@@ -89,6 +104,7 @@ class MyWorkspace extends Component {
     this.setState({
       searchText: text,
     });
+    this.filterTaskList();
   }, 500);
 
   onChangePageSize = event => {
@@ -130,14 +146,12 @@ class MyWorkspace extends Component {
   };
 
   render() {
+    const { page, pageSize, isShowFilter, isShowSort, sortValue } = this.state;
+
     const {
-      page,
-      pageSize,
-      totalItems,
-      isShowFilter,
-      isShowSort,
-      sortValue,
-    } = this.state;
+      ui: { isLoading },
+      data: { filteredTaskList },
+    } = this.props;
     return (
       <Fragment>
         <Header />
@@ -157,8 +171,8 @@ class MyWorkspace extends Component {
                         id="sel1"
                         onChange={this.onChangeSearchType}
                       >
-                        <option value="taskId">Task ID</option>
-                        <option value="address">Address</option>
+                        <option value="vcs2CaseId">Task ID</option>
+                        <option value="roadName">Address</option>
                       </select>
                     </div>
                   </div>
@@ -193,23 +207,45 @@ class MyWorkspace extends Component {
             </div>
             <ShowList
               pageSize={pageSize}
-              totalItems={totalItems}
+              totalItems={filteredTaskList.length}
               onChangePageSize={this.onChangePageSize}
             />
-            <ReactTable
-              data={[]}
-              columns={columns}
-              page={page}
-              pageSize={pageSize}
-              showPagination={false}
-              sorted={[sortValue]}
-              style={{ marginBottom: 16 }}
-            />
-            <Paging
-              number={page}
-              totalPages={10}
-              onClickPager={this.onChangePage}
-            />
+            {isLoading ? (
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  height: 300,
+                }}
+              >
+                <div style={{ display: 'flex', flexDirection: 'column' }}>
+                  <div className="lds-ripple">
+                    <div />
+                    <div />
+                  </div>
+                  <span>Loading</span>
+                </div>
+              </div>
+            ) : (
+              <div>
+                <ReactTable
+                  data={filteredTaskList}
+                  columns={columns}
+                  page={page}
+                  pageSize={pageSize}
+                  showPagination={false}
+                  sorted={[sortValue]}
+                  style={{ marginBottom: 16 }}
+                />
+                <Paging
+                  number={page}
+                  totalPages={filteredTaskList.length / pageSize}
+                  onClickPager={this.onChangePage}
+                />
+              </div>
+            )}
+
             <Footer />
           </div>
         </div>
@@ -218,9 +254,12 @@ class MyWorkspace extends Component {
   }
 }
 
-const mapStateToProps = state => ({});
+const mapStateToProps = state => state.myWorkspaceReducer;
 
-const mapDispatchToProps = {};
+const mapDispatchToProps = {
+  analystTaskSearchAction,
+  analystTaskFilterAction,
+};
 
 export default connect(
   mapStateToProps,
