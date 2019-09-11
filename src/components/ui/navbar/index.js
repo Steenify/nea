@@ -2,12 +2,12 @@
 /* eslint-disable no-script-url */
 import React from 'react';
 import { connect } from 'react-redux';
+import { withRouter } from 'react-router-dom';
 
 // import './style.scss';
 
 const NavBar = props => {
   const { className, showMenu } = props;
-
   return (
     <nav className={`nav__main ${className || ''}`}>
       <div className={`overlay ${showMenu ? '' : 'hidden'}`} />
@@ -20,10 +20,10 @@ const NavBar = props => {
                 <a href="#">Dashboard</a>
               </li>
               <li className="cPool">
-                <a href="#">Common Pool</a>
+                <a href="#">Claim Task</a>
               </li>
               <li className="workspace">
-                <a href="#">Workspace</a>
+                <a href="#"> My Workspace</a>
               </li>
               <li className="qrySample">
                 <a href="#">Sample Management</a>
@@ -45,11 +45,11 @@ const NavBar = props => {
             <li className="dashboard">
               <a href="#">Dashboard</a>
             </li>
-            <li className="cPool">
-              <a href="#">Common Pool</a>
+            <li className="cPool active">
+              <a href="#">Claim Task</a>
             </li>
-            <li className="workspace active">
-              <a href="#">Workspace</a>
+            <li className="workspace ">
+              <a href="#">My Workspace</a>
             </li>
             <li className="qrySample">
               <a href="#">Sample Management</a>
@@ -74,4 +74,4 @@ const mapDispatchToProps = {};
 export default connect(
   mapStateToProps,
   mapDispatchToProps,
-)(NavBar);
+)(withRouter(NavBar));
