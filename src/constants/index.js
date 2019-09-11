@@ -4,7 +4,7 @@ const defautToken = '';
 
 const hostConfigs = {
   development: {
-    HostAPI: 'https://cag.steenify.com',
+    HostAPI: 'http://localhost:3000',
     grantType: 'Bearer',
     defautToken: '',
   },
