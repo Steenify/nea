@@ -2,16 +2,11 @@
 import React, { Fragment, Component } from 'react';
 import Header from 'components/ui/header';
 import NavBar from 'components/ui/navbar';
-import BreadCrumb from 'components/ui/breadcrumb';
-import TabNav from 'components/ui/tabnav';
-import Filter from 'components/ui/filter';
 import ShowList from 'components/ui/showlist';
-import Tables from 'components/ui/tables';
 import Footer from 'components/ui/footer';
-import Sort from 'components/ui/sort';
-import Loading from 'components/common/loading';
-import Paging from 'components/ui/pagination';
-import AuditTaskFilter from 'components/ui/audit-task-filter';
+import Sort from 'components/common/sort';
+import Paging from 'components/common/pagination';
+import AuditTaskFilter from 'components/common/audit-task-filter';
 // import './style.scss';
 import { connect } from 'react-redux';
 import ReactTable from 'react-table';
@@ -47,7 +42,7 @@ const columns = [
   },
   {
     Header: 'Sample Bottles',
-    accessor: 'conBottleCnt',
+    accessor: 'analystBottleCnt',
   },
   {
     Header: 'Specimen',
@@ -72,7 +67,11 @@ class MyWorkspace extends Component {
         label: 'Premise',
         desc: true,
       },
-      filterValue: {},
+      filterValue: {
+        divisions: [],
+        premises: [],
+        statuses: [],
+      },
       searchType: 'vcs2CaseId',
       searchText: '',
     };
@@ -83,13 +82,12 @@ class MyWorkspace extends Component {
   }
 
   filterTaskList = () => {
-    this.setState({
-      page: 0,
-    });
-
     const { analystTaskFilterAction } = this.props;
     const { sortValue, filterValue, searchType, searchText } = this.state;
     analystTaskFilterAction({ sortValue, filterValue, searchType, searchText });
+    this.setState({
+      page: 0,
+    });
   };
 
   onChangeSearchType = event => {
@@ -130,6 +128,9 @@ class MyWorkspace extends Component {
     this.setState({
       filterValue: data,
     });
+    setTimeout(() => {
+      this.filterTaskList();
+    }, 500);
   };
 
   toggleSort = () => {
@@ -143,6 +144,7 @@ class MyWorkspace extends Component {
     this.setState({
       sortValue,
     });
+    this.filterTaskList();
   };
 
   render() {
@@ -236,6 +238,7 @@ class MyWorkspace extends Component {
                   pageSize={pageSize}
                   showPagination={false}
                   sorted={[sortValue]}
+                  sortable={false}
                   style={{ marginBottom: 16 }}
                 />
                 <Paging

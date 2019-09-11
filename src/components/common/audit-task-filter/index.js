@@ -21,9 +21,9 @@ import {
 
 // import './style.scss';
 
-const Premises = ['All', 'Apartment'];
+const Premises = ['All', 'Apartment', 'HDB'];
 
-const Divisions = ['Ang Mo Kio', 'Aljunied', 'Eunos'];
+const Divisions = ['All', 'Ang Mo Kio', 'Aljunied', 'Eunos'];
 
 const Statuses = ['All', 'Pending Audit', 'Show Cause'];
 
