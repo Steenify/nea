@@ -157,8 +157,8 @@
 
 .contentWrapper {
 	background-color: #f0f5fb;
-	float: right;
-	width: 85%;
+	width: 100%;
+	padding-left: 220px;
 }
 
 @media (max-width: 1024px) {
@@ -168,6 +168,7 @@
 
 	.contentWrapper {
 		width: 100%;
+		padding-left: 0;
 	}
 }
 

@@ -1,3 +1,5 @@
+/* eslint-disable implicit-arrow-linebreak */
+/* eslint-disable import/prefer-default-export */
 import { request } from 'utils/request';
 
 const API = {
@@ -20,47 +22,6 @@ export const authenticateTokenService = token =>
     url: API.AUTHENTICATE_TOKEN,
     method: 'POST',
     data: { token },
-  });
-
-export const redeemStaff = email =>
-  request({
-    url: API.REDEEM_STAFF,
-    method: 'POST',
-    data: { email },
-  });
-
-export const buyFamilyPass = data =>
-  request({
-    url: API.BUY_FAMILY_PASS,
-    method: 'POST',
-    data: { passes: data },
-  });
-
-export const getAttractionList = () =>
-  request({
-    url: API.GET_ATTRACTION_LIST,
-  });
-
-export const getAttractionTime = id =>
-  request({
-    url: `${API.GET_ATTRACTION_TIME}/${id}/time`,
-  });
-
-export const bookTicket = data =>
-  request({
-    url: API.BOOKING_TICKET,
-    method: 'POST',
-    data,
-  });
-
-export const getBookingHistory = (page, size) =>
-  request({
-    url: `${API.BOOKING_HISTORY}?page=${page || 0}&size=${size || 0}`,
-  });
-
-export const getAttractionDetail = id =>
-  request({
-    url: `${API.VIEW_TRANSACTION_DETAIL}/${id}`,
   });
 
 export const getListTasksClaim = (

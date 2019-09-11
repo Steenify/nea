@@ -8,16 +8,23 @@ const initialState = {
   ui: {
     loading: false,
     showMenu: false,
+    fontSize: 16,
   },
   data: {},
 };
 
 const global = (state = initialState, action) => {
   switch (action.type) {
-    case GLOGAL_ACTIONS.TOGGLE_MENU:
+    case GLOBAL_ACTIONS.TOGGLE_MENU:
       return update(state, {
         ui: {
           showMenu: { $set: !state.ui.showMenu },
+        },
+      });
+    case GLOBAL_ACTIONS.CHANGE_FONT_SIZE:
+      return update(state, {
+        ui: {
+          fontSize: { $set: action.payload },
         },
       });
 

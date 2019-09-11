@@ -6,11 +6,11 @@ import { connect } from 'react-redux';
 // import './style.scss';
 
 const Tables = props => {
-  const { className } = props;
+  const { className, fontSize } = props;
 
   return (
     <div className={`tables__main ${className || ''}`}>
-      <div className="tblCompo">
+      <div className="tblCompo" style={{ fontSize: `${fontSize}px` }}>
         <table>
           <thead>
             <tr className="tbl-headings">
@@ -272,7 +272,10 @@ const Tables = props => {
   );
 };
 
-const mapStateToProps = () => ({});
+const mapStateToProps = ({ global }, ownProps) => ({
+  ...ownProps,
+  fontSize: global.ui.fontSize,
+});
 
 const mapDispatchToProps = {};
 
