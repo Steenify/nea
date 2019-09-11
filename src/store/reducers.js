@@ -1,5 +1,7 @@
 import update from 'react-addons-update';
 import { combineReducers } from 'redux';
+import uiReducer from 'pages/ui/reducer';
+import myWorkspaceReducer from 'pages/myworkspace/reducer';
 import { GLOBAL_ACTIONS } from './actions';
 
 const initialState = {
@@ -33,4 +35,6 @@ const global = (state = initialState, action) => {
 
 export default combineReducers({
   global,
+  uiReducer,
+  myWorkspaceReducer,
 });

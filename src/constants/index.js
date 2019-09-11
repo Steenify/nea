@@ -4,7 +4,7 @@ const defautToken = '';
 
 const hostConfigs = {
   development: {
-    HostAPI: 'http://localhost:3000',
+    HostAPI: 'https://virtserver.swaggerhub.com',
     grantType: 'Bearer',
     defautToken: '',
   },
