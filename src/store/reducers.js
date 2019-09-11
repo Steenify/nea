@@ -2,7 +2,7 @@ import update from 'react-addons-update';
 import { combineReducers } from 'redux';
 import uiReducer from 'pages/ui/reducer';
 import myWorkspaceReducer from 'pages/myworkspace/reducer';
-import { GLOGAL_ACTIONS } from './actions';
+import { GLOBAL_ACTIONS } from './actions';
 
 const initialState = {
   ui: {
