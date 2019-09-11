@@ -7,6 +7,7 @@ import BreadCrumb from 'components/ui/breadcrumb';
 
 import TrapInfo from 'components/pages/taskdetail/trapinfo';
 import Specimen from 'components/pages/taskdetail/specimen';
+import ShowCause from 'components/pages/taskdetail/showcause';
 
 import { ReactComponent as Back } from 'assets/svg/back.svg';
 import './style.scss';
@@ -15,7 +16,7 @@ class TaskDetail extends React.PureComponent {
   constructor(props) {
     super(props);
     this.state = {
-      activeTab: '2',
+      activeTab: '3',
     };
   }
 
@@ -100,7 +101,7 @@ class TaskDetail extends React.PureComponent {
                   <Specimen />
                 </TabPane>
                 <TabPane className="task_detail__panel" tabId="3">
-                  lkasldfklsd
+                  <ShowCause />
                 </TabPane>
               </TabContent>
             </TabPane>
