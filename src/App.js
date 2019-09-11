@@ -8,6 +8,7 @@ import FlashScreen from 'pages/flashscreen';
 // import Login from 'pages/login';
 import Ui from 'pages/ui';
 import TaskDetail from 'pages/taskdetail';
+import MyWorkspace from 'pages/myworkspace';
 
 const App = () => (
   <Router>
@@ -18,6 +19,7 @@ const App = () => (
         <Route exact path="/" component={FlashScreen} />
         <Route exact path="/ui" component={Ui} />
         <Route exact path="/task/:id" component={TaskDetail} />
+        <Route exact path="/my-workspace" component={MyWorkspace} />
 
         <Route component={NotFound} />
       </Switch>

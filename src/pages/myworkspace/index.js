@@ -1,0 +1,228 @@
+/* eslint-disable react/jsx-fragments */
+import React, { Fragment, Component } from 'react';
+import Header from 'components/ui/header';
+import NavBar from 'components/ui/navbar';
+import BreadCrumb from 'components/ui/breadcrumb';
+import TabNav from 'components/ui/tabnav';
+import Filter from 'components/ui/filter';
+import ShowList from 'components/ui/showlist';
+import Tables from 'components/ui/tables';
+import Footer from 'components/ui/footer';
+import Sort from 'components/ui/sort';
+import Paging from 'components/ui/pagination';
+import AuditTaskFilter from 'components/ui/audit-task-filter';
+// import './style.scss';
+import { connect } from 'react-redux';
+import ReactTable from 'react-table';
+import 'react-table/react-table.css';
+import { debounce } from 'lodash';
+
+import { ReactComponent as SearchIcon } from 'assets/svg/search.svg';
+
+const columns = [
+  {
+    Header: 'Premise',
+    accessor: 'premise',
+  },
+  {
+    Header: 'Division',
+    accessor: 'divisionCd',
+  },
+  {
+    Header: 'Task ID',
+    accessor: 'vcs2CaseId',
+  },
+  {
+    Header: 'Address',
+    accessor: 'roadName',
+  },
+  {
+    Header: 'Trap Code',
+    accessor: 'trapCd',
+  },
+  {
+    Header: 'Eweek',
+    accessor: 'eweek',
+  },
+  {
+    Header: 'Sample Bottles',
+    accessor: 'conBottleCnt',
+  },
+  {
+    Header: 'Specimen',
+    accessor: 'analystSpecimentCnt',
+  },
+  {
+    Header: 'Status',
+    accessor: 'status',
+  },
+];
+
+class MyWorkspace extends Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      isShowFilter: false,
+      isShowSort: false,
+      page: 0,
+      pageSize: 10,
+      totalItems: 50,
+      sortValue: {
+        id: 'premise',
+        label: 'Premise',
+        desc: true,
+      },
+      filterValue: {},
+      searchType: '',
+      searchText: '',
+    };
+  }
+
+  onChangeSearchType = event => {
+    this.setState({
+      searchType: event.target.value,
+    });
+  };
+
+  onChangeSearchText = debounce(text => {
+    console.log(text);
+    this.setState({
+      searchText: text,
+    });
+  }, 500);
+
+  onChangePageSize = event => {
+    this.setState({
+      pageSize: event.target.value,
+    });
+  };
+
+  onChangePage = number => {
+    this.setState({
+      page: number,
+    });
+  };
+
+  toggleFilter = () => {
+    this.setState({
+      isShowFilter: !this.state.isShowFilter,
+      isShowSort: false,
+    });
+  };
+
+  onChangeFilter = data => {
+    this.setState({
+      filterValue: data,
+    });
+  };
+
+  toggleSort = () => {
+    this.setState({
+      isShowFilter: false,
+      isShowSort: !this.state.isShowSort,
+    });
+  };
+
+  onChangeSort = sortValue => {
+    this.setState({
+      sortValue,
+    });
+  };
+
+  render() {
+    const {
+      page,
+      pageSize,
+      totalItems,
+      isShowFilter,
+      isShowSort,
+      sortValue,
+    } = this.state;
+    return (
+      <Fragment>
+        <Header />
+        <div className="main-content">
+          <NavBar />
+          <div className="contentWrapper">
+            <div className="main-title">
+              <h1>My Workspace</h1>
+            </div>
+            <div className={`filter__main`}>
+              <div className="filterWrapper">
+                <div className="row">
+                  <div className="col-lg-1">
+                    <div className="form-group showList">
+                      <select
+                        className="form-control"
+                        id="sel1"
+                        onChange={this.onChangeSearchType}
+                      >
+                        <option value="taskId">Task ID</option>
+                        <option value="address">Address</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div className="col-lg-5">
+                    <div className="searchWrapper">
+                      <input
+                        type="text"
+                        className="searchTextfield"
+                        placeholder="Search by keyword"
+                        onChange={e => this.onChangeSearchText(e.target.value)}
+                      />
+                      <SearchIcon className="searchIcon" />
+                    </div>
+                  </div>
+                  <div className="col-lg-5 filterSortWrapper">
+                    <AuditTaskFilter
+                      isShowFilter={isShowFilter}
+                      toggle={this.toggleFilter}
+                      onChange={this.onChangeFilter}
+                    />
+                    <Sort
+                      data={columns}
+                      value={sortValue}
+                      desc={sortValue.desc}
+                      isShowSort={isShowSort}
+                      toggle={this.toggleSort}
+                      onChange={this.onChangeSort}
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <ShowList
+              pageSize={pageSize}
+              totalItems={totalItems}
+              onChangePageSize={this.onChangePageSize}
+            />
+            <ReactTable
+              data={[]}
+              columns={columns}
+              page={page}
+              pageSize={pageSize}
+              showPagination={false}
+              sorted={[sortValue]}
+              style={{ marginBottom: 16 }}
+            />
+            <Paging
+              number={page}
+              totalPages={10}
+              onClickPager={this.onChangePage}
+            />
+            <Footer />
+          </div>
+        </div>
+      </Fragment>
+    );
+  }
+}
+
+const mapStateToProps = state => ({});
+
+const mapDispatchToProps = {};
+
+export default connect(
+  mapStateToProps,
+  mapDispatchToProps,
+)(MyWorkspace);
