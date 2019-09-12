@@ -305,7 +305,7 @@ class ClaimTask extends Component {
       <Fragment>
         <Header />
         <div className="main-content workspace__main">
-          <NavBar />
+          <NavBar active="task" />
           <div className="contentWrapper">
             <div className="main-title">
               <h1>My Workspace</h1>
