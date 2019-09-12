@@ -4,13 +4,6 @@ import { request } from 'utils/request';
 
 const API = {
   AUTHENTICATE_TOKEN: '/api/authenticate/token',
-  REDEEM_STAFF: '/api/redeem',
-  BUY_FAMILY_PASS: '/api/redeem/family',
-  GET_ATTRACTION_LIST: '/api/attractions',
-  GET_ATTRACTION_TIME: '/api/attractions',
-  VIEW_TRANSACTION_DETAIL: '/api/transactions',
-  BOOKING_TICKET: '/api/booking',
-  BOOKING_HISTORY: '/api/booking/history',
   GET_LIST_TASKS_CLAIM:
     '/starhub-nea-vcs2/api-documentation/EHI-GraviTrapAudit/gtAudit/auditTasks/commonPool/search',
   ANALYST_TASK_SEARCH:
