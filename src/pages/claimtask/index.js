@@ -12,7 +12,7 @@ import Paging from 'components/common/pagination';
 import AuditTaskFilter from 'components/common/audit-task-filter';
 import { connect } from 'react-redux';
 import ReactTable from 'react-table';
-import { debounce } from 'lodash';
+import { debounce, difference } from 'lodash';
 import { Button, Modal, ModalHeader, ModalBody, ModalFooter } from 'reactstrap';
 import { ReactComponent as SearchIcon } from 'assets/svg/search.svg';
 import {
@@ -167,7 +167,8 @@ class ClaimTask extends Component {
       });
       this.setState({
         selectedTask: Array.from(setTasks),
-        isSelectingAllTask: setTasks.size === 0 ? 0 : 2,
+        //isSelectingAllTask: setTasks.size === 0 ? 0 : 2,
+        isSelectingAllTask: 0,
       });
     } else {
       filteredTaskList.forEach(e => {
@@ -175,7 +176,8 @@ class ClaimTask extends Component {
       });
       this.setState({
         selectedTask: Array.from(setTasks),
-        isSelectingAllTask: setTasks.size === filteredTaskList.length ? 1 : 2,
+        isSelectingAllTask: 1,
+        //isSelectingAllTask: setTasks.size === filteredTaskList.length ? 1 : 2,
       });
     }
   };
@@ -186,10 +188,14 @@ class ClaimTask extends Component {
     }
     const selectedArray = Array.from(selectedTask).sort();
     const array = Array.from(tasks.map(item => item.vcs2CaseId)).sort();
-    if (JSON.stringify(selectedArray) === JSON.stringify(array)) {
-      return 1;
-    }
-    return 2;
+    console.log(array, selectedArray, difference(array, selectedArray));
+    return difference(array, selectedArray).length === 0 ? 1 : 0;
+
+    // if (JSON.stringify(selectedArray) === JSON.stringify(array)) {
+    //   return 1;
+    // }
+    // return 0;
+    //return 2;
   };
 
   onClaimTasks = () => {
@@ -227,6 +233,7 @@ class ClaimTask extends Component {
       selectedTask,
       filteredTaskList,
     );
+    console.log(doubleCheckSelectingAll, isSelectingAllTask);
     doubleCheckSelectingAll =
       doubleCheckSelectingAll === isSelectingAllTask
         ? isSelectingAllTask
