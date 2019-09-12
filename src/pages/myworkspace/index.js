@@ -186,7 +186,7 @@ class MyWorkspace extends Component {
       <Fragment>
         <Header />
         <div className="main-content workspace__main">
-          <NavBar />
+          <NavBar active="workspace" />
           <div className="contentWrapper">
             <div className="main-title">
               <h1>My Workspace</h1>

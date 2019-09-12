@@ -7,7 +7,8 @@ import { withRouter, Link } from 'react-router-dom';
 // import './style.scss';
 
 const NavBar = props => {
-  const { className, showMenu } = props;
+  const { className, showMenu, active } = props;
+
   return (
     <nav className={`nav__main ${className || ''}`}>
       <div className={`overlay ${showMenu ? '' : 'hidden'}`} />
@@ -19,10 +20,14 @@ const NavBar = props => {
               <li className="dashboard">
                 <a href="#">Dashboard</a>
               </li>
-              <li className="cPool">
+              <li className={`cPool ${active === 'task' ? 'active' : ''}`}>
                 <a href="#">Claim Task</a>
               </li>
-              <li className="workspace">
+              <li
+                className={`workspace ${
+                  active === 'workspace' ? 'active' : ''
+                }`}
+              >
                 <Link to="/my-workspace"> My Workspace</Link>
               </li>
               <li className="qrySample">
@@ -45,10 +50,12 @@ const NavBar = props => {
             <li className="dashboard">
               <a href="#">Dashboard</a>
             </li>
-            <li className="cPool active">
+            <li className={`cPool ${active === 'task' ? 'active' : ''}`}>
               <a href="#">Claim Task</a>
             </li>
-            <li className="workspace ">
+            <li
+              className={`workspace ${active === 'workspace' ? 'active' : ''}`}
+            >
               <Link to="/my-workspace">My Workspace</Link>
             </li>
             <li className="qrySample">
@@ -62,6 +69,10 @@ const NavBar = props => {
       </div>
     </nav>
   );
+};
+
+NavBar.defaultProps = {
+  active: '',
 };
 
 const mapStateToProps = ({ global }, ownProps) => ({
