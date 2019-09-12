@@ -7,7 +7,6 @@ import TabNav from 'components/ui/tabnav';
 import Filter from 'components/ui/filter';
 import ShowList from 'components/ui/showlist';
 import Tables from 'components/ui/tables';
-import Table from 'components/ui/table';
 import Footer from 'components/ui/footer';
 // import './style.scss';
 

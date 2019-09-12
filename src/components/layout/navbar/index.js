@@ -20,7 +20,7 @@ const NavBar = props => {
                 <a href="#">Dashboard</a>
               </li>
               <li className="cPool">
-                <a href="#">Claim Task</a>
+                <Link to="/claim-task"> Claim Task</Link>
               </li>
               <li className="workspace">
                 <Link to="/my-workspace"> My Workspace</Link>
@@ -46,7 +46,7 @@ const NavBar = props => {
               <a href="#">Dashboard</a>
             </li>
             <li className="cPool active">
-              <a href="#">Claim Task</a>
+              <Link to="/claim-task">Claim Task</Link>
             </li>
             <li className="workspace ">
               <Link to="/my-workspace">My Workspace</Link>

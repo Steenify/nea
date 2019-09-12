@@ -31,7 +31,7 @@ const columns = [
     Header: 'Task ID',
     accessor: 'vcs2CaseId',
     Cell: cellInfo => (
-      <Link to={`/task/${cellInfo.row.vcs2CaseId}`}>
+      <Link className="text-blue" to={`/task/${cellInfo.row.vcs2CaseId}`}>
         {cellInfo.row.vcs2CaseId}
       </Link>
     ),

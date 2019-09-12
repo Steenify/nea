@@ -136,7 +136,7 @@ class AuditTaskFilter extends Component {
   };
 
   render() {
-    const { className, isShowFilter, toggle } = this.props;
+    const { className, isShowFilter, toggle, statusFilter } = this.props;
     const {
       premises,
       divisions,
@@ -154,7 +154,7 @@ class AuditTaskFilter extends Component {
           {/* <ModalHeader toggle={toggle}>Modal title</ModalHeader> */}
           <ModalBody>
             <div className="row">
-              <div className="col-md-4">
+              <div className={statusFilter ? 'col-md-4' : 'col-md-6'}>
                 Premise
                 <div className="searchWrapper">
                   <input
@@ -167,7 +167,7 @@ class AuditTaskFilter extends Component {
                 </div>
                 <div style={{ height: 150, overflowY: 'scroll' }}>
                   {filteredPremises.map((item, index) => (
-                    <FormGroup check key={index}>
+                    <FormGroup check key={`premise__${index.toString()}`}>
                       <Label check>
                         <Input
                           type="checkbox"
@@ -180,7 +180,7 @@ class AuditTaskFilter extends Component {
                   ))}
                 </div>
               </div>
-              <div className="col-md-4">
+              <div className={statusFilter ? 'col-md-4' : 'col-md-6'}>
                 Division
                 <div className="searchWrapper">
                   <input
@@ -206,7 +206,7 @@ class AuditTaskFilter extends Component {
                   ))}
                 </div>
               </div>
-              <div className="col-md-4">
+              <div className="col-md-4" hidden={!statusFilter}>
                 Status
                 {Statuses.map((item, index) => (
                   <FormGroup check key={`status__${index.toString()}`}>
@@ -236,6 +236,10 @@ class AuditTaskFilter extends Component {
     );
   }
 }
+
+AuditTaskFilter.defaultProps = {
+  statusFilter: true,
+};
 
 const mapStateToProps = () => ({});
 
