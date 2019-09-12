@@ -7,6 +7,7 @@ import FlashScreen from 'pages/flashscreen';
 import Ui from 'pages/ui';
 import TaskDetail from 'pages/taskdetail';
 import MyWorkspace from 'pages/myworkspace';
+import ClaimTask from 'pages/claimtask';
 
 const App = () => (
   <Router>
@@ -17,6 +18,7 @@ const App = () => (
         <Route exact path="/ui" component={Ui} />
         <Route exact path="/task/:id" component={TaskDetail} />
         <Route exact path="/my-workspace" component={MyWorkspace} />
+        <Route exact path="/claim-task" component={ClaimTask} />
         <Route component={NotFound} />
       </Switch>
     </div>

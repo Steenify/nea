@@ -35,7 +35,7 @@ class TaskDetail extends React.PureComponent {
       <TabPane className="task_detail__page">
         <Header />
         <TabPane className="main-content">
-          <NavBar />
+          <NavBar active="workspace" />
           <TabPane className="contentWrapper">
             <BreadCrumb page="detail" parent="My Workspace" />
 
