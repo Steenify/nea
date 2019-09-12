@@ -14,8 +14,8 @@ import ReactTable from 'react-table';
 import { debounce } from 'lodash';
 import { ReactComponent as SearchIcon } from 'assets/svg/search.svg';
 import { analystTaskSearch, analystTaskFilter } from './action';
-import 'react-table/react-table.css';
 
+import 'react-table/react-table.css';
 import './style.scss';
 
 const columns = [
@@ -35,10 +35,12 @@ const columns = [
         {cellInfo.row.vcs2CaseId}
       </Link>
     ),
+    width: 150,
   },
   {
     Header: 'Address',
     accessor: 'roadName',
+    width: 200,
   },
   {
     Header: 'Trap Code',
@@ -178,56 +180,59 @@ class MyWorkspace extends Component {
     const {
       ui: { isLoading },
       data: { filteredTaskList },
+      fontSize,
     } = this.props;
     return (
       <Fragment>
         <Header />
-        <div className="main-content">
+        <div className="main-content workspace__main">
           <NavBar />
           <div className="contentWrapper">
             <div className="main-title">
               <h1>My Workspace</h1>
             </div>
-            <div className="filter__main">
+            <div className="workspace__filter">
               <div className="filterWrapper">
                 <div className="row">
-                  <div className="col-lg-1">
-                    <div className="form-group showList">
-                      <select
-                        className="form-control"
-                        id="sel1"
-                        onChange={this.onChangeSearchType}
-                      >
-                        <option value="vcs2CaseId">Task ID</option>
-                        <option value="roadName">Address</option>
-                      </select>
-                    </div>
-                  </div>
-                  <div className="col-lg-5">
-                    <div className="searchWrapper">
-                      <input
-                        type="text"
-                        className="searchTextfield"
-                        placeholder="Search by keyword"
-                        onChange={this.onChangeSearchText}
-                      />
-                      <SearchIcon className="searchIcon" />
+                  <div className="col-lg-7">
+                    <div className="workspace__search">
+                      <div className="form-group showList">
+                        <select
+                          className="form-control"
+                          id="sel1"
+                          onChange={this.onChangeSearchType}
+                        >
+                          <option value="vcs2CaseId">Task ID</option>
+                          <option value="roadName">Address</option>
+                        </select>
+                      </div>
+                      <div className="searchWrapper">
+                        <input
+                          type="text"
+                          className="searchTextfield"
+                          placeholder="Search by keyword"
+                          onChange={this.onChangeSearchText}
+                        />
+                        <SearchIcon className="searchIcon" />
+                      </div>
                     </div>
                   </div>
                   <div className="col-lg-5 filterSortWrapper">
-                    <AuditTaskFilter
-                      isShowFilter={isShowFilter}
-                      toggle={this.toggleFilter}
-                      onChange={this.onChangeFilter}
-                    />
-                    <Sort
-                      data={columns}
-                      value={sortValue}
-                      desc={sortValue.desc}
-                      isShowSort={isShowSort}
-                      toggle={this.toggleSort}
-                      onChange={this.onChangeSort}
-                    />
+                    <div className="workspace__sort">
+                      <AuditTaskFilter
+                        isShowFilter={isShowFilter}
+                        toggle={this.toggleFilter}
+                        onChange={this.onChangeFilter}
+                      />
+                      <Sort
+                        data={columns}
+                        value={sortValue}
+                        desc={sortValue.desc}
+                        isShowSort={isShowSort}
+                        toggle={this.toggleSort}
+                        onChange={this.onChangeSort}
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
@@ -255,7 +260,10 @@ class MyWorkspace extends Component {
                 </div>
               </div>
             ) : (
-              <div>
+              <div
+                className="workspace__table"
+                style={{ fontSize: `${fontSize}px` }}
+              >
                 <ReactTable
                   data={filteredTaskList}
                   columns={columns}
@@ -282,7 +290,11 @@ class MyWorkspace extends Component {
   }
 }
 
-const mapStateToProps = state => state.myWorkspaceReducer;
+const mapStateToProps = ({ global, myWorkspaceReducer }, ownProps) => ({
+  ...ownProps,
+  ...myWorkspaceReducer,
+  fontSize: global.ui.fontSize,
+});
 
 const mapDispatchToProps = {
   analystTaskSearchAction: analystTaskSearch,

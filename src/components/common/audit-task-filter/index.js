@@ -1,3 +1,4 @@
+/* eslint-disable implicit-arrow-linebreak */
 /* eslint-disable react/sort-comp */
 /* eslint-disable jsx-a11y/anchor-is-valid */
 /* eslint-disable no-script-url */
@@ -38,23 +39,32 @@ class AuditTaskFilter extends Component {
       filteredPremises: Premises,
       filteredDivisions: Divisions,
     };
+
+    this.filterPremises = debounce(this.filterPremises, 500);
+    this.filterDivisions = debounce(this.filterDivisions, 500);
   }
 
-  filterPremises = debounce(text => {
-    this.setState({
-      filteredPremises: Premises.filter(item =>
-        item.toLowerCase().includes(text.toLowerCase()),
-      ),
-    });
-  }, 500);
+  filterPremises = event => {
+    const text = event.target.value;
+    const filteredPremises = Premises.filter(item =>
+      item.toLowerCase().includes(text.toLowerCase()),
+    );
 
-  filterDivisions = debounce(text => {
     this.setState({
-      filteredDivisions: Divisions.filter(item =>
-        item.toLowerCase().includes(text.toLowerCase()),
-      ),
+      filteredPremises,
     });
-  }, 500);
+  };
+
+  filterDivisions = event => {
+    const text = event.target.value;
+    const filteredDivisions = Divisions.filter(item =>
+      item.toLowerCase().includes(text.toLowerCase()),
+    );
+
+    this.setState({
+      filteredDivisions,
+    });
+  };
 
   onChangePremise = id => {
     const { premises } = this.state;
@@ -126,7 +136,7 @@ class AuditTaskFilter extends Component {
   };
 
   render() {
-    const { className, value, isShowFilter, toggle } = this.props;
+    const { className, isShowFilter, toggle } = this.props;
     const {
       premises,
       divisions,
@@ -135,7 +145,7 @@ class AuditTaskFilter extends Component {
       filteredDivisions,
     } = this.state;
     return (
-      <div className="filterCont">
+      <div className={`filterCont ${className}`}>
         <div id="FilterPopover" onClick={toggle}>
           Filter
           <FiltersIcon />
@@ -151,7 +161,7 @@ class AuditTaskFilter extends Component {
                     type="text"
                     className="searchTextfield"
                     placeholder="Keyword for premise"
-                    onChange={e => this.filterPremises(e.target.value)}
+                    onChange={this.filterPremises}
                   />
                   <SearchIcon className="searchIcon" />
                 </div>
@@ -177,13 +187,13 @@ class AuditTaskFilter extends Component {
                     type="text"
                     className="searchTextfield"
                     placeholder="Keyword for division"
-                    onChange={e => this.filterDivisions(e.target.value)}
+                    onChange={this.filterDivisions}
                   />
                   <SearchIcon className="searchIcon" />
                 </div>
                 <div style={{ height: 150, overflowY: 'scroll' }}>
                   {filteredDivisions.map((item, index) => (
-                    <FormGroup check key={index}>
+                    <FormGroup check key={`devision__${index.toString()}`}>
                       <Label check>
                         <Input
                           type="checkbox"
@@ -199,7 +209,7 @@ class AuditTaskFilter extends Component {
               <div className="col-md-4">
                 Status
                 {Statuses.map((item, index) => (
-                  <FormGroup check key={index}>
+                  <FormGroup check key={`status__${index.toString()}`}>
                     <Label check>
                       <Input
                         type="checkbox"
