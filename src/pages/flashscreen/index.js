@@ -17,12 +17,12 @@ class FlashScreen extends Component {
   async componentDidMount() {
     const url_string = window.location.href;
     const url = new URL(url_string);
-    const token = url.searchParams.get('token') || getData('userId');
+    const token = url.searchParams.get('token') || getData('token');
 
     if (!token) {
       this.setState({ redirectLink: '/blocked' });
     } else {
-      this.setState({ redirectLink: '/ui' });
+      this.setState({ redirectLink: '/my-workspace' });
     }
   }
 
