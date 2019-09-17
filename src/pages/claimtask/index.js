@@ -22,7 +22,6 @@ import {
   hideClaimModal,
 } from './action';
 
-import 'react-table/react-table.css';
 import './style.scss';
 
 class ClaimTask extends Component {

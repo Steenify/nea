@@ -15,7 +15,6 @@ import { debounce } from 'lodash';
 import { ReactComponent as SearchIcon } from 'assets/svg/search.svg';
 import { analystTaskSearch, analystTaskFilter } from './action';
 
-import 'react-table/react-table.css';
 import './style.scss';
 
 const columns = [

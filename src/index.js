@@ -2,15 +2,14 @@ import React from 'react';
 import ReactDOM from 'react-dom';
 import { Provider } from 'react-redux';
 
+// thirdpartys
+import './vendor';
+// Styles
+import './styles/index.scss';
+
 import Store from './store';
 import App from './App';
 // import * as serviceWorker from './serviceWorker';
-
-// thirdpartys
-import './vendor';
-
-// Styles
-import './styles/index.scss';
 
 ReactDOM.render(
   <Provider store={Store}>

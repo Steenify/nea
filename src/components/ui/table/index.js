@@ -2,11 +2,10 @@ import React, { useState, useRef } from 'react';
 import PropTypes from 'prop-types';
 import ReactTable from 'react-table';
 import selectTableHOC from 'react-table/lib/hoc/selectTable';
-import 'react-table/react-table.css';
 
 const SelectTable = selectTableHOC(ReactTable);
 
-const Table = (props) => {
+const Table = props => {
   const { keyField } = props;
 
   const [select, setSelect] = useState({
@@ -51,10 +50,10 @@ const Table = (props) => {
     setSelect({ selectAll, selection });
   };
 
-  const isSelected = (key) => select.selection.includes(`select-${key}`);
+  const isSelected = key => select.selection.includes(`select-${key}`);
 
-  return (!props.selectable) ? (
-    <ReactTable { ...props } />
+  return !props.selectable ? (
+    <ReactTable {...props} />
   ) : (
     <SelectTable
       {...props}
