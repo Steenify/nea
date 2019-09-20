@@ -68,11 +68,8 @@ export const commonPoolSearch = () => async dispatch => {
       type: COMMON_POOL_SEARCH.PENDING,
     });
 
-    const {
-      status,
-      //  data
-    } = await searchCommonPools();
-    const data = dataSuccess;
+    const { status, data } = await searchCommonPools();
+    //const data = dataSuccess;
 
     if (status === 200 && data.status === 'Pass') {
       dispatch({

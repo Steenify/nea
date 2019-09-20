@@ -10,11 +10,8 @@ export const analystTaskSearch = () => async dispatch => {
       type: ANALYST_TASK_SEARCH.PENDING,
     });
 
-    const {
-      status,
-      //  data
-    } = await searchAnalystTasks();
-    const data = dataSuccess;
+    const { status, data } = await searchAnalystTasks();
+    //const data = dataSuccess;
 
     if (status === 200 && data.status === 'Pass') {
       dispatch({
