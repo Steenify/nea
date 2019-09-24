@@ -25,9 +25,18 @@ a:hover {
 	display: none !important;
 }
 
+.main-content {
+	padding-top: 108px;
+}
 
 .contentWrapper {
 	background-color: $bg-skyBlue;
+	width: 100%;
+	padding-left: 220px;
+
+	@include max-ml {
+		padding-left: 0;
+	}
 }
 
 .overlay {

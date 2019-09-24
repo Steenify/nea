@@ -2,7 +2,7 @@
 import React from 'react';
 import { connect } from 'react-redux';
 
-// import './style.scss';
+import './style.scss';
 
 const ShowList = props => {
   const { className, pageSize, totalItems, onChangePageSize } = props;

@@ -4,7 +4,7 @@ import React from 'react';
 import { connect } from 'react-redux';
 import { withRouter, Link } from 'react-router-dom';
 
-// import './style.scss';
+import './style.scss';
 
 const NavBar = props => {
   const { className, showMenu, active } = props;

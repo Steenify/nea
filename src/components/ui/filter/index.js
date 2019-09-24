@@ -6,7 +6,7 @@ import { ReactComponent as Search } from 'assets/svg/search.svg';
 import { ReactComponent as Filters } from 'assets/svg/filter.svg';
 import { ReactComponent as Sort } from 'assets/svg/sort.svg';
 
-// import './style.scss';
+import './style.scss';
 
 const Filter = props => {
   const { className } = props;
