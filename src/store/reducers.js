@@ -3,6 +3,7 @@ import { combineReducers } from 'redux';
 import uiReducer from 'pages/ui/reducer';
 import myWorkspaceReducer from 'pages/myworkspace/reducer';
 import claimTaskReducer from 'pages/claimtask/reducer';
+import sampleIdentificationReducers from 'pages/sampleIdentification/reducer';
 import { GLOBAL_ACTIONS } from './actions';
 
 const initialState = {
@@ -39,4 +40,5 @@ export default combineReducers({
   uiReducer,
   myWorkspaceReducer,
   claimTaskReducer,
+  sampleIdentificationReducers,
 });

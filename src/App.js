@@ -9,6 +9,9 @@ import TaskDetail from 'pages/taskdetail';
 import MyWorkspace from 'pages/myworkspace';
 import ClaimTask from 'pages/claimtask';
 
+//Sample Identification
+import SampleClaimTask from 'pages/sampleIdentification/claimTask';
+
 const App = () => (
   <Router>
     <div className="app__main">
@@ -19,6 +22,15 @@ const App = () => (
         <Route exact path="/task/:id" component={TaskDetail} />
         <Route exact path="/my-workspace" component={MyWorkspace} />
         <Route exact path="/claim-task" component={ClaimTask} />
+
+        {/* Sample Identification */}
+        <Route
+          exact
+          path="/sample-identification/claim-task"
+          component={SampleClaimTask}
+        />
+
+        {/* Others */}
         <Route component={NotFound} />
       </Switch>
     </div>

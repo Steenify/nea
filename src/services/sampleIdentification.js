@@ -1,0 +1,32 @@
+/* eslint-disable implicit-arrow-linebreak */
+/* eslint-disable import/prefer-default-export */
+import { request } from 'utils/request';
+
+const SAMPLE_IDENTIFICATION_API = {
+  GET_LIST_TASKS_CLAIM:
+    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/ident/search',
+  VALIDATE_SCANNED_BARCODE:
+    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/recSamp/validateBarcode/',
+};
+
+export const getListTasksClaim = (
+  data = {
+    roCdList: ['string'],
+  },
+) =>
+  request({
+    url: SAMPLE_IDENTIFICATION_API.GET_LIST_TASKS_CLAIM,
+    method: 'POST',
+    data,
+  });
+
+export const validateScannedBarcode = (
+  data = {
+    barcodeId: 'string',
+  },
+) =>
+  request({
+    url: SAMPLE_IDENTIFICATION_API.VALIDATE_SCANNED_BARCODE + data.barcodeId,
+    method: 'GET',
+    data,
+  });
