@@ -3,7 +3,7 @@
 import React from 'react';
 import { connect } from 'react-redux';
 
-// import './style.scss';
+import './style.scss';
 
 const Footer = props => {
   const { className } = props;
@@ -11,7 +11,7 @@ const Footer = props => {
   return (
     <div className={`footer__main ${className || ''}`}>
       <div className="footer">
-        <div className="container">
+        
           <div className="row">
             <div className="col-md-12 footerTitle">
               <div className="bold-font title">Vector Control System 2</div>
@@ -32,7 +32,6 @@ const Footer = props => {
               &copy; 2019 Government of Singapore.
             </div>
           </div>
-        </div>
       </div>
     </div>
   );

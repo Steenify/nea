@@ -6,7 +6,7 @@ import React from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'react-router-dom';
 
-// import './style.scss';
+import './style.scss';
 
 const BreadCrumb = props => {
   const { className, page, parent } = props;

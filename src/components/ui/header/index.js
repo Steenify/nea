@@ -34,12 +34,12 @@ class Header extends React.PureComponent {
         <div className="header">
           <div className="container">
             <div className="row paddingTop10 paddingBottom10">
-              <div className="col-md-3">
+              <div className="col-md-3 col-lg-2">
                 <a href="#" title="NEA">
-                  <img src={common.logo} alt="NEA" style={{ width: '160px' }} />
+                  <img src={common.logo} alt="NEA" className="logoImg" />
                 </a>
               </div>
-              <div className="col-md-9 text-right">
+              <div className="col-md-9 col-lg-10 text-right">
                 <ul className="headerRHS">
                   <li>
                     <ul className="fontIncrease">
@@ -76,11 +76,11 @@ class Header extends React.PureComponent {
                     </ul>
                   </li>
                   <li>
-                    <Avatar style={{ width: '35px', paddingRight: '5px' }} />
+                    <Avatar className="avatarImg" />
                     <div className="userName">Ben Wong</div>
                   </li>
                   <li>
-                    <Bell style={{ width: '25px' }} />
+                    <Bell className="bellImg" />
                   </li>
                   <li className="ipadNavCont">
                     <button
