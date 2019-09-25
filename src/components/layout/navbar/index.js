@@ -9,6 +9,8 @@ import './style.scss';
 const NavBar = props => {
   const { className, showMenu, active } = props;
 
+  console.log('Active', active);
+
   return (
     <nav className={`nav__main ${className || ''}`}>
       <div className={`overlay ${showMenu ? '' : 'hidden'}`} />

@@ -9,6 +9,8 @@ const SAMPLE_IDENTIFICATION_API = {
     '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/recSamp/validateBarcode/',
   GET_LIST_TASKS_MY_WORKSPACE:
     '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/ident/usrAssigned/search',
+  GET_QUERIES_STATUS:
+    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/query/search',
 };
 
 export const getListTasksClaim = (
@@ -37,4 +39,15 @@ export const getListTaskMyWorkspace = () =>
   request({
     url: SAMPLE_IDENTIFICATION_API.GET_LIST_TASKS_MY_WORKSPACE,
     method: 'POST',
+  });
+
+export const getQueriesStatus = (
+  data = {
+    roCdList: ['string'],
+  },
+) =>
+  request({
+    url: SAMPLE_IDENTIFICATION_API.GET_QUERIES_STATUS,
+    method: 'POST',
+    data,
   });

@@ -51,6 +51,10 @@ const columns = [
       </Link>
     ),
   },
+  {
+    Header: 'Status',
+    accessor: 'sampleStatusCd',
+  },
 ];
 
 class MyWorkspace extends Component {
@@ -179,7 +183,7 @@ class MyWorkspace extends Component {
       <Fragment>
         <Header />
         <div className="main-content workspace__main">
-          <NavBar active="task" />
+          <NavBar active="workspace" />
           <div className="contentWrapper">
             <div className="main-title">
               <h1>My Workspace</h1>
