@@ -100,8 +100,16 @@
 	}
 }
 
-@mixin md-to-lg {
+@mixin md-to-ml {
 	@media (min-width: #{$screen-md}) and (max-width: #{$screen-ml}) {
+		@content;
+	}
+}
+
+// lg to ml
+
+@mixin lg-to-ml {
+	@media (min-width: #{$screen-lg}) and (max-width: #{$screen-ml}) {
 		@content;
 	}
 }
