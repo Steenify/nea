@@ -11,6 +11,8 @@ const SAMPLE_IDENTIFICATION_API = {
     '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/ident/usrAssigned/search',
   GET_QUERIES_STATUS:
     '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/query/search',
+  GET_QUERY_INSPECTION_FORM_STATUSES:
+    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/form3/search',
 };
 
 export const getListTasksClaim = (
@@ -48,6 +50,17 @@ export const getQueriesStatus = (
 ) =>
   request({
     url: SAMPLE_IDENTIFICATION_API.GET_QUERIES_STATUS,
+    method: 'POST',
+    data,
+  });
+
+export const getQueryInspectionFormStatuses = (
+  data = {
+    roCdList: ['string'],
+  },
+) =>
+  request({
+    url: SAMPLE_IDENTIFICATION_API.GET_QUERY_INSPECTION_FORM_STATUSES,
     method: 'POST',
     data,
   });

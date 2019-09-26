@@ -41,11 +41,12 @@ class DateRangePickerSelect extends Component {
   };
 
   onClear = () => {
-    const { onChange, toggle } = this.props;
+    const { onChange, toggle, selectData } = this.props;
     const data = {
       startDate: null,
       endDate: null,
-      selectedValue: 'sampleId',
+      selectedValue:
+        selectData && selectData.length > 0 ? selectData[0].value : '',
     };
     this.setState({
       ...data,
@@ -67,7 +68,7 @@ class DateRangePickerSelect extends Component {
     const today = Moment();
     return (
       <div className={`filterCont ${className}`}>
-        <div id="DateRangePickerPopover" onClick={toggle}>
+        <div onClick={toggle}>
           Custom Date Range
           <FiltersIcon />
         </div>

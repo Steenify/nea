@@ -15,10 +15,10 @@ import { connect } from 'react-redux';
 import ReactTable from 'react-table';
 import Moment from 'moment';
 import { debounce } from 'lodash';
+import DateRangePickerSelect from 'components/common/dateRangPickerSelect';
+import Filter, { FilterType } from 'components/common/filter';
 import { ReactComponent as SearchIcon } from 'assets/svg/search.svg';
 import { sampleQueryStatusSearch, sampleQueryStatusFilter } from './action';
-import SampleQueryStatusFilter from './filter';
-import DateRangePickerSelect from './datepicker';
 
 import './style.scss';
 
@@ -46,7 +46,7 @@ const columns = [
     Cell: cellInfo => (
       <Link
         className="text-blue"
-        to={`sample-identification/detail/${cellInfo.row.inspectionid}`}
+        to={`sample-identification/detail/${cellInfo.row._original.inspectionid}`}
       >
         {cellInfo.row.sampleId}
       </Link>
@@ -62,7 +62,7 @@ const columns = [
   },
 ];
 
-class MyWorkspace extends Component {
+class QuerySampleStatus extends Component {
   constructor(props) {
     super(props);
     this.state = {
@@ -76,8 +76,8 @@ class MyWorkspace extends Component {
         label: 'Breeding Detection',
         desc: false,
       },
-      filterValue: {},
-      datePickerValue: {},
+      filterValue: null,
+      datePickerValue: null,
       searchText: '',
       searchType: 'sampleId',
     };
@@ -104,6 +104,7 @@ class MyWorkspace extends Component {
       searchType,
       searchText,
       datePickerValue,
+      filterValue,
     });
     this.setState({
       page: 0,
@@ -234,7 +235,41 @@ class MyWorkspace extends Component {
       data: { filteredTaskList, taskList },
       fontSize,
     } = this.props;
-
+    const filterData = [
+      {
+        type: FilterType.SELECT,
+        id: 'regions',
+        title: 'RO',
+        values: ['All', 'CRO', 'ERO', 'WRO'],
+      },
+      {
+        type: FilterType.SEARCH,
+        id: 'officerNames',
+        title: 'Officer Name',
+        values: ['Ang Mo Kio', 'Aljunied', 'Eunos'],
+        api: '',
+      },
+      {
+        type: FilterType.SEARCH,
+        id: 'labAnalystNames',
+        title: 'Lab Analyst Name',
+        values: ['Ang Mo Kio', 'Aljunied', 'Eunos'],
+        api: '',
+      },
+      {
+        type: FilterType.SELECT,
+        id: 'statuses',
+        title: 'Status',
+        values: [
+          'All',
+          'Sending to EHI',
+          'Received by EHI',
+          'Pending ID',
+          'ID Completed',
+          'Rejected',
+        ],
+      },
+    ];
     return (
       <Fragment>
         <Header />
@@ -289,10 +324,11 @@ class MyWorkspace extends Component {
                           },
                         ]}
                       />
-                      <SampleQueryStatusFilter
+                      <Filter
                         isShowFilter={isShowFilter}
                         toggle={this.toggleFilter}
                         onChange={this.onChangeFilter}
+                        data={filterData}
                       />
                       <Sort
                         data={columns}
@@ -376,4 +412,4 @@ const mapDispatchToProps = {
 export default connect(
   mapStateToProps,
   mapDispatchToProps,
-)(withRouter(MyWorkspace));
+)(withRouter(QuerySampleStatus));
