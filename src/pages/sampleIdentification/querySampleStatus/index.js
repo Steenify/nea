@@ -17,6 +17,7 @@ import Moment from 'moment';
 import { debounce } from 'lodash';
 import DateRangePickerSelect from 'components/common/dateRangPickerSelect';
 import Filter, { FilterType } from 'components/common/filter';
+import InPageLoading from 'components/common/inPageLoading';
 import { ReactComponent as SearchIcon } from 'assets/svg/search.svg';
 import { sampleQueryStatusSearch, sampleQueryStatusFilter } from './action';
 
@@ -349,22 +350,7 @@ class QuerySampleStatus extends Component {
               onChangePageSize={this.onChangePageSize}
             />
             {isLoading ? (
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                  height: 300,
-                }}
-              >
-                <div style={{ display: 'flex', flexDirection: 'column' }}>
-                  <div className="lds-ripple">
-                    <div />
-                    <div />
-                  </div>
-                  <span>Loading</span>
-                </div>
-              </div>
+              <InPageLoading />
             ) : (
               <div
                 className="workspace__table"

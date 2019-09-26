@@ -32,7 +32,11 @@ const NavBar = props => {
               >
                 <Link to="/my-workspace"> My Workspace</Link>
               </li>
-              <li className="qrySample">
+              <li
+                className={`qrySample ${
+                  active === 'sampleManagement' ? 'active' : ''
+                }`}
+              >
                 <a href="#">Sample Management</a>
               </li>
               <li className="rpt">
@@ -60,7 +64,11 @@ const NavBar = props => {
             >
               <Link to="/my-workspace">My Workspace</Link>
             </li>
-            <li className="qrySample">
+            <li
+              className={`qrySample ${
+                active === 'sampleManagement' ? 'active' : ''
+              }`}
+            >
               <a href="#">Sample Management</a>
             </li>
             <li className="rpt">

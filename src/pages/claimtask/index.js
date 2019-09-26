@@ -9,6 +9,7 @@ import ShowList from 'components/ui/showlist';
 import Footer from 'components/ui/footer';
 import Sort from 'components/common/sort';
 import Paging from 'components/common/pagination';
+import InPageLoading from 'components/common/inPageLoading';
 import AuditTaskFilter from 'components/common/audit-task-filter';
 import { connect } from 'react-redux';
 import ReactTable from 'react-table';
@@ -369,22 +370,7 @@ class ClaimTask extends Component {
               onChangePageSize={this.onChangePageSize}
             />
             {isLoading ? (
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                  height: 300,
-                }}
-              >
-                <div style={{ display: 'flex', flexDirection: 'column' }}>
-                  <div className="lds-ripple">
-                    <div />
-                    <div />
-                  </div>
-                  <span>Loading</span>
-                </div>
-              </div>
+              <InPageLoading />
             ) : (
               <div
                 className="workspace__table"

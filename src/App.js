@@ -14,6 +14,7 @@ import SampleClaimTask from 'pages/sampleIdentification/claimTask';
 import SampleMyWorkspace from 'pages/sampleIdentification/myWorkspace';
 import QuerySampleStatus from 'pages/sampleIdentification/querySampleStatus';
 import QueryInspectionFormStatus from 'pages/sampleIdentification/queryInspectionFormStatus';
+import SampleDetail from 'pages/sampleIdentification/formDetail';
 
 const App = () => (
   <Router>
@@ -46,6 +47,11 @@ const App = () => (
           exact
           path="/sample-identification/query-inspection-form-status"
           component={QueryInspectionFormStatus}
+        />
+        <Route
+          exact
+          path="/sample-identification/detail/:id"
+          component={SampleDetail}
         />
 
         {/* Others */}
