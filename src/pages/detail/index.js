@@ -1,4 +1,6 @@
 import React, { Fragment, Component } from 'react';
+import { TabContent, TabPane, Nav, NavItem, NavLink, Card, Button, CardTitle, CardText, Row, Col } from 'reactstrap';
+import classnames from 'classnames';
 import { Link } from 'react-router-dom';
 
 import Header from 'components/ui/header';
@@ -10,6 +12,22 @@ import { ReactComponent as Search } from 'assets/svg/search.svg';
 import './style.scss';
 
 class Detailpage extends Component {
+  constructor(props) {
+    super(props);
+
+    this.toggle = this.toggle.bind(this);
+    this.state = {
+      activeTab: '1'
+    };
+  }
+
+  toggle(tab) {
+    if (this.state.activeTab !== tab) {
+      this.setState({
+        activeTab: tab
+      });
+    }
+  }
   render () {
     return (
       <Fragment>
@@ -22,63 +40,75 @@ class Detailpage extends Component {
               <div className="go-back">
                 <a href="#">Back to Inspection ID: VC-20215-11700</a>
               </div>
-
               <div className="tabsContainer">
-                <ul className="nav nav-tabs" id="myTab" role="tablist">
-                  <li className="nav-item">
-                    <a className="nav-link active" id="info-tab" data-toggle="tab" href="#info" role="tab" aria-controls="info" aria-selected="true">Info</a>
-                  </li>
-                  <li className="nav-item">
-                    <a className="nav-link" id="analysis-tab" data-toggle="tab" href="#analysis" role="tab" aria-controls="analysis" aria-selected="false">Analysis</a>
-                  </li>
-                  <li className="nav-item">
-                    <a className="nav-link" id="certification-tab" data-toggle="tab" href="#certification" role="tab" aria-controls="certification" aria-selected="false">Certification</a>
-                  </li>
-                </ul>
-                <div className="tab-content" id="tab-info">
-                  <div className="tab-pane fade mb-5 show active" id="info" role="tabpanel" aria-labelledby="info-tab">
-                    <div className="tab-pane__group shadow-sm">
-                      <p className="tab-pane__title text-bold" style={{border: '1px solid #f5f5f5;'}}>FORM 3 ID: 014989</p>
-                      <div className="card bg-white">
-                        <div className="card-body">
-                          <div className="row">
-                            <div className="col-4">
-                              <div className="label-group mb-4">
-                                <label className="col-form-label">RO</label>
-                                <p className="col-form-label font-weight-bold">Central</p>
-                              </div>
+                <Nav tabs>
+                  <NavItem>
+                    <NavLink
+                      className={classnames({ active: this.state.activeTab === '1' })}
+                      onClick={() => { this.toggle('1'); }}
+                    >
+                      Info
+                    </NavLink>
+                  </NavItem>
+                  <NavItem>
+                    <NavLink
+                      className={classnames({ active: this.state.activeTab === '2' })}
+                      onClick={() => { this.toggle('2'); }}
+                    >
+                      Analysis
+                    </NavLink>
+                  </NavItem>
+                  <NavItem>
+                    <NavLink
+                      className={classnames({ active: this.state.activeTab === '3' })}
+                      onClick={() => { this.toggle('3'); }}
+                    >
+                      Certification
+                    </NavLink>
+                  </NavItem>
+                </Nav>
+                <TabContent activeTab={this.state.activeTab}>
+                  <TabPane tabId="1">
+                    <p className="tab-pane__title text-bold" style={{borderBottom: '1px solid #ccc;'}}>FORM 3 ID: 014989</p>
+                    <div className="card bg-white">
+                      <div className="card-body">
+                        <div className="row">
+                          <div className="col-4">
+                            <div className="label-group mb-4">
+                              <label className="col-form-label">RO</label>
+                              <p className="col-form-label font-weight-bold">Central</p>
                             </div>
-                            <div className="col-4">
-                              <div className="label-group mb-4">
-                                <label className="col-form-label">Date and Time Collected</label>
-                                <p className="col-form-label font-weight-bold">01/01/2019 13:30</p>
-                              </div>
+                          </div>
+                          <div className="col-4">
+                            <div className="label-group mb-4">
+                              <label className="col-form-label">Date and Time Collected</label>
+                              <p className="col-form-label font-weight-bold">01/01/2019 13:30</p>
                             </div>
-                            <div className="col-4">
-                              <div className="label-group mb-4">
-                                <label className="col-form-label">Collector's Name (Designation)</label>
-                                <p className="col-form-label font-weight-bold">Ben Wong (Inspector)</p>
-                              </div>
+                          </div>
+                          <div className="col-4">
+                            <div className="label-group mb-4">
+                              <label className="col-form-label">Collector's Name (Designation)</label>
+                              <p className="col-form-label font-weight-bold">Ben Wong (Inspector)</p>
                             </div>
-                            <div className="col-4">
-                              <div className="label-group mb-4">
-                                <label className="col-form-label">Disease Control</label>
-                                <p className="col-form-label font-weight-bold">Survey Control</p>
-                              </div>
+                          </div>
+                          <div className="col-4">
+                            <div className="label-group mb-4">
+                              <label className="col-form-label">Disease Control</label>
+                              <p className="col-form-label font-weight-bold">Survey Control</p>
                             </div>
-                            <div className="col-4">
-                              <div className="label-group mb-4">
-                                <label className="col-form-label">Address of Premises</label>
-                                <p className="col-form-label font-weight-bold">Blk 300, Ang Mo Kio <br />Street 10, #10-10, <br /> S123456</p>
-                              </div>
+                          </div>
+                          <div className="col-4">
+                            <div className="label-group mb-4">
+                              <label className="col-form-label">Address of Premises</label>
+                              <p className="col-form-label font-weight-bold">Blk 300, Ang Mo Kio <br />Street 10, #10-10, <br /> S123456</p>
                             </div>
                           </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                  <div className="tab-pane fade mb-5" id="analysis" role="tabpanel" aria-labelledby="analysis-tab">
-                    <div className="tab-pane__group">
+                  </TabPane>
+                  <TabPane tabId="2">
+                  <div className="tab-pane__group">
                       <p className="tab-pane__title">Habitat 1: Container<span className="m-1">|</span>XX cm2<span className="m-1">|</span>Kitchen</p>
                       <div className="card">
                         <div className="accordion orange is-edit" id="habitat-1">
@@ -531,8 +561,8 @@ class Detailpage extends Component {
                         </div>
                       </div>
                     </div>
-                  </div>
-                  <div className="tab-pane fade mb-5" id="certification" role="tabpanel" aria-labelledby="certification-tab">
+                  </TabPane>
+                  <TabPane tabId="3">
                     <div className="tab-pane__group shadow-sm">
                       <div className="card bg-white">
                         <div className="card-body">
@@ -597,10 +627,9 @@ class Detailpage extends Component {
                         </div>
                       </div>
                     </div>
-                  </div>
-                </div>
+                  </TabPane>
+                </TabContent>
               </div>
-
             </div>
             <Footer />
           </div>
