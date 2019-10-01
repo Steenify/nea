@@ -118,6 +118,14 @@ export const rejectSample = data => dispatch => {
   });
 };
 
+export const ACCEPT_URGENT_SAMPLE = 'ACCEPT_URGENT_SAMPLE';
+export const acceptUrgentSample = data => dispatch => {
+  dispatch({
+    type: ACCEPT_URGENT_SAMPLE,
+    payload: data,
+  });
+};
+
 export const RESET_RECEIVE_SAMPLE_REDUCER = 'RESET_RECEIVE_SAMPLE_REDUCER';
 export const resetReceiveSampleReducer = () => dispatch => {
   resetRandom();

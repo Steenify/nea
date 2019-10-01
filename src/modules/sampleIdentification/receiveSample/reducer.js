@@ -4,6 +4,7 @@ import {
   RECEIVE_VALIDATE_BARCODE,
   RESET_RECEIVE_SAMPLE_REDUCER,
   REJECT_RECEIVE_SAMPLE,
+  ACCEPT_URGENT_SAMPLE,
 } from './action';
 
 const initialState = {
@@ -69,6 +70,22 @@ const reducer = (state = initialState, action) => {
         data: {
           filteredTaskList: { $set: updatedList },
           scannedSample: { $set: null },
+        },
+      });
+    }
+    case ACCEPT_URGENT_SAMPLE: {
+      const {
+        data: { filteredTaskList },
+      } = state;
+      const index = filteredTaskList.findIndex(
+        item => item.barcodeId === payload.barcodeId,
+      );
+      const updatedList = update(filteredTaskList, {
+        [index]: { $set: { ...filteredTaskList[index], isUrgentCase: true } },
+      });
+      return update(state, {
+        data: {
+          filteredTaskList: { $set: updatedList },
         },
       });
     }
