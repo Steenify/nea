@@ -44,7 +44,7 @@ const columns = [
     Cell: cellInfo => (
       <Link
         className="text-blue"
-        to={`sample-identification/detail/${cellInfo.row.barcodeId}`}
+        to={`/sample-identification/detail/${cellInfo.row.barcodeId}`}
       >
         {cellInfo.row.barcodeId}
       </Link>

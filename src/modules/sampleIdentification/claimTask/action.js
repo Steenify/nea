@@ -76,11 +76,12 @@ export const sampleTaskSearch = () => async dispatch => {
       type: SAMPLE_TASK_SEARCH.PENDING,
     });
 
-    const {
-      status,
-      //data
-    } = await getListTasksClaim();
+    // const {
+    //   status,
+    //   //data
+    // } = await getListTasksClaim();
     const data = dataSuccess;
+    const status = 200;
 
     if (status === 200 && data.status === 'Pass') {
       dispatch({

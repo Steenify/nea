@@ -48,11 +48,12 @@ export const sampleMyWorkspaceSearch = () => async dispatch => {
       type: SAMPLE_MY_WORKSPACE_SEARCH.PENDING,
     });
 
-    const {
-      status,
-      //data
-    } = await getListTaskMyWorkspace();
+    // const {
+    //   status,
+    //   //data
+    // } = await getListTaskMyWorkspace();
     const data = dataSuccess;
+    const status = 200;
 
     if (status === 200 && data.status === 'Pass') {
       dispatch({
