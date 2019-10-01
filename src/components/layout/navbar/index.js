@@ -90,7 +90,7 @@ const NavBar = props => {
                 active === 'query-form-status' ? 'active' : ''
               }`}
             >
-              <Link to="/sample-identification/query-form-status">
+              <Link to="/sample-identification/query-inspection-form-status">
                 Query Inspection Form
               </Link>
             </li>

@@ -9,7 +9,7 @@ import TaskDetail from 'pages/taskdetail';
 import MyWorkspace from 'pages/myworkspace';
 import ClaimTask from 'pages/claimtask';
 
-//Sample Identification
+// Sample Identification
 import SampleClaimTask from 'modules/sampleIdentification/claimTask';
 import SampleMyWorkspace from 'modules/sampleIdentification/myWorkspace';
 import QuerySampleStatus from 'modules/sampleIdentification/querySampleStatus';
