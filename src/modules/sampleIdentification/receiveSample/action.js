@@ -48,9 +48,19 @@ export const receiveSampleFilter = data => (dispatch, getState) => {
       }
       return a[data.sortValue.id] > b[data.sortValue.id];
     });
+  const noSenderList = filteredTaskList
+    .filter(item => {
+      return !item.senderName;
+    })
+    .sort((a, b) => {
+      if (data.sortValue.desc) {
+        return a[data.sortValue.id] < b[data.sortValue.id];
+      }
+      return a[data.sortValue.id] > b[data.sortValue.id];
+    });
   dispatch({
     type: RECEIVE_SAMPLE_FILTER,
-    payload: [...urgentList, ...lateList, ...normalList],
+    payload: [...urgentList, ...noSenderList, ...lateList, ...normalList],
   });
 };
 

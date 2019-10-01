@@ -33,31 +33,15 @@ class ReceiveSample extends Component {
     super(props);
     this.state = {
       barcodeId: '',
-      isShowSort: false,
       page: 0,
       pageSize: 10,
-      sortValue: {
-        id: 'sendDateTime',
-        desc: false,
-      },
     };
-
-    this.filterTaskList = debounce(this.filterTaskList, 500);
   }
 
   componentDidMount() {
     const { resetReceiveSampleReducerAction } = this.props;
     resetReceiveSampleReducerAction();
   }
-
-  filterTaskList = () => {
-    const { receiveSampleFilterAction } = this.props;
-    const { sortValue, selectedRegion } = this.state;
-    receiveSampleFilterAction({ sortValue, selectedRegion });
-    this.setState({
-      page: 0,
-    });
-  };
 
   onChangePageSize = event => {
     this.setState({
@@ -174,7 +158,12 @@ class ReceiveSample extends Component {
             );
           }
           if (cellInfo.row._original.rejReasonCd) {
-            return <Link className="text-blue">View Reason</Link>;
+            return (
+              <div>
+                <Link className="text-blue">View Reason</Link>
+                <Link className="text-blue">Re-accept</Link>
+              </div>
+            );
           }
           return <div />;
         },
@@ -204,7 +193,7 @@ class ReceiveSample extends Component {
                             type="text"
                             name="barcode"
                             className="searchTextfield"
-                            placeholder="Please scan or enter Barcode ID"
+                            placeholder="Scan or enter Barcode ID (Must be exact Barcode ID: i.e. ERO-A200456-20)"
                             onChange={e => {
                               this.setState({ barcodeId: e.target.value });
                             }}

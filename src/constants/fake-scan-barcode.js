@@ -63,6 +63,22 @@ const dataSuccess = [
       sampleId: 'HH02-M06-300119',
     },
   },
+  {
+    errorMessageList: [''],
+    status: 'Pass',
+    sampleVO: {
+      barcodeId: 'CRO-A123456-23',
+      senderName: '',
+      sendDateTime: '',
+      sendDate: '',
+      sendTime: '',
+      senderContactNo: '',
+      regionOfficeCode: 'CRO',
+      isUrgentCase: false,
+      sampleStatusDesc: 'Collected',
+      sampleId: 'HH02-M06-300119',
+    },
+  },
 ];
 
 const dataError = {
