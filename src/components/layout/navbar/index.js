@@ -23,14 +23,17 @@ const NavBar = props => {
                 <a href="#">Dashboard</a>
               </li>
               <li className={`cPool ${active === 'task' ? 'active' : ''}`}>
-                <Link to="/claim-task"> Claim Task</Link>
+                <Link to="/sample-identification/claim-task"> Claim Task</Link>
               </li>
               <li
                 className={`workspace ${
                   active === 'workspace' ? 'active' : ''
                 }`}
               >
-                <Link to="/my-workspace"> My Workspace</Link>
+                <Link to="/sample-identification/my-workspace">
+                  {' '}
+                  My Workspace
+                </Link>
               </li>
               <li
                 className={`qrySample ${
@@ -57,22 +60,39 @@ const NavBar = props => {
               <a href="#">Dashboard</a>
             </li>
             <li className={`cPool ${active === 'task' ? 'active' : ''}`}>
-              <Link to="/claim-task">Claim Task</Link>
+              <Link to="/sample-identification/claim-task">Claim Task</Link>
             </li>
             <li
               className={`workspace ${active === 'workspace' ? 'active' : ''}`}
             >
-              <Link to="/my-workspace">My Workspace</Link>
+              <Link to="/sample-identification/my-workspace">My Workspace</Link>
             </li>
             <li
-              className={`qrySample ${
-                active === 'sampleManagement' ? 'active' : ''
+              className={`workspace ${
+                active === 'receive-sample' ? 'active' : ''
               }`}
             >
-              <a href="#">Sample Management</a>
+              <Link to="/sample-identification/receive-sample">
+                Receive Sample
+              </Link>
             </li>
-            <li className="rpt">
-              <a href="#">Report</a>
+            <li
+              className={`workspace ${
+                active === 'query-sample-status' ? 'active' : ''
+              }`}
+            >
+              <Link to="/sample-identification/query-sample-status">
+                Query Sample Status
+              </Link>
+            </li>
+            <li
+              className={`workspace ${
+                active === 'query-form-status' ? 'active' : ''
+              }`}
+            >
+              <Link to="/sample-identification/query-form-status">
+                Query Inspection Form
+              </Link>
             </li>
           </ul>
         </div>
