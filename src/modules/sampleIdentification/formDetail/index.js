@@ -16,11 +16,10 @@ import BreadCrumb from 'components/ui/breadcrumb';
 import Footer from 'components/ui/footer';
 import InPageLoading from 'components/common/inPageLoading';
 
-import ShowCause from 'components/pages/taskdetail/showcause';
-
 import { ReactComponent as Back } from 'assets/svg/back.svg';
 import InfoTab from './info';
 import AnalysisTab from './analysis';
+import CertificationTab from './certification';
 import { getFormDetailWithFormId } from './action';
 import './style.scss';
 
@@ -74,13 +73,18 @@ class FormDetail extends Component {
                       <span className="sr-only">back</span>
                       <Back width="30px" height="30px" />
                     </button>
-                    <h1>Inspection ID: {formDetail.inspectionId}</h1>
+                    <h1>
+                      Inspection ID: {formDetail && formDetail.inspectionId}
+                    </h1>
                   </div>
                 </div>
                 <div className="col-6 ">
                   <div className="task_detail__controls text-right">
                     <button type="button" className="btn btn-sec">
                       Claim
+                    </button>
+                    <button type="button" className="btn btn-sec">
+                      Void
                     </button>
                   </div>
                 </div>
@@ -123,7 +127,7 @@ class FormDetail extends Component {
                     <AnalysisTab detail={formDetail} />
                   </TabPane>
                   <TabPane className="task_detail__panel" tabId="3">
-                    <ShowCause />
+                    <CertificationTab detail={formDetail} />
                   </TabPane>
                 </TabContent>
               </TabPane>

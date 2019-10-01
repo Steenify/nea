@@ -37,9 +37,11 @@ class AnalysisTab extends React.Component {
 
   render() {
     const { files } = this.state;
-    const {
-      detail: { sampleIdForm3AnalysisVo },
-    } = this.props;
+    const { detail } = this.props;
+    if (!detail) {
+      return <div />;
+    }
+    const { sampleIdForm3AnalysisVo } = detail;
     return (
       <div className="inspection_form_analysis">
         <div className="inspection_form_analysis__section">

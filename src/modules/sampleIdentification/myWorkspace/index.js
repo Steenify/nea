@@ -9,14 +9,12 @@ import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
 import ShowList from 'components/ui/showlist';
 import Footer from 'components/ui/footer';
-import Sort from 'components/common/sort';
 import Paging from 'components/common/pagination';
 import InPageLoading from 'components/common/inPageLoading';
 import { connect } from 'react-redux';
 import ReactTable from 'react-table';
 import Moment from 'moment';
 import { debounce } from 'lodash';
-import { ReactComponent as SearchIcon } from 'assets/svg/search.svg';
 import { sampleMyWorkspaceSearch, sampleMyWorkspaceFilter } from './action';
 
 import './style.scss';
@@ -159,17 +157,10 @@ class MyWorkspace extends Component {
   };
 
   render() {
-    const {
-      page,
-      pageSize,
-      isShowSort,
-      sortValue,
-      selectedRegion,
-      barcodeId,
-    } = this.state;
+    const { page, pageSize, barcodeId } = this.state;
     const {
       ui: { isLoading },
-      data: { filteredTaskList, taskList, scannedSample },
+      data: { filteredTaskList, scannedSample },
       fontSize,
       history,
       resetClaimTaskReducerAction,
@@ -189,75 +180,6 @@ class MyWorkspace extends Component {
             <div className="main-title">
               <h1>My Workspace</h1>
             </div>
-            {/* <nav className="tab__main">
-              <div className="tabsContainer">
-                <ul>
-                  <li
-                    className={selectedRegion === 'All' ? 'active' : ''}
-                    onClick={() => this.onSelectRegion('All')}
-                  >
-                    <a>All ({allCount})</a>
-                  </li>
-                  <li
-                    className={selectedRegion === 'CRO' ? 'active' : ''}
-                    onClick={() => this.onSelectRegion('CRO')}
-                  >
-                    <a>CRO ({centralCount})</a>
-                  </li>
-                  <li
-                    className={selectedRegion === 'ERO' ? 'active' : ''}
-                    onClick={() => this.onSelectRegion('ERO')}
-                  >
-                    <a>ERO ({eastCount})</a>
-                  </li>
-                  <li
-                    className={selectedRegion === 'WRO' ? 'active' : ''}
-                    onClick={() => this.onSelectRegion('WRO')}
-                  >
-                    <a>WRO ({westCount})</a>
-                  </li>
-                </ul>
-              </div>
-            </nav>
-            <div className="workspace__filter">
-              <div className="filterWrapper">
-                <div className="row">
-                  <div className="col-lg-7">
-                    <form
-                      className="commentForm"
-                      onSubmit={this.onSubmitBarcode}
-                    >
-                      <div className="workspace__search">
-                        <div className="searchWrapper">
-                          <input
-                            type="text"
-                            name="barcode"
-                            className="searchTextfield"
-                            placeholder="Please scan or enter Barcode ID"
-                            onChange={e => {
-                              this.setState({ barcodeId: e.target.value });
-                            }}
-                          />
-                          <SearchIcon className="searchIcon" />
-                        </div>
-                      </div>
-                    </form>
-                  </div>
-                  <div className="col-lg-5 filterSortWrapper">
-                    <div className="workspace__sort">
-                      <Sort
-                        data={columns}
-                        value={sortValue}
-                        desc={sortValue.desc}
-                        isShowSort={isShowSort}
-                        toggle={this.toggleSort}
-                        onChange={this.onChangeSort}
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div> */}
             <ShowList
               pageSize={pageSize}
               totalItems={filteredTaskList.length}

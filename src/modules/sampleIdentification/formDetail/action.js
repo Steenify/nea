@@ -11,13 +11,14 @@ export const getFormDetailWithFormId = params => async dispatch => {
       type: GET_FORM_WITH_FORM_ID.PENDING,
     });
 
-    const {
-      status,
-      //data
-    } = await getFormWithFormId(params);
+    // const {
+    //   status,
+    //   data
+    // } = await getFormWithFormId(params);
     const data = dataSuccess;
+    const status = 200;
 
-    if (status === 200 && data.status === 'Pass') {
+    if (status === 200) {
       if (data.status === 'Pass') {
         dispatch({
           type: GET_FORM_WITH_FORM_ID.SUCCESS,
@@ -32,11 +33,13 @@ export const getFormDetailWithFormId = params => async dispatch => {
     } else {
       dispatch({
         type: GET_FORM_WITH_FORM_ID.ERROR,
+        payload: `Status: ${status}`,
       });
     }
   } catch (error) {
     dispatch({
       type: GET_FORM_WITH_FORM_ID.ERROR,
+      payload: error,
     });
   }
 };

@@ -14,7 +14,6 @@ import Paging from 'components/common/pagination';
 import InPageLoading from 'components/common/inPageLoading';
 import { connect } from 'react-redux';
 import ReactTable from 'react-table';
-import Moment from 'moment';
 import { debounce } from 'lodash';
 import DateRangePickerSelect from 'components/common/dateRangPickerSelect';
 import Filter, { FilterType } from 'components/common/filter';
@@ -211,7 +210,7 @@ class QueryInspectionFormStatus extends Component {
     } = this.state;
     const {
       ui: { isLoading },
-      data: { filteredTaskList, taskList },
+      data: { filteredTaskList },
       fontSize,
     } = this.props;
     const filterData = [

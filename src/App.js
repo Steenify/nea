@@ -10,11 +10,12 @@ import MyWorkspace from 'pages/myworkspace';
 import ClaimTask from 'pages/claimtask';
 
 //Sample Identification
-import SampleClaimTask from 'pages/sampleIdentification/claimTask';
-import SampleMyWorkspace from 'pages/sampleIdentification/myWorkspace';
-import QuerySampleStatus from 'pages/sampleIdentification/querySampleStatus';
-import QueryInspectionFormStatus from 'pages/sampleIdentification/queryInspectionFormStatus';
-import SampleDetail from 'pages/sampleIdentification/formDetail';
+import SampleClaimTask from 'modules/sampleIdentification/claimTask';
+import SampleMyWorkspace from 'modules/sampleIdentification/myWorkspace';
+import QuerySampleStatus from 'modules/sampleIdentification/querySampleStatus';
+import QueryInspectionFormStatus from 'modules/sampleIdentification/queryInspectionFormStatus';
+import SampleDetail from 'modules/sampleIdentification/formDetail';
+import ReceiveSample from 'modules/sampleIdentification/receiveSample';
 
 const App = () => (
   <Router>
@@ -52,6 +53,11 @@ const App = () => (
           exact
           path="/sample-identification/detail/:id"
           component={SampleDetail}
+        />
+        <Route
+          exact
+          path="/sample-identification/receive-sample"
+          component={ReceiveSample}
         />
 
         {/* Others */}

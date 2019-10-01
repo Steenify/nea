@@ -4,6 +4,9 @@ import './style.scss';
 
 const InfoTab = props => {
   const { detail } = props;
+  if (!detail) {
+    return <div />;
+  }
   return (
     <div className="inspection_form_info">
       <div className="inspection_form_info__content">
