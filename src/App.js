@@ -8,6 +8,7 @@ import Ui from 'pages/ui';
 import TaskDetail from 'pages/taskdetail';
 import MyWorkspace from 'pages/myworkspace';
 import ClaimTask from 'pages/claimtask';
+import DetailPage from 'pages/detail';
 
 // Sample Identification
 import SampleClaimTask from 'modules/sampleIdentification/claimTask';
