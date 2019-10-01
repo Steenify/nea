@@ -22,7 +22,7 @@ class FlashScreen extends Component {
     if (!token) {
       this.setState({ redirectLink: '/blocked' });
     } else {
-      this.setState({ redirectLink: '/my-workspace' });
+      this.setState({ redirectLink: '/sample-identification/receive-sample' });
     }
   }
 
