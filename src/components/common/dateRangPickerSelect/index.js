@@ -4,18 +4,12 @@
 /* eslint-disable no-script-url */
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
-import { ReactComponent as FiltersIcon } from 'assets/svg/filter.svg';
-import { DateRangePicker } from 'react-dates';
+import { ReactComponent as CalendarIcon } from 'assets/svg/calendar.svg';
+import { ReactComponent as CalendarWhiteIcon } from 'assets/svg/calendar-white.svg';
+import { DateRangePicker, DayPickerRangeController } from 'react-dates';
 import Moment from 'moment';
-import {
-  Button,
-  Modal,
-  ModalBody,
-  ModalFooter,
-  // ModalHeader,
-} from 'reactstrap';
 
-// import './style.scss';
+import './style.scss';
 
 class DateRangePickerSelect extends Component {
   constructor(props) {
@@ -27,8 +21,20 @@ class DateRangePickerSelect extends Component {
       selectedValue:
         selectData && selectData.length > 0 ? selectData[0].value : '',
       focusedInput: 'startDate',
+      open: false,
     };
   }
+
+  toggle = event => {
+    if (event) {
+      event.preventDefault();
+    }
+
+    this.setState(oldState => ({
+      open: !oldState.open,
+      focusedInput: 'startDate',
+    }));
+  };
 
   onChangeSelect = event => {
     this.setState({
@@ -41,7 +47,7 @@ class DateRangePickerSelect extends Component {
   };
 
   onClear = () => {
-    const { onChange, toggle, selectData } = this.props;
+    const { onChange, selectData } = this.props;
     const data = {
       startDate: null,
       endDate: null,
@@ -51,83 +57,110 @@ class DateRangePickerSelect extends Component {
     this.setState({
       ...data,
     });
-    toggle();
+    this.toggle();
     onChange(data);
   };
 
   onApply = () => {
-    const { onChange, toggle } = this.props;
+    const { onChange } = this.props;
     const { startDate, endDate, selectedValue } = this.state;
-    toggle();
+    this.toggle();
     onChange({ startDate, endDate, selectedValue });
   };
 
   render() {
-    const { className, isShown, toggle, selectData } = this.props;
-    const { startDate, endDate, selectedValue, focusedInput } = this.state;
+    const { className, selectData } = this.props;
+    const {
+      startDate,
+      endDate,
+      selectedValue,
+      focusedInput,
+      open,
+    } = this.state;
     const today = Moment();
     return (
-      <div className={`filterCont ${className}`}>
-        <div onClick={toggle}>
-          Custom Date Range
-          <FiltersIcon />
-        </div>
-        <Modal isOpen={isShown} toggle={toggle} size="lg">
-          {/* <ModalHeader toggle={toggle}>Modal title</ModalHeader> */}
-          <ModalBody>
-            <div className="row">
-              <div className="form-group showList">
-                <select
-                  className="form-control"
-                  id="sel1"
-                  onChange={this.onChangeSelect}
-                  value={selectedValue}
-                >
-                  {selectData.map((item, index) => (
-                    <option
-                      value={item.value}
-                      key={`date_picker_select__${index}`}
-                    >
-                      {item.label}
-                    </option>
-                  ))}
-                </select>
+      <ul className={`datepicker__toggle  ${className || ''}`}>
+        <li
+          className={`nav-item dropdown position-static ${open ? 'show' : ''}`}
+        >
+          <a
+            className="nav-link dropdown-toggle"
+            href="#"
+            onClick={this.toggle}
+            role="button"
+          >
+            Custom Date Range
+            <div style={{ marginLeft: 8, display: 'inline-block' }}>
+              {open ? <CalendarWhiteIcon /> : <CalendarIcon />}
+            </div>
+          </a>
+          <div
+            className={`dropdown-menu ${open ? 'show' : ''}`}
+            aria-labelledby="navbarDropdown"
+          >
+            <div className="clearfix filterColsCont">
+              <div>
+                <div className="form-group showList">
+                  <select
+                    className="form-control"
+                    id="sel1"
+                    onChange={this.onChangeSelect}
+                    value={selectedValue}
+                  >
+                    {selectData.map((item, index) => (
+                      <option
+                        value={item.value}
+                        key={`date_picker_select__${index}`}
+                      >
+                        {item.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+              {open && (
+                <div className="datepicker-controller">
+                  <DateRangePicker
+                    startDate={startDate}
+                    startDateId="your_unique_start_date_id"
+                    endDate={endDate}
+                    endDateId="your_unique_end_date_id"
+                    numberOfMonths={2}
+                    isOutsideRange={day => today.diff(day) < 1}
+                    initialVisibleMonth={() => today.subtract(1, 'months')}
+                    showDefaultInputIcon
+                    inputIconPosition="after"
+                    displayFormat="DD/MM/YYYY"
+                    firstDayOfWeek={1}
+                    onDatesChange={this.onDatesChange}
+                    focusedInput={focusedInput}
+                    onFocusChange={focusedInput =>
+                      focusedInput && this.setState({ focusedInput })
+                    }
+                  />
+                </div>
+              )}
+
+              <div>
+                Days selected:{' '}
+                {endDate && startDate && endDate.diff(startDate, 'days')}
               </div>
             </div>
-            <div className="row" style={{ marginBottom: '364px' }}>
-              <DateRangePicker
-                startDate={startDate}
-                startDateId="your_unique_start_date_id"
-                endDate={endDate}
-                endDateId="your_unique_end_date_id"
-                isOutsideRange={day => today.diff(day) < 1}
-                initialVisibleMonth={() => today.subtract(1, 'months')}
-                showDefaultInputIcon
-                inputIconPosition="after"
-                displayFormat="DD/MM/YYYY"
-                firstDayOfWeek={1}
-                onDatesChange={this.onDatesChange}
-                focusedInput={focusedInput}
-                onFocusChange={focusedInput =>
-                  focusedInput && this.setState({ focusedInput })
-                }
-              />
+            <div className="filterBtnsCont clearfix">
+              <div className="filterBtns">
+                <a href="#" className="btn btn-pri" onClick={this.onApply}>
+                  Apply
+                </a>
+              </div>
+              <div className="filterBtns">
+                <a href="#" className="btn btn-sec" onClick={this.onClear}>
+                  Reset
+                </a>
+              </div>
             </div>
-            <div className="row">
-              Days selected:{' '}
-              {endDate && startDate && endDate.diff(startDate, 'days')}
-            </div>
-          </ModalBody>
-          <ModalFooter>
-            <Button color="secondary" onClick={this.onClear} size="lg">
-              Clear
-            </Button>
-            <Button color="primary" onClick={this.onApply} size="lg">
-              Apply
-            </Button>
-          </ModalFooter>
-        </Modal>
-      </div>
+          </div>
+        </li>
+      </ul>
     );
   }
 }

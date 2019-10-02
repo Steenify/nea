@@ -7,21 +7,8 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import { ReactComponent as FiltersIcon } from 'assets/svg/filter.svg';
-import { ReactComponent as SearchIcon } from 'assets/svg/search.svg';
+import { ReactComponent as FiltersWhiteIcon } from 'assets/svg/filter-white.svg';
 import { debounce } from 'lodash';
-
-import {
-  Button,
-  Modal,
-  // ModalHeader,
-  ModalBody,
-  ModalFooter,
-  // Form,
-  FormGroup,
-  Label,
-  Input,
-  // FormText,
-} from 'reactstrap';
 
 // import './style.scss';
 
@@ -47,10 +34,21 @@ class Filter extends Component {
       data,
       filteredDataValues,
       selectedValues,
+      open: false,
     };
 
     this.filterSearch = debounce(this.filterSearch, 500);
   }
+
+  handleToggleState = event => {
+    if (event) {
+      event.preventDefault();
+    }
+
+    this.setState(oldState => ({
+      open: !oldState.open,
+    }));
+  };
 
   filterSearch = (index, text) => {
     const { data, filteredDataValues } = this.state;
@@ -79,7 +77,7 @@ class Filter extends Component {
   };
 
   onClear = () => {
-    const { onChange, toggle, data } = this.props;
+    const { onChange, data } = this.props;
     const returnData = {};
     const selectedValues = [];
     const filteredDataValues = [];
@@ -97,12 +95,12 @@ class Filter extends Component {
       selectedValues,
       filteredDataValues,
     });
-    toggle();
+    this.handleToggleState();
     onChange(returnData);
   };
 
   onApply = () => {
-    const { onChange, toggle } = this.props;
+    const { onChange } = this.props;
     const { selectedValues, data } = this.state;
     const returnData = {};
     const filteredDataValues = [];
@@ -112,7 +110,7 @@ class Filter extends Component {
       );
       returnData[item.id] = selectedValues[index];
     });
-    toggle();
+    this.handleToggleState();
     onChange(returnData);
     this.setState({
       filteredDataValues,
@@ -120,82 +118,111 @@ class Filter extends Component {
   };
 
   render() {
-    const { className, isShowFilter, toggle, size } = this.props;
-    const { data, filteredDataValues, selectedValues } = this.state;
+    const { className } = this.props;
+    const { data, filteredDataValues, selectedValues, open } = this.state;
     return (
-      <div className={`filterCont ${className}`}>
-        <div onClick={toggle}>
-          Filter
-          <FiltersIcon />
-        </div>
-        <Modal isOpen={isShowFilter} toggle={toggle} size={size || 'xl'}>
-          {/* <ModalHeader toggle={toggle}>Modal title</ModalHeader> */}
-          <ModalBody>
-            <div className="row">
+      <ul className={`filter__toggle  ${className || ''}`}>
+        <li
+          className={`nav-item dropdown position-static ${open ? 'show' : ''}`}
+        >
+          <a
+            className="nav-link dropdown-toggle"
+            href="#"
+            onClick={this.handleToggleState}
+            role="button"
+          >
+            Filter
+            <div style={{ marginLeft: 8, display: 'inline-block' }}>
+              {open ? <FiltersWhiteIcon /> : <FiltersIcon />}
+            </div>
+          </a>
+          <div
+            className={`dropdown-menu ${open ? 'show' : ''}`}
+            aria-labelledby="navbarDropdown"
+          >
+            <div className="clearfix filterColsCont">
               {data.map((item, index) => (
                 <div
-                  className={`col-md-${12 / data.length}`}
+                  //className={`col-md-${12 / data.length}`}
+                  className="filterCols"
                   key={`filter_item__${index}`}
                 >
-                  {item.title}
+                  <div className="paddingBottom10 font-bold">{item.title}</div>
                   {item.type === FilterType.SEARCH && (
                     <div>
                       <div className="searchWrapper">
                         <input
                           type="text"
                           className="searchTextfield"
-                          placeholder="Keyword"
+                          placeholder={`Search ${item.title}`}
                           onChange={e =>
                             this.filterSearch(index, e.target.value)
                           }
                         />
-                        <SearchIcon className="searchIcon" />
                       </div>
-                      <div style={{ height: 150, overflowY: 'scroll' }}>
+                      <div className="chkboxCont">
                         {filteredDataValues[index].map((value, i) => (
-                          <FormGroup check key={`filter_search_value__${i}`}>
-                            <Label check>
-                              <Input
-                                type="checkbox"
-                                checked={selectedValues[index].includes(value)}
-                                onChange={() =>
-                                  this.onChangeValue(index, value)
-                                }
-                              />
+                          <div
+                            className="custom-control custom-checkbox"
+                            key={`filter_search_value__${index}_${i}`}
+                          >
+                            <input
+                              type="checkbox"
+                              className="custom-control-input"
+                              id={`custom_search_check__${index}_${i}`}
+                              checked={selectedValues[index].includes(value)}
+                              onChange={() => this.onChangeValue(index, value)}
+                            />
+                            <label
+                              className="custom-control-label"
+                              htmlFor={`custom_search_check__${index}_${i}`}
+                            >
                               {value}
-                            </Label>
-                          </FormGroup>
+                            </label>
+                          </div>
                         ))}
                       </div>
                     </div>
                   )}
                   {item.type === FilterType.SELECT &&
                     item.values.map((value, i) => (
-                      <FormGroup check key={`filter_select_value__${i}`}>
-                        <Label check>
-                          <Input
-                            type="checkbox"
-                            checked={selectedValues[index].includes(value)}
-                            onChange={() => this.onChangeValue(index, value)}
-                          />
+                      <div
+                        className="custom-control custom-checkbox"
+                        key={`filter_select_value__${i}`}
+                      >
+                        <input
+                          type="checkbox"
+                          className="custom-control-input"
+                          id={`custom_select_check__${index}_${i}`}
+                          checked={selectedValues[index].includes(value)}
+                          onChange={() => this.onChangeValue(index, value)}
+                        />
+                        <label
+                          className="custom-control-label"
+                          htmlFor={`custom_select_check__${index}_${i}`}
+                        >
                           {value}
-                        </Label>
-                      </FormGroup>
+                        </label>
+                      </div>
                     ))}
                 </div>
               ))}
             </div>
-          </ModalBody>
-          <ModalFooter>
-            <Button color="secondary" onClick={this.onClear} size="lg">
-              Clear
-            </Button>
-            <Button color="primary" onClick={this.onApply} size="lg">
-              Apply
-            </Button>
-          </ModalFooter>
-        </Modal>
-      </div>
+            <div className="filterBtnsCont clearfix">
+              <div className="filterBtns">
+                <a href="#" className="btn btn-pri" onClick={this.onApply}>
+                  Apply
+                </a>
+              </div>
+              <div className="filterBtns">
+                <a href="#" className="btn btn-sec" onClick={this.onClear}>
+                  Reset
+                </a>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ul>
     );
   }
 }

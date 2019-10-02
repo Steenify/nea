@@ -6,20 +6,6 @@
 		font-size: $font-size;
 	}
 
-	&__search {
-		display: flex;
-		margin-bottom: 5px;
-
-		.showList select {
-			height: 45px;
-		}
-
-		.searchWrapper {
-			width: 100%;
-			padding-left: 10px;
-		}
-	}
-
 	&__table {
 		position: relative;
 

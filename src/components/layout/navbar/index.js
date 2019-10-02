@@ -59,7 +59,7 @@ const NavBar = props => {
             <li className="dashboard">
               <a href="#">Dashboard</a>
             </li>
-            <li className={`cPool ${active === 'task' ? 'active' : ''}`}>
+            <li className={`task ${active === 'task' ? 'active' : ''}`}>
               <Link to="/sample-identification/claim-task">Claim Task</Link>
             </li>
             <li
@@ -68,7 +68,7 @@ const NavBar = props => {
               <Link to="/sample-identification/my-workspace">My Workspace</Link>
             </li>
             <li
-              className={`workspace ${
+              className={`receive-sample ${
                 active === 'receive-sample' ? 'active' : ''
               }`}
             >
@@ -77,7 +77,7 @@ const NavBar = props => {
               </Link>
             </li>
             <li
-              className={`workspace ${
+              className={`query-sample-status ${
                 active === 'query-sample-status' ? 'active' : ''
               }`}
             >
@@ -86,7 +86,7 @@ const NavBar = props => {
               </Link>
             </li>
             <li
-              className={`workspace ${
+              className={`query-form-status ${
                 active === 'query-form-status' ? 'active' : ''
               }`}
             >

@@ -10,6 +10,7 @@ import NavBar from 'components/layout/navbar';
 import ShowList from 'components/ui/showlist';
 import Footer from 'components/ui/footer';
 import Sort from 'components/common/sort';
+import SearchBox from 'components/common/searchBox';
 import Paging from 'components/common/pagination';
 import InPageLoading from 'components/common/inPageLoading';
 import { connect } from 'react-redux';
@@ -62,13 +63,51 @@ const columns = [
   },
 ];
 
+const filterData = [
+  {
+    type: FilterType.SELECT,
+    id: 'regions',
+    title: 'RO',
+    values: ['All', 'CRO', 'ERO', 'WRO'],
+  },
+  {
+    type: FilterType.SELECT,
+    id: 'statuses',
+    title: 'Status',
+    values: ['All', 'Ready to submit', 'Submitted', 'Not Submitted'],
+  },
+];
+
+const searchData = [
+  {
+    label: 'Inspection Form ID',
+    value: 'inspectionid',
+  },
+  {
+    label: 'Officer Name',
+    value: 'sendBy',
+  },
+  {
+    label: 'Lab Analyst Name',
+    value: 'receivedBy',
+  },
+];
+
+const dateSelectData = [
+  {
+    label: 'Breeding Detection',
+    value: 'breedingDate',
+  },
+  {
+    label: 'Received at',
+    value: 'receivedDate',
+  },
+];
+
 class QueryInspectionFormStatus extends Component {
   constructor(props) {
     super(props);
     this.state = {
-      isShowSort: false,
-      isShowFilter: false,
-      isShowDatePicker: false,
       page: 0,
       pageSize: 10,
       sortValue: {
@@ -146,13 +185,6 @@ class QueryInspectionFormStatus extends Component {
     });
   };
 
-  toggleFilter = () => {
-    this.setState(preState => ({
-      isShowFilter: !preState.isShowFilter,
-      isShowSort: false,
-    }));
-  };
-
   onChangeFilter = data => {
     this.setState(
       {
@@ -164,13 +196,6 @@ class QueryInspectionFormStatus extends Component {
     );
   };
 
-  toggleSort = () => {
-    this.setState(preState => ({
-      isShowFilter: false,
-      isShowSort: !preState.isShowSort,
-    }));
-  };
-
   onChangeSort = sortValue => {
     this.setState(
       {
@@ -180,12 +205,6 @@ class QueryInspectionFormStatus extends Component {
         this.filterTaskList();
       },
     );
-  };
-
-  toggleDatePicker = () => {
-    this.setState(preState => ({
-      isShowDatePicker: !preState.isShowDatePicker,
-    }));
   };
 
   onChangeDatePicker = datePickerValue => {
@@ -200,107 +219,50 @@ class QueryInspectionFormStatus extends Component {
   };
 
   render() {
-    const {
-      page,
-      pageSize,
-      isShowSort,
-      sortValue,
-      isShowFilter,
-      isShowDatePicker,
-    } = this.state;
+    const { page, pageSize, sortValue } = this.state;
     const {
       ui: { isLoading },
       data: { filteredTaskList },
       fontSize,
     } = this.props;
-    const filterData = [
-      {
-        type: FilterType.SELECT,
-        id: 'regions',
-        title: 'RO',
-        values: ['All', 'CRO', 'ERO', 'WRO'],
-      },
-      {
-        type: FilterType.SELECT,
-        id: 'statuses',
-        title: 'Status',
-        values: ['All', 'Ready to submit', 'Submitted', 'Not Submitted'],
-      },
-    ];
     return (
       <Fragment>
         <Header />
         <div className="main-content workspace__main">
-          <NavBar active="workspace" />
+          <NavBar active="query-form-status" />
           <div className="contentWrapper">
             <div className="main-title">
               <h1>Query Inspection Form Status</h1>
             </div>
-            <div className="workspace__filter">
-              <div className="filterWrapper">
-                <div className="row">
-                  <div className="col-lg-6">
-                    <div className="workspace__search">
-                      <div className="form-group showList">
-                        <select
-                          className="form-control"
-                          id="sel1"
-                          onChange={this.onChangeSearchType}
-                        >
-                          <option value="inspectionid">
-                            Inspection Form ID
-                          </option>
-                          <option value="sendBy">Officer Name</option>
-                          <option value="receivedBy">Lab Analyst Name</option>
-                        </select>
-                      </div>
-                      <div className="searchWrapper">
-                        <input
-                          type="text"
-                          name="barcode"
-                          className="searchTextfield"
-                          placeholder="Search for"
-                          onChange={this.onChangeSearchText}
-                        />
-                        <SearchIcon className="searchIcon" />
-                      </div>
-                    </div>
-                  </div>
-                  <div className="col-lg-6 filterSortWrapper">
-                    <div className="workspace__sort">
-                      <DateRangePickerSelect
-                        isShown={isShowDatePicker}
-                        toggle={this.toggleDatePicker}
-                        onChange={this.onChangeDatePicker}
-                        selectData={[
-                          {
-                            label: 'Breeding Detection',
-                            value: 'breedingDate',
-                          },
-                          {
-                            label: 'Received at',
-                            value: 'receivedDate',
-                          },
-                        ]}
-                      />
-                      <Filter
-                        isShowFilter={isShowFilter}
-                        toggle={this.toggleFilter}
-                        onChange={this.onChangeFilter}
-                        data={filterData}
-                        size="md"
-                      />
-                      <Sort
-                        data={columns}
-                        value={sortValue}
-                        desc={sortValue.desc}
-                        isShowSort={isShowSort}
-                        toggle={this.toggleSort}
-                        onChange={this.onChangeSort}
-                      />
-                    </div>
-                  </div>
-                </div>
+            <div className="navbar navbar-expand filterMainWrapper">
+              <div
+                className="collapse navbar-collapse"
+                id="navbarSupportedContent"
+              >
+                <SearchBox
+                  name="barcode"
+                  placeholder="Search for"
+                  onChangeText={this.onChangeSearchText}
+                  searchTypes={searchData}
+                  onChangeSearchType={this.onChangeSearchType}
+                />
+                <DateRangePickerSelect
+                  className="navbar-nav filterWrapper ml-auto"
+                  onChange={this.onChangeDatePicker}
+                  selectData={dateSelectData}
+                />
+                <Filter
+                  className="navbar-nav filterWrapper"
+                  onChange={this.onChangeFilter}
+                  data={filterData}
+                />
+                <Sort
+                  className="navbar-nav sortWrapper"
+                  data={columns}
+                  value={sortValue}
+                  desc={sortValue.desc}
+                  onChange={this.onChangeSort}
+                />
               </div>
             </div>
             <ShowList

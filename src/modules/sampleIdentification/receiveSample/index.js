@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 /* eslint-disable implicit-arrow-linebreak */
 /* eslint-disable jsx-a11y/anchor-is-valid */
 /* eslint-disable no-underscore-dangle */
@@ -25,7 +26,7 @@ import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
 import ShowList from 'components/ui/showlist';
 import Footer from 'components/ui/footer';
-import Sort from 'components/common/sort';
+import SearchBox from 'components/common/searchBox';
 import Paging from 'components/common/pagination';
 import InPageLoading from 'components/common/inPageLoading';
 import { connect } from 'react-redux';
@@ -274,36 +275,22 @@ class ReceiveSample extends Component {
       <Fragment>
         <Header />
         <div className="main-content workspace__main">
-          <NavBar active="task" />
+          <NavBar active="receive-sample" />
           <div className="contentWrapper">
             <div className="main-title">
               <h1>Receive Sample</h1>
             </div>
-            <div className="workspace__filter">
-              <div className="filterWrapper">
-                <div className="row">
-                  <div className="col-lg-7">
-                    <form
-                      className="commentForm"
-                      onSubmit={this.onSubmitBarcode}
-                    >
-                      <div className="workspace__search">
-                        <div className="searchWrapper">
-                          <input
-                            type="text"
-                            name="barcode"
-                            className="searchTextfield"
-                            placeholder="Scan or enter Barcode ID (Must be exact Barcode ID: i.e. ERO-A200456-20)"
-                            onChange={e => {
-                              this.setState({ barcodeId: e.target.value });
-                            }}
-                          />
-                          <SearchIcon className="searchIcon" />
-                        </div>
-                      </div>
-                    </form>
-                  </div>
-                </div>
+            <div className="navbar navbar-expand filterMainWrapper">
+              <div
+                className="collapse navbar-collapse"
+                id="navbarSupportedContent"
+              >
+                <SearchBox
+                  name="barcode"
+                  placeholder="Scan or enter Barcode ID (Must be exact Barcode ID: i.e. ERO-A200456-20)"
+                  onSubmit={this.onSubmitBarcode}
+                  onChangeText={text => this.setState({ barcodeId: text })}
+                />
               </div>
             </div>
             <div className="row main-title">

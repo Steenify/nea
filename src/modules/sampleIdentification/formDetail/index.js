@@ -59,7 +59,7 @@ class FormDetail extends Component {
       <TabPane className="task_detail__page">
         <Header />
         <TabPane className="main-content  workspace__main">
-          <NavBar active="sampleManagement" />
+          <NavBar active="form-detail" />
           {!isLoading && isDetailLoaded ? (
             <TabPane className="contentWrapper">
               <BreadCrumb page="Detail" parent="Sample Management" />

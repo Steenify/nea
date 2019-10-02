@@ -11,6 +11,7 @@ import ShowList from 'components/ui/showlist';
 import Footer from 'components/ui/footer';
 import Sort from 'components/common/sort';
 import Paging from 'components/common/pagination';
+import SearchBox from 'components/common/searchBox';
 import { connect } from 'react-redux';
 import ReactTable from 'react-table';
 import Moment from 'moment';
@@ -18,7 +19,6 @@ import { debounce } from 'lodash';
 import DateRangePickerSelect from 'components/common/dateRangPickerSelect';
 import Filter, { FilterType } from 'components/common/filter';
 import InPageLoading from 'components/common/inPageLoading';
-import { ReactComponent as SearchIcon } from 'assets/svg/search.svg';
 import { sampleQueryStatusSearch, sampleQueryStatusFilter } from './action';
 
 import './style.scss';
@@ -63,13 +63,72 @@ const columns = [
   },
 ];
 
+const filterData = [
+  {
+    type: FilterType.SELECT,
+    id: 'regions',
+    title: 'RO',
+    values: ['All', 'CRO', 'ERO', 'WRO'],
+  },
+  {
+    type: FilterType.SEARCH,
+    id: 'officerNames',
+    title: 'Officer Name',
+    values: ['RO Officer 1', 'Ben Wong', 'Alex Jones'],
+    api: '',
+  },
+  {
+    type: FilterType.SEARCH,
+    id: 'labAnalystNames',
+    title: 'Lab Analyst Name',
+    values: ['RO Officer 1', 'Ben Wong', 'Alex Jones'],
+    api: '',
+  },
+  {
+    type: FilterType.SELECT,
+    id: 'statuses',
+    title: 'Status',
+    values: [
+      'All',
+      'Sending to EHI',
+      'Received by EHI',
+      'Pending ID',
+      'ID Completed',
+      'Rejected',
+    ],
+  },
+];
+
+const searchData = [
+  {
+    label: 'Sample ID',
+    value: 'sampleId',
+  },
+  {
+    label: 'Officer Name',
+    value: 'sendBy',
+  },
+  {
+    label: 'Lab Analyst Name',
+    value: 'receivedBy',
+  },
+];
+
+const dateSelectData = [
+  {
+    label: 'Breeding Detection',
+    value: 'breedingDate',
+  },
+  {
+    label: 'Received by EHI',
+    value: 'receivedDate',
+  },
+];
+
 class QuerySampleStatus extends Component {
   constructor(props) {
     super(props);
     this.state = {
-      isShowSort: false,
-      isShowFilter: false,
-      isShowDatePicker: false,
       page: 0,
       pageSize: 10,
       sortValue: {
@@ -123,8 +182,7 @@ class QuerySampleStatus extends Component {
     );
   };
 
-  onChangeSearchText = event => {
-    const text = event.target.value;
+  onChangeSearchText = text => {
     this.setState(
       {
         searchText: text,
@@ -147,13 +205,6 @@ class QuerySampleStatus extends Component {
     });
   };
 
-  toggleFilter = () => {
-    this.setState(preState => ({
-      isShowFilter: !preState.isShowFilter,
-      isShowSort: false,
-    }));
-  };
-
   onChangeFilter = data => {
     this.setState(
       {
@@ -165,13 +216,6 @@ class QuerySampleStatus extends Component {
     );
   };
 
-  toggleSort = () => {
-    this.setState(preState => ({
-      isShowFilter: false,
-      isShowSort: !preState.isShowSort,
-    }));
-  };
-
   onChangeSort = sortValue => {
     this.setState(
       {
@@ -181,12 +225,6 @@ class QuerySampleStatus extends Component {
         this.filterTaskList();
       },
     );
-  };
-
-  toggleDatePicker = () => {
-    this.setState(preState => ({
-      isShowDatePicker: !preState.isShowDatePicker,
-    }));
   };
 
   onChangeDatePicker = datePickerValue => {
@@ -223,125 +261,50 @@ class QuerySampleStatus extends Component {
   };
 
   render() {
-    const {
-      page,
-      pageSize,
-      isShowSort,
-      sortValue,
-      isShowFilter,
-      isShowDatePicker,
-    } = this.state;
+    const { page, pageSize, sortValue } = this.state;
     const {
       ui: { isLoading },
-      data: { filteredTaskList, taskList },
+      data: { filteredTaskList },
       fontSize,
     } = this.props;
-    const filterData = [
-      {
-        type: FilterType.SELECT,
-        id: 'regions',
-        title: 'RO',
-        values: ['All', 'CRO', 'ERO', 'WRO'],
-      },
-      {
-        type: FilterType.SEARCH,
-        id: 'officerNames',
-        title: 'Officer Name',
-        values: ['Ang Mo Kio', 'Aljunied', 'Eunos'],
-        api: '',
-      },
-      {
-        type: FilterType.SEARCH,
-        id: 'labAnalystNames',
-        title: 'Lab Analyst Name',
-        values: ['Ang Mo Kio', 'Aljunied', 'Eunos'],
-        api: '',
-      },
-      {
-        type: FilterType.SELECT,
-        id: 'statuses',
-        title: 'Status',
-        values: [
-          'All',
-          'Sending to EHI',
-          'Received by EHI',
-          'Pending ID',
-          'ID Completed',
-          'Rejected',
-        ],
-      },
-    ];
     return (
       <Fragment>
         <Header />
         <div className="main-content workspace__main">
-          <NavBar active="workspace" />
+          <NavBar active="query-sample-status" />
           <div className="contentWrapper">
             <div className="main-title">
               <h1>Query Sample Status</h1>
             </div>
-            <div className="workspace__filter">
-              <div className="filterWrapper">
-                <div className="row">
-                  <div className="col-lg-6">
-                    <div className="workspace__search">
-                      <div className="form-group showList">
-                        <select
-                          className="form-control"
-                          id="sel1"
-                          onChange={this.onChangeSearchType}
-                        >
-                          <option value="sampleId">Sample ID</option>
-                          <option value="sendBy">Officer Name</option>
-                          <option value="receivedBy">Lab Analyst Name</option>
-                        </select>
-                      </div>
-                      <div className="searchWrapper">
-                        <input
-                          type="text"
-                          name="barcode"
-                          className="searchTextfield"
-                          placeholder="Search for"
-                          onChange={this.onChangeSearchText}
-                        />
-                        <SearchIcon className="searchIcon" />
-                      </div>
-                    </div>
-                  </div>
-                  <div className="col-lg-6 filterSortWrapper">
-                    <div className="workspace__sort">
-                      <DateRangePickerSelect
-                        isShown={isShowDatePicker}
-                        toggle={this.toggleDatePicker}
-                        onChange={this.onChangeDatePicker}
-                        selectData={[
-                          {
-                            label: 'Breeding Detection',
-                            value: 'breedingDate',
-                          },
-                          {
-                            label: 'Received by EHI',
-                            value: 'receivedDate',
-                          },
-                        ]}
-                      />
-                      <Filter
-                        isShowFilter={isShowFilter}
-                        toggle={this.toggleFilter}
-                        onChange={this.onChangeFilter}
-                        data={filterData}
-                      />
-                      <Sort
-                        data={columns}
-                        value={sortValue}
-                        desc={sortValue.desc}
-                        isShowSort={isShowSort}
-                        toggle={this.toggleSort}
-                        onChange={this.onChangeSort}
-                      />
-                    </div>
-                  </div>
-                </div>
+            <div className="navbar navbar-expand filterMainWrapper">
+              <div
+                className="collapse navbar-collapse"
+                id="navbarSupportedContent"
+              >
+                <SearchBox
+                  name="barcode"
+                  placeholder="Search for"
+                  onChangeText={this.onChangeSearchText}
+                  searchTypes={searchData}
+                  onChangeSearchType={this.onChangeSearchType}
+                />
+                <DateRangePickerSelect
+                  className="navbar-nav filterWrapper ml-auto"
+                  onChange={this.onChangeDatePicker}
+                  selectData={dateSelectData}
+                />
+                <Filter
+                  className="navbar-nav filterWrapper"
+                  onChange={this.onChangeFilter}
+                  data={filterData}
+                />
+                <Sort
+                  className="navbar-nav sortWrapper"
+                  data={columns}
+                  value={sortValue}
+                  desc={sortValue.desc}
+                  onChange={this.onChangeSort}
+                />
               </div>
             </div>
             <ShowList

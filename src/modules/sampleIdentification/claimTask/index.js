@@ -10,13 +10,13 @@ import NavBar from 'components/layout/navbar';
 import ShowList from 'components/ui/showlist';
 import Footer from 'components/ui/footer';
 import Sort from 'components/common/sort';
+import SearchBox from 'components/common/searchBox';
 import Paging from 'components/common/pagination';
 import InPageLoading from 'components/common/inPageLoading';
 import { connect } from 'react-redux';
 import ReactTable from 'react-table';
 import Moment from 'moment';
 import { debounce } from 'lodash';
-import { ReactComponent as SearchIcon } from 'assets/svg/search.svg';
 import {
   sampleTaskSearch,
   sampleTaskFilter,
@@ -64,7 +64,6 @@ class ClaimTask extends Component {
     super(props);
     this.state = {
       barcodeId: '',
-      isShowSort: false,
       page: 0,
       pageSize: 10,
       sortValue: {
@@ -114,12 +113,6 @@ class ClaimTask extends Component {
     });
   };
 
-  toggleSort = () => {
-    this.setState(preState => ({
-      isShowSort: !preState.isShowSort,
-    }));
-  };
-
   onChangeSort = sortValue => {
     this.setState(
       {
@@ -160,14 +153,7 @@ class ClaimTask extends Component {
   };
 
   render() {
-    const {
-      page,
-      pageSize,
-      isShowSort,
-      sortValue,
-      selectedRegion,
-      barcodeId,
-    } = this.state;
+    const { page, pageSize, sortValue, selectedRegion, barcodeId } = this.state;
     const {
       ui: { isLoading },
       data: { filteredTaskList, taskList, scannedSample },
@@ -228,43 +214,24 @@ class ClaimTask extends Component {
                 </ul>
               </div>
             </nav>
-            <div className="workspace__filter">
-              <div className="filterWrapper">
-                <div className="row">
-                  <div className="col-lg-7">
-                    <form
-                      className="commentForm"
-                      onSubmit={this.onSubmitBarcode}
-                    >
-                      <div className="workspace__search">
-                        <div className="searchWrapper">
-                          <input
-                            type="text"
-                            name="barcode"
-                            className="searchTextfield"
-                            placeholder="Please scan or enter Barcode ID"
-                            onChange={e => {
-                              this.setState({ barcodeId: e.target.value });
-                            }}
-                          />
-                          <SearchIcon className="searchIcon" />
-                        </div>
-                      </div>
-                    </form>
-                  </div>
-                  <div className="col-lg-5 filterSortWrapper">
-                    <div className="workspace__sort">
-                      <Sort
-                        data={columns}
-                        value={sortValue}
-                        desc={sortValue.desc}
-                        isShowSort={isShowSort}
-                        toggle={this.toggleSort}
-                        onChange={this.onChangeSort}
-                      />
-                    </div>
-                  </div>
-                </div>
+            <div className="navbar navbar-expand filterMainWrapper">
+              <div
+                className="collapse navbar-collapse"
+                id="navbarSupportedContent"
+              >
+                <SearchBox
+                  name="barcode"
+                  placeholder="Please scan or enter Barcode ID"
+                  onSubmit={this.onSubmitBarcode}
+                  onChangeText={text => this.setState({ barcodeId: text })}
+                />
+                <Sort
+                  className="navbar-nav sortWrapper ml-auto"
+                  data={columns}
+                  value={sortValue}
+                  desc={sortValue.desc}
+                  onChange={this.onChangeSort}
+                />
               </div>
             </div>
             <ShowList
