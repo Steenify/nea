@@ -23,7 +23,6 @@
 .card {
 	border: 0;
 	border-radius: 0;
-	margin-bottom: 30px;
 	position: relative;
 	background-color: transparent;
 
@@ -34,86 +33,130 @@
 	.card-body.section {
 		border-bottom: 1px solid $bg-light-grey;
 	}
+	.card-body { padding: 0; }
 
-	.card-header {
-		height: 62px; border-bottom: none; position: relative;
-		.btn-link {
-			position: relative;
-			&:after { content: '';
-				background: url(../../assets/svg/dropdown-arrow.svg) no-repeat;
-				display: block;
-				position: absolute;
-				top: 50%;
-				right: 3%;
-				width: 20px;
-				height: 20px;
-				background-size: 20px;
-				-webkit-transform: translateY(-50%);
-				transform: translateY(-50%);
-				transform: translateY(-50%);
-				-webkit-transition: -webkit-transform cubic-bezier(0.25,0.8,0.25,1) .5s;
-				transition: -webkit-transform cubic-bezier(0.25,0.8,0.25,1) .5s;
-				transition: transform cubic-bezier(0.25,0.8,0.25,1) .5s;
-				transition: transform cubic-bezier(0.25,0.8,0.25,1) .5s, -webkit-transform cubic-bezier(0.25,0.8,0.25,1) .5s;
-			}
-			&.collapsed {
-				&:after {
-					-webkit-transform: rotate(180deg);
-							transform: rotate(180deg);
-							top: 27%;
+	.section {
+		border-bottom: 1px solid $border-light-grey;
+		@include max-ml {
+				padding: 1rem 2rem;
+		}
+	}
+	.section .details-info { margin-bottom: 2em; }
+	.section .details-info:last-child { margin-bottom: 0; }
+
+	.btn-link { color: $text-black; height: 38px; width: 100%; text-align: left; display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-align: center; -ms-flex-align: center; align-items: center; position: relative; padding: 0 10px; }
+	.btn-link:hover, .btn-link:visited, .btn-link:focus { text-decoration: none; }
+
+	.nea-btn-group {
+			display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-pack: end; -ms-flex-pack: end; justify-content: flex-end;
+	}
+	// form button[type=submit] { position: absolute; bottom: 0; left: 0; }
+	.label-group { margin-bottom: 1rem; }
+	.collapse {
+		background-color: $bg-white;
+		.btn {
+			&.add-findings {
+				position: absolute; bottom: -1.5rem; left: 0;
+				@include max-ml {
+						bottom: -1rem;
 				}
 			}
 		}
+		&.show {
+			margin-bottom: 65px;
+		}
 	}
-	.card-header:first-child { border: 0; border-radius: 0; }
-	.card-body { padding: 0; }
-	.accordion {
-		&.green {
+	.collapsing { background-color: $bg-white; }
+}
+
+.accordion-header {
+	border-bottom: none;
+	position: relative;
+	padding: 15px 30px;
+	&.orange {
+		background-color: $bg-light-yellow;
+		& .badge { color: $text-blue; }
+	}
+	&.green {
+		background-color: $bg-light-green2;
+	}
+	&.grey {
+		background-color: $bg-light-grey;
+	}
+	.toggleArrow {
+		background: url(../../assets/svg/dropdown-arrow.svg) no-repeat;
+		display: block;
+		position: absolute;
+		top: 50%;
+		right: 3%;
+		width: 20px;
+		height: 20px;
+		background-size: 20px;
+		-webkit-transform: translateY(-50%);
+		transform: translateY(-50%);
+		transform: translateY(-50%);
+		-webkit-transition: -webkit-transform cubic-bezier(0.25,0.8,0.25,1) .5s;
+		transition: -webkit-transform cubic-bezier(0.25,0.8,0.25,1) .5s;
+		transition: transform cubic-bezier(0.25,0.8,0.25,1) .5s;
+		transition: transform cubic-bezier(0.25,0.8,0.25,1) .5s, -webkit-transform cubic-bezier(0.25,0.8,0.25,1) .5s;
+	}
+	&.collapsed {
+		&:after {
+			-webkit-transform: rotate(180deg);
+					transform: rotate(180deg);
+					top: 27%;
+		}
+	}
+}
+.accordion-header:first-child { border: 0; border-radius: 0; }
+
+.accordion {
+	margin-bottom: 30px;
+	&.green {
 			.card-header { background-color: $bg-light-green2; }
 			.collapse { border-bottom: 4px solid $border-green; }
-		}
-		&.grey {
+	}
+	&.grey {
 			.card-header { background-color: $bg-light-grey; }
 			.collapse { border-bottom: 4px solid $border-medium-grey;  }
-		}
-		&.orange {
+	}
+	&.orange {
 			.card-header { background-color: $bg-light-yellow; }
 			.card-header .badge { color: $text-blue; }
 			.collapse { border-bottom: 4px solid $border-orange;  }
-		}
-		.section {
+	}
+	.section {
 			padding: 2rem; border-bottom: 1px solid $border-light-grey;
 			@include max-ml {
 					padding: 1rem 2rem;
 			}
-		}
-		.section .details-info { margin-bottom: 2em; }
-		.section .details-info:last-child { margin-bottom: 0; }
+	}
+	.section .details-info { margin-bottom: 2em; }
+	.section .details-info:last-child { margin-bottom: 0; }
 
-		.btn-link { color: $text-black; height: 38px; width: 100%; text-align: left; display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-align: center; -ms-flex-align: center; align-items: center; position: relative; padding: 0 10px; }
-		.btn-link:hover, .btn-link:visited, .btn-link:focus { text-decoration: none; }
+	.btn-link { color: $text-black; height: 38px; width: 100%; text-align: left; display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-align: center; -ms-flex-align: center; align-items: center; position: relative; padding: 0 10px; }
+	.btn-link:hover, .btn-link:visited, .btn-link:focus { text-decoration: none; }
 
-		.nea-btn-group {
-				display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-pack: end; -ms-flex-pack: end; justify-content: flex-end;
-		}
-		// form button[type=submit] { position: absolute; bottom: 0; left: 0; }
-		.label-group { margin-bottom: 1rem; }
-		.collapse {
+	.nea-btn-group {
+			display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-pack: end; -ms-flex-pack: end; justify-content: flex-end;
+	}
+	// form button[type=submit] { position: absolute; bottom: 0; left: 0; }
+	.label-group { margin-bottom: 1rem; }
+	.collapse {
 			background-color: $bg-white;
 			.btn {
-				&.add-findings {
-					position: absolute; bottom: -1.5rem; left: 0;
-					@include max-ml {
-							bottom: -1rem;
+					&.add-findings {
+							position: absolute; bottom: -90px; left: 0;
+							@include max-ml {
+									bottom: -1rem;
+							}
 					}
-				}
 			}
 			&.show {
-				margin-bottom: 65px;
+					margin-bottom: 100px;
 			}
-		}
-		.collapsing { background-color: $bg-white; }
 	}
+	.collapsing { background-color: $bg-white; }
 }
 
 .tabsContainer {
