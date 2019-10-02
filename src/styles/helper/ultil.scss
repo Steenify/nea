@@ -1616,6 +1616,17 @@ h3 {
 	display: inline-block;
 }
 
+.btn.btn-pri-small {
+	padding: 10px 15px;
+	border-radius: 10px;
+	background-color: #0077ff;
+	color: #ffffff;
+	font-size: 14px;
+	// font-family: 'LatoBold';
+	font-weight: bold;
+	display: inline-block;
+}
+
 .btn.btn-sec-small {
 	padding: 10px 15px;
 	border-radius: 10px;
@@ -1625,8 +1636,8 @@ h3 {
 	font-size: 14px;
 	font-family: 'LATORegular';
 	display: inline-block;
-	margin-right: 4px;
-	margin-left: 4px;
+	//margin-right: 4px;
+	//margin-left: 4px;
 }
 
 .btn.btn-pri.full-width,

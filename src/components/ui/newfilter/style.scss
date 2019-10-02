@@ -1,7 +1,6 @@
 @import 'styles/var.scss';
 
 .filterMainWrapper {
-
 	@include max-sm {
 		& .navbar-collapse {
 			display: block !important;
@@ -80,7 +79,6 @@
 
 	/* Filter */
 	.filterWrapper {
-
 		@include max-sm {
 			display: inline-block;
 		}
@@ -168,13 +166,13 @@
 			}
 
 			& .sortBtnsCont {
-				margin: 0 20px;
+				margin: 0 20px 40px;
 				padding: 20px 0;
 				border-top: solid 1px $border-light-grey2;
 
 				& .sortBtns {
 					float: left;
-					margin-right: 15px;
+					margin-right: 8px;
 
 					&:last-child {
 						margin-right: 0;
@@ -184,7 +182,6 @@
 		}
 	}
 }
-
 
 // .searchWrapper {
 // 	position: relative;

@@ -89,7 +89,9 @@ class Sort extends Component {
                 <div className="sortBtns">
                   <a
                     href="#"
-                    className={`btn ${desc ? 'btn-sec' : 'btn-pri'}`}
+                    className={`btn ${
+                      desc ? 'btn-sec-small' : 'btn-pri-small'
+                    }`}
                     onClick={() => onChange({ ...value, desc: false })}
                   >
                     Ascending
@@ -98,7 +100,9 @@ class Sort extends Component {
                 <div className="sortBtns">
                   <a
                     href="#"
-                    className={`btn ${desc ? 'btn-pri' : 'btn-sec'}`}
+                    className={`btn ${
+                      desc ? 'btn-pri-small' : 'btn-sec-small'
+                    }`}
                     onClick={() => onChange({ ...value, desc: true })}
                   >
                     Descending
