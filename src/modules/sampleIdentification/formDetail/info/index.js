@@ -1,6 +1,6 @@
 import React from 'react';
 
-import './style.scss';
+// import './style.scss';
 
 const InfoTab = props => {
   const { detail } = props;
@@ -9,39 +9,51 @@ const InfoTab = props => {
   }
   return (
     <div className="inspection_form_info">
-      <div className="inspection_form_info__content">
-        <div className="row">
-          <div className="col-6">
-            <div className="inspection_form_info__row">
-              <div className="inspection_form_info__label">RO</div>
-              <div className="inspection_form_info__value">
-                {detail.sampleIdForm3InfoVo.roCd}
+      <p className="tab-pane__title text-bold">FORM 3 ID: 014989</p>
+      <div className="card bg-white">
+        <div className="card-body">
+          <div className="row">
+            <div className="col-4">
+              <div className="label-group mb-4">
+                <label className="col-form-label">RO</label>
+                <p className="col-form-label font-weight-bold">Central</p>
               </div>
             </div>
-            <div className="inspection_form_info__row">
-              <div className="inspection_form_info__label">Survey Purpose</div>
-              <div className="inspection_form_info__value">Ang Mo Kio</div>
-            </div>
-          </div>
-          <div className="col-6">
-            <div className="inspection_form_info__row">
-              <div className="inspection_form_info__label">
-                Date and Time Collected
+            <div className="col-4">
+              <div className="label-group mb-4">
+                <label className="col-form-label">
+                  Date and Time Collected
+                </label>
+                <p className="col-form-label font-weight-bold">
+                  01/01/2019 13:30
+                </p>
               </div>
-              <div className="inspection_form_info__value">123</div>
             </div>
-            <div className="inspection_form_info__row">
-              <div className="inspection_form_info__label">
-                Address of Premises
+            <div className="col-4">
+              <div className="label-group mb-4">
+                <label className="col-form-label">
+                  Collector's Name (Designation)
+                </label>
+                <p className="col-form-label font-weight-bold">
+                  Ben Wong (Inspector)
+                </p>
               </div>
-              <div className="inspection_form_info__value">Ang Mo Kio Road</div>
             </div>
-            <div className="inspection_form_info__row">
-              <div className="inspection_form_info__label">
-                Collector's Name / Designation
+            <div className="col-4">
+              <div className="label-group mb-4">
+                <label className="col-form-label">Disease Control</label>
+                <p className="col-form-label font-weight-bold">
+                  Survey Control
+                </p>
               </div>
-              <div className="inspection_form_info__value">
-                {detail.sampleIdForm3InfoVo.collectorName}
+            </div>
+            <div className="col-4">
+              <div className="label-group mb-4">
+                <label className="col-form-label">Address of Premises</label>
+                <p className="col-form-label font-weight-bold">
+                  Blk 300, Ang Mo Kio <br />
+                  Street 10, #10-10, <br /> S123456
+                </p>
               </div>
             </div>
           </div>

@@ -8,7 +8,17 @@ import { connect } from 'react-redux';
 import Moment from 'moment';
 import { debounce } from 'lodash';
 import { Link, withRouter } from 'react-router-dom';
-import { TabContent, TabPane, Nav, NavItem, NavLink } from 'reactstrap';
+import {
+  TabContent,
+  TabPane,
+  Nav,
+  NavItem,
+  NavLink,
+  UncontrolledCollapse,
+  Button,
+  CardBody,
+  Card,
+} from 'reactstrap';
 
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
@@ -16,11 +26,13 @@ import BreadCrumb from 'components/ui/breadcrumb';
 import Footer from 'components/ui/footer';
 import InPageLoading from 'components/common/inPageLoading';
 
-import { ReactComponent as Back } from 'assets/svg/back.svg';
+import { ReactComponent as BackIcon } from 'assets/svg/back.svg';
+
 import InfoTab from './info';
 import AnalysisTab from './analysis';
 import CertificationTab from './certification';
 import { getFormDetailWithFormId } from './action';
+
 import './style.scss';
 
 class FormDetail extends Component {
@@ -56,88 +68,84 @@ class FormDetail extends Component {
       data: { formDetail },
     } = this.props;
     return (
-      <TabPane className="task_detail__page">
+      // <TabPane className="task_detail__body">
+      //   <TabContent
+      //     className="task_detail__content"
+      //     activeTab={activeTab}
+      //   >
+      //     <TabPane className="task_detail__panel" tabId="1">
+      //       <InfoTab detail={formDetail} />
+      //     </TabPane>
+      //     <TabPane className="task_detail__panel" tabId="2">
+      //       <AnalysisTab detail={formDetail} />
+      //     </TabPane>
+      //     <TabPane className="task_detail__panel" tabId="3">
+      //       <CertificationTab detail={formDetail} />
+      //     </TabPane>
+      //   </TabContent>
+      // </TabPane>
+
+      <Fragment>
         <Header />
-        <TabPane className="main-content  workspace__main">
+        <div className="main-content workspace__main">
           <NavBar active="form-detail" />
-          {!isLoading && isDetailLoaded ? (
-            <TabPane className="contentWrapper">
-              <BreadCrumb page="Detail" parent="Sample Management" />
-              <div className="task_detail__header row align-items-center">
-                <div className="col-6">
-                  <div className="main-title task_detail__title">
-                    <button
-                      type="button"
-                      className="btn btn-link task_detail__back"
-                    >
-                      <span className="sr-only">back</span>
-                      <Back width="30px" height="30px" />
-                    </button>
-                    <h1>
-                      Inspection ID: {formDetail && formDetail.inspectionId}
-                    </h1>
-                  </div>
+          <div className="contentWrapper">
+            <BreadCrumb page="Detail" parent="Sample Management" />
+            {!isLoading && isDetailLoaded ? (
+              <div className="paddingBottom50">
+                <div className="go-back">
+                  <a href="#">
+                    Back to Inspection ID:{' '}
+                    {formDetail && formDetail.inspectionId}
+                  </a>
                 </div>
-                <div className="col-6 ">
-                  <div className="task_detail__controls text-right">
-                    <button type="button" className="btn btn-sec">
-                      Claim
-                    </button>
-                    <button type="button" className="btn btn-sec">
-                      Void
-                    </button>
-                  </div>
+                <div className="tabsContainer">
+                  <Nav tabs>
+                    <NavItem>
+                      <NavLink
+                        className={`${activeTab === '1' ? 'active' : ''}`}
+                        onClick={() => this.toggle('1')}
+                      >
+                        Info
+                      </NavLink>
+                    </NavItem>
+                    <NavItem>
+                      <NavLink
+                        className={`${activeTab === '2' ? 'active' : ''}`}
+                        onClick={() => this.toggle('2')}
+                      >
+                        Analysis
+                      </NavLink>
+                    </NavItem>
+                    <NavItem>
+                      <NavLink
+                        className={`${activeTab === '3' ? 'active' : ''}`}
+                        onClick={() => this.toggle('3')}
+                      >
+                        Certification
+                      </NavLink>
+                    </NavItem>
+                  </Nav>
+                  <TabContent activeTab={activeTab}>
+                    <TabPane tabId="1">
+                      <InfoTab detail={formDetail} />
+                    </TabPane>
+                    <TabPane tabId="2">
+                      <AnalysisTab detail={formDetail} />
+                    </TabPane>
+                    <TabPane tabId="3">
+                      <CertificationTab detail={formDetail} />
+                    </TabPane>
+                  </TabContent>
                 </div>
               </div>
-              <TabPane className="task_detail__body">
-                <Nav className="task_detail__tabs" tabs>
-                  <NavItem className="task_detail__tab">
-                    <NavLink
-                      className={`${activeTab === '1' ? 'active' : ''}`}
-                      onClick={() => this.toggle('1')}
-                    >
-                      Info
-                    </NavLink>
-                  </NavItem>
-                  <NavItem className="task_detail__tab">
-                    <NavLink
-                      className={`${activeTab === '2' ? 'active' : ''}`}
-                      onClick={() => this.toggle('2')}
-                    >
-                      Analysis
-                    </NavLink>
-                  </NavItem>
-                  <NavItem className="task_detail__tab">
-                    <NavLink
-                      className={`${activeTab === '3' ? 'active' : ''}`}
-                      onClick={() => this.toggle('3')}
-                    >
-                      Certification
-                    </NavLink>
-                  </NavItem>
-                </Nav>
-                <TabContent
-                  className="task_detail__content"
-                  activeTab={activeTab}
-                >
-                  <TabPane className="task_detail__panel" tabId="1">
-                    <InfoTab detail={formDetail} />
-                  </TabPane>
-                  <TabPane className="task_detail__panel" tabId="2">
-                    <AnalysisTab detail={formDetail} />
-                  </TabPane>
-                  <TabPane className="task_detail__panel" tabId="3">
-                    <CertificationTab detail={formDetail} />
-                  </TabPane>
-                </TabContent>
-              </TabPane>
-              <Footer />
-            </TabPane>
-          ) : (
-            <InPageLoading />
-          )}
-        </TabPane>
-      </TabPane>
+            ) : (
+              <InPageLoading />
+            )}
+            <Footer />
+          </div>
+        </div>
+      </Fragment>
     );
   }
 }
