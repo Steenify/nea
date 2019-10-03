@@ -110,12 +110,10 @@ class ReceiveSample extends Component {
   };
 
   toggleReasonModal = data => {
-    const barcodeId = data.barcodeId || null;
     const isReviewReason = data.isReviewReason || false;
     const isClearData = data.isClearData || false;
     this.setState(prevState => ({
       isShowRejectModal: !prevState.isShowRejectModal,
-      barcodeId,
       isReviewReason,
       otherReason: isClearData ? '' : prevState.otherReason,
       selectedReasons: isClearData ? [] : prevState.selectedReasons,
@@ -146,12 +144,21 @@ class ReceiveSample extends Component {
   };
 
   onNextReasonModal = () => {
+    const {
+      data: { scannedSample },
+    } = this.props;
     const { modalStep } = this.state;
     if (modalStep === 1) {
       this.setState({
         modalStep: 2,
       });
     } else {
+      this.onRejectSample({
+        ...scannedSample,
+        rejReasonCd: 'Cracked vial with leakage of water',
+        rejReasonOth: '',
+        rejFileList: [],
+      });
       this.toggleReasonModal({ isClearData: true });
     }
   };
@@ -347,7 +354,14 @@ class ReceiveSample extends Component {
           }
           if (_original.rejReasonCd) {
             return (
-              <div>
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  flex: '1',
+                  flexDirection: 'column',
+                }}
+              >
                 <Link
                   className="text-blue"
                   onClick={() =>
