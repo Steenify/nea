@@ -172,7 +172,10 @@ class ReceiveSample extends Component {
             const isChecked = selectedReasons.includes(value);
             const isOthers = value === 'Others';
             return (
-              <div className="form-nea__block" key={`reject_reason__${i}`}>
+              <div
+                className="form-nea__block"
+                key={`reject_reason__${i.toString()}`}
+              >
                 <div
                   className={`nea-chkbx form-group ${isOthers ? 'mb-0' : ''}`}
                 >
@@ -184,7 +187,7 @@ class ReceiveSample extends Component {
                       checked={isChecked}
                       onChange={() => this.onCheckReason(value)}
                     />
-                    <span className="checkmark"></span>
+                    <span className="checkmark" />
                   </label>
                 </div>
                 {isOthers && (
@@ -401,13 +404,13 @@ class ReceiveSample extends Component {
                 />
               </div>
             </div>
-            <div className="row main-title">
-              <div className="col-lg-2">
-                <h3>Samples Accepted: {acceptedCount}</h3>
-              </div>
-              <div className="col-lg-2">
-                <h3>Samples Rejected: {rejectedCount}</h3>
-              </div>
+            <div className="main-title">
+              <h3 className="d-inline-block mr-3">
+                Samples Accepted: {acceptedCount}
+              </h3>
+              <h3 className="d-inline-block">
+                Samples Rejected: {rejectedCount}
+              </h3>
             </div>
             {/* <ShowList
               pageSize={pageSize}
@@ -434,13 +437,7 @@ class ReceiveSample extends Component {
                   totalPages={filteredTaskList.length / pageSize}
                   onClickPager={this.onChangePage}
                 />
-                <div
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'center',
-                    width: '100%',
-                  }}
-                >
+                <div className="text-center mb-5">
                   <button type="button" className="btn btn-pri">
                     Submit
                   </button>

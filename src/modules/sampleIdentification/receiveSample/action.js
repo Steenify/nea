@@ -20,9 +20,9 @@ export const receiveSampleFilter = data => (dispatch, getState) => {
     })
     .sort((a, b) => {
       if (data.sortValue.desc) {
-        return a[data.sortValue.id] < b[data.sortValue.id];
+        return a[data.sortValue.id] <= b[data.sortValue.id];
       }
-      return a[data.sortValue.id] > b[data.sortValue.id];
+      return a[data.sortValue.id] >= b[data.sortValue.id];
     });
 
   const lateList = filteredTaskList
@@ -32,9 +32,9 @@ export const receiveSampleFilter = data => (dispatch, getState) => {
     })
     .sort((a, b) => {
       if (data.sortValue.desc) {
-        return a[data.sortValue.id] < b[data.sortValue.id];
+        return a[data.sortValue.id] <= b[data.sortValue.id];
       }
-      return a[data.sortValue.id] > b[data.sortValue.id];
+      return a[data.sortValue.id] >= b[data.sortValue.id];
     });
 
   const normalList = filteredTaskList
@@ -44,9 +44,9 @@ export const receiveSampleFilter = data => (dispatch, getState) => {
     })
     .sort((a, b) => {
       if (data.sortValue.desc) {
-        return a[data.sortValue.id] < b[data.sortValue.id];
+        return a[data.sortValue.id] <= b[data.sortValue.id];
       }
-      return a[data.sortValue.id] > b[data.sortValue.id];
+      return a[data.sortValue.id] >= b[data.sortValue.id];
     });
   const noSenderList = filteredTaskList
     .filter(item => {
@@ -54,9 +54,9 @@ export const receiveSampleFilter = data => (dispatch, getState) => {
     })
     .sort((a, b) => {
       if (data.sortValue.desc) {
-        return a[data.sortValue.id] < b[data.sortValue.id];
+        return a[data.sortValue.id] <= b[data.sortValue.id];
       }
-      return a[data.sortValue.id] > b[data.sortValue.id];
+      return a[data.sortValue.id] >= b[data.sortValue.id];
     });
   dispatch({
     type: RECEIVE_SAMPLE_FILTER,
