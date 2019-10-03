@@ -10,6 +10,7 @@ const SearchBox = props => {
     name,
     searchTypes,
     onChangeSearchType,
+    value,
   } = props;
   return (
     <ul className="navbar-nav searchFilter">
@@ -23,7 +24,10 @@ const SearchBox = props => {
                 onChange={onChangeSearchType}
               >
                 {searchTypes.map((item, index) => (
-                  <option key={`search_type_list__${index}`} value={item.value}>
+                  <option
+                    key={`search_type_list__${index.toString()}`}
+                    value={item.value}
+                  >
                     {item.label}
                   </option>
                 ))}
@@ -37,8 +41,10 @@ const SearchBox = props => {
                 name={name}
                 className="searchTextfield"
                 placeholder={placeholder}
+                value={value}
                 onChange={e => onChangeText(e.target.value)}
               />
+
               <SearchIcon className="searchIcon" />
             </div>
           </form>

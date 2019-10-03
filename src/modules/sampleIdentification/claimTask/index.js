@@ -214,6 +214,7 @@ class ClaimTask extends Component {
                 <SearchBox
                   name="barcode"
                   placeholder="Please scan or enter Barcode ID"
+                  value={barcodeId}
                   onSubmit={this.onSubmitBarcode}
                   onChangeText={text => this.setState({ barcodeId: text })}
                 />

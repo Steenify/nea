@@ -1,3 +1,4 @@
+/* eslint-disable no-underscore-dangle */
 /* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 /* eslint-disable no-nested-ternary */
@@ -253,7 +254,7 @@ class QuerySampleStatus extends Component {
   };
 
   render() {
-    const { page, pageSize, sortValue } = this.state;
+    const { page, pageSize, sortValue, searchText } = this.state;
     const {
       ui: { isLoading },
       data: { filteredTaskList },
@@ -278,6 +279,7 @@ class QuerySampleStatus extends Component {
                   placeholder="Search for"
                   onChangeText={this.onChangeSearchText}
                   searchTypes={searchData}
+                  value={searchText}
                   onChangeSearchType={this.onChangeSearchType}
                 />
                 <DateRangePickerSelect

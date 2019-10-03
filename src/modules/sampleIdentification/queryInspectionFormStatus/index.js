@@ -219,7 +219,7 @@ class QueryInspectionFormStatus extends Component {
   };
 
   render() {
-    const { page, pageSize, sortValue } = this.state;
+    const { page, pageSize, sortValue, searchText } = this.state;
     const {
       ui: { isLoading },
       data: { filteredTaskList },
@@ -244,6 +244,7 @@ class QueryInspectionFormStatus extends Component {
                   placeholder="Search for"
                   onChangeText={this.onChangeSearchText}
                   searchTypes={searchData}
+                  value={searchText}
                   onChangeSearchType={this.onChangeSearchType}
                 />
                 <DateRangePickerSelect
