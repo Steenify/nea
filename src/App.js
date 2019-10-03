@@ -8,7 +8,8 @@ import Ui from 'pages/ui';
 import TaskDetail from 'pages/taskdetail';
 import MyWorkspace from 'pages/myworkspace';
 import ClaimTask from 'pages/claimtask';
-import DetailPage from 'pages/detail';
+import Login from 'pages/login';
+// import DetailPage from 'pages/detail';
 
 // Sample Identification
 import SampleClaimTask from 'modules/sampleIdentification/claimTask';
@@ -28,6 +29,7 @@ const App = () => (
         <Route exact path="/task/:id" component={TaskDetail} />
         <Route exact path="/my-workspace" component={MyWorkspace} />
         <Route exact path="/claim-task" component={ClaimTask} />
+        <Route exact path="/login" component={Login} />
 
         {/* Sample Identification */}
         <Route

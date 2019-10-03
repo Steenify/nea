@@ -316,6 +316,27 @@
 	.xs-marginRight0 {
 		margin-right: 0px;
 	}
+
+	.xs-marginLeft0 {
+		margin-left: 0px;
+	}
+
+	.xs-marginRight0 {
+		margin-right: 0px;
+	}
+
+	.d-mobile-only {
+		display: none !important;
+	}
+
+	.d-ipad-only {
+		display: block !important;
+	}
+
+	.d-desktop-only {
+		display: none !important;
+	}
+
 }
 
 @media screen and (min-width: 576px) and (max-width: 767px) {
@@ -434,6 +455,19 @@
 	.sm-marginRight0 {
 		margin-right: 0px;
 	}
+
+	.d-mobile-only {
+		display: none !important;
+	}
+
+	.d-ipad-only {
+		display: block !important;
+	}
+
+	.d-desktop-only {
+		display: none !important;
+	}
+
 }
 
 @media screen and (min-width: 768px) and (max-width: 991px) {
@@ -548,6 +582,19 @@
 	.md-marginRight0 {
 		margin-right: 0px;
 	}
+
+	.d-mobile-only {
+		display: none !important;
+	}
+
+	.d-ipad-only {
+		display: block !important;
+	}
+
+	.d-desktop-only {
+		display: none !important;
+	}
+
 }
 
 @media screen and (min-width: 992px) and (max-width: 1199px) {
@@ -662,6 +709,19 @@
 	.lg-marginRight0 {
 		margin-right: 0px;
 	}
+
+	.d-mobile-only {
+		display: none !important;
+	}
+
+	.d-ipad-only {
+		display: block !important;
+	}
+
+	.d-desktop-only {
+		display: none !important;
+	}
+
 }
 
 /* PADDINGS

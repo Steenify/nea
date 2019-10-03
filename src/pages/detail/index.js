@@ -1,5 +1,5 @@
 import React, { Fragment, Component } from 'react';
-import { TabContent, TabPane, Nav, NavItem, NavLink, Card, Button, CardTitle, CardText, Row, Col } from 'reactstrap';
+import { TabContent, TabPane, Nav, NavItem, NavLink, UncontrolledCollapse, Button, CardBody, Card } from 'reactstrap';
 import classnames from 'classnames';
 import { Link } from 'react-router-dom';
 
@@ -28,6 +28,7 @@ class Detailpage extends Component {
       });
     }
   }
+
   render () {
     return (
       <Fragment>
@@ -69,7 +70,7 @@ class Detailpage extends Component {
                 </Nav>
                 <TabContent activeTab={this.state.activeTab}>
                   <TabPane tabId="1">
-                    <p className="tab-pane__title text-bold" style={{borderBottom: '1px solid #ccc;'}}>FORM 3 ID: 014989</p>
+                    <p className="tab-pane__title text-bold">FORM 3 ID: 014989</p>
                     <div className="card bg-white">
                       <div className="card-body">
                         <div className="row">
@@ -110,17 +111,16 @@ class Detailpage extends Component {
                   <TabPane tabId="2">
                   <div className="tab-pane__group">
                       <p className="tab-pane__title">Habitat 1: Container<span className="m-1">|</span>XX cm2<span className="m-1">|</span>Kitchen</p>
-                      <div className="card">
-                        <div className="accordion orange is-edit" id="habitat-1">
-                          <div className="card-header" id="headingOne">
-                            <h2 className="mb-0">
-                              <button className="btn btn-link" type="button" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-                                <span className="small-grey-text">Barcode ID: </span><span className="font-weight-bold">CRO-A123459-19</span><span className="badge badge-warning">Pending</span>
-                              </button>
-                            </h2>
+                      <div className="accordion orange is-edit" >
+                        <div id="habitat1">
+                          <div className="accordion-header orange">
+                            <span className="small-grey-text">Barcode ID: </span><span className="font-weight-bold">CRO-A123459-19</span><span className="badge badge-warning">Pending</span>
                           </div>
-                          <div id="collapseOne" className="collapse shadow-sm show" aria-labelledby="headingOne" data-parent="#habitat-1">
-                            <div className="card-body">
+                          <div className="toggleArrow"></div>
+                        </div>
+                        <UncontrolledCollapse toggler="#habitat1">
+                          <Card>
+                            <CardBody>
                               <div className="row section">
                                 <div className="col-xl-3 col-5 mb-2">
                                   <span className="small-grey-text">Sample ID: </span><span className="font-weight-bold">CRO-A123459-19</span>
@@ -395,25 +395,23 @@ class Detailpage extends Component {
                                   </div>
                                 </div>
                               </div>
-                            </div>
-                            <button className="btn btn-outline-primary m-4 add-findings" type="button">Add Findings</button>
-                          </div>
-                        </div>
+                              <button className="btn btn-outline-primary m-4 add-findings" type="button">Add Findings</button>
+                            </CardBody>
+                          </Card>
+                        </UncontrolledCollapse>
                       </div>
                     </div>
                     <div className="tab-pane__group">
                       <p className="tab-pane__title">Habitat 2: Container<span className="m-1">|</span>XX cm2<span className="m-1">|</span>Kitchen</p>
-                      <div className="card">
-                        <div className="accordion green" id="habitat-2">
-                          <div className="card-header" id="headingTwo">
-                            <h2 className="mb-0">
-                              <button className="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-                                <span className="small-grey-text">Barcode ID: </span><span className="font-weight-bold">CRO-A123459-19</span><span className="badge badge-success">Identified</span>
-                              </button>
-                            </h2>
+                      <div className="accordion green is-edit" >
+                        <div id="habitat2">
+                          <div className="accordion-header green toggleArrow">
+                          <span className="small-grey-text">Barcode ID: </span><span className="font-weight-bold">CRO-A123459-19</span><span className="badge badge-success">Identified</span>
                           </div>
-                          <div id="collapseTwo" className="collapse shadow-sm" aria-labelledby="headingTwo" data-parent="#habitat-2">
-                            <div className="card-body">
+                        </div>
+                        <UncontrolledCollapse toggler="#habitat2">
+                          <Card>
+                            <CardBody>
                               <div className="row section">
                                 <div className="col-xl-3 col-5 mb-2">
                                   <span className="small-grey-text">Sample ID: </span><span className="font-weight-bold">CRO-A123459-19</span>
@@ -499,25 +497,25 @@ class Detailpage extends Component {
                                   </div>
                                 </div>
                               </div>
-                            </div>
-                            <button className="btn btn-outline-primary m-4 add-findings" type="button">Add Findings</button>
-                          </div>
-                        </div>
+                              <button className="btn btn-outline-primary m-4 add-findings" type="button">Add Findings</button>
+                            </CardBody>
+                          </Card>
+                        </UncontrolledCollapse>
                       </div>
                     </div>
+
                     <div className="tab-pane__group">
                       <p className="tab-pane__title">Habitat 3: Container<span className="m-1">|</span>XX cm2<span className="m-1">|</span>Location of breeding within premises</p>
-                      <div className="card">
-                        <div className="accordion grey" id="habitat-3">
-                          <div className="card-header" id="headingThree">
-                            <h2 className="mb-0">
-                              <button className="btn btn-link collapsed" type="button" data-toggle="collapse" data-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
-                                <span className="small-grey-text">Barcode ID: </span><span className="font-weight-bold">CRO-A123459-19</span><span className="badge badge-light">Sending to EHI</span>
-                              </button>
-                            </h2>
+
+                      <div className="accordion grey is-edit" >
+                        <div id="habitat3">
+                          <div className="accordion-header grey toggleArrow">
+                            <span className="small-grey-text">Barcode ID: </span><span className="font-weight-bold">CRO-A123459-19</span><span className="badge badge-light">Sending to EHI</span>
                           </div>
-                          <div id="collapseThree" className="collapse shadow-sm" aria-labelledby="headingThree" data-parent="#habitat-2">
-                            <div className="card-body">
+                        </div>
+                        <UncontrolledCollapse toggler="#habitat3">
+                          <Card>
+                            <CardBody>
                               <div className="row section">
                                 <div className="col-xl-3 col-5 mb-2">
                                   <span className="small-grey-text">Sample ID: </span><span className="font-weight-bold">CRO-A123459-19</span>
@@ -555,10 +553,10 @@ class Detailpage extends Component {
                                   </div>
                                 </div>
                               </div>
-                            </div>
-                            <button className="btn btn-outline-primary m-4 add-findings" type="button">Add Findings</button>
-                          </div>
-                        </div>
+                              <button className="btn btn-outline-primary m-4 add-findings" type="button">Add Findings</button>
+                            </CardBody>
+                          </Card>
+                        </UncontrolledCollapse>
                       </div>
                     </div>
                   </TabPane>
