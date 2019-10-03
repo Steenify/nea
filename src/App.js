@@ -8,6 +8,16 @@ import Ui from 'pages/ui';
 import TaskDetail from 'pages/taskdetail';
 import MyWorkspace from 'pages/myworkspace';
 import ClaimTask from 'pages/claimtask';
+import Login from 'pages/login';
+// import DetailPage from 'pages/detail';
+
+// Sample Identification
+import SampleClaimTask from 'modules/sampleIdentification/claimTask';
+import SampleMyWorkspace from 'modules/sampleIdentification/myWorkspace';
+import QuerySampleStatus from 'modules/sampleIdentification/querySampleStatus';
+import QueryInspectionFormStatus from 'modules/sampleIdentification/queryInspectionFormStatus';
+import SampleDetail from 'modules/sampleIdentification/formDetail';
+import ReceiveSample from 'modules/sampleIdentification/receiveSample';
 
 const App = () => (
   <Router>
@@ -19,6 +29,41 @@ const App = () => (
         <Route exact path="/task/:id" component={TaskDetail} />
         <Route exact path="/my-workspace" component={MyWorkspace} />
         <Route exact path="/claim-task" component={ClaimTask} />
+        <Route exact path="/login" component={Login} />
+
+        {/* Sample Identification */}
+        <Route
+          exact
+          path="/sample-identification/claim-task"
+          component={SampleClaimTask}
+        />
+        <Route
+          exact
+          path="/sample-identification/my-workspace"
+          component={SampleMyWorkspace}
+        />
+        <Route
+          exact
+          path="/sample-identification/query-sample-status"
+          component={QuerySampleStatus}
+        />
+        <Route
+          exact
+          path="/sample-identification/query-inspection-form-status"
+          component={QueryInspectionFormStatus}
+        />
+        <Route
+          exact
+          path="/sample-identification/detail/:id"
+          component={SampleDetail}
+        />
+        <Route
+          exact
+          path="/sample-identification/receive-sample"
+          component={ReceiveSample}
+        />
+
+        {/* Others */}
         <Route component={NotFound} />
       </Switch>
     </div>

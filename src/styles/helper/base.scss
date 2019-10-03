@@ -52,3 +52,13 @@ a:hover {
 	-webkit-filter: blur(3px);
 	filter: blur(3px);
 }
+
+::-webkit-scrollbar {
+	-webkit-appearance:none;
+	width:7px;
+	border: 1px solid $border-light-grey2;
+}
+::-webkit-scrollbar-thumb {
+	background-color: $bg-blue;
+	-webkit-box-shadow:0 0 1px rgba(255,255,255,.5)
+}

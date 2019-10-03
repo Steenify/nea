@@ -1,0 +1,179 @@
+/* eslint-disable implicit-arrow-linebreak */
+/* eslint-disable react/sort-comp */
+/* eslint-disable jsx-a11y/anchor-is-valid */
+/* eslint-disable no-script-url */
+import React, { Component } from 'react';
+import { connect } from 'react-redux';
+import { ReactComponent as CalendarIcon } from 'assets/svg/calendar.svg';
+import { ReactComponent as CalendarWhiteIcon } from 'assets/svg/calendar-white.svg';
+import { DateRangePicker, DayPickerRangeController } from 'react-dates';
+import Moment from 'moment';
+
+import './style.scss';
+
+class DateRangePickerSelect extends Component {
+  constructor(props) {
+    super(props);
+    const { selectData } = this.props;
+    this.state = {
+      startDate: null,
+      endDate: null,
+      selectedValue:
+        selectData && selectData.length > 0 ? selectData[0].value : '',
+      focusedInput: 'startDate',
+      open: false,
+    };
+  }
+
+  toggle = event => {
+    if (event) {
+      event.preventDefault();
+    }
+
+    this.setState(oldState => ({
+      open: !oldState.open,
+      focusedInput: 'startDate',
+    }));
+  };
+
+  onChangeSelect = event => {
+    this.setState({
+      selectedValue: event.target.value,
+    });
+  };
+
+  onDatesChange = ({ startDate, endDate }) => {
+    this.setState({ startDate, endDate });
+  };
+
+  onClear = () => {
+    const { onChange, selectData } = this.props;
+    const data = {
+      startDate: null,
+      endDate: null,
+      selectedValue:
+        selectData && selectData.length > 0 ? selectData[0].value : '',
+    };
+    this.setState({
+      ...data,
+    });
+    this.toggle();
+    onChange(data);
+  };
+
+  onApply = () => {
+    const { onChange } = this.props;
+    const { startDate, endDate, selectedValue } = this.state;
+    this.toggle();
+    onChange({ startDate, endDate, selectedValue });
+  };
+
+  render() {
+    const { className, selectData } = this.props;
+    const {
+      startDate,
+      endDate,
+      selectedValue,
+      focusedInput,
+      open,
+    } = this.state;
+    const today = Moment();
+    return (
+      <ul className={`datepicker__toggle  ${className || ''}`}>
+        <li
+          className={`nav-item dropdown position-static ${open ? 'show' : ''}`}
+        >
+          <a
+            className="nav-link dropdown-toggle"
+            href="#"
+            onClick={this.toggle}
+            role="button"
+          >
+            Custom Date Range
+            <div style={{ marginLeft: 8, display: 'inline-block' }}>
+              {open ? <CalendarWhiteIcon /> : <CalendarIcon />}
+            </div>
+          </a>
+          <div
+            className={`dropdown-menu ${open ? 'show' : ''}`}
+            aria-labelledby="navbarDropdown"
+          >
+            <div className="clearfix filterColsCont">
+              <div>
+                <div className="form-group showList">
+                  <select
+                    className="form-control"
+                    id="sel1"
+                    onChange={this.onChangeSelect}
+                    value={selectedValue}
+                  >
+                    {selectData.map((item, index) => (
+                      <option
+                        value={item.value}
+                        key={`date_picker_select__${index}`}
+                      >
+                        {item.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+              {open && (
+                <div className="datepicker-controller">
+                  <DateRangePicker
+                    startDate={startDate}
+                    startDateId="your_unique_start_date_id"
+                    endDate={endDate}
+                    endDateId="your_unique_end_date_id"
+                    numberOfMonths={2}
+                    isOutsideRange={day => today.diff(day) < 1}
+                    initialVisibleMonth={() => today.subtract(1, 'months')}
+                    showDefaultInputIcon
+                    inputIconPosition="after"
+                    displayFormat="DD/MM/YYYY"
+                    firstDayOfWeek={1}
+                    onDatesChange={this.onDatesChange}
+                    focusedInput={focusedInput}
+                    onFocusChange={focusedInput =>
+                      focusedInput && this.setState({ focusedInput })
+                    }
+                  />
+                </div>
+              )}
+
+              <div>
+                Days selected:{' '}
+                {endDate && startDate && endDate.diff(startDate, 'days')}
+              </div>
+            </div>
+            <div className="filterBtnsCont clearfix">
+              <div className="filterBtns">
+                <a href="#" className="btn btn-pri" onClick={this.onApply}>
+                  Apply
+                </a>
+              </div>
+              <div className="filterBtns">
+                <a href="#" className="btn btn-sec" onClick={this.onClear}>
+                  Reset
+                </a>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ul>
+    );
+  }
+}
+
+DateRangePickerSelect.defaultProps = {
+  statusFilter: true,
+};
+
+const mapStateToProps = () => ({});
+
+const mapDispatchToProps = {};
+
+export default connect(
+  mapStateToProps,
+  mapDispatchToProps,
+)(DateRangePickerSelect);

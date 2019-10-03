@@ -4,10 +4,12 @@ import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
 import BreadCrumb from 'components/ui/breadcrumb';
 import TabNav from 'components/ui/tabnav';
-import Filter from 'components/ui/filter';
+// import Filter from 'components/ui/filter';
+import NewFilter from 'components/ui/newfilter';
 import ShowList from 'components/ui/showlist';
 import Tables from 'components/ui/tables';
 import Footer from 'components/ui/footer';
+import Modal from 'components/ui/modal';
 // import './style.scss';
 
 const Ui = () => {
@@ -22,10 +24,11 @@ const Ui = () => {
             <h1>Identity Samples</h1>
           </div>
           <TabNav />
-          <Filter />
+          <NewFilter />
           <ShowList />
           <Tables />
           <Footer />
+          <Modal show />
         </div>
       </div>
     </Fragment>

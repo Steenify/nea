@@ -1,74 +1,121 @@
+/* eslint-disable no-nested-ternary */
 /* eslint-disable jsx-a11y/anchor-is-valid */
 /* eslint-disable no-script-url */
-import React from 'react';
+import React, { Component } from 'react';
 import { connect } from 'react-redux';
-import { ReactComponent as SortDesc } from 'assets/svg/sort.svg';
-import { ReactComponent as SortAsc } from 'assets/svg/sort-asc.svg';
+import { ReactComponent as SortDescBlue } from 'assets/svg/sort.svg';
+import { ReactComponent as SortDescWhite } from 'assets/svg/sort-white.svg';
+import { ReactComponent as SortAscBlue } from 'assets/svg/sort-asc.svg';
+import { ReactComponent as SortAscWhite } from 'assets/svg/sort-asc-white.svg';
 
-import { Button, Popover, PopoverBody } from 'reactstrap';
+import './style.scss';
 
-// import './style.scss';
+class Sort extends Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      open: false,
+    };
+  }
 
-const Sort = props => {
-  const { className, value, desc, data, isShowSort, toggle, onChange } = props;
+  handleToggleState = event => {
+    event.preventDefault();
+    this.setState(oldState => ({
+      open: !oldState.open,
+    }));
+  };
 
-  return (
-    <div className={`sortCont ${className}`}>
-      <button
-        type="button"
-        className="btn btn-link"
-        id="SortPopover"
-        onClick={toggle}
-      >
-        Sort: {value.label}
-        {desc ? <SortDesc /> : <SortAsc />}
-      </button>
-      <Popover placement="bottom" isOpen={isShowSort} target="SortPopover">
-        <PopoverBody>
-          {data.map((item, index) => {
-            return (
-              <button
-                type="button"
-                className="btn btn-link d-block"
-                key={`popup_sort__${index.toString()}`}
-                style={
-                  value && value.id === item.accessor
-                    ? { color: '#007bff' }
-                    : {}
-                }
-                onClick={() =>
-                  onChange({ id: item.accessor, label: item.Header, desc })
-                }
-              >
-                {item.Header}
-              </button>
-            );
-          })}
-          <Button
-            outline={desc}
-            size="sm"
-            color="primary"
-            onClick={() => onChange({ ...value, desc: false })}
+  render() {
+    const { className, value, desc, data, onChange } = this.props;
+    const { open } = this.state;
+    return (
+      <ul className={`sortby__toggle  ${className || ''}`}>
+        <li
+          className={`nav-item dropdown position-static ${open ? 'show' : ''}`}
+        >
+          <a
+            className="nav-link dropdown-toggle"
+            href="#"
+            onClick={this.handleToggleState}
+            id="navbarDropdown"
+            role="button"
+            data-toggle="dropdown"
+            aria-haspopup="true"
+            aria-expanded="false"
           >
-            Ascending
-          </Button>
-          <Button
-            outline={!desc}
-            size="sm"
-            color="primary"
-            onClick={() => onChange({ ...value, desc: true })}
+            Sort: {value.label}
+            <div style={{ marginLeft: 8, display: 'inline' }}>
+              {desc ? (
+                open ? (
+                  <SortDescWhite />
+                ) : (
+                  <SortDescBlue />
+                )
+              ) : open ? (
+                <SortAscWhite />
+              ) : (
+                <SortAscBlue />
+              )}
+            </div>
+          </a>
+          <div
+            className={`dropdown-menu ${open ? 'show' : ''}`}
+            aria-labelledby="navbarDropdown"
           >
-            Descending
-          </Button>
-        </PopoverBody>
-      </Popover>
-    </div>
-  );
-};
-
-Sort.defaultProps = {
-  onChange: () => {},
-};
+            <div className="clearfix">
+              <div className="sortList">
+                <ul>
+                  {data.map((item, index) => {
+                    return (
+                      <li key={`popup_sort__${index.toString()}`}>
+                        <a
+                          href="#"
+                          onClick={() =>
+                            onChange({
+                              id: item.accessor,
+                              label: item.Header,
+                              desc,
+                            })
+                          }
+                        >
+                          {item.Header}
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+              <div className="sortBtnsCont clearfix">
+                <div className="sortBtns">
+                  <a
+                    href="#"
+                    className={`btn ${
+                      desc ? 'btn-sec-small' : 'btn-pri-small'
+                    }`}
+                    onClick={() => onChange({ ...value, desc: false })}
+                  >
+                    Ascending
+                  </a>
+                </div>
+                <div className="sortBtns">
+                  <a
+                    href="#"
+                    className={`btn ${
+                      desc ? 'btn-pri-small' : 'btn-sec-small'
+                    }`}
+                    onClick={() => onChange({ ...value, desc: true })}
+                  >
+                    Descending
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ul>
+    );
+  }
+}
 
 const mapStateToProps = () => ({});
 

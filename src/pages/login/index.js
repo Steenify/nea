@@ -1,56 +1,99 @@
 import React from 'react';
+import { withRouter } from 'react-router-dom';
+import { connect } from 'react-redux';
+
+import { storeData } from 'utils';
 import { common } from 'assets';
+import { updateUserRole } from 'store/actions';
+
 import './style.scss';
 
-const Login = () => (
-  <div className="loginBG">
-    <div className="container">
-      <div className="row">
-        <div className="col-md-8 offset-md-2 col-lg-6 offset-lg-3 col-xl-4 offset-xl-4">
-          <div className="loginWrapper">
-            <div className="row">
-              <div className="col-md-12 neaLogo">
-                <img src={common.logo} alt="logo" />
-              </div>
-            </div>
-            <div className="row">
-              <div className="col-md-12 paddingTop10 paddingBottom10 bold-font">
-                <h3>Login to VCS2</h3>
-              </div>
-            </div>
-            <form>
+const Login = ({ history, updateUserRoleAction }) => {
+  const handleLogin = event => {
+    event.preventDefault();
+    const token = event.target.getAttribute('token');
+    const dataRole = event.target.getAttribute('data-role');
+    storeData('token', token);
+    updateUserRoleAction(dataRole);
+    if (history) {
+      history.push('/sample-identification/receive-sample');
+    }
+  };
+  return (
+    <div className="loginBG">
+      <div className="container">
+        <div className="row">
+          <div className="col-md-8 offset-md-2 col-lg-6 offset-lg-3 col-xl-4 offset-xl-4">
+            <div className="loginWrapper">
               <div className="row">
-                <div className="col-md-8 offset-md-2 paddingTop15 paddingBottom15">
-                  <div className="form-group hasError">
-                    <input type="text" placeholder="Username" className="textfield" />
+                <div className="col-md-12 neaLogo">
+                  <img src={common.logo} alt="logo" />
+                </div>
+              </div>
+              <div className="row">
+                <div className="col-md-12 paddingTop10 paddingBottom10 bold-font">
+                  <h3>Login to VCS2</h3>
+                </div>
+              </div>
+              <form>
+                <div className="row">
+                  <div className="col-md-12 paddingTop20">
+                    <div className="">
+                      <button
+                        onClick={handleLogin}
+                        token="Admin"
+                        data-role="Admin"
+                        type="button"
+                        className="btn btn-pri mb-3"
+                      >
+                        Sign in Supper Admin
+                      </button>
+                    </div>
+                    <div className="">
+                      <button
+                        onClick={handleLogin}
+                        token="2Analist"
+                        data-role="Analist"
+                        type="button"
+                        className="btn btn-pri mb-3"
+                      >
+                        Sign in EHI Analyst
+                      </button>
+                    </div>
+                    <div className="">
+                      <button
+                        onClick={handleLogin}
+                        token="EHI_Admin"
+                        data-role="EHI_Admin"
+                        type="button"
+                        className="btn btn-pri mb-3"
+                      >
+                        Sign in EHI Admin
+                      </button>
+                    </div>
                   </div>
-                  <div className="errMsg">Wrong username</div>
                 </div>
-              </div>
-              <div className="row">
-                <div className="col-md-8 offset-md-2 paddingTop15 paddingBottom5">
-                  <div className="form-group hasError">
-                    <input type="password" placeholder="Password" className="textfield" />
-                    <div className="errMsg">Wrong password</div>
-                  </div>
-                </div>
-              </div>
-              <div className="row">
-                <div className="col-md-8 offset-md-2 paddingTop5 paddingBottom15 forgetPwd">
-                  <a href="#">Forget password?</a>
-                </div>
-              </div>
-              <div className="row">
-                <div className="col-md-12 paddingTop20">
-                  <a href="#" className="btn btn-pri">Sign in</a>
-                </div>
-              </div>
-            </form>
+              </form>
+            </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
-);
+  );
+};
 
-export default Login;
+const mapStateToProps = ({ global }, ownProps) => ({
+  ...ownProps,
+  userRole: global.ui.userRole,
+});
+
+const mapDispatchToProps = {
+  updateUserRoleAction: updateUserRole,
+};
+
+export default withRouter(
+  connect(
+    mapStateToProps,
+    mapDispatchToProps,
+  )(Login),
+);
