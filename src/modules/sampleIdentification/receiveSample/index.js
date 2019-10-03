@@ -9,18 +9,9 @@
 import React, { Fragment, Component } from 'react';
 import { Link, withRouter } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import {
-  Button,
-  Modal,
-  ModalHeader,
-  ModalBody,
-  ModalFooter,
-  // Form,
-  FormGroup,
-  Label,
-  Input,
-  // FormText,
-} from 'reactstrap';
+import { connect } from 'react-redux';
+import ReactTable from 'react-table';
+import Moment from 'moment';
 
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
@@ -28,10 +19,10 @@ import ShowList from 'components/ui/showlist';
 import Footer from 'components/ui/footer';
 import SearchBox from 'components/common/searchBox';
 import Paging from 'components/common/pagination';
+import CustomModal from 'components/common/modal';
 import InPageLoading from 'components/common/inPageLoading';
-import { connect } from 'react-redux';
-import ReactTable from 'react-table';
-import Moment from 'moment';
+import { ReactComponent as AddImageIcon } from 'assets/svg/AddImage.svg';
+import { ReactComponent as PlusIcon } from 'assets/svg/plus_circle.svg';
 import { SampleRejectReasons } from 'constants/data-list';
 import {
   receiveSampleFilter,
@@ -50,10 +41,12 @@ class ReceiveSample extends Component {
       barcodeId: '',
       page: 0,
       pageSize: 10,
-      isShowModal: false,
+      isShowRejectModal: false,
+      isShowAcceptModal: false,
       selectedReasons: [],
       otherReason: '',
       isReviewReason: false,
+      modalStep: 1,
     };
   }
 
@@ -89,12 +82,19 @@ class ReceiveSample extends Component {
     rejectSampleAction(data);
   };
 
-  onAcceptUrgentSample = barcodeId => {
-    const { acceptUrgentSampleAction } = this.props;
-    const check = window.confirm('Is this an urgent case ?');
-    if (check) {
-      acceptUrgentSampleAction({ barcodeId });
-    }
+  onAcceptSample = () => {
+    const {
+      acceptUrgentSampleAction,
+      data: { scannedSample },
+    } = this.props;
+    acceptUrgentSampleAction({ barcodeId: scannedSample.barcodeId });
+    this.toggleAcceptModal();
+  };
+
+  toggleAcceptModal = () => {
+    this.setState(prevState => ({
+      isShowAcceptModal: !prevState.isShowAcceptModal,
+    }));
   };
 
   onCheckReason = reason => {
@@ -114,11 +114,12 @@ class ReceiveSample extends Component {
     const isReviewReason = data.isReviewReason || false;
     const isClearData = data.isClearData || false;
     this.setState(prevState => ({
-      isShowModal: !prevState.isShowModal,
+      isShowRejectModal: !prevState.isShowRejectModal,
       barcodeId,
       isReviewReason,
       otherReason: isClearData ? '' : prevState.otherReason,
       selectedReasons: isClearData ? [] : prevState.selectedReasons,
+      modalStep: 1,
     }));
   };
 
@@ -144,14 +145,115 @@ class ReceiveSample extends Component {
     return { className };
   };
 
+  onNextReasonModal = () => {
+    const { modalStep } = this.state;
+    if (modalStep === 1) {
+      this.setState({
+        modalStep: 2,
+      });
+    } else {
+      this.toggleReasonModal({ isClearData: true });
+    }
+  };
+
+  renderReasonModalStep1 = () => {
+    const { otherReason, selectedReasons } = this.state;
+    return (
+      <form>
+        <div className="form-nea__checkgroup">
+          {SampleRejectReasons.map((value, i) => {
+            const isChecked = selectedReasons.includes(value);
+            const isOthers = value === 'Others';
+            return (
+              <div className="form-nea__block" key={`reject_reason__${i}`}>
+                <div
+                  className={`nea-chkbx form-group ${isOthers ? 'mb-0' : ''}`}
+                >
+                  <label className="custom-chckbbox">
+                    {value}
+                    <input
+                      className={`form-control ${isChecked ? 'checked' : ''}`}
+                      type="checkbox"
+                      checked={isChecked}
+                      onChange={() => this.onCheckReason(value)}
+                    />
+                    <span className="checkmark"></span>
+                  </label>
+                </div>
+                {isOthers && (
+                  <div className="form-nea__checkgroup-ul show">
+                    <div className="form-group modal-others">
+                      <label className="custom-textbox">
+                        <input
+                          className="form-control textField modal-reason"
+                          type="text"
+                          placeholder="Please state reason"
+                          value={otherReason}
+                          onChange={e =>
+                            this.setState({ otherReason: e.target.value })
+                          }
+                        />
+                      </label>
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </form>
+    );
+  };
+
+  renderReasonModalStep2 = () => {
+    return (
+      <form>
+        <div className="upload-drop-zone" id="drop-zone">
+          <AddImageIcon className="mb-4 d-desktop-only" alt="" />
+          <div className="d-flex justify-content-center">
+            <span className="d-desktop-only">Drag & Drop or</span>
+            <PlusIcon className="plus-icon d-ipad-only d-mobile-only" />
+            <div className="form-group">
+              <input
+                className="m-0"
+                type="file"
+                name=""
+                id="js-upload-files"
+                multiple
+              />
+              <span className="font-bold browse d-desktop-only">Browse</span>
+              <span className="font-bold browse d-ipad-only d-mobile-only">
+                Upload document
+                <span className="text-black">(jpg, png)</span>
+              </span>
+            </div>
+            <span className="d-desktop-only">files to upload</span>
+          </div>
+        </div>
+        <div className="upload-drop-zone__files mt-4 mb-4">
+          <ul className="">
+            <li className="" id="">
+              image-01.jpg
+            </li>
+            <li className="" id="">
+              image-02.jpg
+            </li>
+          </ul>
+        </div>
+      </form>
+    );
+  };
+
   render() {
     const {
       page,
       pageSize,
-      isShowModal,
+      isShowAcceptModal,
+      isShowRejectModal,
       isReviewReason,
       selectedReasons,
       otherReason,
+      modalStep,
     } = this.state;
     const {
       ui: { isLoading, errorMessage },
@@ -212,7 +314,7 @@ class ReceiveSample extends Component {
                   <button
                     type="button"
                     className="btn btn-sec-small half-width"
-                    onClick={() => this.onAcceptUrgentSample(barcodeId)}
+                    onClick={this.toggleAcceptModal}
                   >
                     Accept
                   </button>
@@ -332,65 +434,28 @@ class ReceiveSample extends Component {
               </div>
             )}
             <Footer />
-            <Modal
-              isOpen={isShowModal && !isReviewReason}
-              toggle={() => this.toggleReasonModal({ isClearData: true })}
-            >
-              <ModalHeader
-                toggle={() => this.toggleReasonModal({ isClearData: true })}
-              >
-                Reason
-              </ModalHeader>
-              <ModalBody>
-                <div className="col-md-12">
-                  {SampleRejectReasons.map((value, i) => (
-                    <FormGroup check key={`reject_reason__${i}`}>
-                      <Label check>
-                        <Input
-                          type="checkbox"
-                          checked={selectedReasons.includes(value)}
-                          onChange={() => this.onCheckReason(value)}
-                        />
-                        {value}
-                      </Label>
-                    </FormGroup>
-                  ))}
-                  <FormGroup check key={`reject_reason__other`}>
-                    <Label check style={{ display: 'flex' }}>
-                      <Input
-                        type="checkbox"
-                        checked={selectedReasons.includes('Others')}
-                        onChange={() => this.onCheckReason('Others')}
-                      />
-                      Others :{' '}
-                      <textarea
-                        style={{ margin: 4 }}
-                        value={otherReason}
-                        onChange={e =>
-                          this.setState({ otherReason: e.target.value })
-                        }
-                      />
-                    </Label>
-                  </FormGroup>
-                </div>
-              </ModalBody>
-              <ModalFooter>
-                <Button
-                  color="secondary"
-                  onClick={() => this.toggleReasonModal({ isClearData: true })}
-                  size="lg"
-                >
-                  Cancel
-                </Button>
-                <Button
-                  color="primary"
-                  onClick={this.onNextReasonModal}
-                  size="lg"
-                >
-                  Next
-                </Button>
-              </ModalFooter>
-            </Modal>
+            <CustomModal
+              isOpen={isShowRejectModal && !isReviewReason}
+              headerTitle={modalStep === 1 ? 'Reason' : 'Image (optional)'}
+              cancelTitle="Cancel"
+              onCancel={() => this.toggleReasonModal({ isClearData: true })}
+              confirmTitle={modalStep === 1 ? 'Next' : 'Submit'}
+              onConfirm={this.onNextReasonModal}
+              content={
+                modalStep === 1
+                  ? this.renderReasonModalStep1()
+                  : this.renderReasonModalStep2()
+              }
+            />
+            <CustomModal
+              isOpen={isShowAcceptModal}
+              headerTitle="Is this an urgent case ?"
+              cancelTitle="Cancel"
+              onCancel={this.toggleAcceptModal}
+              confirmTitle="Accept"
+              onConfirm={this.onAcceptSample}
+              content={<div />}
+            />
           </div>
         </div>
       </Fragment>
