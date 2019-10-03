@@ -21,6 +21,7 @@
     "arrow-parens": "off",
     "object-curly-newline": "off",
     "jsx-a11y/label-has-associated-control": "off",
-    "jsx-a11y/anchor-is-valid": "off"
+    "jsx-a11y/anchor-is-valid": "off",
+    "react/jsx-one-expression-per-line": "off"
   }
 }

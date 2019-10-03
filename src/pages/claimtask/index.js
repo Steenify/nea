@@ -2,6 +2,10 @@
 /* eslint-disable react/jsx-fragments */
 import React, { Fragment, Component } from 'react';
 import { Link } from 'react-router-dom';
+import { connect } from 'react-redux';
+import ReactTable from 'react-table';
+import { debounce, difference } from 'lodash';
+import { Button, Modal, ModalHeader, ModalBody, ModalFooter } from 'reactstrap';
 
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
@@ -11,10 +15,7 @@ import Sort from 'components/common/sort';
 import Paging from 'components/common/pagination';
 import InPageLoading from 'components/common/inPageLoading';
 import AuditTaskFilter from 'components/common/audit-task-filter';
-import { connect } from 'react-redux';
-import ReactTable from 'react-table';
-import { debounce, difference } from 'lodash';
-import { Button, Modal, ModalHeader, ModalBody, ModalFooter } from 'reactstrap';
+
 import { ReactComponent as SearchIcon } from 'assets/svg/search.svg';
 import {
   commonPoolSearch,

@@ -1,17 +1,23 @@
 import React from 'react';
-import { common } from 'assets';
 import { withRouter } from 'react-router-dom';
+import { connect } from 'react-redux';
+
 import { storeData } from 'utils';
+import { common } from 'assets';
+import { updateUserRole } from 'store/actions';
 
 import './style.scss';
 
-const Login = () => {
+const Login = ({ history, updateUserRoleAction }) => {
   const handleLogin = event => {
     event.preventDefault();
     const token = event.target.getAttribute('token');
     const dataRole = event.target.getAttribute('data-role');
-    console.log('TCL: Login -> dataRole', dataRole);
     storeData('token', token);
+    updateUserRoleAction(dataRole);
+    if (history) {
+      history.push('/sample-identification/receive-sample');
+    }
   };
   return (
     <div className="loginBG">
@@ -32,33 +38,39 @@ const Login = () => {
               <form>
                 <div className="row">
                   <div className="col-md-12 paddingTop20">
-                    <button
-                      onClick={handleLogin}
-                      token="Admin"
-                      data-role="Admin"
-                      type="button"
-                      className="btn btn-pri mb-3"
-                    >
-                      Sign in Supper Admin
-                    </button>
-                    <button
-                      onClick={handleLogin}
-                      token="2Analist"
-                      data-role="Analist"
-                      type="button"
-                      className="btn btn-pri mb-3"
-                    >
-                      Sign in EHI Analist
-                    </button>
-                    <button
-                      onClick={handleLogin}
-                      token="EHI Admin"
-                      data-role="EHI Admin"
-                      type="button"
-                      className="btn btn-pri mb-3"
-                    >
-                      Sign in EHI Admin
-                    </button>
+                    <div className="">
+                      <button
+                        onClick={handleLogin}
+                        token="Admin"
+                        data-role="Admin"
+                        type="button"
+                        className="btn btn-pri mb-3"
+                      >
+                        Sign in Supper Admin
+                      </button>
+                    </div>
+                    <div className="">
+                      <button
+                        onClick={handleLogin}
+                        token="2Analist"
+                        data-role="Analist"
+                        type="button"
+                        className="btn btn-pri mb-3"
+                      >
+                        Sign in EHI Analist
+                      </button>
+                    </div>
+                    <div className="">
+                      <button
+                        onClick={handleLogin}
+                        token="EHI_Admin"
+                        data-role="EHI_Admin"
+                        type="button"
+                        className="btn btn-pri mb-3"
+                      >
+                        Sign in EHI Admin
+                      </button>
+                    </div>
                   </div>
                 </div>
               </form>
@@ -70,4 +82,18 @@ const Login = () => {
   );
 };
 
-export default withRouter(Login);
+const mapStateToProps = ({ global }, ownProps) => ({
+  ...ownProps,
+  userRole: global.ui.userRole,
+});
+
+const mapDispatchToProps = {
+  updateUserRoleAction: updateUserRole,
+};
+
+export default withRouter(
+  connect(
+    mapStateToProps,
+    mapDispatchToProps,
+  )(Login),
+);

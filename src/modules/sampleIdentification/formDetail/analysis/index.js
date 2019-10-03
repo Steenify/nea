@@ -25,7 +25,8 @@ class AnalysisTab extends React.Component {
     };
   }
 
-  onSelectSpecimen = selectedSpecimen => {
+  onSelectSpecimen = event => {
+    const selectedSpecimen = event.target.value;
     const index = SpecimenTypes.findIndex(
       item => item.name === selectedSpecimen,
     );
@@ -71,7 +72,7 @@ class AnalysisTab extends React.Component {
       specimenStage.includes('4')
     ) {
       resultHtml.push(
-        <li className="form-nea__block" key={`specimen_stage_larval_instar`}>
+        <li className="form-nea__block" key="specimen_stage_larval_instar">
           <div className="nea-chkbx form-group">
             <label className="custom-chckbbox">
               Larval Instar
@@ -81,36 +82,35 @@ class AnalysisTab extends React.Component {
                 name=""
                 id=""
                 value=""
-                checked="true"
+                checked
               />
               <span className="checkmark" />
             </label>
           </div>
           <ul className="form-nea__checkgroup-ul show">
             {specimenStage.map((stage, index) => {
-              if (larvalInstarCheck(stage)) {
-                return (
-                  <li
-                    className="form-nea__inline"
-                    key={`specimen_stage_${stage}`}
-                  >
-                    <div className="nea-chkbx form-group">
-                      <label className="custom-chckbbox">
-                        {stage}
-                        <input
-                          className="form-control"
-                          type="checkbox"
-                          value={stage}
-                          checked="false"
-                        />
-                        <span className="checkmark" />
-                      </label>
-                    </div>
-                  </li>
-                );
-              } else {
-                return <></>;
+              if (!larvalInstarCheck(stage)) {
+                return '';
               }
+              return (
+                <li
+                  className="form-nea__inline"
+                  key={`specimen_stage_${stage}_${index.toString()}`}
+                >
+                  <div className="nea-chkbx form-group">
+                    <label className="custom-chckbbox">
+                      {stage}
+                      <input
+                        className="form-control"
+                        type="checkbox"
+                        value={stage}
+                        checked="false"
+                      />
+                      <span className="checkmark" />
+                    </label>
+                  </div>
+                </li>
+              );
             })}
           </ul>
         </li>,
@@ -120,7 +120,10 @@ class AnalysisTab extends React.Component {
     specimenStage.forEach((stage, index) => {
       if (adultCheck(stage)) {
         resultHtml.push(
-          <li className="form-nea__block" key={`specimen_stage_${stage}`}>
+          <li
+            className="form-nea__block"
+            key={`specimen_stage_${stage}_${index.toString()}`}
+          >
             <div className="nea-chkbx form-group">
               <label className="custom-chckbbox">
                 {stage}
@@ -128,7 +131,7 @@ class AnalysisTab extends React.Component {
                   className="form-control checked"
                   type="checkbox"
                   value={stage}
-                  checked="true"
+                  checked
                 />
                 <span className="checkmark" />
               </label>
@@ -184,7 +187,10 @@ class AnalysisTab extends React.Component {
         );
       } else if (!larvalInstarCheck(stage)) {
         resultHtml.push(
-          <li className="form-nea__block" key={`specimen_stage_${stage}`}>
+          <li
+            className="form-nea__block"
+            key={`specimen_stage_${stage}_${index.toString()}`}
+          >
             <div className="nea-chkbx form-group">
               <label className="custom-chckbbox">
                 {stage}
@@ -192,7 +198,7 @@ class AnalysisTab extends React.Component {
                   className="form-control checked"
                   type="checkbox"
                   value={stage}
-                  checked="true"
+                  checked
                 />
                 <span className="checkmark" />
               </label>
@@ -220,7 +226,7 @@ class AnalysisTab extends React.Component {
     ].species[selectedSpeciesIndex];
 
     if (!detail) {
-      return <div />;
+      return null;
     }
     const { sampleIdForm3AnalysisVo } = detail;
     return (
@@ -307,7 +313,7 @@ class AnalysisTab extends React.Component {
                             {SampleFindingStatus.map((item, index) => (
                               <option
                                 value={item}
-                                key={`finding_status_select_${index}`}
+                                key={`finding_status_select_${index.toString()}`}
                               >
                                 {item}
                               </option>
@@ -341,13 +347,11 @@ class AnalysisTab extends React.Component {
                             className="form-control"
                             value={selectedSpecimen}
                             placeholder="Please select"
-                            onChange={e =>
-                              this.onSelectSpecimen(e.target.value)
-                            }
+                            onChange={this.onSelectSpecimen}
                           >
                             {SpecimenTypes.map((specimen, index) => (
                               <option
-                                key={`specimen_type_${index}`}
+                                key={`specimen_type_${index.toString()}`}
                                 value={specimen.name}
                               >
                                 {specimen.name}

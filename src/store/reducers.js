@@ -11,6 +11,7 @@ const initialState = {
     loading: false,
     showMenu: false,
     fontSize: 16,
+    userRole: 'Admin',
   },
   data: {},
 };
@@ -23,10 +24,18 @@ const global = (state = initialState, action) => {
           showMenu: { $set: !state.ui.showMenu },
         },
       });
+
     case GLOBAL_ACTIONS.CHANGE_FONT_SIZE:
       return update(state, {
         ui: {
           fontSize: { $set: action.payload },
+        },
+      });
+
+    case GLOBAL_ACTIONS.UPDATE_USER_ROLE:
+      return update(state, {
+        ui: {
+          userRole: { $set: action.payload },
         },
       });
 
