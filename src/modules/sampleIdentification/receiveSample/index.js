@@ -275,9 +275,9 @@ class ReceiveSample extends Component {
       fontSize,
     } = this.props;
 
-    if (errorMessage) {
-      toast.error(errorMessage);
-    }
+    // if (errorMessage) {
+    //   toast.error(errorMessage);
+    // }
 
     const acceptedCount = filteredTaskList.filter(item => !item.rejReasonCd)
       .length;

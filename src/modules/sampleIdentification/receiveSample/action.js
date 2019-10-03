@@ -1,6 +1,7 @@
 import { validateScannedBarcode } from 'services/sampleIdentification';
 import { actionCreator } from 'utils';
 import { randomData, resetRandom } from 'constants/fake-scan-barcode';
+import { toast } from 'react-toastify';
 import Moment from 'moment';
 
 export const RECEIVE_SAMPLE_FILTER = 'RECEIVE_SAMPLE_FILTER';
@@ -92,6 +93,7 @@ export const receiveValidateBarcode = params => async dispatch => {
           }),
         );
       } else {
+        toast.error(data.errorMessageList.join(', '));
         dispatch({
           type: RECEIVE_VALIDATE_BARCODE.ERROR,
           payload: data.errorMessageList.join(', '),
