@@ -68,6 +68,9 @@ class ReceiveSample extends Component {
 
     if (barcodeId) {
       receiveValidateBarcodeAction({ barcodeId });
+      this.setState({
+        barcodeId: '',
+      });
     }
   };
 
@@ -133,7 +136,7 @@ class ReceiveSample extends Component {
         const today = Moment();
         const sendDateTime = new Date(rowInfo.row._original.sendDateTime);
         if (today.diff(sendDateTime, 'days', true) > 2) {
-          className += 'bg-late';
+          className += '';
         }
       }
       if (scannedSample && rowInfo.row.barcodeId === scannedSample.barcodeId) {
@@ -264,6 +267,7 @@ class ReceiveSample extends Component {
       selectedReasons,
       otherReason,
       modalStep,
+      barcodeId,
     } = this.state;
     const {
       ui: { isLoading, errorMessage },
@@ -271,9 +275,9 @@ class ReceiveSample extends Component {
       fontSize,
     } = this.props;
 
-    if (errorMessage) {
-      toast.error(errorMessage);
-    }
+    // if (errorMessage) {
+    //   toast.error(errorMessage);
+    // }
 
     const acceptedCount = filteredTaskList.filter(item => !item.rejReasonCd)
       .length;
@@ -400,6 +404,7 @@ class ReceiveSample extends Component {
                   name="barcode"
                   placeholder="Scan or enter Barcode ID (Must be exact Barcode ID: i.e. ERO-A200456-20)"
                   onSubmit={this.onSubmitBarcode}
+                  value={barcodeId}
                   onChangeText={text => this.setState({ barcodeId: text })}
                 />
               </div>

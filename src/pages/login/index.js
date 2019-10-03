@@ -57,7 +57,7 @@ const Login = ({ history, updateUserRoleAction }) => {
                         type="button"
                         className="btn btn-pri mb-3"
                       >
-                        Sign in EHI Analist
+                        Sign in EHI Analyst
                       </button>
                     </div>
                     <div className="">
