@@ -31,7 +31,7 @@ const columns = [
   {
     Header: 'RO',
     accessor: 'depositedBy',
-    width: 200,
+    width: 100,
   },
   {
     Header: 'Officer Name',
@@ -273,11 +273,9 @@ class QueryInspectionFormStatus extends Component {
             {isLoading ? (
               <InPageLoading />
             ) : (
-              <div
-                className="workspace__table"
-                style={{ fontSize: `${fontSize}px` }}
-              >
+              <div style={{ fontSize: `${fontSize}px` }}>
                 <ReactTable
+                  className="react__table"
                   data={filteredTaskList}
                   columns={columns}
                   page={page}

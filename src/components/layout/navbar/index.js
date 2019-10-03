@@ -68,31 +68,38 @@ const NavBar = props => {
               <Link to="/sample-identification/my-workspace">My Workspace</Link>
             </li>
             <li
-              className={`qrySample ${
-                active === 'receive-sample' ? 'active' : ''
+              className={`subNav qrySample ${
+                active === 'sampleManagement' ? 'active' : ''
               }`}
             >
-              <Link to="/sample-identification/receive-sample">
-                Receive Sample
-              </Link>
-            </li>
-            <li
-              className={`qrySample ${
-                active === 'query-sample-status' ? 'active' : ''
-              }`}
-            >
-              <Link to="/sample-identification/query-sample-status">
-                Query Sample Status
-              </Link>
-            </li>
-            <li
-              className={`qrySample ${
-                active === 'query-form-status' ? 'active' : ''
-              }`}
-            >
-              <Link to="/sample-identification/query-inspection-form-status">
-                Query Inspection Form
-              </Link>
+              Sample Management
+              <ul className="subNav">
+                <li
+                  className={`${active === 'receive-sample' ? 'active' : ''}`}
+                >
+                  <Link to="/sample-identification/receive-sample">
+                    Receive Sample
+                  </Link>
+                </li>
+                <li
+                  className={`${
+                    active === 'query-sample-status' ? 'active' : ''
+                  }`}
+                >
+                  <Link to="/sample-identification/query-sample-status">
+                    Query Sample Status
+                  </Link>
+                </li>
+                <li
+                  className={`${
+                    active === 'query-form-status' ? 'active' : ''
+                  }`}
+                >
+                  <Link to="/sample-identification/query-inspection-form-status">
+                    Query Inspection Form Status
+                  </Link>
+                </li>
+              </ul>
             </li>
           </ul>
         </div>

@@ -35,7 +35,7 @@ const columns = [
   {
     Header: 'RO',
     accessor: 'depositedBy',
-    width: 200,
+    width: 100,
   },
   {
     Header: 'Officer Name',
@@ -241,20 +241,12 @@ class QuerySampleStatus extends Component {
   getTrProps = (state, rowInfo) => {
     if (rowInfo) {
       if (rowInfo.row._original.isUrgentCase === 'True') {
-        return {
-          style: {
-            background: 'rgba(255, 102, 102, 1)',
-          },
-        };
+        return { className: 'bg-urgent' };
       }
       const today = Moment();
       const breedingDate = new Date(rowInfo.row._original.breedingDate);
       if (today.diff(breedingDate, 'days', true) > 2) {
-        return {
-          style: {
-            background: 'rgba(255, 255, 204, 1)',
-          },
-        };
+        return { className: 'bg-late' };
       }
     }
     return {};
@@ -315,11 +307,9 @@ class QuerySampleStatus extends Component {
             {isLoading ? (
               <InPageLoading />
             ) : (
-              <div
-                className="workspace__table"
-                style={{ fontSize: `${fontSize}px` }}
-              >
+              <div style={{ fontSize: `${fontSize}px` }}>
                 <ReactTable
+                  className="react__table"
                   data={filteredTaskList}
                   columns={columns}
                   page={page}

@@ -33,19 +33,23 @@
 					margin-bottom: 1px;
 
 					&.dashboard {
-						background: url(../../../assets/svg/dahboard.svg) no-repeat 20px 13px;
+						background: url(../../../assets/svg/dahboard.svg) no-repeat 20px
+							13px;
 					}
 
 					&.cPool {
-						background: url(../../../assets/svg/common-pool.svg) no-repeat 20px 13px;
+						background: url(../../../assets/svg/common-pool.svg) no-repeat 20px
+							13px;
 					}
 
 					&.workspace {
-						background: url(../../../assets/svg/workspace.svg) no-repeat 20px 13px;
+						background: url(../../../assets/svg/workspace.svg) no-repeat 20px
+							13px;
 					}
 
 					&.qrySample {
-						background: url(../../../assets/svg/query-sample.svg) no-repeat 20px 13px;
+						background: url(../../../assets/svg/query-sample.svg) no-repeat 20px
+							13px;
 					}
 
 					&.rpt {
@@ -63,6 +67,17 @@
 					}
 				}
 			}
+
+			.subNav {
+				& li {
+					padding: 10px 10px;
+					font-size: $font_size_sm;
+				}
+
+				&:hover {
+					background-color: transparent !important;
+				}
+			}
 		}
 
 		.ipadNavCont {
@@ -74,13 +89,13 @@
 
 				& span {
 					display: block;
-				    width: 30px;
-				    height: 3px;
-				    margin-bottom: 4px;
-				    background-color: $bg-blue2;
-				    transition: all 0.3s;
+					width: 30px;
+					height: 3px;
+					margin-bottom: 4px;
+					background-color: $bg-blue2;
+					transition: all 0.3s;
 
-				    &:first-child {
+					&:first-child {
 						transform: rotate(45deg) translate(5px, 5px);
 					}
 
@@ -106,9 +121,9 @@
 				background-color: $bg-blue2;
 				color: $text-white;
 				padding: 10px 0;
-				-webkit-box-shadow: 0px 6px 11px 0px rgba(153,153,153,1);
-				-moz-box-shadow: 0px 6px 11px 0px rgba(153,153,153,1);
-				box-shadow: 0px 6px 11px 0px rgba(153,153,153,1);
+				-webkit-box-shadow: 0px 6px 11px 0px rgba(153, 153, 153, 1);
+				-moz-box-shadow: 0px 6px 11px 0px rgba(153, 153, 153, 1);
+				box-shadow: 0px 6px 11px 0px rgba(153, 153, 153, 1);
 
 				& .iNavTitle {
 					border-bottom: solid 1px $border-white;

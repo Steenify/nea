@@ -32,7 +32,7 @@ import InPageLoading from 'components/common/inPageLoading';
 import { connect } from 'react-redux';
 import ReactTable from 'react-table';
 import Moment from 'moment';
-import { ReactComponent as SearchIcon } from 'assets/svg/search.svg';
+import { SampleRejectReasons } from 'constants/data-list';
 import {
   receiveSampleFilter,
   receiveValidateBarcode,
@@ -42,15 +42,6 @@ import {
 } from './action';
 
 import './style.scss';
-
-const rejectReasons = [
-  'Unofficial seal',
-  'Tempered / broken seal',
-  'Damaged / broken / defaced barcode',
-  'Cracked vial with leakage of water',
-  'Broken vial',
-  'Empty with cracked / damaged vial',
-];
 
 class ReceiveSample extends Component {
   constructor(props) {
@@ -135,22 +126,22 @@ class ReceiveSample extends Component {
     const {
       data: { scannedSample },
     } = this.props;
-    const result = { style: {} };
+    let className = '';
     if (rowInfo) {
       if (rowInfo.row._original.isUrgentCase) {
-        result.style.background = '#FFF5F6';
+        className += 'bg-urgent';
       } else {
         const today = Moment();
         const sendDateTime = new Date(rowInfo.row._original.sendDateTime);
         if (today.diff(sendDateTime, 'days', true) > 2) {
-          result.style.background = 'rgba(255, 255, 204, 1)';
+          className += 'bg-late';
         }
       }
       if (scannedSample && rowInfo.row.barcodeId === scannedSample.barcodeId) {
-        result.style.border = '3px solid rgba(121, 121, 121, 1)';
+        className += ' selected';
       }
     }
-    return result;
+    return { className };
   };
 
   render() {
@@ -209,7 +200,8 @@ class ReceiveSample extends Component {
         accessor: 'sampleStatusDesc',
       },
       {
-        Header: '',
+        Header: 'Action',
+        headerClassName: 'th-center',
         width: 300,
         Cell: cellInfo => {
           const { barcodeId, _original, senderName } = cellInfo.row;
@@ -309,11 +301,9 @@ class ReceiveSample extends Component {
             {isLoading ? (
               <InPageLoading />
             ) : (
-              <div
-                className="workspace__table"
-                style={{ fontSize: `${fontSize}px` }}
-              >
+              <div style={{ fontSize: `${fontSize}px` }}>
                 <ReactTable
+                  className="react__table"
                   data={filteredTaskList}
                   columns={columns}
                   page={page}
@@ -353,7 +343,7 @@ class ReceiveSample extends Component {
               </ModalHeader>
               <ModalBody>
                 <div className="col-md-12">
-                  {rejectReasons.map((value, i) => (
+                  {SampleRejectReasons.map((value, i) => (
                     <FormGroup check key={`reject_reason__${i}`}>
                       <Label check>
                         <Input

@@ -16,6 +16,10 @@ const EmailGroups = [
     groupName: 'Group 3',
     emails: ['Kratos Khan', 'Ryan Higa'],
   },
+  {
+    groupName: 'Group 4',
+    emails: ['John Smith', 'Anthony Cumberbatch'],
+  },
 ];
 
 class CertificationTab extends Component {

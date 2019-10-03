@@ -1,3 +1,13 @@
+const SampleRejectReasons = [
+  'Unofficial seal',
+  'Tempered / broken seal',
+  'Damaged / broken / defaced barcode',
+  'Cracked vial with leakage of water',
+  'Broken vial',
+  'Empty with cracked / damaged vial',
+  'Others',
+];
+
 const SampleFindingStatus = [
   'Pending',
   'Identified',
@@ -610,4 +620,4 @@ const SpecimenTypes = [
   },
 ];
 
-export { SampleFindingStatus, SpecimenTypes };
+export { SampleFindingStatus, SpecimenTypes, SampleRejectReasons };
