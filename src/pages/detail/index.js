@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
+import TabNav from 'components/ui/tabnav';
 import BreadCrumb from 'components/ui/breadcrumb';
 import Footer from 'components/ui/footer';
 import { ReactComponent as Search } from 'assets/svg/search.svg';
@@ -42,33 +43,8 @@ class Detailpage extends Component {
                 <a href="#">Back to Inspection ID: VC-20215-11700</a>
               </div>
               <div className="tabsContainer">
-                <Nav tabs>
-                  <NavItem>
-                    <NavLink
-                      className={classnames({ active: this.state.activeTab === '1' })}
-                      onClick={() => { this.toggle('1'); }}
-                    >
-                      Info
-                    </NavLink>
-                  </NavItem>
-                  <NavItem>
-                    <NavLink
-                      className={classnames({ active: this.state.activeTab === '2' })}
-                      onClick={() => { this.toggle('2'); }}
-                    >
-                      Analysis
-                    </NavLink>
-                  </NavItem>
-                  <NavItem>
-                    <NavLink
-                      className={classnames({ active: this.state.activeTab === '3' })}
-                      onClick={() => { this.toggle('3'); }}
-                    >
-                      Certification
-                    </NavLink>
-                  </NavItem>
-                </Nav>
-                <TabContent activeTab={this.state.activeTab}>
+                <TabNav onToggleTab={ (tab) => { this.toggle(tab) } } activeTab={ this.state.activeTab }/>
+                <TabContent activeTab={this.state.activeTab}  >
                   <TabPane tabId="1">
                     <p className="tab-pane__title text-bold">FORM 3 ID: 014989</p>
                     <div className="card bg-white">
@@ -116,7 +92,6 @@ class Detailpage extends Component {
                           <div className="accordion-header orange">
                             <span className="small-grey-text">Barcode ID: </span><span className="font-weight-bold">CRO-A123459-19</span><span className="badge badge-warning">Pending</span>
                           </div>
-                          <div className="toggleArrow"></div>
                         </div>
                         <UncontrolledCollapse toggler="#habitat1">
                           <Card>
@@ -273,7 +248,7 @@ class Detailpage extends Component {
                                                 <div className="form-group">
                                                   <label className="custom-textbox">
                                                     Male(s)
-                                                    <input className="form-control textField" type="text" name="" id="" value="3" placeholder="00" />
+                                                    <input className="form-control textField text-center" type="text" name="" id="" value="3" placeholder="00" />
                                                   </label>
                                                 </div>
                                               </li>
@@ -281,7 +256,7 @@ class Detailpage extends Component {
                                                 <div className="form-group hasError">
                                                   <label className="custom-textbox">
                                                     Female(s)
-                                                    <input className="form-control textField" type="text" name="" id="" value="" placeholder="00" />
+                                                    <input className="form-control textField text-center" type="text" name="" id="" value="" placeholder="00" />
                                                   </label>
                                                 </div>
                                               </li>
@@ -289,7 +264,7 @@ class Detailpage extends Component {
                                                 <div className="form-group hasError">
                                                   <label className="custom-textbox">
                                                     Not Identifiable
-                                                    <input className="form-control textField" type="text" name="" id="" value="" placeholder="00" />
+                                                    <input className="form-control textField text-center" type="text" name="" id="" value="" placeholder="00" />
                                                   </label>
                                                 </div>
                                               </li>
@@ -405,7 +380,7 @@ class Detailpage extends Component {
                       <p className="tab-pane__title">Habitat 2: Container<span className="m-1">|</span>XX cm2<span className="m-1">|</span>Kitchen</p>
                       <div className="accordion green is-edit" >
                         <div id="habitat2">
-                          <div className="accordion-header green toggleArrow">
+                          <div className="accordion-header green">
                           <span className="small-grey-text">Barcode ID: </span><span className="font-weight-bold">CRO-A123459-19</span><span className="badge badge-success">Identified</span>
                           </div>
                         </div>
@@ -504,12 +479,13 @@ class Detailpage extends Component {
                       </div>
                     </div>
 
+
                     <div className="tab-pane__group">
                       <p className="tab-pane__title">Habitat 3: Container<span className="m-1">|</span>XX cm2<span className="m-1">|</span>Location of breeding within premises</p>
 
                       <div className="accordion grey is-edit" >
                         <div id="habitat3">
-                          <div className="accordion-header grey toggleArrow">
+                          <div className="accordion-header grey">
                             <span className="small-grey-text">Barcode ID: </span><span className="font-weight-bold">CRO-A123459-19</span><span className="badge badge-light">Sending to EHI</span>
                           </div>
                         </div>

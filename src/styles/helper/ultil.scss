@@ -209,6 +209,7 @@
 	margin-right: 0px;
 }
 
+.d-inline-b { display: inline-block!important; }
 
 @media screen and (max-width: 575px) {
 
@@ -1313,6 +1314,12 @@
 	.lg-paddingBottom100 {
 		padding-bottom: 100px;
 	}
+}
+
+@media (min-width: 1200px) {
+	.d-mobile-only { display: none!important; }
+	.d-ipad-only { display: none!important; }
+	.d-desktop-only { display: block!important; }
 }
 
 body {
