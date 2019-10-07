@@ -1,10 +1,9 @@
+/* eslint-disable jsx-a11y/no-static-element-interactions */
 /* eslint-disable no-unused-vars */
 /* eslint-disable implicit-arrow-linebreak */
 /* eslint-disable jsx-a11y/anchor-is-valid */
 /* eslint-disable no-underscore-dangle */
-/* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
-/* eslint-disable no-nested-ternary */
 /* eslint-disable react/jsx-fragments */
 import React, { Fragment, Component } from 'react';
 import { Link, withRouter } from 'react-router-dom';
@@ -19,8 +18,8 @@ import SearchBox from 'components/common/searchBox';
 import Paging from 'components/common/pagination';
 import CustomModal from 'components/common/modal';
 import InPageLoading from 'components/common/inPageLoading';
-import { ReactComponent as AddImageIcon } from 'assets/svg/AddImage.svg';
-import { ReactComponent as PlusIcon } from 'assets/svg/plus_circle.svg';
+import Slider from 'components/common/carousel';
+import DropBox from 'components/common/dropbox';
 import { SampleRejectReasons } from 'constants/data-list';
 import {
   receiveSampleFilter,
@@ -44,8 +43,9 @@ class ReceiveSample extends Component {
       isShowConfirmModal: false,
       isReacceptSample: false,
       isShowRejectModal: false,
-      selectedReasons: [],
-      otherReason: '',
+      rejReasonCd: 'Others',
+      rejReasonOth: '',
+      rejFileList: [],
       isReviewReason: false,
       modalStep: 1,
     };
@@ -117,26 +117,14 @@ class ReceiveSample extends Component {
     }));
   };
 
-  onCheckReason = reason => {
-    const { selectedReasons } = this.state;
-    const index = selectedReasons.indexOf(reason);
-    const temp = selectedReasons;
-    if (index >= 0) {
-      temp.splice(index, 1);
-    } else {
-      temp.push(reason);
-    }
-    this.setState({ selectedReasons: temp });
-  };
-
   toggleReasonModal = data => {
     const isReviewReason = data.isReviewReason || false;
     const isClearData = data.isClearData || false;
     this.setState(prevState => ({
       isShowRejectModal: !prevState.isShowRejectModal,
       isReviewReason,
-      otherReason: isClearData ? '' : prevState.otherReason,
-      selectedReasons: isClearData ? [] : prevState.selectedReasons,
+      rejReasonOth: isClearData ? '' : prevState.rejReasonOth,
+      rejReasonCd: isClearData ? 'Others' : prevState.rejReasonCd,
       modalStep: 1,
     }));
   };
@@ -167,7 +155,7 @@ class ReceiveSample extends Component {
     const {
       data: { scannedSample },
     } = this.props;
-    const { modalStep } = this.state;
+    const { modalStep, rejReasonCd, rejReasonOth, rejFileList } = this.state;
     if (modalStep === 1) {
       this.setState({
         modalStep: 2,
@@ -175,21 +163,21 @@ class ReceiveSample extends Component {
     } else {
       this.onRejectSample({
         ...scannedSample,
-        rejReasonCd: 'Cracked vial with leakage of water',
-        rejReasonOth: '',
-        rejFileList: [],
+        rejReasonCd,
+        rejReasonOth,
+        rejFileList,
       });
       this.toggleReasonModal({ isClearData: true });
     }
   };
 
   renderReasonModalStep1 = () => {
-    const { otherReason, selectedReasons } = this.state;
+    const { rejReasonOth, rejReasonCd } = this.state;
     return (
       <form>
         <div className="form-nea__checkgroup">
           {SampleRejectReasons.map((value, i) => {
-            const isChecked = selectedReasons.includes(value);
+            const isChecked = rejReasonCd === value;
             const isOthers = value === 'Others';
             return (
               <div
@@ -205,7 +193,7 @@ class ReceiveSample extends Component {
                       className={`form-control ${isChecked ? 'checked' : ''}`}
                       type="checkbox"
                       checked={isChecked}
-                      onChange={() => this.onCheckReason(value)}
+                      onChange={() => this.setState({ rejReasonCd: value })}
                     />
                     <span className="checkmark" />
                   </label>
@@ -218,9 +206,10 @@ class ReceiveSample extends Component {
                           className="form-control textField modal-reason"
                           type="text"
                           placeholder="Please state reason"
-                          value={otherReason}
+                          value={rejReasonOth}
+                          readOnly={!isChecked}
                           onChange={e =>
-                            this.setState({ otherReason: e.target.value })
+                            this.setState({ rejReasonOth: e.target.value })
                           }
                         />
                       </label>
@@ -235,42 +224,77 @@ class ReceiveSample extends Component {
     );
   };
 
+  onUploadImages = files => {
+    const { rejFileList } = this.state;
+    const temp = [...rejFileList];
+    temp.push({
+      id: '',
+      fileName: files[0].name,
+      file: files[0],
+    });
+    this.setState({
+      rejFileList: temp,
+    });
+  };
+
+  onDeleteImage = index => {
+    const { rejFileList } = this.state;
+    const temp = rejFileList;
+    temp.splice(index, 1);
+    this.setState({
+      rejFileList: temp,
+    });
+  };
+
   renderReasonModalStep2 = () => {
+    const { rejFileList } = this.state;
     return (
       <form>
-        <div className="upload-drop-zone" id="drop-zone">
-          <AddImageIcon className="mb-4 d-desktop-only" alt="" />
-          <div className="d-flex justify-content-center">
-            <span className="d-desktop-only">Drag & Drop or</span>
-            <PlusIcon className="plus-icon d-ipad-only d-mobile-only" />
-            <div className="form-group">
-              <input
-                className="m-0"
-                type="file"
-                name=""
-                id="js-upload-files"
-                multiple
-              />
-              <span className="font-bold browse d-desktop-only">Browse</span>
-              <span className="font-bold browse d-ipad-only d-mobile-only">
-                Upload document
-                <span className="text-black">(jpg, png)</span>
-              </span>
-            </div>
-            <span className="d-desktop-only">files to upload</span>
-          </div>
-        </div>
-        <div className="upload-drop-zone__files mt-4 mb-4">
+        <DropBox onUpload={this.onUploadImages} />
+        <div className="upload-drop-zone__file mt-4 mb-4">
           <ul className="">
-            <li className="" id="">
-              image-01.jpg
-            </li>
-            <li className="" id="">
-              image-02.jpg
-            </li>
+            {rejFileList &&
+              rejFileList.map((item, index) => (
+                <li
+                  className=""
+                  id=""
+                  key={`image_upload__${index.toString()}`}
+                >
+                  {`${item.fileName}`}
+                  <div
+                    className="remove-button"
+                    onClick={() => this.onDeleteImage(index)}
+                  />
+                </li>
+              ))}
           </ul>
         </div>
       </form>
+    );
+  };
+
+  toggleReviewReasonModal = data => {
+    const rejReasonCd = (data && data.rejReasonCd) || '';
+    const rejReasonOth = (data && data.rejReasonOth) || '';
+    const rejFileList = (data && data.rejFileList) || [];
+    this.setState(prevState => ({
+      isShowRejectModal: !prevState.isShowRejectModal,
+      isReviewReason: !prevState.isReviewReason,
+      rejReasonOth,
+      rejReasonCd,
+      rejFileList,
+    }));
+  };
+
+  renderReviewReason = () => {
+    const { rejReasonCd, rejReasonOth, rejFileList } = this.state;
+
+    return (
+      <div className="is-preview-upload">
+        <p>{rejReasonCd}</p>
+        <p>Others: {rejReasonOth}</p>
+        <Slider />
+      </div>
     );
   };
 
@@ -282,8 +306,6 @@ class ReceiveSample extends Component {
       isReacceptSample,
       isShowRejectModal,
       isReviewReason,
-      selectedReasons,
-      otherReason,
       modalStep,
       barcodeId,
     } = this.state;
@@ -347,9 +369,7 @@ class ReceiveSample extends Component {
               >
                 <Link
                   className="text-blue"
-                  onClick={() =>
-                    this.toggleReasonModal({ barcodeId, isReviewReason: true })
-                  }
+                  onClick={() => this.toggleReviewReasonModal(_original)}
                 >
                   View Reason
                 </Link>
@@ -446,11 +466,6 @@ class ReceiveSample extends Component {
                 Samples Rejected: {rejectedCount}
               </h3>
             </div>
-            {/* <ShowList
-              pageSize={pageSize}
-              totalItems={filteredTaskList.length}
-              onChangePageSize={this.onChangePageSize}
-            /> */}
             {isLoading ? (
               <InPageLoading />
             ) : (
@@ -481,6 +496,7 @@ class ReceiveSample extends Component {
             <Footer />
             <CustomModal
               isOpen={isShowRejectModal && !isReviewReason}
+              type="action-modal"
               headerTitle={modalStep === 1 ? 'Reason' : 'Image (optional)'}
               cancelTitle="Cancel"
               onCancel={() => this.toggleReasonModal({ isClearData: true })}
@@ -491,6 +507,16 @@ class ReceiveSample extends Component {
                   ? this.renderReasonModalStep1()
                   : this.renderReasonModalStep2()
               }
+            />
+            <CustomModal
+              isOpen={isShowRejectModal && isReviewReason}
+              type="action-modal"
+              headerTitle="Reason"
+              cancelTitle="Cancel"
+              onCancel={() => this.toggleReviewReasonModal()}
+              confirmTitle="Edit reason"
+              onConfirm={this.onNextReasonModal}
+              content={this.renderReviewReason()}
             />
             <CustomModal
               isOpen={isShowConfirmModal}

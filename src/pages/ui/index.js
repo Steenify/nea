@@ -28,7 +28,11 @@ const Ui = () => {
           <ShowList />
           <Tables />
           <Footer />
-          <CustomModal className='modal-dialog-centered' show type='action-modal' />
+          <CustomModal
+            className="modal-dialog-centered"
+            show
+            type="action-modal"
+          />
         </div>
       </div>
     </Fragment>

@@ -17,6 +17,7 @@ import { connect } from 'react-redux';
 import ReactTable from 'react-table';
 import Moment from 'moment';
 import { debounce } from 'lodash';
+import { dateTimeFormatString } from 'utils';
 import {
   sampleTaskSearch,
   sampleTaskFilter,
@@ -132,11 +133,14 @@ class ClaimTask extends Component {
 
   getTrProps = (state, rowInfo, instance) => {
     if (rowInfo) {
-      if (rowInfo.row._original.isUrgentCase === 'True') {
+      if (rowInfo.row._original.isUrgentCase) {
         return { className: 'bg-urgent' };
       }
       const today = Moment();
-      const breedingDate = new Date(rowInfo.row._original.breedingDate);
+      const breedingDate = Moment(
+        rowInfo.row._original.breedingDate,
+        dateTimeFormatString,
+      );
       if (today.diff(breedingDate, 'days', true) > 2) {
         return { className: 'bg-late' };
       }

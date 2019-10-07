@@ -2,7 +2,7 @@ import {
   getListTasksClaim,
   validateScannedBarcode,
 } from 'services/sampleIdentification';
-import { actionCreator } from 'utils';
+import { actionCreator, sortFunc, dateTimeFormatString } from 'utils';
 import { dataSuccess } from 'constants/fake-sample-claim-tasks';
 import Moment from 'moment';
 
@@ -22,47 +22,23 @@ export const sampleTaskFilter = data => (dispatch, getState) => {
     return region === 'All' || item.depositedBy === region;
   });
   const urgentList = regionList
-    .filter(item => {
-      return item.isUrgentCase === 'True';
-    })
-    .sort((a, b) => {
-      if (data.sortValue.desc) {
-        return a[data.sortValue.id] < b[data.sortValue.id];
-      }
-      return a[data.sortValue.id] > b[data.sortValue.id];
-    });
+    .filter(item => item.isUrgentCase)
+    .sort((a, b) => sortFunc(a, b, data.sortValue));
 
   const lateList = regionList
     .filter(item => {
-      const breedingDate = new Date(item.breedingDate);
-      return (
-        item.isUrgentCase !== 'True' &&
-        today.diff(breedingDate, 'days', true) > 2
-      );
+      const breedingDate = Moment(item.breedingDate, dateTimeFormatString);
+      return !item.isUrgentCase && today.diff(breedingDate, 'days', true) > 2;
     })
-    .sort((a, b) => {
-      if (data.sortValue.desc) {
-        return a[data.sortValue.id] < b[data.sortValue.id];
-      }
-      return a[data.sortValue.id] > b[data.sortValue.id];
-    });
+    .sort((a, b) => sortFunc(a, b, data.sortValue));
 
   const normalList = regionList
     .filter(item => {
-      const breedingDate = new Date(item.breedingDate);
-      return (
-        item.isUrgentCase !== 'True' &&
-        today.diff(breedingDate, 'days', true) <= 2
-      );
+      const breedingDate = Moment(item.breedingDate, dateTimeFormatString);
+      return !item.isUrgentCase && today.diff(breedingDate, 'days', true) <= 2;
     })
-    .sort((a, b) => {
-      if (data.sortValue.desc) {
-        return a[data.sortValue.id] < b[data.sortValue.id];
-      }
-      return a[data.sortValue.id] > b[data.sortValue.id];
-    });
+    .sort((a, b) => sortFunc(a, b, data.sortValue));
 
-  //console.log([...urgentList, ...lateList, ...normalList]);
   dispatch({
     type: SAMPLE_TASK_FILTER,
     payload: [...urgentList, ...lateList, ...normalList],

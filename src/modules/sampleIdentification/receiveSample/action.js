@@ -1,5 +1,5 @@
 import { validateScannedBarcode } from 'services/sampleIdentification';
-import { actionCreator } from 'utils';
+import { actionCreator, sortFunc, dateTimeFormatString } from 'utils';
 import { randomData, resetRandom } from 'constants/fake-scan-barcode';
 import { toast } from 'react-toastify';
 import Moment from 'moment';
@@ -16,49 +16,28 @@ export const receiveSampleFilter = data => (dispatch, getState) => {
 
   const today = Moment();
   const urgentList = filteredTaskList
-    .filter(item => {
-      return item.isUrgentCase;
-    })
-    .sort((a, b) => {
-      if (data.sortValue.desc) {
-        return a[data.sortValue.id] <= b[data.sortValue.id];
-      }
-      return a[data.sortValue.id] >= b[data.sortValue.id];
-    });
+    .filter(item => item.isUrgentCase)
+    .sort((a, b) => sortFunc(a, b, data.sortValue));
 
   const lateList = filteredTaskList
     .filter(item => {
-      const sendDateTime = new Date(item.sendDateTime);
+      const sendDateTime = Moment(item.sendDateTime, dateTimeFormatString);
       return !item.isUrgentCase && today.diff(sendDateTime, 'days', true) > 2;
     })
-    .sort((a, b) => {
-      if (data.sortValue.desc) {
-        return a[data.sortValue.id] <= b[data.sortValue.id];
-      }
-      return a[data.sortValue.id] >= b[data.sortValue.id];
-    });
+    .sort((a, b) => sortFunc(a, b, data.sortValue));
 
   const normalList = filteredTaskList
     .filter(item => {
-      const sendDateTime = new Date(item.sendDateTime);
+      const sendDateTime = Moment(item.sendDateTime, dateTimeFormatString);
       return !item.isUrgentCase && today.diff(sendDateTime, 'days', true) <= 2;
     })
-    .sort((a, b) => {
-      if (data.sortValue.desc) {
-        return a[data.sortValue.id] <= b[data.sortValue.id];
-      }
-      return a[data.sortValue.id] >= b[data.sortValue.id];
-    });
+    .sort((a, b) => sortFunc(a, b, data.sortValue));
+
   const noSenderList = filteredTaskList
     .filter(item => {
       return !item.senderName && !item.isUrgentCase;
     })
-    .sort((a, b) => {
-      if (data.sortValue.desc) {
-        return a[data.sortValue.id] <= b[data.sortValue.id];
-      }
-      return a[data.sortValue.id] >= b[data.sortValue.id];
-    });
+    .sort((a, b) => sortFunc(a, b, data.sortValue));
   dispatch({
     type: RECEIVE_SAMPLE_FILTER,
     payload: [...urgentList, ...noSenderList, ...lateList, ...normalList],

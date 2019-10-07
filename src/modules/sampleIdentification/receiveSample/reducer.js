@@ -17,6 +17,7 @@ const initialState = {
     taskList: [],
     filteredTaskList: [],
     scannedSample: null,
+    workingSample: null,
   },
 };
 

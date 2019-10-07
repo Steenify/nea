@@ -241,7 +241,7 @@ class QuerySampleStatus extends Component {
 
   getTrProps = (state, rowInfo) => {
     if (rowInfo) {
-      if (rowInfo.row._original.isUrgentCase === 'True') {
+      if (rowInfo.row._original.isUrgentCase) {
         return { className: 'bg-urgent' };
       }
       const today = Moment();
@@ -319,7 +319,7 @@ class QuerySampleStatus extends Component {
                   showPagination={false}
                   sortable={false}
                   style={{ marginBottom: 16 }}
-                  getTrProps={this.getTrProps}
+                  //getTrProps={this.getTrProps}
                 />
                 <Paging
                   number={page}

@@ -1,10 +1,11 @@
 import React, { PureComponent } from 'react';
-import { ReactComponent as Plus } from 'assets/svg/plus_circle.svg';
+import { ReactComponent as AddImageIcon } from 'assets/svg/AddImage.svg';
+import { ReactComponent as PlusIcon } from 'assets/svg/plus_circle.svg';
 import './style.scss';
 
 class DropBox extends PureComponent {
-  constructor() {
-    super();
+  constructor(props) {
+    super(props);
     this.state = {
       dragging: false,
     };
@@ -60,29 +61,39 @@ class DropBox extends PureComponent {
   handleChangeFiles = e => {
     e.preventDefault();
     const { onUpload } = this.props;
+
     onUpload(e.target.files);
   };
 
   render() {
     const { dragging } = this.state;
     return (
-      <div className={`checkout_dropbox ${dragging ? 'is-dragover' : ''}`}>
-        <div ref={this.dropRef} className="checkout_dropbox__content">
-          <div className="checkout_dropbox__dropzone">
-            <label htmlFor="files" className="checkout_dropbox__label">
-              <Plus width="50px" height="50px" />
-              <span>Drag &amp; Drop or Click to Upload</span>
-              <input
-                type="file"
-                name="files[]"
-                id="files"
-                multiple
-                accept="image/*"
-                onChange={this.handleChangeFiles}
-                className="sr-only checkout_dropbox__input"
-              />
+      <div className="upload-drop-zone" id="drop-zone" ref={this.dropRef}>
+        <AddImageIcon className="mb-4 d-desktop-only" alt="" />
+        <div className="d-flex justify-content-center">
+          <span className="d-desktop-only">Drag & Drop or</span>
+          <PlusIcon className="plus-icon d-ipad-only d-mobile-only" />
+          <div className="form-group">
+            <input
+              className="m-0"
+              type="file"
+              name=""
+              id="js-upload-files"
+              accept="image/*"
+              onChange={this.handleChangeFiles}
+            />
+            <label
+              htmlFor="js-upload-files"
+              className="font-bold browse d-desktop-only"
+            >
+              Browse
             </label>
+            <span className="font-bold browse d-ipad-only d-mobile-only">
+              Upload document
+              <span className="text-black">(jpg, png)</span>
+            </span>
           </div>
+          <span className="d-desktop-only">files to upload</span>
         </div>
       </div>
     );

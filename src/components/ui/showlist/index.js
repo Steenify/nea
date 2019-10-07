@@ -22,8 +22,7 @@ const ShowList = props => {
           >
             <option value={10}>Show 10</option>
             <option value={20}>Show 20</option>
-            <option value={30}>Show 30</option>
-            <option value={40}>Show 40</option>
+            <option value={50}>Show 50</option>
           </select>
         </div>
       </div>
