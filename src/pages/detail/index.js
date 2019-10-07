@@ -567,7 +567,7 @@ class Detailpage extends Component {
                                   <div className="custom-control custom-checkbox marginBottom15">
                                     <input type="checkbox" className="custom-control-input" id="customCheck1" />
                                     <label className="custom-control-label" for="customCheck1">
-                                      <p className="font-weight-bold">Group 1</p>
+                                      <p className="font-weight-bold mb-0">Group 1</p>
                                       <p className="small-grey-text mb-0">Aloysius Tan</p>
                                       <p className="small-grey-text mb-0">Amily Tan</p>
                                     </label>
@@ -575,7 +575,7 @@ class Detailpage extends Component {
                                   <div className="custom-control custom-checkbox marginBottom15">
                                     <input type="checkbox" className="custom-control-input" id="customCheck2" />
                                     <label className="custom-control-label" for="customCheck2">
-                                      <p className="font-weight-bold">Group 2</p>
+                                      <p className="font-weight-bold mb-0">Group 2</p>
                                       <p className="small-grey-text mb-0">Aloysius Tan</p>
                                       <p className="small-grey-text mb-0">Amily Tan</p>
                                     </label>
@@ -583,7 +583,7 @@ class Detailpage extends Component {
                                   <div className="custom-control custom-checkbox marginBottom15">
                                     <input type="checkbox" className="custom-control-input" id="customCheck3" />
                                     <label className="custom-control-label" for="customCheck3">
-                                      <p className="font-weight-bold">Group 3</p>
+                                      <p className="font-weight-bold mb-0">Group 3</p>
                                       <p className="small-grey-text mb-0">Aloysius Tan</p>
                                       <p className="small-grey-text mb-0">Amily Tan</p>
                                     </label>
@@ -601,6 +601,7 @@ class Detailpage extends Component {
                         </div>
                       </div>
                     </div>
+                    <div className="m-5" style={{display: 'flex', justifyContent: 'center'}}><button type="button" class="btn btn-pri">Submit</button></div>
                   </TabPane>
                 </TabContent>
               </div>
