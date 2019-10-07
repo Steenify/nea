@@ -137,7 +137,7 @@ class CertificationTab extends Component {
                             className="custom-control-label"
                             htmlFor={`email_group_check_${i}`}
                           >
-                            <p className="font-weight-bold">
+                            <p className="font-weight-bold mb-0">
                               {group.groupName}
                             </p>
                             {filteredEmailGroups[i].emails.map((email, k) => (

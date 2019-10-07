@@ -8,14 +8,12 @@
 /* eslint-disable react/jsx-fragments */
 import React, { Fragment, Component } from 'react';
 import { Link, withRouter } from 'react-router-dom';
-import { toast } from 'react-toastify';
 import { connect } from 'react-redux';
 import ReactTable from 'react-table';
 import Moment from 'moment';
 
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
-import ShowList from 'components/ui/showlist';
 import Footer from 'components/ui/footer';
 import SearchBox from 'components/common/searchBox';
 import Paging from 'components/common/pagination';
@@ -29,6 +27,7 @@ import {
   receiveValidateBarcode,
   resetReceiveSampleReducer,
   rejectSample,
+  reacceptSample,
   acceptUrgentSample,
 } from './action';
 
@@ -39,10 +38,12 @@ class ReceiveSample extends Component {
     super(props);
     this.state = {
       barcodeId: '',
+      actionBarcodeId: '',
       page: 0,
       pageSize: 10,
+      isShowConfirmModal: false,
+      isReacceptSample: false,
       isShowRejectModal: false,
-      isShowAcceptModal: false,
       selectedReasons: [],
       otherReason: '',
       isReviewReason: false,
@@ -91,12 +92,28 @@ class ReceiveSample extends Component {
       data: { scannedSample },
     } = this.props;
     acceptUrgentSampleAction({ barcodeId: scannedSample.barcodeId });
-    this.toggleAcceptModal();
+    this.toggleConfirmModal();
   };
 
-  toggleAcceptModal = () => {
+  onReacceptSample = () => {
+    const { actionBarcodeId } = this.state;
+    const { reacceptSampleAction } = this.props;
+    reacceptSampleAction({
+      barcodeId: actionBarcodeId,
+      rejFileList: [],
+      rejReasonOth: '',
+      rejReasonCd: '',
+    });
+    this.toggleConfirmModal();
+  };
+
+  toggleConfirmModal = data => {
+    const isReacceptSample = (data && data.isReacceptSample) || false;
+    const barcodeId = (data && data.barcodeId) || '';
     this.setState(prevState => ({
-      isShowAcceptModal: !prevState.isShowAcceptModal,
+      isShowConfirmModal: !prevState.isShowConfirmModal,
+      isReacceptSample,
+      actionBarcodeId: barcodeId,
     }));
   };
 
@@ -261,7 +278,8 @@ class ReceiveSample extends Component {
     const {
       page,
       pageSize,
-      isShowAcceptModal,
+      isShowConfirmModal,
+      isReacceptSample,
       isShowRejectModal,
       isReviewReason,
       selectedReasons,
@@ -270,14 +288,10 @@ class ReceiveSample extends Component {
       barcodeId,
     } = this.state;
     const {
-      ui: { isLoading, errorMessage },
+      ui: { isLoading },
       data: { filteredTaskList, scannedSample },
       fontSize,
     } = this.props;
-
-    // if (errorMessage) {
-    //   toast.error(errorMessage);
-    // }
 
     const acceptedCount = filteredTaskList.filter(item => !item.rejReasonCd)
       .length;
@@ -321,6 +335,38 @@ class ReceiveSample extends Component {
         width: 300,
         Cell: cellInfo => {
           const { barcodeId, _original, senderName } = cellInfo.row;
+          if (_original.rejReasonCd) {
+            return (
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  flex: '1',
+                  flexDirection: 'column',
+                }}
+              >
+                <Link
+                  className="text-blue"
+                  onClick={() =>
+                    this.toggleReasonModal({ barcodeId, isReviewReason: true })
+                  }
+                >
+                  View Reason
+                </Link>
+                <Link
+                  className="text-blue"
+                  onClick={() =>
+                    this.toggleConfirmModal({
+                      barcodeId,
+                      isReacceptSample: true,
+                    })
+                  }
+                >
+                  Re-accept
+                </Link>
+              </div>
+            );
+          }
           if (scannedSample && scannedSample.barcodeId === barcodeId) {
             if (!senderName && !_original.isUrgentCase) {
               return (
@@ -328,7 +374,12 @@ class ReceiveSample extends Component {
                   <button
                     type="button"
                     className="btn btn-sec-small half-width"
-                    onClick={this.toggleAcceptModal}
+                    onClick={() =>
+                      this.toggleConfirmModal({
+                        barcodeId,
+                        isReacceptSample: false,
+                      })
+                    }
                   >
                     Accept
                   </button>
@@ -357,28 +408,6 @@ class ReceiveSample extends Component {
               >
                 Reject
               </button>
-            );
-          }
-          if (_original.rejReasonCd) {
-            return (
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  flex: '1',
-                  flexDirection: 'column',
-                }}
-              >
-                <Link
-                  className="text-blue"
-                  onClick={() =>
-                    this.toggleReasonModal({ barcodeId, isReviewReason: true })
-                  }
-                >
-                  View Reason
-                </Link>
-                <Link className="text-blue">Re-accept</Link>
-              </div>
             );
           }
           return <div />;
@@ -464,13 +493,18 @@ class ReceiveSample extends Component {
               }
             />
             <CustomModal
-              isOpen={isShowAcceptModal}
-              headerTitle="Is this an urgent case ?"
+              isOpen={isShowConfirmModal}
+              headerTitle={
+                isReacceptSample
+                  ? 'Do you want to re-accept'
+                  : 'Is this an urgent case ?'
+              }
               cancelTitle="Cancel"
-              onCancel={this.toggleAcceptModal}
+              onCancel={this.toggleConfirmModal}
               confirmTitle="Accept"
-              onConfirm={this.onAcceptSample}
-              content={<div />}
+              onConfirm={
+                isReacceptSample ? this.onReacceptSample : this.onAcceptSample
+              }
             />
           </div>
         </div>
@@ -494,6 +528,7 @@ const mapDispatchToProps = {
   resetReceiveSampleReducerAction: resetReceiveSampleReducer,
   rejectSampleAction: rejectSample,
   acceptUrgentSampleAction: acceptUrgentSample,
+  reacceptSampleAction: reacceptSample,
 };
 
 export default connect(

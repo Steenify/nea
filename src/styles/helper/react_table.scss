@@ -37,7 +37,10 @@
 		// 	background-color: #fff;
 		// }
 		.rt-tr {
-			&.-even {
+			// &.-even {
+			// 	background-color: #fff;
+			// }
+			& {
 				background-color: #fff;
 			}
 			&.bg-urgent {

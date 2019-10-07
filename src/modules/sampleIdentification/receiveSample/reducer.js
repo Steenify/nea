@@ -5,6 +5,7 @@ import {
   RESET_RECEIVE_SAMPLE_REDUCER,
   REJECT_RECEIVE_SAMPLE,
   ACCEPT_URGENT_SAMPLE,
+  REACCEPT_RECEIVE_SAMPLE,
 } from './action';
 
 const initialState = {
@@ -69,13 +70,13 @@ const reducer = (state = initialState, action) => {
       return update(state, {
         data: {
           filteredTaskList: { $set: updatedList },
-          scannedSample: { $set: null },
+          // scannedSample: { $set: null },
         },
       });
     }
     case ACCEPT_URGENT_SAMPLE: {
       const {
-        data: { filteredTaskList },
+        data: { filteredTaskList, scannedSample },
       } = state;
       const index = filteredTaskList.findIndex(
         item => item.barcodeId === payload.barcodeId,
@@ -83,9 +84,30 @@ const reducer = (state = initialState, action) => {
       const updatedList = update(filteredTaskList, {
         [index]: { $set: { ...filteredTaskList[index], isUrgentCase: true } },
       });
+      const updatedScannedSample = update(scannedSample, {
+        isUrgentCase: { $set: true },
+      });
       return update(state, {
         data: {
           filteredTaskList: { $set: updatedList },
+          scannedSample: { $set: updatedScannedSample },
+        },
+      });
+    }
+    case REACCEPT_RECEIVE_SAMPLE: {
+      const {
+        data: { filteredTaskList },
+      } = state;
+      const index = filteredTaskList.findIndex(
+        item => item.barcodeId === payload.barcodeId,
+      );
+      const updatedList = update(filteredTaskList, {
+        [index]: { $set: { ...filteredTaskList[index], ...payload } },
+      });
+      return update(state, {
+        data: {
+          filteredTaskList: { $set: updatedList },
+          //scannedSample: { $set: null },
         },
       });
     }

@@ -51,7 +51,7 @@ export const receiveSampleFilter = data => (dispatch, getState) => {
     });
   const noSenderList = filteredTaskList
     .filter(item => {
-      return !item.senderName;
+      return !item.senderName && !item.isUrgentCase;
     })
     .sort((a, b) => {
       if (data.sortValue.desc) {
@@ -110,6 +110,14 @@ export const receiveValidateBarcode = params => async dispatch => {
       type: RECEIVE_VALIDATE_BARCODE.ERROR,
     });
   }
+};
+
+export const REACCEPT_RECEIVE_SAMPLE = 'REACCEPT_RECEIVE_SAMPLE';
+export const reacceptSample = data => dispatch => {
+  dispatch({
+    type: REACCEPT_RECEIVE_SAMPLE,
+    payload: data,
+  });
 };
 
 export const REJECT_RECEIVE_SAMPLE = 'REJECT_RECEIVE_SAMPLE';

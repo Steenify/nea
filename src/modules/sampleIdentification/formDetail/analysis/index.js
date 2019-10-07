@@ -3,8 +3,6 @@
 /* eslint-disable react/jsx-one-expression-per-line */
 import React from 'react';
 import { UncontrolledCollapse, CardBody, Card } from 'reactstrap';
-import { ReactComponent as ArrowDownIcon } from 'assets/svg/down-arrow-black.svg';
-import { ReactComponent as ArrowUpIcon } from 'assets/svg/up-arrow-black.svg';
 
 import { SampleFindingStatus, SpecimenTypes } from 'constants/data-list';
 
@@ -243,7 +241,6 @@ class AnalysisTab extends React.Component {
                 <span className="font-weight-bold">CRO-A123459-19</span>
                 <span className="badge badge-warning">Pending</span>
               </div>
-              <div className="toggleArrow" />
             </div>
             <UncontrolledCollapse toggler="#habitat1">
               <Card>
@@ -568,7 +565,7 @@ class AnalysisTab extends React.Component {
           </p>
           <div className="accordion green is-edit">
             <div id="habitat2">
-              <div className="accordion-header green toggleArrow">
+              <div className="accordion-header green">
                 <span className="small-grey-text">Barcode ID: </span>
                 <span className="font-weight-bold">CRO-A123459-19</span>
                 <span className="badge badge-success">Identified</span>
@@ -721,7 +718,7 @@ class AnalysisTab extends React.Component {
           </p>
           <div className="accordion grey is-edit">
             <div id="habitat3">
-              <div className="accordion-header grey toggleArrow">
+              <div className="accordion-header grey">
                 <span className="small-grey-text">Barcode ID: </span>
                 <span className="font-weight-bold">CRO-A123459-19</span>
                 <span className="badge badge-light">Sending to EHI</span>

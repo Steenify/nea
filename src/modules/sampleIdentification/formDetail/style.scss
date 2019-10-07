@@ -1,13 +1,11 @@
 @import 'styles/var.scss';
-@import 'styles/helper/typography.scss';
-@import 'styles/helper/buttons.scss';
-@import 'styles/helper/ultil.scss';
 
 .go-back {
 	a {
 		font-family: $fontBold;
 		position: relative;
 		padding: 15px 30px 35px 65px;
+
 		&:before {
 			content: '';
 			background: url(../../../assets/svg/left-arrow.svg) no-repeat;
@@ -33,19 +31,23 @@
 	.card-body.section {
 		border-bottom: 1px solid $bg-light-grey;
 	}
+
 	.card-body {
 		padding: 0;
 	}
 
 	.section {
 		border-bottom: 1px solid $border-light-grey;
+
 		@include max-ml {
 			padding: 1rem 2rem;
 		}
 	}
+
 	.section .details-info {
 		margin-bottom: 2em;
 	}
+
 	.section .details-info:last-child {
 		margin-bottom: 0;
 	}
@@ -64,6 +66,7 @@
 		position: relative;
 		padding: 0 10px;
 	}
+
 	.btn-link:hover,
 	.btn-link:visited,
 	.btn-link:focus {
@@ -78,26 +81,32 @@
 		-ms-flex-pack: end;
 		justify-content: flex-end;
 	}
+
 	// form button[type=submit] { position: absolute; bottom: 0; left: 0; }
 	.label-group {
 		margin-bottom: 1rem;
 	}
+
 	.collapse {
 		background-color: $bg-white;
+
 		.btn {
 			&.add-findings {
 				position: absolute;
 				bottom: -1.5rem;
 				left: 0;
+
 				@include max-ml {
 					bottom: -1rem;
 				}
 			}
 		}
+
 		&.show {
 			margin-bottom: 65px;
 		}
 	}
+
 	.collapsing {
 		background-color: $bg-white;
 	}
@@ -107,42 +116,21 @@
 	border-bottom: none;
 	position: relative;
 	padding: 15px 30px;
+
 	&.orange {
 		background-color: $bg-light-yellow;
+
 		& .badge {
 			color: $text-blue;
 		}
 	}
+
 	&.green {
 		background-color: $bg-light-green2;
 	}
+
 	&.grey {
 		background-color: $bg-light-grey;
-	}
-	.toggleArrow {
-		background: url(../../../assets/svg/dropdown-arrow.svg) no-repeat;
-		display: block;
-		position: absolute;
-		top: 50%;
-		right: 3%;
-		width: 20px;
-		height: 20px;
-		background-size: 20px;
-		-webkit-transform: translateY(-50%);
-		transform: translateY(-50%);
-		transform: translateY(-50%);
-		-webkit-transition: -webkit-transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s;
-		transition: -webkit-transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s;
-		transition: transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s;
-		transition: transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s,
-			-webkit-transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s;
-	}
-	&.collapsed {
-		&:after {
-			-webkit-transform: rotate(180deg);
-			transform: rotate(180deg);
-			top: 27%;
-		}
 	}
 }
 .accordion-header:first-child {
@@ -152,43 +140,55 @@
 
 .accordion {
 	margin-bottom: 30px;
+	position: relative;
+	cursor: pointer;
 	&.green {
 		.card-header {
 			background-color: $bg-light-green2;
 		}
+
 		.collapse {
 			border-bottom: 4px solid $border-green;
 		}
 	}
+
 	&.grey {
 		.card-header {
 			background-color: $bg-light-grey;
 		}
+
 		.collapse {
 			border-bottom: 4px solid $border-medium-grey;
 		}
 	}
+
 	&.orange {
 		.card-header {
 			background-color: $bg-light-yellow;
 		}
+
 		.card-header .badge {
 			color: $text-blue;
 		}
+
 		.collapse {
 			border-bottom: 4px solid $border-orange;
 		}
 	}
+
 	.section {
 		padding: 2rem;
 		border-bottom: 1px solid $border-light-grey;
+
 		@include max-ml {
 			padding: 1rem 2rem;
 		}
 	}
+
 	.section .details-info {
 		margin-bottom: 2em;
 	}
+
 	.section .details-info:last-child {
 		margin-bottom: 0;
 	}
@@ -207,6 +207,7 @@
 		position: relative;
 		padding: 0 10px;
 	}
+
 	.btn-link:hover,
 	.btn-link:visited,
 	.btn-link:focus {
@@ -221,19 +222,21 @@
 		-ms-flex-pack: end;
 		justify-content: flex-end;
 	}
+
 	// form button[type=submit] { position: absolute; bottom: 0; left: 0; }
 	.label-group {
 		margin-bottom: 1rem;
 	}
+
 	.collapse {
 		background-color: $bg-white;
 		.btn {
 			&.add-findings {
 				position: absolute;
-				bottom: -120px;
+				bottom: -90px;
 				left: 0;
 				@include max-ml {
-					bottom: -1rem;
+					bottom: -5.5rem;
 				}
 			}
 		}
@@ -241,55 +244,39 @@
 			margin-bottom: 100px;
 		}
 	}
+
+	&.show {
+		margin-bottom: 100px;
+	}
+
 	.collapsing {
 		background-color: $bg-white;
 	}
-}
-
-.tabsContainer {
-	padding: 0 30px;
-
-	.nav-tabs {
-		& ul li {
-			display: inline-block;
-			margin-right: 20px;
-			font-size: $font_size_xl;
-		}
-
-		& a {
-			padding: 10px 40px;
-		}
-		&.active a {
-			color: $bg-blue;
-			font-family: $fontBold;
-		}
+	.collapsing {
+		background-color: $bg-white;
 	}
-	.tab-content {
-		.tab-pane__title {
-			font-family: $fontBold;
-			padding: 1.4rem 1.8rem;
-			margin-bottom: 0;
-			background-color: $bg-white;
+	.toggleArrow {
+		&:after {
+			content: '';
+			background: url(../../../assets/svg/dropdown-arrow.svg) no-repeat;
+			display: block;
+			position: absolute;
+			top: 50%;
+			right: 3%;
+			width: 20px;
+			height: 20px;
+			background-size: 20px;
+			-webkit-transform: translateY(-50%);
+			transform: translateY(-50%);
+			transform: translateY(-50%);
+			-webkit-transition: -webkit-transform cubic-bezier(0.25, 0.8, 0.25, 1)
+				0.5s;
+			transition: -webkit-transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s;
+			transition: transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s;
+			transition: transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s,
+				-webkit-transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s;
 		}
 	}
-	&.active a {
-		color: $bg-blue;
-		font-family: $fontBold;
-	}
-
-	@include max-ml {
-		padding: 0;
-	}
-}
-
-.nav-tabs .nav-link.active,
-.nav-tabs .nav-item.show .nav-link,
-.nav-tabs .nav-link:hover {
-	background-color: transparent;
-	border-color: transparent;
-	border-bottom: solid 2px $border-blue;
-	color: $text-blue;
-	font-weight: bold;
 }
 
 // NEA Forms Styles
@@ -297,6 +284,7 @@ select {
 	-moz-appearance: none;
 	-webkit-appearance: none;
 }
+
 select::-ms-expand {
 	display: none;
 }
@@ -306,26 +294,33 @@ select::-ms-expand {
 .form-control {
 	border-radius: 0.7rem;
 	padding: 20px 0;
+
 	&[value]:not([value='']) {
 		border-color: $border-grey;
 		color: $text-blue;
 	}
 }
+
 input.form-control,
 textarea.form-control {
 	color: $text-blue;
+
 	&:focus {
 		color: $text-blue;
 	}
+
 	padding: 10px 20px;
 	border-radius: 5px;
 }
+
 select.form-control {
 	padding: 0 20px;
 	border-radius: 5px;
 }
+
 select.form-control[value]:not([value='']) {
 	color: $text-blue;
+
 	option {
 		color: $text-black;
 	}
@@ -359,39 +354,51 @@ select.form-control[value]:not([value='']) {
 			margin-top: 1rem;
 		}
 	}
+	.form-group {
+		&:not(:last-child) {
+			margin-bottom: 1rem;
+		}
+	}
 }
+
 .form-nea__checkgroup-ul,
 .form-nea__checkgroup-toggle {
 	display: none;
 }
+
 .form-nea__checkgroup-ul.show,
 .form-nea__checkgroup-toggle.show {
 	display: block;
 }
+
 .form-nea__block {
 	display: block;
-	.form-control {
-		text-align: center;
-	}
 }
+
 .form-nea__inline {
 	display: inline-block;
+
 	&:first-child {
 		margin-left: 3rem;
+
 		@include max-ml {
 			margin-left: 1rem;
 		}
 	}
+
 	&.sm-w-30p {
 		width: 25%;
+
 		@include max-ml {
 			width: 30% !important;
 			margin-left: 0;
 		}
 	}
+
 	.custom-chckbbox {
 		margin-right: 3rem;
 	}
+
 	.custom-textbox {
 		margin-right: 1rem;
 		text-align: center;
@@ -400,6 +407,7 @@ select.form-control[value]:not([value='']) {
 
 .nea-chkbx.form-group {
 	margin-bottom: 1rem;
+
 	.custom-chckbbox {
 		display: inline-block;
 		position: relative;
@@ -419,6 +427,7 @@ select.form-control[value]:not([value='']) {
 			opacity: 0;
 			cursor: pointer;
 		}
+
 		input[type='checkbox'] + .checkmark {
 			background-color: transparent;
 			border: 0.5px solid #a3a3a3;
@@ -458,6 +467,7 @@ select.form-control[value]:not([value='']) {
 
 .searchToken {
 	position: relative;
+
 	&.show {
 		.searchTextfield {
 			border-top: 1px solid $border-blue;
@@ -466,6 +476,7 @@ select.form-control[value]:not([value='']) {
 			border-bottom-right-radius: 0;
 			border-bottom-left-radius: 0;
 		}
+
 		.chkboxCont {
 			display: block;
 			border-bottom: 1px solid $border-blue;
@@ -473,9 +484,10 @@ select.form-control[value]:not([value='']) {
 			border-left: 1px solid $border-blue;
 			border-bottom-left-radius: 5px;
 			border-bottom-right-radius: 5px;
-			//margin-top: -3px;
+			margin-top: -3px;
 		}
 	}
+
 	.chkboxCont {
 		display: none;
 		padding: 1rem 1rem 0;

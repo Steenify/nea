@@ -35,7 +35,7 @@ class CustomModal extends Component {
             <div className="modal-content shadow-lg">
               <div className="modal-body">
                 <p className="mb-4 bold-text">{headerTitle}</p>
-                {content}
+                {content && content}
                 <div className="modal-footer justify-content-end">
                   <button
                     type="button"

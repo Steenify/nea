@@ -60,19 +60,6 @@ class FormDetail extends Component {
     } = this.props;
     return (
       <Fragment>
-        {/* <TabPane className="task_detail__body">
-          <TabContent className="task_detail__content" activeTab={activeTab}>
-            <TabPane className="task_detail__panel" tabId="1">
-              <InfoTab detail={formDetail} />
-            </TabPane>
-            <TabPane className="task_detail__panel" tabId="2">
-              <AnalysisTab detail={formDetail} />
-            </TabPane>
-            <TabPane className="task_detail__panel" tabId="3">
-              <CertificationTab detail={formDetail} />
-            </TabPane>
-          </TabContent>
-        </TabPane> */}
         <Header />
         <div className="main-content workspace__main">
           <NavBar active="form-detail" />
