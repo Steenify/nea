@@ -208,6 +208,10 @@
 	margin-right: 0px;
 }
 
+.d-inline-b {
+	display: inline-block !important;
+}
+
 @media screen and (max-width: 575px) {
 	.xs-marginTop0 {
 		margin-top: 0px;
@@ -336,7 +340,6 @@
 	.d-desktop-only {
 		display: none !important;
 	}
-
 }
 
 @media screen and (min-width: 576px) and (max-width: 767px) {
@@ -467,7 +470,6 @@
 	.d-desktop-only {
 		display: none !important;
 	}
-
 }
 
 @media screen and (min-width: 768px) and (max-width: 991px) {
@@ -594,7 +596,6 @@
 	.d-desktop-only {
 		display: none !important;
 	}
-
 }
 
 @media screen and (min-width: 992px) and (max-width: 1199px) {
@@ -721,7 +722,6 @@
 	.d-desktop-only {
 		display: none !important;
 	}
-
 }
 
 /* PADDINGS
@@ -1344,6 +1344,18 @@
 
 	.lg-paddingBottom100 {
 		padding-bottom: 100px;
+	}
+}
+
+@media (min-width: 1200px) {
+	.d-mobile-only {
+		display: none !important;
+	}
+	.d-ipad-only {
+		display: none !important;
+	}
+	.d-desktop-only {
+		display: block !important;
 	}
 }
 
