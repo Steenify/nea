@@ -14,7 +14,7 @@ import InPageLoading from 'components/common/inPageLoading';
 import { connect } from 'react-redux';
 import ReactTable from 'react-table';
 import Moment from 'moment';
-import { dateTimeFormatString } from 'utils';
+import { dateTimeFormatStrings } from 'utils';
 import { debounce } from 'lodash';
 import { sampleMyWorkspaceSearch, sampleMyWorkspaceFilter } from './action';
 
@@ -143,7 +143,7 @@ class MyWorkspace extends Component {
       const today = Moment();
       const breedingDate = Moment(
         rowInfo.row._original.breedingDate,
-        dateTimeFormatString,
+        dateTimeFormatStrings,
       );
       if (today.diff(breedingDate, 'days', true) > 2) {
         return { className: 'bg-late' };
@@ -181,28 +181,25 @@ class MyWorkspace extends Component {
               totalItems={filteredTaskList.length}
               onChangePageSize={this.onChangePageSize}
             />
-            {isLoading ? (
-              <InPageLoading />
-            ) : (
-              <div style={{ fontSize: `${fontSize}px` }}>
-                <ReactTable
-                  className="react__table"
-                  data={filteredTaskList}
-                  columns={columns}
-                  page={page}
-                  pageSize={pageSize}
-                  showPagination={false}
-                  sortable={false}
-                  style={{ marginBottom: 16 }}
-                  getTrProps={this.getTrProps}
-                />
-                <Paging
-                  number={page}
-                  totalPages={filteredTaskList.length / pageSize}
-                  onClickPager={this.onChangePage}
-                />
-              </div>
-            )}
+            <div style={{ fontSize: `${fontSize}px` }}>
+              <ReactTable
+                className="react__table"
+                data={filteredTaskList}
+                columns={columns}
+                page={page}
+                pageSize={pageSize}
+                showPagination={false}
+                sortable={false}
+                style={{ marginBottom: 16 }}
+                getTrProps={this.getTrProps}
+              />
+              <Paging
+                number={page}
+                totalPages={filteredTaskList.length / pageSize}
+                onClickPager={this.onChangePage}
+              />
+            </div>
+            <InPageLoading isLoading={isLoading} />
             <Footer />
           </div>
         </div>

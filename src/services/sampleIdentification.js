@@ -4,7 +4,7 @@ import { request } from 'utils/request';
 
 const SAMPLE_IDENTIFICATION_API = {
   GET_LIST_TASKS_CLAIM:
-    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/ident/search',
+    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/identify/commonpool',
   VALIDATE_SCANNED_BARCODE:
     '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/recSamp/validateBarcode/',
   GET_LIST_TASKS_MY_WORKSPACE:
@@ -15,6 +15,8 @@ const SAMPLE_IDENTIFICATION_API = {
     '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/form3/search',
   GET_FORM_WITH_FORM_ID:
     '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/form3/',
+  SUBMIT_RECEIVED_SAMPLE:
+    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/recSamp/submitReceivedSamples',
 };
 
 export const getListTasksClaim = (
@@ -75,5 +77,23 @@ export const getFormWithFormId = (
   request({
     url: SAMPLE_IDENTIFICATION_API.GET_FORM_WITH_FORM_ID + data.formId,
     method: 'GET',
+    data,
+  });
+
+export const submitReceivedSample = (
+  data = {
+    receiveList: [
+      {
+        barcodeId: 'string',
+        rejReasonOth: 'string',
+        rejReasonCdList: ['string'],
+        rejFileList: ['string'],
+      },
+    ],
+  },
+) =>
+  request({
+    url: SAMPLE_IDENTIFICATION_API.SUBMIT_RECEIVED_SAMPLE,
+    method: 'POST',
     data,
   });

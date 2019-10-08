@@ -1,9 +1,5 @@
-import {
-  getListTasksClaim,
-  validateScannedBarcode,
-} from 'services/sampleIdentification';
-import { actionCreator, sortFunc, dateTimeFormatString } from 'utils';
-import { dataSuccess } from 'constants/fake-sample-claim-tasks';
+import { getListTasksClaim, validateScannedBarcode } from 'services/sampleIdentification';
+import { actionCreator, sortFunc, dateTimeFormatStrings } from 'utils';
 import Moment from 'moment';
 
 export const SAMPLE_TASK_FILTER = 'SAMPLE_TASK_FILTER';
@@ -19,7 +15,7 @@ export const sampleTaskFilter = data => (dispatch, getState) => {
   const today = Moment();
   const regionList = taskList.filter(item => {
     const region = data.selectedRegion;
-    return region === 'All' || item.depositedBy === region;
+    return region === 'All' || item.regionOfficeCode === region;
   });
   const urgentList = regionList
     .filter(item => item.isUrgentCase)
@@ -27,14 +23,14 @@ export const sampleTaskFilter = data => (dispatch, getState) => {
 
   const lateList = regionList
     .filter(item => {
-      const breedingDate = Moment(item.breedingDate, dateTimeFormatString);
+      const breedingDate = Moment(item.breedingDate, dateTimeFormatStrings);
       return !item.isUrgentCase && today.diff(breedingDate, 'days', true) > 2;
     })
     .sort((a, b) => sortFunc(a, b, data.sortValue));
 
   const normalList = regionList
     .filter(item => {
-      const breedingDate = Moment(item.breedingDate, dateTimeFormatString);
+      const breedingDate = Moment(item.breedingDate, dateTimeFormatStrings);
       return !item.isUrgentCase && today.diff(breedingDate, 'days', true) <= 2;
     })
     .sort((a, b) => sortFunc(a, b, data.sortValue));
@@ -52,12 +48,9 @@ export const sampleTaskSearch = () => async dispatch => {
       type: SAMPLE_TASK_SEARCH.PENDING,
     });
 
-    // const {
-    //   status,
-    //   //data
-    // } = await getListTasksClaim();
-    const data = dataSuccess;
-    const status = 200;
+    const { status, data } = await getListTasksClaim();
+    // const data = dataSuccess;
+    // const status = 200;
 
     if (status === 200 && data.status === 'Pass') {
       dispatch({

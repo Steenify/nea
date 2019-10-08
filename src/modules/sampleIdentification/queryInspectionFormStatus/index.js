@@ -271,27 +271,24 @@ class QueryInspectionFormStatus extends Component {
               totalItems={filteredTaskList.length}
               onChangePageSize={this.onChangePageSize}
             />
-            {isLoading ? (
-              <InPageLoading />
-            ) : (
-              <div style={{ fontSize: `${fontSize}px` }}>
-                <ReactTable
-                  className="react__table"
-                  data={filteredTaskList}
-                  columns={columns}
-                  page={page}
-                  pageSize={pageSize}
-                  showPagination={false}
-                  sortable={false}
-                  style={{ marginBottom: 16 }}
-                />
-                <Paging
-                  number={page}
-                  totalPages={filteredTaskList.length / pageSize}
-                  onClickPager={this.onChangePage}
-                />
-              </div>
-            )}
+            <div style={{ fontSize: `${fontSize}px` }}>
+              <ReactTable
+                className="react__table"
+                data={filteredTaskList}
+                columns={columns}
+                page={page}
+                pageSize={pageSize}
+                showPagination={false}
+                sortable={false}
+                style={{ marginBottom: 16 }}
+              />
+              <Paging
+                number={page}
+                totalPages={filteredTaskList.length / pageSize}
+                onClickPager={this.onChangePage}
+              />
+            </div>
+            <InPageLoading isLoading={isLoading} />
             <Footer />
           </div>
         </div>

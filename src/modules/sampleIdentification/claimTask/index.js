@@ -17,7 +17,7 @@ import { connect } from 'react-redux';
 import ReactTable from 'react-table';
 import Moment from 'moment';
 import { debounce } from 'lodash';
-import { dateTimeFormatString } from 'utils';
+import { dateTimeFormatStrings } from 'utils';
 import {
   sampleTaskSearch,
   sampleTaskFilter,
@@ -39,21 +39,18 @@ const columns = [
   },
   {
     Header: 'RO',
-    accessor: 'depositedBy',
+    accessor: 'regionOfficeCode',
     width: 200,
   },
   {
     Header: 'Officer Name',
-    accessor: 'sendBy',
+    accessor: 'inspectorName',
   },
   {
     Header: 'Barcode ID',
     accessor: 'barcodeId',
     Cell: cellInfo => (
-      <Link
-        className="text-blue"
-        to={`/sample-identification/detail/${cellInfo.row.barcodeId}`}
-      >
+      <Link className="text-blue" to={`/sample-identification/detail/${cellInfo.row.barcodeId}`}>
         {cellInfo.row.barcodeId}
       </Link>
     ),
@@ -137,10 +134,7 @@ class ClaimTask extends Component {
         return { className: 'bg-urgent' };
       }
       const today = Moment();
-      const breedingDate = Moment(
-        rowInfo.row._original.breedingDate,
-        dateTimeFormatString,
-      );
+      const breedingDate = Moment(rowInfo.row._original.breedingDate, dateTimeFormatStrings);
       if (today.diff(breedingDate, 'days', true) > 2) {
         return { className: 'bg-late' };
       }
@@ -164,12 +158,9 @@ class ClaimTask extends Component {
     }
 
     const allCount = taskList.length;
-    const centralCount = taskList.filter(item => item.depositedBy === 'CRO')
-      .length;
-    const eastCount = taskList.filter(item => item.depositedBy === 'ERO')
-      .length;
-    const westCount = taskList.filter(item => item.depositedBy === 'WRO')
-      .length;
+    const centralCount = taskList.filter(item => item.regionOfficeCode === 'CRO').length;
+    const eastCount = taskList.filter(item => item.regionOfficeCode === 'ERO').length;
+    const westCount = taskList.filter(item => item.regionOfficeCode === 'WRO').length;
 
     return (
       <Fragment>
@@ -211,10 +202,7 @@ class ClaimTask extends Component {
               </div>
             </nav>
             <div className="navbar navbar-expand filterMainWrapper">
-              <div
-                className="collapse navbar-collapse"
-                id="navbarSupportedContent"
-              >
+              <div className="collapse navbar-collapse" id="navbarSupportedContent">
                 <SearchBox
                   name="barcode"
                   placeholder="Please scan or enter Barcode ID"
@@ -236,29 +224,26 @@ class ClaimTask extends Component {
               totalItems={filteredTaskList.length}
               onChangePageSize={this.onChangePageSize}
             />
-            {isLoading ? (
-              <InPageLoading />
-            ) : (
-              <div style={{ fontSize: `${fontSize}px` }}>
-                <ReactTable
-                  className="react__table"
-                  data={filteredTaskList}
-                  columns={columns}
-                  page={page}
-                  pageSize={pageSize}
-                  showPagination={false}
-                  //sorted={[sortValue]}
-                  sortable={false}
-                  style={{ marginBottom: 16 }}
-                  getTrProps={this.getTrProps}
-                />
-                <Paging
-                  number={page}
-                  totalPages={filteredTaskList.length / pageSize}
-                  onClickPager={this.onChangePage}
-                />
-              </div>
-            )}
+            <div style={{ fontSize: `${fontSize}px` }}>
+              <ReactTable
+                className="react__table"
+                data={filteredTaskList}
+                columns={columns}
+                page={page}
+                pageSize={pageSize}
+                showPagination={false}
+                //sorted={[sortValue]}
+                sortable={false}
+                style={{ marginBottom: 16 }}
+                getTrProps={this.getTrProps}
+              />
+              <Paging
+                number={page}
+                totalPages={filteredTaskList.length / pageSize}
+                onClickPager={this.onChangePage}
+              />
+            </div>
+            <InPageLoading isLoading={isLoading} />
             <Footer />
           </div>
         </div>
@@ -267,10 +252,7 @@ class ClaimTask extends Component {
   }
 }
 
-const mapStateToProps = (
-  { global, sampleIdentificationReducers: { claimTask } },
-  ownProps,
-) => ({
+const mapStateToProps = ({ global, sampleIdentificationReducers: { claimTask } }, ownProps) => ({
   ...ownProps,
   ...claimTask,
   fontSize: global.ui.fontSize,

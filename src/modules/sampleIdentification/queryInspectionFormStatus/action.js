@@ -2,7 +2,7 @@
 /* eslint-disable operator-linebreak */
 import { getQueryInspectionFormStatuses } from 'services/sampleIdentification';
 import { actionCreator, sortFunc } from 'utils';
-import { dataSuccess } from 'constants/fake-sample-claim-tasks';
+import { dataSuccess } from 'constants/api-fake-data/fake-sample-claim-tasks';
 import Moment from 'moment';
 
 export const FORM_QUERY_STATUS_FILTER = 'FORM_QUERY_STATUS_FILTER';

@@ -65,7 +65,7 @@ class FormDetail extends Component {
           <NavBar active="form-detail" />
           <div className="contentWrapper">
             <BreadCrumb page="Detail" parent="Sample Management" />
-            {!isLoading && isDetailLoaded ? (
+            {isDetailLoaded && (
               <div className="paddingBottom50">
                 <div className="go-back">
                   <a href="#" onClick={this.handleBack}>
@@ -113,9 +113,8 @@ class FormDetail extends Component {
                   </TabContent>
                 </div>
               </div>
-            ) : (
-              <InPageLoading />
             )}
+            <InPageLoading isLoading={isLoading} />
             <Footer />
           </div>
         </div>

@@ -67,34 +67,39 @@ class DropBox extends PureComponent {
 
   render() {
     const { dragging } = this.state;
+    const { accept, disabled } = this.props;
     return (
       <div className="upload-drop-zone" id="drop-zone" ref={this.dropRef}>
         <AddImageIcon className="mb-4 d-desktop-only" alt="" />
-        <div className="d-flex justify-content-center">
-          <span className="d-desktop-only">Drag & Drop or</span>
-          <PlusIcon className="plus-icon d-ipad-only d-mobile-only" />
-          <div className="form-group">
-            <input
-              className="m-0"
-              type="file"
-              name=""
-              id="js-upload-files"
-              accept="image/*"
-              onChange={this.handleChangeFiles}
-            />
-            <label
-              htmlFor="js-upload-files"
-              className="font-bold browse d-desktop-only"
-            >
-              Browse
-            </label>
-            <span className="font-bold browse d-ipad-only d-mobile-only">
-              Upload document
-              <span className="text-black">(jpg, png)</span>
-            </span>
+        {disabled ? (
+          <div className="d-flex justify-content-center">
+            <span className="d-desktop-only">File upload is disabled due to error.</span>
           </div>
-          <span className="d-desktop-only">files to upload</span>
-        </div>
+        ) : (
+          <div className="d-flex justify-content-center">
+            <span className="d-desktop-only">Drag & Drop or</span>
+            <PlusIcon className="plus-icon d-ipad-only d-mobile-only" />
+            <div className="form-group">
+              <input
+                className="m-0"
+                type="file"
+                name=""
+                disabled={disabled || false}
+                id="js-upload-files"
+                accept={accept || 'image/*'}
+                onChange={this.handleChangeFiles}
+              />
+              <label htmlFor="js-upload-files" className="font-bold browse d-desktop-only">
+                Browse
+              </label>
+              <span className="font-bold browse d-ipad-only d-mobile-only">
+                Upload document
+                <span className="text-black">({accept})</span>
+              </span>
+            </div>
+            <span className="d-desktop-only">files to upload</span>
+          </div>
+        )}
       </div>
     );
   }

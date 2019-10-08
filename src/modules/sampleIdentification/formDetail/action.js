@@ -2,7 +2,7 @@
 /* eslint-disable operator-linebreak */
 import { getFormWithFormId } from 'services/sampleIdentification';
 import { actionCreator } from 'utils';
-import { dataSuccess } from 'constants/fake-form-detail';
+import { dataSuccess } from 'constants/api-fake-data/fake-form-detail';
 
 export const GET_FORM_WITH_FORM_ID = actionCreator('GET_FORM_WITH_FORM_ID');
 export const getFormDetailWithFormId = params => async dispatch => {

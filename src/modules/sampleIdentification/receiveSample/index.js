@@ -10,6 +10,8 @@ import { Link, withRouter } from 'react-router-dom';
 import { connect } from 'react-redux';
 import ReactTable from 'react-table';
 import Moment from 'moment';
+import Slider from 'react-slick';
+import { toast } from 'react-toastify';
 
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
@@ -17,8 +19,8 @@ import Footer from 'components/ui/footer';
 import SearchBox from 'components/common/searchBox';
 import Paging from 'components/common/pagination';
 import CustomModal from 'components/common/modal';
+import BinaryImage from 'components/common/binaryImage';
 import InPageLoading from 'components/common/inPageLoading';
-import Slider from 'components/common/carousel';
 import DropBox from 'components/common/dropbox';
 import { SampleRejectReasons } from 'constants/data-list';
 import {
@@ -28,6 +30,10 @@ import {
   rejectSample,
   reacceptSample,
   acceptUrgentSample,
+  getSysFileConfigurations,
+  uploadRejectImage,
+  deleteRejectImage,
+  submitReceivedSamples,
 } from './action';
 
 import './style.scss';
@@ -43,11 +49,12 @@ class ReceiveSample extends Component {
       isShowConfirmModal: false,
       isReacceptSample: false,
       isShowRejectModal: false,
-      rejReasonCd: 'Others',
+      rejReasonCdList: [],
       rejReasonOth: '',
       rejFileList: [],
       isReviewReason: false,
       modalStep: 1,
+      uploadDisabled: false,
     };
   }
 
@@ -102,9 +109,15 @@ class ReceiveSample extends Component {
       barcodeId: actionBarcodeId,
       rejFileList: [],
       rejReasonOth: '',
-      rejReasonCd: '',
+      rejReasonCdList: [],
+    }).then(() => {
+      this.setState({
+        rejFileList: [],
+        rejReasonOth: '',
+        rejReasonCdList: [],
+      });
+      this.toggleConfirmModal();
     });
-    this.toggleConfirmModal();
   };
 
   toggleConfirmModal = data => {
@@ -124,7 +137,7 @@ class ReceiveSample extends Component {
       isShowRejectModal: !prevState.isShowRejectModal,
       isReviewReason,
       rejReasonOth: isClearData ? '' : prevState.rejReasonOth,
-      rejReasonCd: isClearData ? 'Others' : prevState.rejReasonCd,
+      rejReasonCdList: isClearData ? [] : prevState.rejReasonCdList,
       modalStep: 1,
     }));
   };
@@ -154,16 +167,31 @@ class ReceiveSample extends Component {
   onNextReasonModal = () => {
     const {
       data: { scannedSample },
+      getSysFileConfigurationsAction,
     } = this.props;
-    const { modalStep, rejReasonCd, rejReasonOth, rejFileList } = this.state;
+    const { modalStep, rejReasonCdList, rejReasonOth, rejFileList } = this.state;
     if (modalStep === 1) {
-      this.setState({
-        modalStep: 2,
-      });
+      if (rejReasonCdList.length > 0 || rejReasonOth) {
+        getSysFileConfigurationsAction(scannedSample.sampleId).then(
+          () => {
+            this.setState({
+              modalStep: 2,
+            });
+          },
+          () => {
+            this.setState({
+              modalStep: 2,
+              uploadDisabled: true,
+            });
+          },
+        );
+      } else {
+        toast.error('Please select at least one reason');
+      }
     } else {
       this.onRejectSample({
         ...scannedSample,
-        rejReasonCd,
+        rejReasonCdList,
         rejReasonOth,
         rejFileList,
       });
@@ -171,29 +199,46 @@ class ReceiveSample extends Component {
     }
   };
 
+  onEditReason = () => {
+    this.setState({
+      modalStep: 1,
+      isShowRejectModal: true,
+      isReviewReason: false,
+    });
+  };
+
+  onCheckReason = reason => {
+    const { rejReasonCdList } = this.state;
+    const temp = rejReasonCdList;
+    const index = temp.indexOf(reason);
+    if (index > -1) {
+      temp.splice(index, 1);
+    } else {
+      temp.push(reason);
+    }
+    this.setState({
+      rejReasonCdList: temp,
+    });
+  };
+
   renderReasonModalStep1 = () => {
-    const { rejReasonOth, rejReasonCd } = this.state;
+    const { rejReasonOth, rejReasonCdList } = this.state;
     return (
       <form>
         <div className="form-nea__checkgroup">
           {SampleRejectReasons.map((value, i) => {
-            const isChecked = rejReasonCd === value;
+            const isChecked = rejReasonCdList.includes(value);
             const isOthers = value === 'Others';
             return (
-              <div
-                className="form-nea__block"
-                key={`reject_reason__${i.toString()}`}
-              >
-                <div
-                  className={`nea-chkbx form-group ${isOthers ? 'mb-0' : ''}`}
-                >
+              <div className="form-nea__block" key={`reject_reason__${i.toString()}`}>
+                <div className={`nea-chkbx form-group ${isOthers ? 'mb-0' : ''}`}>
                   <label className="custom-chckbbox">
                     {value}
                     <input
                       className={`form-control ${isChecked ? 'checked' : ''}`}
                       type="checkbox"
                       checked={isChecked}
-                      onChange={() => this.setState({ rejReasonCd: value })}
+                      onChange={() => this.onCheckReason(value)}
                     />
                     <span className="checkmark" />
                   </label>
@@ -208,9 +253,7 @@ class ReceiveSample extends Component {
                           placeholder="Please state reason"
                           value={rejReasonOth}
                           readOnly={!isChecked}
-                          onChange={e =>
-                            this.setState({ rejReasonOth: e.target.value })
-                          }
+                          onChange={e => this.setState({ rejReasonOth: e.target.value })}
                         />
                       </label>
                     </div>
@@ -225,46 +268,70 @@ class ReceiveSample extends Component {
   };
 
   onUploadImages = files => {
+    // TODO: check if send correct sample id
     const { rejFileList } = this.state;
-    const temp = [...rejFileList];
-    temp.push({
-      id: '',
-      fileName: files[0].name,
-      file: files[0],
-    });
-    this.setState({
-      rejFileList: temp,
+    const {
+      data: {
+        fileSysConfiguration: { maxSingleFileSize },
+        scannedSample: { sampleId },
+      },
+      uploadRejectImageAction,
+    } = this.props;
+    const selectedFile = files[0];
+    if (selectedFile.size > maxSingleFileSize) {
+      toast.error('Selected file exceed max single file size allowed');
+      return;
+    }
+    uploadRejectImageAction(sampleId, selectedFile).then(() => {
+      // TODO: Need to get file ID from store
+      const temp = [...rejFileList];
+      temp.push({
+        fileId: '',
+        fileName: selectedFile.name,
+        file: selectedFile,
+      });
+      this.setState({
+        rejFileList: temp,
+      });
     });
   };
 
+  onDownloadImage = fileId => {};
+
   onDeleteImage = index => {
     const { rejFileList } = this.state;
+    const { deleteRejectImageAction } = this.props;
     const temp = rejFileList;
-    temp.splice(index, 1);
-    this.setState({
-      rejFileList: temp,
+
+    deleteRejectImageAction(temp[index].fileId).then(() => {
+      temp.splice(index, 1);
+      this.setState({
+        rejFileList: temp,
+      });
     });
   };
 
   renderReasonModalStep2 = () => {
-    const { rejFileList } = this.state;
+    const { rejFileList, uploadDisabled } = this.state;
+    const {
+      data: { fileSysConfiguration },
+    } = this.props;
+    let accept = '';
+    if (!uploadDisabled) {
+      fileSysConfiguration.allowedFileTypes.forEach(item => {
+        accept += `.${item}, `;
+      });
+    }
     return (
       <form>
-        <DropBox onUpload={this.onUploadImages} />
+        <DropBox onUpload={this.onUploadImages} accept={accept} disabled={uploadDisabled} />
         <div className="upload-drop-zone__file mt-4 mb-4">
           <ul className="">
             {rejFileList &&
               rejFileList.map((item, index) => (
-                <li
-                  className=""
-                  id=""
-                  key={`image_upload__${index.toString()}`}
-                >
+                <li className="" id="" key={`image_upload__${index.toString()}`}>
                   {`${item.fileName}`}
-                  <div
-                    className="remove-button"
-                    onClick={() => this.onDeleteImage(index)}
-                  />
+                  <div className="remove-button" onClick={() => this.onDeleteImage(index)} />
                 </li>
               ))}
           </ul>
@@ -274,28 +341,62 @@ class ReceiveSample extends Component {
   };
 
   toggleReviewReasonModal = data => {
-    const rejReasonCd = (data && data.rejReasonCd) || '';
+    const rejReasonCdList = (data && data.rejReasonCdList) || [];
     const rejReasonOth = (data && data.rejReasonOth) || '';
     const rejFileList = (data && data.rejFileList) || [];
     this.setState(prevState => ({
       isShowRejectModal: !prevState.isShowRejectModal,
       isReviewReason: !prevState.isReviewReason,
       rejReasonOth,
-      rejReasonCd,
+      rejReasonCdList,
       rejFileList,
     }));
   };
 
   renderReviewReason = () => {
-    const { rejReasonCd, rejReasonOth, rejFileList } = this.state;
+    const { rejReasonCdList, rejReasonOth, rejFileList } = this.state;
 
     return (
       <div className="is-preview-upload">
-        <p>{rejReasonCd}</p>
-        <p>Others: {rejReasonOth}</p>
-        <Slider />
+        {rejReasonCdList &&
+          rejReasonCdList.map((item, index) => {
+            if (item === 'Others') {
+              return <></>;
+            }
+            return <p key={`review_reason_${index.toString()}`}>• {item}</p>;
+          })}
+        {rejReasonCdList && rejReasonCdList.includes('Others') && <p>• Others: {rejReasonOth}</p>}
+        <Slider dots={false} infinite={false} speed={500} slidesToScroll={1} slidesToShow={1}>
+          {rejFileList.map((file, index) => (
+            <div key={`review_reject_image_${index.toString()}`}>
+              <BinaryImage fileId={file.fileId} />
+              <p>
+                {index + 1}. {file.fileName}
+              </p>
+            </div>
+          ))}
+        </Slider>
       </div>
     );
+  };
+
+  onSubmitReceivedSample = () => {
+    const {
+      submitReceivedSamplesAction,
+      data: { filteredTaskList },
+    } = this.props;
+    const receiveList = filteredTaskList.map(item => {
+      if (item.rejReasonOth || (item.rejReasonCdList && item.rejReasonCdList.length > 0)) {
+        return {
+          barcodeId: item.barcodeId,
+          rejReasonOth: item.rejReasonOth,
+          rejReasonCdList: item.rejReasonCdList,
+          rejFileList: item.rejFileList,
+        };
+      }
+      return { barcodeId: item.barcodeId };
+    });
+    submitReceivedSamplesAction({ receiveList });
   };
 
   render() {
@@ -310,14 +411,15 @@ class ReceiveSample extends Component {
       barcodeId,
     } = this.state;
     const {
-      ui: { isLoading },
+      ui: { isLoading, loadingText },
       data: { filteredTaskList, scannedSample },
       fontSize,
     } = this.props;
 
-    const acceptedCount = filteredTaskList.filter(item => !item.rejReasonCd)
-      .length;
-    const rejectedCount = filteredTaskList.length - acceptedCount;
+    const rejectedCount = filteredTaskList.filter(
+      item => (item.rejReasonCdList && item.rejReasonCdList.length > 0) || item.rejReasonOth,
+    ).length;
+    const acceptedCount = filteredTaskList.length - rejectedCount;
 
     const columns = [
       {
@@ -357,24 +459,22 @@ class ReceiveSample extends Component {
         width: 300,
         Cell: cellInfo => {
           const { barcodeId, _original, senderName } = cellInfo.row;
-          if (_original.rejReasonCd) {
+          if (
+            (_original.rejReasonCdList && _original.rejReasonCdList.length > 0) ||
+            _original.rejReasonOth
+          ) {
             return (
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  flex: '1',
-                  flexDirection: 'column',
-                }}
-              >
-                <Link
-                  className="text-blue"
+              <div style={{ width: '100%' }}>
+                <button
+                  type="button"
+                  className="btn btn-sec-small half-width"
                   onClick={() => this.toggleReviewReasonModal(_original)}
                 >
                   View Reason
-                </Link>
-                <Link
-                  className="text-blue"
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-sec-small half-width"
                   onClick={() =>
                     this.toggleConfirmModal({
                       barcodeId,
@@ -383,7 +483,7 @@ class ReceiveSample extends Component {
                   }
                 >
                   Re-accept
-                </Link>
+                </button>
               </div>
             );
           }
@@ -422,9 +522,7 @@ class ReceiveSample extends Component {
               <button
                 type="button"
                 className="btn btn-sec full-width"
-                onClick={() =>
-                  this.toggleReasonModal({ barcodeId, isReviewReason: false })
-                }
+                onClick={() => this.toggleReasonModal({ barcodeId, isReviewReason: false })}
               >
                 Reject
               </button>
@@ -445,10 +543,7 @@ class ReceiveSample extends Component {
               <h1>Receive Sample</h1>
             </div>
             <div className="navbar navbar-expand filterMainWrapper">
-              <div
-                className="collapse navbar-collapse"
-                id="navbarSupportedContent"
-              >
+              <div className="collapse navbar-collapse" id="navbarSupportedContent">
                 <SearchBox
                   name="barcode"
                   placeholder="Scan or enter Barcode ID (Must be exact Barcode ID: i.e. ERO-A200456-20)"
@@ -459,40 +554,39 @@ class ReceiveSample extends Component {
               </div>
             </div>
             <div className="main-title">
-              <h3 className="d-inline-block mr-3">
-                Samples Accepted: {acceptedCount}
-              </h3>
-              <h3 className="d-inline-block">
-                Samples Rejected: {rejectedCount}
-              </h3>
+              <h3 className="d-inline-block mr-3">Samples Accepted: {acceptedCount}</h3>
+              <h3 className="d-inline-block">Samples Rejected: {rejectedCount}</h3>
             </div>
-            {isLoading ? (
-              <InPageLoading />
-            ) : (
-              <div style={{ fontSize: `${fontSize}px` }}>
-                <ReactTable
-                  className="react__table"
-                  data={filteredTaskList}
-                  columns={columns}
-                  page={page}
-                  pageSize={pageSize}
-                  showPagination={false}
-                  sortable={false}
-                  style={{ marginBottom: 16 }}
-                  getTrProps={this.getTrProps}
-                />
-                <Paging
-                  number={page}
-                  totalPages={filteredTaskList.length / pageSize}
-                  onClickPager={this.onChangePage}
-                />
+            <div style={{ fontSize: `${fontSize}px` }}>
+              <ReactTable
+                className="react__table"
+                data={filteredTaskList}
+                columns={columns}
+                page={page}
+                pageSize={pageSize}
+                showPagination={false}
+                sortable={false}
+                style={{ marginBottom: 16 }}
+                getTrProps={this.getTrProps}
+              />
+              <Paging
+                number={page}
+                totalPages={filteredTaskList.length / pageSize}
+                onClickPager={this.onChangePage}
+              />
+              {(acceptedCount > 0 || rejectedCount > 0) && (
                 <div className="text-center mb-5">
-                  <button type="button" className="btn btn-pri">
+                  <button
+                    type="button"
+                    className="btn btn-pri"
+                    onClick={this.onSubmitReceivedSample}
+                  >
                     Submit
                   </button>
                 </div>
-              </div>
-            )}
+              )}
+            </div>
+            <InPageLoading isLoading={isLoading} text={loadingText} />
             <Footer />
             <CustomModal
               isOpen={isShowRejectModal && !isReviewReason}
@@ -503,9 +597,7 @@ class ReceiveSample extends Component {
               confirmTitle={modalStep === 1 ? 'Next' : 'Submit'}
               onConfirm={this.onNextReasonModal}
               content={
-                modalStep === 1
-                  ? this.renderReasonModalStep1()
-                  : this.renderReasonModalStep2()
+                modalStep === 1 ? this.renderReasonModalStep1() : this.renderReasonModalStep2()
               }
             />
             <CustomModal
@@ -515,22 +607,18 @@ class ReceiveSample extends Component {
               cancelTitle="Cancel"
               onCancel={() => this.toggleReviewReasonModal()}
               confirmTitle="Edit reason"
-              onConfirm={this.onNextReasonModal}
+              onConfirm={this.onEditReason}
               content={this.renderReviewReason()}
             />
             <CustomModal
               isOpen={isShowConfirmModal}
               headerTitle={
-                isReacceptSample
-                  ? 'Do you want to re-accept'
-                  : 'Is this an urgent case ?'
+                isReacceptSample ? 'Do you want to re-accept' : 'Is this an urgent case ?'
               }
               cancelTitle="Cancel"
               onCancel={this.toggleConfirmModal}
               confirmTitle="Accept"
-              onConfirm={
-                isReacceptSample ? this.onReacceptSample : this.onAcceptSample
-              }
+              onConfirm={isReacceptSample ? this.onReacceptSample : this.onAcceptSample}
             />
           </div>
         </div>
@@ -555,6 +643,10 @@ const mapDispatchToProps = {
   rejectSampleAction: rejectSample,
   acceptUrgentSampleAction: acceptUrgentSample,
   reacceptSampleAction: reacceptSample,
+  getSysFileConfigurationsAction: getSysFileConfigurations,
+  uploadRejectImageAction: uploadRejectImage,
+  deleteRejectImageAction: deleteRejectImage,
+  submitReceivedSamplesAction: submitReceivedSamples,
 };
 
 export default connect(

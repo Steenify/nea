@@ -24,6 +24,7 @@ const CustomSlider = props => {
             alt=""
             style={{ width: '100%', backgroundPosition: 'center center' }}
           />
+
           <p>
             {index + 1}. {file.url}
           </p>

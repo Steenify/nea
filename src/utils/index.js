@@ -32,7 +32,11 @@ const actionCreator = (actionName, extraField = []) => {
   return actionType;
 };
 
-export const dateTimeFormatString = 'DD/MM/YYYY hh:mm A';
+export const dateTimeFormatStrings = [
+  'DD/MM/YYYY hh:mm A',
+  'DD/MM/YYYY HH:mm:ss',
+  'YYYY/MM/DD HH:mm:ss',
+];
 
 export const dateFormatString = 'DD MMM YYYY';
 export const timeFormatString = 'hh:mm A';
@@ -44,8 +48,8 @@ const sortFunc = (a, b, sortValue) => {
   const { id, desc } = sortValue;
   const first = a[id];
   const second = b[id];
-  const firstDate = moment(first, [dateTimeFormatString], true);
-  const secondDate = moment(second, [dateTimeFormatString], true);
+  const firstDate = moment(first, dateTimeFormatStrings, true);
+  const secondDate = moment(second, dateTimeFormatStrings, true);
   if (firstDate.isValid() && secondDate.isValid()) {
     if (desc) {
       return firstDate.isSameOrBefore(secondDate);

@@ -1,43 +1,56 @@
 import update from 'react-addons-update';
 import {
   RECEIVE_SAMPLE_FILTER,
-  RECEIVE_VALIDATE_BARCODE,
-  RESET_RECEIVE_SAMPLE_REDUCER,
-  REJECT_RECEIVE_SAMPLE,
-  ACCEPT_URGENT_SAMPLE,
-  REACCEPT_RECEIVE_SAMPLE,
+  RECEIVE_SAMPLE_VALIDATE_BARCODE,
+  RECEIVE_SAMPLE_RESET_REDUCER,
+  RECEIVE_SAMPLE_REJECT,
+  RECEIVE_SAMPLE_ACCEPT_URGENT,
+  RECEIVE_SAMPLE_REACCEPT,
+  RECEIVE_SAMPLE_GET_FILE_CONFIGS,
+  RECEIVE_SAMPLE_UPLOAD_IMAGE,
+  RECEIVE_SAMPLE_DELETE_IMAGE,
+  RECEIVE_SAMPLE_SUBMIT,
 } from './action';
 
 const initialState = {
   ui: {
     isLoading: false,
+    loadingText: '',
     errorMessage: null,
   },
   data: {
-    taskList: [],
     filteredTaskList: [],
     scannedSample: null,
-    workingSample: null,
+    fileSysConfiguration: null,
+    uploadedFileId: '',
   },
 };
 
 const reducer = (state = initialState, action) => {
   const { type, payload } = action;
 
+  if (type.includes('_ERROR')) {
+    return update(state, {
+      ui: {
+        isLoading: { $set: false },
+        errorMessage: { $set: payload },
+      },
+      // data: {
+      //   scannedSample: { $set: null },
+      // },
+    });
+  }
+
   switch (type) {
-    case RECEIVE_SAMPLE_FILTER:
-      return update(state, {
-        data: {
-          filteredTaskList: { $set: payload },
-        },
-      });
-    case RECEIVE_VALIDATE_BARCODE.PENDING:
+    case RECEIVE_SAMPLE_VALIDATE_BARCODE.PENDING: {
       return update(state, {
         ui: {
           isLoading: { $set: true },
+          loadingText: { $set: 'Validating barcode' },
         },
       });
-    case RECEIVE_VALIDATE_BARCODE.SUCCESS:
+    }
+    case RECEIVE_SAMPLE_VALIDATE_BARCODE.SUCCESS: {
       return update(state, {
         ui: {
           isLoading: { $set: false },
@@ -48,23 +61,93 @@ const reducer = (state = initialState, action) => {
           filteredTaskList: { $push: [payload] },
         },
       });
-    case RECEIVE_VALIDATE_BARCODE.ERROR:
+    }
+    case RECEIVE_SAMPLE_GET_FILE_CONFIGS.PENDING: {
+      return update(state, {
+        ui: {
+          isLoading: { $set: true },
+          loadingText: { $set: 'Loading sytem configurations' },
+        },
+      });
+    }
+    case RECEIVE_SAMPLE_GET_FILE_CONFIGS.SUCCESS: {
       return update(state, {
         ui: {
           isLoading: { $set: false },
-          errorMessage: { $set: payload },
+          errorMessage: { $set: null },
         },
-        // data: {
-        //   scannedSample: { $set: null },
-        // },
+        data: {
+          fileSysConfiguration: { $set: payload },
+        },
       });
-    case REJECT_RECEIVE_SAMPLE: {
+    }
+    case RECEIVE_SAMPLE_UPLOAD_IMAGE.PENDING: {
+      return update(state, {
+        ui: {
+          isLoading: { $set: true },
+          loadingText: { $set: 'Uploading image' },
+        },
+      });
+    }
+    case RECEIVE_SAMPLE_UPLOAD_IMAGE.SUCCESS: {
+      return update(state, {
+        ui: {
+          isLoading: { $set: false },
+          errorMessage: { $set: null },
+        },
+        data: {
+          uploadedFileId: { $set: payload.fileId },
+        },
+      });
+    }
+    case RECEIVE_SAMPLE_DELETE_IMAGE.PENDING: {
+      return update(state, {
+        ui: {
+          isLoading: { $set: true },
+          loadingText: { $set: 'Deleting image' },
+        },
+      });
+    }
+    case RECEIVE_SAMPLE_DELETE_IMAGE.SUCCESS: {
+      return update(state, {
+        ui: {
+          isLoading: { $set: false },
+          errorMessage: { $set: null },
+        },
+      });
+    }
+    case RECEIVE_SAMPLE_SUBMIT.PENDING: {
+      return update(state, {
+        ui: {
+          isLoading: { $set: true },
+          loadingText: { $set: 'Submitting received samples' },
+        },
+      });
+    }
+    case RECEIVE_SAMPLE_SUBMIT.SUCCESS: {
+      return update(state, {
+        ui: {
+          isLoading: { $set: false },
+          errorMessage: { $set: null },
+        },
+        data: {
+          filteredTaskList: { $set: [] },
+          scannedSample: { $set: null },
+        },
+      });
+    }
+    case RECEIVE_SAMPLE_FILTER: {
+      return update(state, {
+        data: {
+          filteredTaskList: { $set: payload },
+        },
+      });
+    }
+    case RECEIVE_SAMPLE_REJECT: {
       const {
         data: { filteredTaskList },
       } = state;
-      const index = filteredTaskList.findIndex(
-        item => item.barcodeId === payload.barcodeId,
-      );
+      const index = filteredTaskList.findIndex(item => item.barcodeId === payload.barcodeId);
       const updatedList = update(filteredTaskList, {
         [index]: { $set: { ...filteredTaskList[index], ...payload } },
       });
@@ -75,13 +158,11 @@ const reducer = (state = initialState, action) => {
         },
       });
     }
-    case ACCEPT_URGENT_SAMPLE: {
+    case RECEIVE_SAMPLE_ACCEPT_URGENT: {
       const {
         data: { filteredTaskList, scannedSample },
       } = state;
-      const index = filteredTaskList.findIndex(
-        item => item.barcodeId === payload.barcodeId,
-      );
+      const index = filteredTaskList.findIndex(item => item.barcodeId === payload.barcodeId);
       const updatedList = update(filteredTaskList, {
         [index]: { $set: { ...filteredTaskList[index], isUrgentCase: true } },
       });
@@ -95,13 +176,11 @@ const reducer = (state = initialState, action) => {
         },
       });
     }
-    case REACCEPT_RECEIVE_SAMPLE: {
+    case RECEIVE_SAMPLE_REACCEPT: {
       const {
         data: { filteredTaskList },
       } = state;
-      const index = filteredTaskList.findIndex(
-        item => item.barcodeId === payload.barcodeId,
-      );
+      const index = filteredTaskList.findIndex(item => item.barcodeId === payload.barcodeId);
       const updatedList = update(filteredTaskList, {
         [index]: { $set: { ...filteredTaskList[index], ...payload } },
       });
@@ -112,7 +191,7 @@ const reducer = (state = initialState, action) => {
         },
       });
     }
-    case RESET_RECEIVE_SAMPLE_REDUCER:
+    case RECEIVE_SAMPLE_RESET_REDUCER:
       return initialState;
     default:
       return state;

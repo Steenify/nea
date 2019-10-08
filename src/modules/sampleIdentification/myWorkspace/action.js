@@ -1,6 +1,6 @@
 import { getListTaskMyWorkspace } from 'services/sampleIdentification';
-import { actionCreator, dateTimeFormatString } from 'utils';
-import { dataSuccess } from 'constants/fake-sample-claim-tasks';
+import { actionCreator, dateTimeFormatStrings } from 'utils';
+import { dataSuccess } from 'constants/api-fake-data/fake-sample-claim-tasks';
 import Moment from 'moment';
 
 export const SAMPLE_MY_WORKSPACE_FILTER = 'SAMPLE_MY_WORKSPACE_FILTER';
@@ -17,12 +17,12 @@ export const sampleMyWorkspaceFilter = () => (dispatch, getState) => {
   const urgentList = taskList.filter(item => item.isUrgentCase);
 
   const lateList = taskList.filter(item => {
-    const breedingDate = Moment(item.breedingDate, dateTimeFormatString);
+    const breedingDate = Moment(item.breedingDate, dateTimeFormatStrings);
     return !item.isUrgentCase && today.diff(breedingDate, 'days', true) > 2;
   });
 
   const normalList = taskList.filter(item => {
-    const breedingDate = Moment(item.breedingDate, dateTimeFormatString);
+    const breedingDate = Moment(item.breedingDate, dateTimeFormatStrings);
     return !item.isUrgentCase && today.diff(breedingDate, 'days', true) <= 2;
   });
 

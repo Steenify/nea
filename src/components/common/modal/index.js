@@ -11,14 +11,7 @@ class CustomModal extends Component {
   }
 
   renderActionModal = () => {
-    const {
-      headerTitle,
-      content,
-      confirmTitle,
-      onConfirm,
-      cancelTitle,
-      onCancel,
-    } = this.props;
+    const { headerTitle, content, confirmTitle, onConfirm, cancelTitle, onCancel } = this.props;
     return (
       <div className="action-modal shadow-sm">
         <div className="modal-header">
@@ -48,14 +41,7 @@ class CustomModal extends Component {
   };
 
   renderSystemModal = () => {
-    const {
-      headerTitle,
-      content,
-      confirmTitle,
-      onConfirm,
-      cancelTitle,
-      onCancel,
-    } = this.props;
+    const { headerTitle, content, confirmTitle, onConfirm, cancelTitle, onCancel } = this.props;
     return (
       <div className="system-modal shadow-sm">
         <div className="modal-header">
@@ -84,11 +70,10 @@ class CustomModal extends Component {
 
   render() {
     const { className, type, isOpen, onCancel } = this.props;
+    const modalClass = type !== 'action-modal' ? className + ' modal-dialog-centered' : className;
     return (
-      <Modal isOpen={isOpen} toggle={onCancel} className={className}>
-        {type === 'action-modal'
-          ? this.renderActionModal()
-          : this.renderSystemModal()}
+      <Modal isOpen={isOpen} toggle={onCancel} className={modalClass}>
+        {type === 'action-modal' ? this.renderActionModal() : this.renderSystemModal()}
       </Modal>
     );
   }
