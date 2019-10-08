@@ -1,6 +1,5 @@
 import { getListTaskMyWorkspace } from 'services/sampleIdentification';
 import { actionCreator, dateTimeFormatStrings } from 'utils';
-import { dataSuccess } from 'constants/api-fake-data/fake-sample-claim-tasks';
 import Moment from 'moment';
 
 export const SAMPLE_MY_WORKSPACE_FILTER = 'SAMPLE_MY_WORKSPACE_FILTER';
@@ -32,22 +31,14 @@ export const sampleMyWorkspaceFilter = () => (dispatch, getState) => {
   });
 };
 
-export const SAMPLE_MY_WORKSPACE_SEARCH = actionCreator(
-  'SAMPLE_MY_WORKSPACE_SEARCH',
-);
+export const SAMPLE_MY_WORKSPACE_SEARCH = actionCreator('SAMPLE_MY_WORKSPACE_SEARCH');
 export const sampleMyWorkspaceSearch = () => async dispatch => {
   try {
     dispatch({
       type: SAMPLE_MY_WORKSPACE_SEARCH.PENDING,
     });
 
-    // const {
-    //   status,
-    //   //data
-    // } = await getListTaskMyWorkspace();
-    const data = dataSuccess;
-    const status = 200;
-
+    const { status, data } = await getListTaskMyWorkspace();
     if (status === 200 && data.status === 'Pass') {
       dispatch({
         type: SAMPLE_MY_WORKSPACE_SEARCH.SUCCESS,

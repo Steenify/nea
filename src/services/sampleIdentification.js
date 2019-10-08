@@ -8,7 +8,7 @@ const SAMPLE_IDENTIFICATION_API = {
   VALIDATE_SCANNED_BARCODE:
     '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/recSamp/validateBarcode/',
   GET_LIST_TASKS_MY_WORKSPACE:
-    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/ident/usrAssigned/search',
+    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/identify/workspace',
   GET_QUERIES_STATUS:
     '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/query/search',
   GET_QUERY_INSPECTION_FORM_STATUSES:
