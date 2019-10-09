@@ -383,20 +383,27 @@ class ReceiveSample extends Component {
   onSubmitReceivedSample = () => {
     const {
       submitReceivedSamplesAction,
+      resetReceiveSampleReducerAction,
       data: { filteredTaskList },
+      ui: { isSubmitted },
     } = this.props;
-    const receiveList = filteredTaskList.map(item => {
-      if (item.rejReasonOth || (item.rejReasonCdList && item.rejReasonCdList.length > 0)) {
-        return {
-          barcodeId: item.barcodeId,
-          rejReasonOth: item.rejReasonOth,
-          rejReasonCdList: item.rejReasonCdList,
-          rejFileList: item.rejFileList,
-        };
-      }
-      return { barcodeId: item.barcodeId };
-    });
-    submitReceivedSamplesAction({ receiveList });
+
+    if (isSubmitted) {
+      resetReceiveSampleReducerAction();
+    } else {
+      const receiveList = filteredTaskList.map(item => {
+        if (item.rejReasonOth || (item.rejReasonCdList && item.rejReasonCdList.length > 0)) {
+          return {
+            barcodeId: item.barcodeId,
+            rejReasonOth: item.rejReasonOth,
+            rejReasonCdList: item.rejReasonCdList,
+            rejFileList: item.rejFileList,
+          };
+        }
+        return { barcodeId: item.barcodeId };
+      });
+      submitReceivedSamplesAction({ receiveList });
+    }
   };
 
   render() {
@@ -411,17 +418,22 @@ class ReceiveSample extends Component {
       barcodeId,
     } = this.state;
     const {
-      ui: { isLoading, loadingText },
+      ui: { isLoading, loadingText, isSubmitted },
       data: { filteredTaskList, scannedSample },
       fontSize,
     } = this.props;
 
-    const rejectedCount = filteredTaskList.filter(
-      item => (item.rejReasonCdList && item.rejReasonCdList.length > 0) || item.rejReasonOth,
-    ).length;
+    const rejectedCount = filteredTaskList.filter(item => {
+      if (isSubmitted) {
+        return (
+          (item.rejectReasonList && item.rejectReasonList.length > 0) || item.rejectReasonOther
+        );
+      }
+      return (item.rejReasonCdList && item.rejReasonCdList.length > 0) || item.rejReasonOth;
+    }).length;
     const acceptedCount = filteredTaskList.length - rejectedCount;
 
-    const columns = [
+    const columnPreSubmit = [
       {
         Header: 'Send Date',
         accessor: 'sendDate',
@@ -538,6 +550,62 @@ class ReceiveSample extends Component {
         },
       },
     ];
+    const columnPostSubmit = [
+      {
+        Header: 'Send Date',
+        accessor: 'sendDate',
+      },
+      {
+        Header: 'Send Time',
+        accessor: 'sendTime',
+      },
+      {
+        Header: 'RO',
+        accessor: 'regionOfficeCode',
+        width: 100,
+      },
+      {
+        Header: 'Sender Name',
+        accessor: 'senderName',
+      },
+      {
+        Header: 'Contact',
+        accessor: 'senderContactNo',
+      },
+      {
+        Header: 'Barcode ID',
+        accessor: 'barcodeId',
+      },
+      {
+        Header: 'Status',
+        accessor: 'sampleStatusDesc',
+      },
+      {
+        Header: 'Received Date',
+        accessor: 'receivedDate',
+      },
+      {
+        Header: 'Received Time',
+        accessor: 'receivedTime',
+      },
+      {
+        Header: 'Reject Reason',
+        width: 200,
+        Cell: cellInfo => {
+          const {
+            _original: { rejectReasonList, rejectReasonOther },
+          } = cellInfo.row;
+          let reasons = '';
+          if (rejectReasonList && rejectReasonList.length > 0) {
+            reasons = rejectReasonList.join(', ');
+          }
+          if (rejectReasonOther) {
+            reasons += rejectReasonOther;
+          }
+          return <span style={{ display: 'block', whiteSpace: 'normal' }}>{reasons}</span>;
+        },
+      },
+    ];
 
     return (
       <Fragment>
@@ -567,7 +635,7 @@ class ReceiveSample extends Component {
               <ReactTable
                 className="react__table"
                 data={filteredTaskList}
-                columns={columns}
+                columns={isSubmitted ? columnPostSubmit : columnPreSubmit}
                 page={page}
                 pageSize={pageSize}
                 showPagination={false}
@@ -587,7 +655,7 @@ class ReceiveSample extends Component {
                     className="btn btn-pri"
                     onClick={this.onSubmitReceivedSample}
                   >
-                    Submit
+                    {isSubmitted ? 'OK' : 'Submit'}
                   </button>
                 </div>
               )}

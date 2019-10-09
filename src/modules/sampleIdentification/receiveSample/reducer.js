@@ -17,6 +17,7 @@ const initialState = {
     isLoading: false,
     loadingText: '',
     errorMessage: null,
+    isSubmitted: false,
   },
   data: {
     filteredTaskList: [],
@@ -129,9 +130,10 @@ const reducer = (state = initialState, action) => {
         ui: {
           isLoading: { $set: false },
           errorMessage: { $set: null },
+          isSubmitted: { $set: true },
         },
         data: {
-          filteredTaskList: { $set: [] },
+          filteredTaskList: { $set: payload },
           scannedSample: { $set: null },
         },
       });

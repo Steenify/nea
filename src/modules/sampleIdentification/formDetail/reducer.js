@@ -1,5 +1,5 @@
 import update from 'react-addons-update';
-import { GET_FORM_WITH_FORM_ID } from './action';
+import { GET_FORM_WITH_FORM_ID, GET_SAMPLE_INFO } from './action';
 
 const initialState = {
   ui: {
@@ -16,12 +16,15 @@ const reducer = (state = initialState, action) => {
 
   switch (type) {
     case GET_FORM_WITH_FORM_ID.PENDING:
+    case GET_SAMPLE_INFO.PENDING: {
       return update(state, {
         ui: {
           isLoading: { $set: true },
         },
       });
+    }
     case GET_FORM_WITH_FORM_ID.SUCCESS:
+    case GET_SAMPLE_INFO.SUCCESS: {
       return update(state, {
         ui: {
           isLoading: { $set: false },
@@ -31,7 +34,9 @@ const reducer = (state = initialState, action) => {
           formDetail: { $set: payload },
         },
       });
+    }
     case GET_FORM_WITH_FORM_ID.ERROR:
+    case GET_SAMPLE_INFO.ERROR: {
       return update(state, {
         ui: {
           isLoading: { $set: false },
@@ -41,6 +46,7 @@ const reducer = (state = initialState, action) => {
           formDetail: { $set: null },
         },
       });
+    }
     default:
       return state;
   }

@@ -2,7 +2,11 @@ import { validateScannedBarcode, submitReceivedSample } from 'services/sampleIde
 import { uploadFile, getSysConfigurations, deleteFile } from 'services/fileOperations';
 import { actionCreator, sortFunc, dateTimeFormatStrings } from 'utils';
 import { randomData, resetRandom } from 'constants/api-fake-data/fake-scan-barcode';
-import { getSysConfigSuccess, uploadSuccess, deleteSuccess } from 'constants/api-fake-data/fake-file-operatation';
+import {
+  getSysConfigSuccess,
+  uploadSuccess,
+  deleteSuccess,
+} from 'constants/api-fake-data/fake-file-operatation';
 import { toast } from 'react-toastify';
 import FileSubmissionRule from 'constants/file-operation';
 import Moment from 'moment';
@@ -179,7 +183,7 @@ export const submitReceivedSamples = params => async dispatch => {
       if (data.status === 'Pass') {
         dispatch({
           type: RECEIVE_SAMPLE_SUBMIT.SUCCESS,
-          //payload: data,
+          payload: data.sampleIdList,
         });
       } else {
         throw data.errorMessageList.join(', ');
@@ -210,7 +214,9 @@ export const receiveSampleFilter = data => (dispatch, getState) => {
   } = getState();
 
   const today = Moment();
-  const urgentList = filteredTaskList.filter(item => item.isUrgentCase).sort((a, b) => sortFunc(a, b, data.sortValue));
+  const urgentList = filteredTaskList
+    .filter(item => item.isUrgentCase)
+    .sort((a, b) => sortFunc(a, b, data.sortValue));
 
   const lateList = filteredTaskList
     .filter(item => {

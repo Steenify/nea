@@ -17,7 +17,7 @@ import InPageLoading from 'components/common/inPageLoading';
 import InfoTab from './info';
 import AnalysisTab from './analysis';
 import CertificationTab from './certification';
-import { getFormDetailWithFormId } from './action';
+import { getFormDetailWithFormId, getSampleInfoWithBarcodeId } from './action';
 
 import './style.scss';
 
@@ -31,10 +31,12 @@ class FormDetail extends Component {
   }
 
   componentDidMount() {
-    const { getFormDetailWithFormIdAction } = this.props;
-    getFormDetailWithFormIdAction();
-    this.setState({
-      isDetailLoaded: true,
+    const { getFormDetailWithFormIdAction, getSampleInfoWithBarcodeIdAction } = this.props;
+    // getFormDetailWithFormIdAction();
+    getSampleInfoWithBarcodeIdAction({ barcodeId: 'abc' }).then(() => {
+      this.setState({
+        isDetailLoaded: true,
+      });
     });
   }
 
@@ -123,10 +125,7 @@ class FormDetail extends Component {
   }
 }
 
-const mapStateToProps = (
-  { global, sampleIdentificationReducers: { formDetail } },
-  ownProps,
-) => ({
+const mapStateToProps = ({ global, sampleIdentificationReducers: { formDetail } }, ownProps) => ({
   ...ownProps,
   ...formDetail,
   fontSize: global.ui.fontSize,
@@ -134,6 +133,7 @@ const mapStateToProps = (
 
 const mapDispatchToProps = {
   getFormDetailWithFormIdAction: getFormDetailWithFormId,
+  getSampleInfoWithBarcodeIdAction: getSampleInfoWithBarcodeId,
 };
 
 export default connect(

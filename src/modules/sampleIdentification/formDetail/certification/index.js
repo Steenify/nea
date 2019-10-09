@@ -58,9 +58,7 @@ class CertificationTab extends Component {
   onSearchEmail = event => {
     const text = event.target.value.toLocaleLowerCase();
     const emailGroups = EmailGroups.filter(
-      group =>
-        group.emails.filter(email => email.toLocaleLowerCase().includes(text))
-          .length > 0,
+      group => group.emails.filter(email => email.toLocaleLowerCase().includes(text)).length > 0,
     );
     this.setState({
       filteredEmailGroups: emailGroups,
@@ -68,11 +66,11 @@ class CertificationTab extends Component {
   };
 
   render() {
+    const { isEmailChecked, selectedEmailGroup, filteredEmailGroups } = this.state;
+    const { detail } = this.props;
     const {
-      isEmailChecked,
-      selectedEmailGroup,
-      filteredEmailGroups,
-    } = this.state;
+      sampleIdForm3InfoVo: { collectorName, collectorDesignation },
+    } = detail;
     return (
       <div>
         <div className="tab-pane__group shadow-sm">
@@ -82,8 +80,8 @@ class CertificationTab extends Component {
                 <div className="col-12">
                   <div className="label-group mb-4">
                     <p className="col-form-label">
-                      I certify that I have examined the speciment(s) and the
-                      result of my findings are indicated above
+                      I certify that I have examined the speciment(s) and the result of my findings
+                      are indicated above
                     </p>
                   </div>
                 </div>
@@ -94,9 +92,7 @@ class CertificationTab extends Component {
                     <label className="custom-chckbbox">
                       Email
                       <input
-                        className={`form-control ${
-                          isEmailChecked ? 'checked' : ''
-                        }`}
+                        className={`form-control ${isEmailChecked ? 'checked' : ''}`}
                         type="checkbox"
                         checked={isEmailChecked}
                         onChange={this.toggleEmail}
@@ -126,25 +122,16 @@ class CertificationTab extends Component {
                             type="checkbox"
                             className="custom-control-input"
                             id={`email_group_check_${i}`}
-                            checked={selectedEmailGroup.includes(
-                              group.groupName,
-                            )}
-                            onChange={() =>
-                              this.onSelectEmailGroup(group.groupName)
-                            }
+                            checked={selectedEmailGroup.includes(group.groupName)}
+                            onChange={() => this.onSelectEmailGroup(group.groupName)}
                           />
                           <label
                             className="custom-control-label"
                             htmlFor={`email_group_check_${i}`}
                           >
-                            <p className="font-weight-bold mb-0">
-                              {group.groupName}
-                            </p>
+                            <p className="font-weight-bold mb-0">{group.groupName}</p>
                             {filteredEmailGroups[i].emails.map((email, k) => (
-                              <p
-                                className="small-grey-text mb-0"
-                                key={`email_group_${i}_${k}`}
-                              >
+                              <p className="small-grey-text mb-0" key={`email_group_${i}_${k}`}>
                                 {email}
                               </p>
                             ))}
@@ -158,9 +145,7 @@ class CertificationTab extends Component {
               <div className="row justify-content-end mt-5">
                 <div className="label-group">
                   <p className="mb-0">Ben Wong (Auto-populated)</p>
-                  <p className="small-grey-text mb-0">
-                    Name Designation of Analyst Appointed
-                  </p>
+                  <p className="small-grey-text mb-0">Name Designation of Analyst Appointed</p>
                 </div>
               </div>
             </div>
