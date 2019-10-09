@@ -42,8 +42,8 @@ class ReceiveSample extends Component {
   constructor(props) {
     super(props);
     this.state = {
+      workingSample: null,
       barcodeId: '',
-      actionBarcodeId: '',
       page: 0,
       pageSize: 10,
       isShowConfirmModal: false,
@@ -103,42 +103,44 @@ class ReceiveSample extends Component {
   };
 
   onReacceptSample = () => {
-    const { actionBarcodeId } = this.state;
+    const { workingSample } = this.state;
     const { reacceptSampleAction } = this.props;
     reacceptSampleAction({
-      barcodeId: actionBarcodeId,
+      barcodeId: workingSample.barcodeId,
       rejFileList: [],
       rejReasonOth: '',
       rejReasonCdList: [],
-    }).then(() => {
-      this.setState({
-        rejFileList: [],
-        rejReasonOth: '',
-        rejReasonCdList: [],
-      });
-      this.toggleConfirmModal();
     });
+    this.setState({
+      rejFileList: [],
+      rejReasonOth: '',
+      rejReasonCdList: [],
+    });
+    this.toggleConfirmModal();
   };
 
   toggleConfirmModal = data => {
     const isReacceptSample = (data && data.isReacceptSample) || false;
-    const barcodeId = (data && data.barcodeId) || '';
+    const sample = (data && data.sample) || null;
     this.setState(prevState => ({
       isShowConfirmModal: !prevState.isShowConfirmModal,
       isReacceptSample,
-      actionBarcodeId: barcodeId,
+      workingSample: sample,
     }));
   };
 
   toggleReasonModal = data => {
     const isReviewReason = data.isReviewReason || false;
     const isClearData = data.isClearData || false;
+    const sample = data.sample || null;
     this.setState(prevState => ({
       isShowRejectModal: !prevState.isShowRejectModal,
       isReviewReason,
       rejReasonOth: isClearData ? '' : prevState.rejReasonOth,
       rejReasonCdList: isClearData ? [] : prevState.rejReasonCdList,
+      rejFileList: isClearData ? [] : prevState.rejFileList,
       modalStep: 1,
+      workingSample: sample,
     }));
   };
 
@@ -165,14 +167,11 @@ class ReceiveSample extends Component {
   };
 
   onNextReasonModal = () => {
-    const {
-      data: { scannedSample },
-      getSysFileConfigurationsAction,
-    } = this.props;
-    const { modalStep, rejReasonCdList, rejReasonOth, rejFileList } = this.state;
+    const { getSysFileConfigurationsAction } = this.props;
+    const { modalStep, rejReasonCdList, rejReasonOth, rejFileList, workingSample } = this.state;
     if (modalStep === 1) {
       if (rejReasonCdList.length > 0 || rejReasonOth) {
-        getSysFileConfigurationsAction(scannedSample.sampleId).then(
+        getSysFileConfigurationsAction(workingSample.sampleId).then(
           () => {
             this.setState({
               modalStep: 2,
@@ -190,7 +189,7 @@ class ReceiveSample extends Component {
       }
     } else {
       this.onRejectSample({
-        ...scannedSample,
+        ...workingSample,
         rejReasonCdList,
         rejReasonOth,
         rejFileList,
@@ -350,6 +349,7 @@ class ReceiveSample extends Component {
       rejReasonOth,
       rejReasonCdList,
       rejFileList,
+      workingSample: data,
     }));
   };
 
@@ -477,7 +477,7 @@ class ReceiveSample extends Component {
                   className="btn btn-sec-small half-width"
                   onClick={() =>
                     this.toggleConfirmModal({
-                      barcodeId,
+                      sample: _original,
                       isReacceptSample: true,
                     })
                   }
@@ -496,7 +496,7 @@ class ReceiveSample extends Component {
                     className="btn btn-sec-small half-width"
                     onClick={() =>
                       this.toggleConfirmModal({
-                        barcodeId,
+                        sample: _original,
                         isReacceptSample: false,
                       })
                     }
@@ -508,7 +508,7 @@ class ReceiveSample extends Component {
                     className="btn btn-sec-small  half-width"
                     onClick={() =>
                       this.toggleReasonModal({
-                        barcodeId,
+                        sample: _original,
                         isReviewReason: false,
                       })
                     }
@@ -522,7 +522,13 @@ class ReceiveSample extends Component {
               <button
                 type="button"
                 className="btn btn-sec full-width"
-                onClick={() => this.toggleReasonModal({ barcodeId, isReviewReason: false })}
+                onClick={() =>
+                  this.toggleReasonModal({
+                    sample: _original,
+                    isReviewReason: false,
+                    isClearData: true,
+                  })
+                }
               >
                 Reject
               </button>
