@@ -4,9 +4,11 @@
 /* eslint-disable no-script-url */
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
+import { findDOMNode } from 'react-dom';
+
 import { ReactComponent as CalendarIcon } from 'assets/svg/calendar.svg';
 import { ReactComponent as CalendarWhiteIcon } from 'assets/svg/calendar-white.svg';
-import { DateRangePicker, DayPickerRangeController } from 'react-dates';
+import { DateRangePicker } from 'react-dates';
 import Moment from 'moment';
 
 import './style.scss';
@@ -23,6 +25,23 @@ class DateRangePickerSelect extends Component {
       open: false,
     };
   }
+
+  componentDidMount() {
+    document.addEventListener('click', this.handleDocumentClick, false);
+  }
+
+  componentWillUnmount() {
+    document.removeEventListener('click', this.handleDocumentClick, false);
+  }
+
+  handleDocumentClick = event => {
+    const { open } = this.state;
+    if (open) {
+      if (!findDOMNode(this).contains(event.target)) {
+        this.setState({ open: false });
+      }
+    }
+  };
 
   toggle = event => {
     if (event) {

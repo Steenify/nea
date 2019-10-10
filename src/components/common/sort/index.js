@@ -3,6 +3,8 @@
 /* eslint-disable no-script-url */
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
+import { findDOMNode } from 'react-dom';
+
 import { ReactComponent as SortDescBlue } from 'assets/svg/sort.svg';
 import { ReactComponent as SortDescWhite } from 'assets/svg/sort-white.svg';
 import { ReactComponent as SortAscBlue } from 'assets/svg/sort-asc.svg';
@@ -18,6 +20,23 @@ class Sort extends Component {
     };
   }
 
+  componentDidMount() {
+    document.addEventListener('click', this.handleDocumentClick, false);
+  }
+
+  componentWillUnmount() {
+    document.removeEventListener('click', this.handleDocumentClick, false);
+  }
+
+  handleDocumentClick = event => {
+    const { open } = this.state;
+    if (open) {
+      if (!findDOMNode(this).contains(event.target)) {
+        this.setState({ open: false });
+      }
+    }
+  };
+
   handleToggleState = event => {
     event.preventDefault();
     this.setState(oldState => ({
@@ -30,9 +49,7 @@ class Sort extends Component {
     const { open } = this.state;
     return (
       <ul className={`sortby__toggle  ${className || ''}`}>
-        <li
-          className={`nav-item dropdown position-static ${open ? 'show' : ''}`}
-        >
+        <li className={`nav-item dropdown position-static ${open ? 'show' : ''}`}>
           <a
             className="nav-link dropdown-toggle"
             href="#"
@@ -58,10 +75,7 @@ class Sort extends Component {
               )}
             </div>
           </a>
-          <div
-            className={`dropdown-menu ${open ? 'show' : ''}`}
-            aria-labelledby="navbarDropdown"
-          >
+          <div className={`dropdown-menu ${open ? 'show' : ''}`} aria-labelledby="navbarDropdown">
             <div className="clearfix">
               <div className="sortList">
                 <ul>
@@ -89,9 +103,7 @@ class Sort extends Component {
                 <div className="sortBtns">
                   <a
                     href="#"
-                    className={`btn ${
-                      desc ? 'btn-sec-small' : 'btn-pri-small'
-                    }`}
+                    className={`btn ${desc ? 'btn-sec-small' : 'btn-pri-small'}`}
                     onClick={() => onChange({ ...value, desc: false })}
                   >
                     Ascending
@@ -100,9 +112,7 @@ class Sort extends Component {
                 <div className="sortBtns">
                   <a
                     href="#"
-                    className={`btn ${
-                      desc ? 'btn-pri-small' : 'btn-sec-small'
-                    }`}
+                    className={`btn ${desc ? 'btn-pri-small' : 'btn-sec-small'}`}
                     onClick={() => onChange({ ...value, desc: true })}
                   >
                     Descending
