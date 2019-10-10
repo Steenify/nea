@@ -50,7 +50,10 @@ const columns = [
     Header: 'Barcode ID',
     accessor: 'barcodeId',
     Cell: cellInfo => (
-      <Link className="text-blue" to={`/sample-identification/detail/${cellInfo.row.barcodeId}`}>
+      <Link
+        className="text-blue"
+        to={`/sample-identification/detail/${cellInfo.row._original.sampleId}`}
+      >
         {cellInfo.row.barcodeId}
       </Link>
     ),
@@ -153,7 +156,7 @@ class ClaimTask extends Component {
     } = this.props;
 
     if (scannedSample) {
-      history.push(`/sample-identification/detail/${barcodeId}`);
+      history.push(`/sample-identification/detail/${scannedSample.sampleId}`);
       resetClaimTaskReducerAction();
     }
 

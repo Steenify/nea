@@ -43,7 +43,7 @@ const columns = [
     Cell: cellInfo => (
       <Link
         className="text-blue"
-        to={`/sample-identification/detail/${cellInfo.row.inspectionid}`}
+        to={`/sample-identification/detail/${cellInfo.row._original.sampleId}`}
       >
         {cellInfo.row.inspectionid}
       </Link>
@@ -131,13 +131,7 @@ class QueryInspectionFormStatus extends Component {
 
   filterTaskList = () => {
     const { formQueryStatusFilterAction } = this.props;
-    const {
-      sortValue,
-      searchType,
-      searchText,
-      datePickerValue,
-      filterValue,
-    } = this.state;
+    const { sortValue, searchType, searchText, datePickerValue, filterValue } = this.state;
     formQueryStatusFilterAction({
       sortValue,
       searchType,
@@ -235,10 +229,7 @@ class QueryInspectionFormStatus extends Component {
               <h1>Query Inspection Form Status</h1>
             </div>
             <div className="navbar navbar-expand filterMainWrapper">
-              <div
-                className="collapse navbar-collapse"
-                id="navbarSupportedContent"
-              >
+              <div className="collapse navbar-collapse" id="navbarSupportedContent">
                 <SearchBox
                   name="barcode"
                   placeholder="Search for"

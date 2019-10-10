@@ -60,7 +60,9 @@ class CertificationTab extends Component {
   onSearchEmail = event => {
     const text = event.target.value.toLocaleLowerCase();
     const emailGroups = EmailGroups.filter(
-      group => group.emails.filter(email => email.toLocaleLowerCase().includes(text)).length > 0,
+      group =>
+        group.groupName.toLocaleLowerCase().includes(text) ||
+        group.emails.filter(email => email.toLocaleLowerCase().includes(text)).length > 0,
     );
     this.setState({
       filteredEmailGroups: emailGroups,

@@ -46,10 +46,7 @@ const columns = [
     Header: 'Sample ID',
     accessor: 'sampleId',
     Cell: cellInfo => (
-      <Link
-        className="text-blue"
-        to={`/sample-identification/detail/${cellInfo.row._original.inspectionid}`}
-      >
+      <Link className="text-blue" to={`/sample-identification/detail/${cellInfo.row.sampleId}`}>
         {cellInfo.row.sampleId}
       </Link>
     ),
@@ -89,14 +86,7 @@ const filterData = [
     type: FilterType.SELECT,
     id: 'statuses',
     title: 'Status',
-    values: [
-      'All',
-      'Sending to EHI',
-      'Received by EHI',
-      'Pending ID',
-      'ID Completed',
-      'Rejected',
-    ],
+    values: ['All', 'Sending to EHI', 'Received by EHI', 'Pending ID', 'ID Completed', 'Rejected'],
   },
 ];
 
@@ -153,13 +143,7 @@ class QuerySampleStatus extends Component {
 
   filterTaskList = () => {
     const { sampleQueryStatusFilterAction } = this.props;
-    const {
-      sortValue,
-      searchType,
-      searchText,
-      datePickerValue,
-      filterValue,
-    } = this.state;
+    const { sortValue, searchType, searchText, datePickerValue, filterValue } = this.state;
     sampleQueryStatusFilterAction({
       sortValue,
       searchType,
@@ -270,10 +254,7 @@ class QuerySampleStatus extends Component {
               <h1>Query Sample Status</h1>
             </div>
             <div className="navbar navbar-expand filterMainWrapper">
-              <div
-                className="collapse navbar-collapse"
-                id="navbarSupportedContent"
-              >
+              <div className="collapse navbar-collapse" id="navbarSupportedContent">
                 <SearchBox
                   name="barcode"
                   placeholder="Search for"

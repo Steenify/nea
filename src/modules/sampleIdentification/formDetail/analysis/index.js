@@ -228,7 +228,7 @@ class AnalysisTab extends React.Component {
         isFindingEdittable = false;
         break;
       }
-      case 'Pending Identification': {
+      case 'Pending': {
         isFindingEdittable = true;
         break;
       }

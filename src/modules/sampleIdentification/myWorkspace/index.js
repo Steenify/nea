@@ -43,7 +43,10 @@ const columns = [
     Header: 'Barcode ID',
     accessor: 'barcodeId',
     Cell: cellInfo => (
-      <Link className="text-blue" to={`/sample-identification/detail/${cellInfo.row.barcodeId}`}>
+      <Link
+        className="text-blue"
+        to={`/sample-identification/detail/${cellInfo.row._original.sampleId}`}
+      >
         {cellInfo.row.barcodeId}
       </Link>
     ),
