@@ -1,10 +1,11 @@
 import update from 'react-addons-update';
-import { GET_FORM_WITH_FORM_ID, GET_SAMPLE_INFO } from './action';
+import { GET_SAMPLE_INFO, FORM_DETAIL_CERTIFY_FINDINGS, FORM_DETAIL_RESET_REDUCER } from './action';
 
 const initialState = {
   ui: {
     isLoading: false,
     errorMessage: null,
+    isSubmitted: false,
   },
   data: {
     formDetail: null,
@@ -15,7 +16,7 @@ const reducer = (state = initialState, action) => {
   const { type, payload } = action;
 
   switch (type) {
-    case GET_FORM_WITH_FORM_ID.PENDING:
+    case FORM_DETAIL_CERTIFY_FINDINGS.PENDING:
     case GET_SAMPLE_INFO.PENDING: {
       return update(state, {
         ui: {
@@ -23,7 +24,6 @@ const reducer = (state = initialState, action) => {
         },
       });
     }
-    case GET_FORM_WITH_FORM_ID.SUCCESS:
     case GET_SAMPLE_INFO.SUCCESS: {
       return update(state, {
         ui: {
@@ -35,7 +35,16 @@ const reducer = (state = initialState, action) => {
         },
       });
     }
-    case GET_FORM_WITH_FORM_ID.ERROR:
+    case FORM_DETAIL_CERTIFY_FINDINGS.SUCCESS: {
+      return update(state, {
+        ui: {
+          isLoading: { $set: false },
+          errorMessage: { $set: null },
+          isSubmitted: { $set: true },
+        },
+      });
+    }
+    case FORM_DETAIL_CERTIFY_FINDINGS.ERROR:
     case GET_SAMPLE_INFO.ERROR: {
       return update(state, {
         ui: {
@@ -47,6 +56,8 @@ const reducer = (state = initialState, action) => {
         },
       });
     }
+    case FORM_DETAIL_RESET_REDUCER:
+      return initialState;
     default:
       return state;
   }

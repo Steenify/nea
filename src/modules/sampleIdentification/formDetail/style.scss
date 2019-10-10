@@ -1,4 +1,5 @@
 @import 'styles/var.scss';
+@import 'styles/helper/typography.scss';
 
 .go-back {
 	a {
@@ -240,7 +241,7 @@
 				}
 			}
 		}
-		&.show {
+		&.show.is-edit {
 			margin-bottom: 100px;
 		}
 	}
@@ -269,8 +270,7 @@
 			-webkit-transform: translateY(-50%);
 			transform: translateY(-50%);
 			transform: translateY(-50%);
-			-webkit-transition: -webkit-transform cubic-bezier(0.25, 0.8, 0.25, 1)
-				0.5s;
+			-webkit-transition: -webkit-transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s;
 			transition: -webkit-transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s;
 			transition: transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s;
 			transition: transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s,

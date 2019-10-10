@@ -19,6 +19,8 @@ const SAMPLE_IDENTIFICATION_API = {
     '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/form3/',
   SUBMIT_RECEIVED_SAMPLE:
     '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/recSamp/submitReceivedSamples',
+  CERTIFY_FINDINGS:
+    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/ident/certifyForm3',
 };
 
 export const getListTasksClaim = (
@@ -73,24 +75,13 @@ export const getQueryInspectionFormStatuses = (
 
 export const getSampleInfo = (
   data = {
-    barcodeId: 'string',
+    sampleId: 'string',
   },
 ) =>
   request({
     url: SAMPLE_IDENTIFICATION_API.GET_SAMPLE_INFO,
     method: 'GET',
     params: data,
-  });
-
-export const getFormWithFormId = (
-  data = {
-    formId: 'string',
-  },
-) =>
-  request({
-    url: SAMPLE_IDENTIFICATION_API.GET_FORM_WITH_FORM_ID + data.formId,
-    method: 'GET',
-    data,
   });
 
 export const submitReceivedSample = (
@@ -107,6 +98,17 @@ export const submitReceivedSample = (
 ) =>
   request({
     url: SAMPLE_IDENTIFICATION_API.SUBMIT_RECEIVED_SAMPLE,
+    method: 'POST',
+    data,
+  });
+
+export const certifyFindings = (
+  data = {
+    emailList: ['string'],
+  },
+) =>
+  request({
+    url: SAMPLE_IDENTIFICATION_API.CERTIFY_FINDINGS,
     method: 'POST',
     data,
   });

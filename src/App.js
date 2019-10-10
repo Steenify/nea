@@ -32,16 +32,8 @@ const App = () => (
         <Route exact path="/login" component={Login} />
 
         {/* Sample Identification */}
-        <Route
-          exact
-          path="/sample-identification/claim-task"
-          component={SampleClaimTask}
-        />
-        <Route
-          exact
-          path="/sample-identification/my-workspace"
-          component={SampleMyWorkspace}
-        />
+        <Route exact path="/sample-identification/claim-task" component={SampleClaimTask} />
+        <Route exact path="/sample-identification/my-workspace" component={SampleMyWorkspace} />
         <Route
           exact
           path="/sample-identification/query-sample-status"
@@ -52,16 +44,8 @@ const App = () => (
           path="/sample-identification/query-inspection-form-status"
           component={QueryInspectionFormStatus}
         />
-        <Route
-          exact
-          path="/sample-identification/detail/:id"
-          component={SampleDetail}
-        />
-        <Route
-          exact
-          path="/sample-identification/receive-sample"
-          component={ReceiveSample}
-        />
+        <Route exact path="/sample-identification/detail/:id" component={SampleDetail} />
+        <Route exact path="/sample-identification/receive-sample" component={ReceiveSample} />
 
         {/* Others */}
         <Route component={NotFound} />

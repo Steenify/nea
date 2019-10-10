@@ -1,18 +1,18 @@
 /* eslint-disable no-console */
 /* eslint-disable operator-linebreak */
-import { getFormWithFormId, getSampleInfo } from 'services/sampleIdentification';
+import { getSampleInfo, certifyFindings } from 'services/sampleIdentification';
 import { actionCreator } from 'utils';
 import { dataSuccess } from 'constants/api-fake-data/fake-form-detail';
 import { toast } from 'react-toastify';
 
 export const GET_SAMPLE_INFO = actionCreator('GET_SAMPLE_INFO');
-export const getSampleInfoWithBarcodeId = params => async dispatch => {
+export const getSampleInfoWithBarcodeId = sampleId => async dispatch => {
   try {
     dispatch({
       type: GET_SAMPLE_INFO.PENDING,
     });
 
-    const { status, data } = await getSampleInfo(params);
+    const { status, data } = await getSampleInfo({ sampleId });
     // const data = dataSuccess;
     // const status = 200;
 
@@ -38,42 +38,40 @@ export const getSampleInfoWithBarcodeId = params => async dispatch => {
   }
 };
 
-export const GET_FORM_WITH_FORM_ID = actionCreator('GET_FORM_WITH_FORM_ID');
-export const getFormDetailWithFormId = params => async dispatch => {
+export const FORM_DETAIL_CERTIFY_FINDINGS = actionCreator('FORM_DETAIL_CERTIFY_FINDINGS');
+export const certifyFindingWithEmails = emails => async dispatch => {
   try {
     dispatch({
-      type: GET_FORM_WITH_FORM_ID.PENDING,
+      type: FORM_DETAIL_CERTIFY_FINDINGS.PENDING,
     });
 
-    // const {
-    //   status,
-    //   data
-    // } = await getFormWithFormId(params);
-    const data = dataSuccess;
-    const status = 200;
+    const { status, data } = await certifyFindings({ emailList: emails });
 
     if (status === 200) {
       if (data.status === 'Pass') {
         dispatch({
-          type: GET_FORM_WITH_FORM_ID.SUCCESS,
+          type: FORM_DETAIL_CERTIFY_FINDINGS.SUCCESS,
           payload: data,
         });
       } else {
-        dispatch({
-          type: GET_FORM_WITH_FORM_ID.ERROR,
-          payload: data.errorMessage,
-        });
+        throw data.errorMessageList.join(', ');
       }
     } else {
-      dispatch({
-        type: GET_FORM_WITH_FORM_ID.ERROR,
-        payload: `Status: ${status}`,
-      });
+      throw String(`HTTP Status ${status}`);
     }
   } catch (error) {
+    toast.error(error);
     dispatch({
-      type: GET_FORM_WITH_FORM_ID.ERROR,
+      type: FORM_DETAIL_CERTIFY_FINDINGS.ERROR,
       payload: error,
     });
+    throw error;
   }
+};
+
+export const FORM_DETAIL_RESET_REDUCER = 'FORM_DETAIL_RESET_REDUCER';
+export const resetFormDetailReducer = () => dispatch => {
+  dispatch({
+    type: FORM_DETAIL_RESET_REDUCER,
+  });
 };

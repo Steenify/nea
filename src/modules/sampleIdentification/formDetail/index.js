@@ -7,6 +7,7 @@ import React, { Fragment, Component } from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'react-router-dom';
 import { TabContent, TabPane, Nav, NavItem, NavLink } from 'reactstrap';
+import queryString from 'query-string';
 
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
@@ -17,7 +18,11 @@ import InPageLoading from 'components/common/inPageLoading';
 import InfoTab from './info';
 import AnalysisTab from './analysis';
 import CertificationTab from './certification';
-import { getFormDetailWithFormId, getSampleInfoWithBarcodeId } from './action';
+import {
+  getSampleInfoWithBarcodeId,
+  certifyFindingWithEmails,
+  resetFormDetailReducer,
+} from './action';
 
 import './style.scss';
 
@@ -31,9 +36,13 @@ class FormDetail extends Component {
   }
 
   componentDidMount() {
-    const { getFormDetailWithFormIdAction, getSampleInfoWithBarcodeIdAction } = this.props;
-    // getFormDetailWithFormIdAction();
-    getSampleInfoWithBarcodeIdAction({ barcodeId: 'abc' }).then(() => {
+    const {
+      resetFormDetailReducerAction,
+      getSampleInfoWithBarcodeIdAction,
+      match: { params },
+    } = this.props;
+    resetFormDetailReducerAction();
+    getSampleInfoWithBarcodeIdAction(params.id).then(() => {
       this.setState({
         isDetailLoaded: true,
       });
@@ -54,10 +63,15 @@ class FormDetail extends Component {
     history.goBack();
   };
 
+  onCeritfyFindings = emails => {
+    const { certifyFindingWithEmailsAction } = this.props;
+    certifyFindingWithEmailsAction(emails);
+  };
+
   render() {
     const { activeTab, isDetailLoaded } = this.state;
     const {
-      ui: { isLoading },
+      ui: { isLoading, isSubmitted },
       data: { formDetail },
     } = this.props;
     return (
@@ -71,8 +85,8 @@ class FormDetail extends Component {
               <div className="paddingBottom50">
                 <div className="go-back">
                   <a href="#" onClick={this.handleBack}>
-                    Back to Inspection ID:
-                    {formDetail && formDetail.inspectionId}
+                    Back to Inspection ID:{' '}
+                    {formDetail && formDetail.info && formDetail.info.inspectionId}
                   </a>
                 </div>
                 <div className="tabsContainer">
@@ -104,13 +118,17 @@ class FormDetail extends Component {
                   </Nav>
                   <TabContent activeTab={activeTab}>
                     <TabPane tabId="1">
-                      <InfoTab detail={formDetail} />
+                      <InfoTab detail={formDetail.info} />
                     </TabPane>
                     <TabPane tabId="2">
-                      <AnalysisTab detail={formDetail} />
+                      <AnalysisTab detail={formDetail.analysis} />
                     </TabPane>
                     <TabPane tabId="3">
-                      <CertificationTab detail={formDetail} />
+                      <CertificationTab
+                        isSubmitted={isSubmitted}
+                        detail={formDetail.certification}
+                        onSubmit={this.onCeritfyFindings}
+                      />
                     </TabPane>
                   </TabContent>
                 </div>
@@ -132,8 +150,9 @@ const mapStateToProps = ({ global, sampleIdentificationReducers: { formDetail } 
 });
 
 const mapDispatchToProps = {
-  getFormDetailWithFormIdAction: getFormDetailWithFormId,
   getSampleInfoWithBarcodeIdAction: getSampleInfoWithBarcodeId,
+  certifyFindingWithEmailsAction: certifyFindingWithEmails,
+  resetFormDetailReducerAction: resetFormDetailReducer,
 };
 
 export default connect(
