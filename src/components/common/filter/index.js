@@ -6,9 +6,11 @@
 /* eslint-disable no-script-url */
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
+import { findDOMNode } from 'react-dom';
+import { debounce } from 'lodash';
+
 import { ReactComponent as FiltersIcon } from 'assets/svg/filter.svg';
 import { ReactComponent as FiltersWhiteIcon } from 'assets/svg/filter-white.svg';
-import { debounce } from 'lodash';
 
 // import './style.scss';
 
@@ -39,6 +41,23 @@ class Filter extends Component {
 
     this.filterSearch = debounce(this.filterSearch, 500);
   }
+
+  componentDidMount() {
+    document.addEventListener('click', this.handleDocumentClick, false);
+  }
+
+  componentWillUnmount() {
+    document.removeEventListener('click', this.handleDocumentClick, false);
+  }
+
+  handleDocumentClick = event => {
+    const { open } = this.state;
+    if (open) {
+      if (!findDOMNode(this).contains(event.target)) {
+        this.setState({ open: false });
+      }
+    }
+  };
 
   handleToggleState = event => {
     if (event) {
@@ -84,9 +103,7 @@ class Filter extends Component {
 
     data.map(item => {
       selectedValues.push([]);
-      filteredDataValues.push(
-        item.type === FilterType.SEARCH ? item.values : null,
-      );
+      filteredDataValues.push(item.type === FilterType.SEARCH ? item.values : null);
       returnData[item.id] = [];
     });
 
@@ -105,9 +122,7 @@ class Filter extends Component {
     const returnData = {};
     const filteredDataValues = [];
     data.map((item, index) => {
-      filteredDataValues.push(
-        item.type === FilterType.SEARCH ? item.values : null,
-      );
+      filteredDataValues.push(item.type === FilterType.SEARCH ? item.values : null);
       returnData[item.id] = selectedValues[index];
     });
     this.handleToggleState();
@@ -122,9 +137,7 @@ class Filter extends Component {
     const { data, filteredDataValues, selectedValues, open } = this.state;
     return (
       <ul className={`filter__toggle  ${className || ''}`}>
-        <li
-          className={`nav-item dropdown position-static ${open ? 'show' : ''}`}
-        >
+        <li className={`nav-item dropdown position-static ${open ? 'show' : ''}`}>
           <a
             className="nav-link dropdown-toggle"
             href="#"
@@ -136,10 +149,7 @@ class Filter extends Component {
               {open ? <FiltersWhiteIcon /> : <FiltersIcon />}
             </div>
           </a>
-          <div
-            className={`dropdown-menu ${open ? 'show' : ''}`}
-            aria-labelledby="navbarDropdown"
-          >
+          <div className={`dropdown-menu ${open ? 'show' : ''}`} aria-labelledby="navbarDropdown">
             <div className="clearfix filterColsCont">
               {data.map((item, index) => (
                 <div
@@ -155,9 +165,7 @@ class Filter extends Component {
                           type="text"
                           className="searchTextfield"
                           placeholder={`Search ${item.title}`}
-                          onChange={e =>
-                            this.filterSearch(index, e.target.value)
-                          }
+                          onChange={e => this.filterSearch(index, e.target.value)}
                         />
                       </div>
                       <div className="chkboxCont">

@@ -9,7 +9,7 @@ import NewFilter from 'components/ui/newfilter';
 import ShowList from 'components/ui/showlist';
 import Tables from 'components/ui/tables';
 import Footer from 'components/ui/footer';
-import Modal from 'components/ui/modal';
+import CustomModal from 'components/ui/modal';
 // import './style.scss';
 
 const Ui = () => {
@@ -28,7 +28,11 @@ const Ui = () => {
           <ShowList />
           <Tables />
           <Footer />
-          <Modal show />
+          <CustomModal
+            className="modal-dialog-centered"
+            show
+            type="action-modal"
+          />
         </div>
       </div>
     </Fragment>

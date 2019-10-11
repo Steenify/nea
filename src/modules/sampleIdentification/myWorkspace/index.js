@@ -14,6 +14,7 @@ import InPageLoading from 'components/common/inPageLoading';
 import { connect } from 'react-redux';
 import ReactTable from 'react-table';
 import Moment from 'moment';
+import { dateTimeFormatStrings } from 'utils';
 import { debounce } from 'lodash';
 import { sampleMyWorkspaceSearch, sampleMyWorkspaceFilter } from './action';
 
@@ -31,12 +32,12 @@ const columns = [
   },
   {
     Header: 'RO',
-    accessor: 'depositedBy',
+    accessor: 'regionOfficeCode',
     width: 200,
   },
   {
     Header: 'Officer Name',
-    accessor: 'sendBy',
+    accessor: 'inspectorName',
   },
   {
     Header: 'Barcode ID',
@@ -44,7 +45,7 @@ const columns = [
     Cell: cellInfo => (
       <Link
         className="text-blue"
-        to={`/sample-identification/detail/${cellInfo.row.barcodeId}`}
+        to={`/sample-identification/detail/${cellInfo.row._original.sampleId}`}
       >
         {cellInfo.row.barcodeId}
       </Link>
@@ -136,11 +137,11 @@ class MyWorkspace extends Component {
 
   getTrProps = (state, rowInfo, instance) => {
     if (rowInfo) {
-      if (rowInfo.row._original.isUrgentCase === 'True') {
+      if (rowInfo.row._original.isUrgentCase) {
         return { className: 'bg-urgent' };
       }
       const today = Moment();
-      const breedingDate = new Date(rowInfo.row._original.breedingDate);
+      const breedingDate = Moment(rowInfo.row._original.breedingDate, dateTimeFormatStrings);
       if (today.diff(breedingDate, 'days', true) > 2) {
         return { className: 'bg-late' };
       }
@@ -177,28 +178,25 @@ class MyWorkspace extends Component {
               totalItems={filteredTaskList.length}
               onChangePageSize={this.onChangePageSize}
             />
-            {isLoading ? (
-              <InPageLoading />
-            ) : (
-              <div style={{ fontSize: `${fontSize}px` }}>
-                <ReactTable
-                  className="react__table"
-                  data={filteredTaskList}
-                  columns={columns}
-                  page={page}
-                  pageSize={pageSize}
-                  showPagination={false}
-                  sortable={false}
-                  style={{ marginBottom: 16 }}
-                  getTrProps={this.getTrProps}
-                />
-                <Paging
-                  number={page}
-                  totalPages={filteredTaskList.length / pageSize}
-                  onClickPager={this.onChangePage}
-                />
-              </div>
-            )}
+            <div style={{ fontSize: `${fontSize}px` }}>
+              <ReactTable
+                className="react__table"
+                data={filteredTaskList}
+                columns={columns}
+                page={page}
+                pageSize={pageSize}
+                showPagination={false}
+                sortable={false}
+                style={{ marginBottom: 16 }}
+                getTrProps={this.getTrProps}
+              />
+              <Paging
+                number={page}
+                totalPages={filteredTaskList.length / pageSize}
+                onClickPager={this.onChangePage}
+              />
+            </div>
+            <InPageLoading isLoading={isLoading} />
             <Footer />
           </div>
         </div>
@@ -207,10 +205,7 @@ class MyWorkspace extends Component {
   }
 }
 
-const mapStateToProps = (
-  { global, sampleIdentificationReducers: { myWorkspace } },
-  ownProps,
-) => ({
+const mapStateToProps = ({ global, sampleIdentificationReducers: { myWorkspace } }, ownProps) => ({
   ...ownProps,
   ...myWorkspace,
   fontSize: global.ui.fontSize,

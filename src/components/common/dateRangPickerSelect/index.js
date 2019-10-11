@@ -4,9 +4,11 @@
 /* eslint-disable no-script-url */
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
+import { findDOMNode } from 'react-dom';
+
 import { ReactComponent as CalendarIcon } from 'assets/svg/calendar.svg';
 import { ReactComponent as CalendarWhiteIcon } from 'assets/svg/calendar-white.svg';
-import { DateRangePicker, DayPickerRangeController } from 'react-dates';
+import { DateRangePicker } from 'react-dates';
 import Moment from 'moment';
 
 import './style.scss';
@@ -18,12 +20,28 @@ class DateRangePickerSelect extends Component {
     this.state = {
       startDate: null,
       endDate: null,
-      selectedValue:
-        selectData && selectData.length > 0 ? selectData[0].value : '',
+      selectedValue: selectData && selectData.length > 0 ? selectData[0].value : '',
       focusedInput: 'startDate',
       open: false,
     };
   }
+
+  componentDidMount() {
+    document.addEventListener('click', this.handleDocumentClick, false);
+  }
+
+  componentWillUnmount() {
+    document.removeEventListener('click', this.handleDocumentClick, false);
+  }
+
+  handleDocumentClick = event => {
+    const { open } = this.state;
+    if (open) {
+      if (!findDOMNode(this).contains(event.target)) {
+        this.setState({ open: false });
+      }
+    }
+  };
 
   toggle = event => {
     if (event) {
@@ -51,8 +69,7 @@ class DateRangePickerSelect extends Component {
     const data = {
       startDate: null,
       endDate: null,
-      selectedValue:
-        selectData && selectData.length > 0 ? selectData[0].value : '',
+      selectedValue: selectData && selectData.length > 0 ? selectData[0].value : '',
     };
     this.setState({
       ...data,
@@ -70,34 +87,18 @@ class DateRangePickerSelect extends Component {
 
   render() {
     const { className, selectData } = this.props;
-    const {
-      startDate,
-      endDate,
-      selectedValue,
-      focusedInput,
-      open,
-    } = this.state;
+    const { startDate, endDate, selectedValue, focusedInput, open } = this.state;
     const today = Moment();
     return (
       <ul className={`datepicker__toggle  ${className || ''}`}>
-        <li
-          className={`nav-item dropdown position-static ${open ? 'show' : ''}`}
-        >
-          <a
-            className="nav-link dropdown-toggle"
-            href="#"
-            onClick={this.toggle}
-            role="button"
-          >
+        <li className={`nav-item dropdown position-static ${open ? 'show' : ''}`}>
+          <a className="nav-link dropdown-toggle" href="#" onClick={this.toggle} role="button">
             Custom Date Range
             <div style={{ marginLeft: 8, display: 'inline-block' }}>
               {open ? <CalendarWhiteIcon /> : <CalendarIcon />}
             </div>
           </a>
-          <div
-            className={`dropdown-menu ${open ? 'show' : ''}`}
-            aria-labelledby="navbarDropdown"
-          >
+          <div className={`dropdown-menu ${open ? 'show' : ''}`} aria-labelledby="navbarDropdown">
             <div className="clearfix filterColsCont">
               <div>
                 <div className="form-group showList">
@@ -108,10 +109,7 @@ class DateRangePickerSelect extends Component {
                     value={selectedValue}
                   >
                     {selectData.map((item, index) => (
-                      <option
-                        value={item.value}
-                        key={`date_picker_select__${index}`}
-                      >
+                      <option value={item.value} key={`date_picker_select__${index}`}>
                         {item.label}
                       </option>
                     ))}
@@ -134,17 +132,12 @@ class DateRangePickerSelect extends Component {
                     firstDayOfWeek={1}
                     onDatesChange={this.onDatesChange}
                     focusedInput={focusedInput}
-                    onFocusChange={focusedInput =>
-                      focusedInput && this.setState({ focusedInput })
-                    }
+                    onFocusChange={focusedInput => focusedInput && this.setState({ focusedInput })}
                   />
                 </div>
               )}
 
-              <div>
-                Days selected:{' '}
-                {endDate && startDate && endDate.diff(startDate, 'days')}
-              </div>
+              <div>Days selected: {endDate && startDate && endDate.diff(startDate, 'days')}</div>
             </div>
             <div className="filterBtnsCont clearfix">
               <div className="filterBtns">

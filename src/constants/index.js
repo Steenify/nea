@@ -20,4 +20,6 @@ const hostConfigs = {
   },
 };
 
-export { HostAPI, grantType, defautToken, hostConfigs };
+const sampleLateThreshold = 2;
+
+export { HostAPI, grantType, defautToken, hostConfigs, sampleLateThreshold };

@@ -1,6 +1,8 @@
 import React, { Component } from 'react';
 import { ReactComponent as SearchIcon } from 'assets/svg/search.svg';
 import { debounce } from 'lodash';
+import { toast } from 'react-toastify';
+
 // import './style.scss';
 
 const EmailGroups = [
@@ -25,9 +27,9 @@ const EmailGroups = [
 class CertificationTab extends Component {
   constructor(props) {
     super(props);
-    const { formDetail } = props;
+    const { detail } = props;
     this.state = {
-      ...formDetail,
+      ...detail,
       isEmailChecked: false,
       selectedEmailGroup: [],
       filteredEmailGroups: EmailGroups,
@@ -59,20 +61,79 @@ class CertificationTab extends Component {
     const text = event.target.value.toLocaleLowerCase();
     const emailGroups = EmailGroups.filter(
       group =>
-        group.emails.filter(email => email.toLocaleLowerCase().includes(text))
-          .length > 0,
+        group.groupName.toLocaleLowerCase().includes(text) ||
+        group.emails.filter(email => email.toLocaleLowerCase().includes(text)).length > 0,
     );
     this.setState({
       filteredEmailGroups: emailGroups,
     });
   };
 
+  onCertifyFindings = () => {
+    const { onSubmit } = this.props;
+    const { isEmailChecked, selectedEmailGroup } = this.state;
+
+    if (isEmailChecked && selectedEmailGroup.length === 0) {
+      toast.error('Please select at least one email group');
+    } else {
+      onSubmit(selectedEmailGroup);
+    }
+  };
+
   render() {
-    const {
-      isEmailChecked,
-      selectedEmailGroup,
-      filteredEmailGroups,
-    } = this.state;
+    const { isEmailChecked, selectedEmailGroup, filteredEmailGroups } = this.state;
+    const { detail, isSubmitted } = this.props;
+    const { certifiedByName, certifiedByDesignation } = detail;
+
+    if (isSubmitted) {
+      return (
+        <div>
+          <div className="tab-pane__group shadow-sm">
+            <div className="card bg-white">
+              <div className="card-body">
+                <div className="row">
+                  <div className="col-12">
+                    <div className="label-group mb-4">
+                      <p className="col-form-label">
+                        The specimen(s) and results of the findings as indicated in the Analysis
+                        section are certified on 11/10/2019.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div className="row">
+                  <div className="col-md-2 col-xl-1">
+                    <div className="nea-chkbx form-group">
+                      <label className="custom-chckbbox">Email:</label>
+                    </div>
+                  </div>
+                  <div className="col-md-4 col-xl-3">
+                    {selectedEmailGroup &&
+                      selectedEmailGroup.map((item, index) => (
+                        <label
+                          className="custom-chckbbox mr-2 bg-light-blue"
+                          key={`certified_emails_${index.toString()}`}
+                        >
+                          {item}
+                        </label>
+                      ))}
+                  </div>
+                </div>
+                <div className="row justify-content-end mt-5">
+                  <div className="label-group" style={{ textAlign: 'right' }}>
+                    <p className="bold-text mb-0">
+                      {certifiedByName} ({certifiedByDesignation})
+                    </p>
+                    <p className="small-grey-text mb-0">Name/Designation of Analyst Appointed</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
     return (
       <div>
         <div className="tab-pane__group shadow-sm">
@@ -82,8 +143,8 @@ class CertificationTab extends Component {
                 <div className="col-12">
                   <div className="label-group mb-4">
                     <p className="col-form-label">
-                      I certify that I have examined the speciment(s) and the
-                      result of my findings are indicated above
+                      I certify that I have examined the speciment(s) and the result of my findings
+                      are indicated above
                     </p>
                   </div>
                 </div>
@@ -94,9 +155,7 @@ class CertificationTab extends Component {
                     <label className="custom-chckbbox">
                       Email
                       <input
-                        className={`form-control ${
-                          isEmailChecked ? 'checked' : ''
-                        }`}
+                        className={`form-control ${isEmailChecked ? 'checked' : ''}`}
                         type="checkbox"
                         checked={isEmailChecked}
                         onChange={this.toggleEmail}
@@ -126,25 +185,16 @@ class CertificationTab extends Component {
                             type="checkbox"
                             className="custom-control-input"
                             id={`email_group_check_${i}`}
-                            checked={selectedEmailGroup.includes(
-                              group.groupName,
-                            )}
-                            onChange={() =>
-                              this.onSelectEmailGroup(group.groupName)
-                            }
+                            checked={selectedEmailGroup.includes(group.groupName)}
+                            onChange={() => this.onSelectEmailGroup(group.groupName)}
                           />
                           <label
                             className="custom-control-label"
                             htmlFor={`email_group_check_${i}`}
                           >
-                            <p className="font-weight-bold">
-                              {group.groupName}
-                            </p>
+                            <p className="font-weight-bold mb-0">{group.groupName}</p>
                             {filteredEmailGroups[i].emails.map((email, k) => (
-                              <p
-                                className="small-grey-text mb-0"
-                                key={`email_group_${i}_${k}`}
-                              >
+                              <p className="small-grey-text mb-0" key={`email_group_${i}_${k}`}>
                                 {email}
                               </p>
                             ))}
@@ -156,18 +206,18 @@ class CertificationTab extends Component {
                 </div>
               </div>
               <div className="row justify-content-end mt-5">
-                <div className="label-group">
-                  <p className="mb-0">Ben Wong (Auto-populated)</p>
-                  <p className="small-grey-text mb-0">
-                    Name Designation of Analyst Appointed
+                <div className="label-group" style={{ textAlign: 'right' }}>
+                  <p className="bold-text mb-0">
+                    {certifiedByName} ({certifiedByDesignation})
                   </p>
+                  <p className="small-grey-text mb-0">Name/Designation of Analyst Appointed</p>
                 </div>
               </div>
             </div>
           </div>
         </div>
-        <div style={{ display: 'flex', justifyContent: 'center' }}>
-          <button type="button" className="btn btn-pri">
+        <div className="text-center mt-4">
+          <button type="button" className="btn btn-pri" onClick={this.onCertifyFindings}>
             Submit
           </button>
         </div>

@@ -370,41 +370,38 @@ class ClaimTask extends Component {
               totalItems={filteredTaskList.length}
               onChangePageSize={this.onChangePageSize}
             />
-            {isLoading ? (
-              <InPageLoading />
-            ) : (
-              <div
-                className="workspace__table"
-                style={{ fontSize: `${fontSize}px` }}
-              >
-                <ReactTable
-                  data={filteredTaskList}
-                  columns={columns}
-                  page={page}
-                  pageSize={pageSize}
-                  showPagination={false}
-                  sorted={[sortValue]}
-                  sortable={false}
-                  style={{ marginBottom: 16 }}
-                />
-                <Paging
-                  number={page}
-                  totalPages={filteredTaskList.length / pageSize}
-                  onClickPager={this.onChangePage}
-                />
-                <div className="workspace__claim_button_container">
-                  <Button
-                    className="claimButton"
-                    outline
-                    size="lg"
-                    color="primary"
-                    onClick={this.onClaimTasks}
-                  >
-                    Claim Tasks
-                  </Button>
-                </div>
+            <div
+              className="workspace__table"
+              style={{ fontSize: `${fontSize}px` }}
+            >
+              <ReactTable
+                data={filteredTaskList}
+                columns={columns}
+                page={page}
+                pageSize={pageSize}
+                showPagination={false}
+                sorted={[sortValue]}
+                sortable={false}
+                style={{ marginBottom: 16 }}
+              />
+              <Paging
+                number={page}
+                totalPages={filteredTaskList.length / pageSize}
+                onClickPager={this.onChangePage}
+              />
+              <div className="workspace__claim_button_container">
+                <Button
+                  className="claimButton"
+                  outline
+                  size="lg"
+                  color="primary"
+                  onClick={this.onClaimTasks}
+                >
+                  Claim Tasks
+                </Button>
               </div>
-            )}
+            </div>
+            <InPageLoading isLoading={isLoading} />
             <Footer />
           </div>
           <Modal isOpen={showClaimModal} toggle={this.toggleClaimModal}>

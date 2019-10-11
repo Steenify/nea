@@ -1,8 +1,8 @@
 /* eslint-disable no-console */
 /* eslint-disable operator-linebreak */
 import { getQueryInspectionFormStatuses } from 'services/sampleIdentification';
-import { actionCreator } from 'utils';
-import { dataSuccess } from 'constants/fake-sample-claim-tasks';
+import { actionCreator, sortFunc } from 'utils';
+import { dataSuccess } from 'constants/api-fake-data/fake-sample-claim-tasks';
 import Moment from 'moment';
 
 export const FORM_QUERY_STATUS_FILTER = 'FORM_QUERY_STATUS_FILTER';
@@ -60,12 +60,7 @@ export const formQueryStatusFilter = ({
       }
       return check;
     })
-    .sort((a, b) => {
-      if (sortValue.desc) {
-        return a[sortValue.id] < b[sortValue.id];
-      }
-      return a[sortValue.id] > b[sortValue.id];
-    });
+    .sort((a, b) => sortFunc(a, b, sortValue));
 
   dispatch({
     type: FORM_QUERY_STATUS_FILTER,
