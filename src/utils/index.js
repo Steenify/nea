@@ -8,7 +8,7 @@ const storeData = (key, value) => {
   }
 };
 
-const getData = (key) => {
+const getData = key => {
   let res = '';
   try {
     res = localStorage.getItem(key);
@@ -25,17 +25,41 @@ const actionCreator = (actionName, extraField = []) => {
     SUCCESS: `${actionName}_SUCCESS`,
     ERROR: `${actionName}_ERROR`,
   };
-  extraField.forEach((field) => {
+  extraField.forEach(field => {
     actionType[field] = `${actionName}_${field}`;
   });
 
   return actionType;
 };
 
+export const dateTimeFormatStrings = [
+  'DD/MM/YYYY hh:mm A',
+  'DD/MM/YYYY HH:mm:ss',
+  'YYYY/MM/DD HH:mm:ss',
+];
+
 export const dateFormatString = 'DD MMM YYYY';
 export const timeFormatString = 'hh:mm A';
 
-export const dateStringFromDate = (date) => moment(date).format(dateFormatString);
-export const timeStringFromDate = (date) => moment(date).format(timeFormatString);
+export const dateStringFromDate = date => moment(date).format(dateFormatString);
+export const timeStringFromDate = date => moment(date).format(timeFormatString);
 
-export { getData, storeData, actionCreator };
+const sortFunc = (a, b, sortValue) => {
+  const { id, desc } = sortValue;
+  const first = a[id];
+  const second = b[id];
+  const firstDate = moment(first, dateTimeFormatStrings, true);
+  const secondDate = moment(second, dateTimeFormatStrings, true);
+  if (firstDate.isValid() && secondDate.isValid()) {
+    if (desc) {
+      return firstDate.isSameOrBefore(secondDate);
+    }
+    return firstDate.isSameOrAfter(secondDate);
+  }
+  if (desc) {
+    return first <= second;
+  }
+  return first >= second;
+};
+
+export { getData, storeData, actionCreator, sortFunc };
