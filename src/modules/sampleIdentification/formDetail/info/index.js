@@ -14,11 +14,12 @@ const InfoTab = props => {
     collectorName,
     collectorDesignation,
     collectedDateTime,
+    surveyPurpose,
   } = detail;
   // TODO: show VOID in upper right corner
   return (
     <div className="inspection_form_info">
-      {/* <p className="tab-pane__title text-bold">FORM 3 ID: {form3Id}</p> */}
+      {/* <p className="tab-pane__title text-bold">FORM 3 ID: </p> */}
       <div className="card bg-white">
         <div className="card-body">
           <div className="row">
@@ -45,7 +46,7 @@ const InfoTab = props => {
             <div className="col-4">
               <div className="label-group mb-4">
                 <label className="col-form-label">Disease Control</label>
-                <p className="col-form-label font-weight-bold">Survey Control</p>
+                <p className="col-form-label font-weight-bold">{surveyPurpose}</p>
               </div>
             </div>
             <div className="col-4">
