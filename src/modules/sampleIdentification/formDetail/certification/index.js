@@ -83,9 +83,9 @@ class CertificationTab extends Component {
   render() {
     const { isEmailChecked, selectedEmailGroup, filteredEmailGroups } = this.state;
     const { detail, isSubmitted } = this.props;
-    const { certifiedByName, certifiedByDesignation } = detail;
+    const { certifiedByName, certifiedByDesignation, certifiedDate, update, emailGroups } = detail;
 
-    if (isSubmitted) {
+    if (!update) {
       return (
         <div>
           <div className="tab-pane__group shadow-sm">
@@ -96,7 +96,7 @@ class CertificationTab extends Component {
                     <div className="label-group mb-4">
                       <p className="col-form-label">
                         The specimen(s) and results of the findings as indicated in the Analysis
-                        section are certified on 11/10/2019.
+                        section are certified on {certifiedDate}.
                       </p>
                     </div>
                   </div>
@@ -107,11 +107,11 @@ class CertificationTab extends Component {
                       <label className="custom-chckbbox">Email:</label>
                     </div>
                   </div>
-                  <div className="col-md-4 col-xl-3">
-                    {selectedEmailGroup &&
-                      selectedEmailGroup.map((item, index) => (
+                  <div className="col-md-6 col-xl-6">
+                    {emailGroups &&
+                      emailGroups.map((item, index) => (
                         <label
-                          className="custom-chckbbox mr-2 bg-light-blue"
+                          className="email-groups mr-2 bg-light-blue"
                           key={`certified_emails_${index.toString()}`}
                         >
                           {item}

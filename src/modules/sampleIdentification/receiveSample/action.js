@@ -1,7 +1,7 @@
 import { validateScannedBarcode, submitReceivedSample } from 'services/sampleIdentification';
 import { uploadFile, getSysConfigurations, deleteFile } from 'services/fileOperations';
 import { actionCreator, sortFunc, dateTimeFormatStrings } from 'utils';
-import { randomData, resetRandom } from 'constants/api-fake-data/fake-scan-barcode';
+import { randomData, resetRandom, getSample } from 'constants/api-fake-data/fake-scan-barcode';
 import {
   getSysConfigSuccess,
   uploadSuccess,
@@ -22,7 +22,7 @@ export const receiveValidateBarcode = params => async dispatch => {
 
     //const { status, data } = await validateScannedBarcode(params);
     const status = 200;
-    const data = randomData();
+    const data = getSample(params.barcodeId);
 
     if (status === 200) {
       if (data.status === 'Pass') {
@@ -33,27 +33,22 @@ export const receiveValidateBarcode = params => async dispatch => {
         dispatch(
           receiveSampleFilter({
             sortValue: {
-              id: 'sendDateTime',
+              id: 'scannedTime',
               desc: true,
             },
           }),
         );
       } else {
-        toast.error(data.errorMessageList.join(', '));
-        dispatch({
-          type: RECEIVE_SAMPLE_VALIDATE_BARCODE.ERROR,
-          payload: data.errorMessageList.join(', '),
-        });
+        throw data.errorMessageList.join(', ');
       }
     } else {
-      dispatch({
-        type: RECEIVE_SAMPLE_VALIDATE_BARCODE.ERROR,
-        payload: 'Status not 200',
-      });
+      throw String(`HTTP code ${status}`);
     }
   } catch (error) {
+    toast.error(error);
     dispatch({
       type: RECEIVE_SAMPLE_VALIDATE_BARCODE.ERROR,
+      payload: error,
     });
   }
 };
@@ -218,28 +213,32 @@ export const receiveSampleFilter = data => (dispatch, getState) => {
     .filter(item => item.isUrgentCase)
     .sort((a, b) => sortFunc(a, b, data.sortValue));
 
-  const lateList = filteredTaskList
-    .filter(item => {
-      const sendDateTime = Moment(item.sendDateTime, dateTimeFormatStrings);
-      return !item.isUrgentCase && today.diff(sendDateTime, 'days', true) > 2;
-    })
+  const notUrgentList = filteredTaskList
+    .filter(item => !item.isUrgentCase)
     .sort((a, b) => sortFunc(a, b, data.sortValue));
 
-  const normalList = filteredTaskList
-    .filter(item => {
-      const sendDateTime = Moment(item.sendDateTime, dateTimeFormatStrings);
-      return !item.isUrgentCase && today.diff(sendDateTime, 'days', true) <= 2;
-    })
-    .sort((a, b) => sortFunc(a, b, data.sortValue));
+  // const lateList = filteredTaskList
+  //   .filter(item => {
+  //     const sendDateTime = Moment(item.sendDateTime, dateTimeFormatStrings);
+  //     return !item.isUrgentCase && today.diff(sendDateTime, 'days', true) > 2;
+  //   })
+  //   .sort((a, b) => sortFunc(a, b, data.sortValue));
 
-  const noSenderList = filteredTaskList
-    .filter(item => {
-      return !item.senderName && !item.isUrgentCase;
-    })
-    .sort((a, b) => sortFunc(a, b, data.sortValue));
+  // const normalList = filteredTaskList
+  //   .filter(item => {
+  //     const sendDateTime = Moment(item.sendDateTime, dateTimeFormatStrings);
+  //     return !item.isUrgentCase && today.diff(sendDateTime, 'days', true) <= 2;
+  //   })
+  //   .sort((a, b) => sortFunc(a, b, data.sortValue));
+
+  // const noSenderList = filteredTaskList
+  //   .filter(item => {
+  //     return !item.senderName && !item.isUrgentCase;
+  //   })
+  //   .sort((a, b) => sortFunc(a, b, data.sortValue));
   dispatch({
     type: RECEIVE_SAMPLE_FILTER,
-    payload: [...urgentList, ...noSenderList, ...lateList, ...normalList],
+    payload: [...urgentList, ...notUrgentList],
   });
 };
 

@@ -245,13 +245,13 @@ class ReceiveSample extends Component {
                 {isOthers && (
                   <div className="form-nea__checkgroup-ul show">
                     <div className="form-group modal-others">
-                      <label className="custom-textbox">
-                        <input
+                      <label className="custom-textbox d-block">
+                        <textarea
                           className="form-control textField modal-reason"
                           type="text"
                           placeholder="Please state reason"
                           value={rejReasonOth}
-                          readOnly={!isChecked}
+                          disabled={!isChecked}
                           onChange={e => this.setState({ rejReasonOth: e.target.value })}
                         />
                       </label>
@@ -624,6 +624,7 @@ class ReceiveSample extends Component {
                   onSubmit={this.onSubmitBarcode}
                   value={barcodeId}
                   onChangeText={text => this.setState({ barcodeId: text })}
+                  autoFocus
                 />
               </div>
             </div>

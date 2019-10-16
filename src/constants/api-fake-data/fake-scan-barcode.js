@@ -109,4 +109,19 @@ const randomData = () => {
     }
   } while (returnedIndex.includes(rand));
 };
-export { randomData, resetRandom };
+
+const getSample = barcodeId => {
+  const index = dataSuccess.findIndex(item => item.sampleVO.barcodeId === barcodeId);
+  if (index > -1) {
+    const sample = dataSuccess[index];
+    sample.sampleVO.scannedTime = new Date();
+    return sample;
+  }
+  return {
+    errorMessageList: ['Invalid Barcode Id'],
+    status: 'Fail',
+    sampleVO: null,
+  };
+};
+
+export { randomData, resetRandom, getSample };
