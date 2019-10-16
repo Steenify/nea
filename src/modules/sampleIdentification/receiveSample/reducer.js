@@ -52,6 +52,10 @@ const reducer = (state = initialState, action) => {
       });
     }
     case RECEIVE_SAMPLE_VALIDATE_BARCODE.SUCCESS: {
+      const { filteredTaskList } = state.data;
+      const index = filteredTaskList.findIndex(item => item.barcodeId === payload.barcodeId);
+      const newList = index > -1 ? { $splice: [[index, 1, payload]] } : { $push: [payload] };
+
       return update(state, {
         ui: {
           isLoading: { $set: false },
@@ -59,7 +63,7 @@ const reducer = (state = initialState, action) => {
         },
         data: {
           scannedSample: { $set: payload },
-          filteredTaskList: { $push: [payload] },
+          filteredTaskList: newList,
         },
       });
     }
