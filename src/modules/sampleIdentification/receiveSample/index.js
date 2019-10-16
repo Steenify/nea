@@ -629,8 +629,17 @@ class ReceiveSample extends Component {
               </div>
             </div>
             <div className="main-title">
-              <h3 className="d-inline-block mr-3">Samples Accepted: {acceptedCount}</h3>
-              <h3 className="d-inline-block">Samples Rejected: {rejectedCount}</h3>
+              <div className="receive__numbers">
+                <div className="receive__number receive__accepted">
+                  <span className="receive__label">Samples Accepted:</span>
+                  <span>{acceptedCount}</span>
+                </div>
+
+                <div className="receive__number receive__rejected">
+                  <span className="receive__label"> Samples Rejected:</span>
+                  <span>{rejectedCount}</span>
+                </div>
+              </div>
             </div>
             <div style={{ fontSize: `${fontSize}px` }}>
               <ReactTable
