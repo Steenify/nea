@@ -28,15 +28,12 @@ export const sampleQueryStatusFilter = ({
       if (searchType && searchText) {
         // console.log('Search', searchType, searchText);
         check =
-          searchText === '' ||
-          item[searchType].toLowerCase().includes(searchText.toLowerCase());
+          searchText === '' || item[searchType].toLowerCase().includes(searchText.toLowerCase());
       }
       if (datePickerValue) {
         // console.log('Date Picker', datePickerValue);
         const { startDate } = datePickerValue;
-        const endDate = datePickerValue.endDate
-          ? datePickerValue.endDate
-          : today;
+        const endDate = datePickerValue.endDate ? datePickerValue.endDate : today;
         const dateCompare = Moment(item[datePickerValue.selectedValue]);
         check = endDate.diff(dateCompare) >= 0 && check;
         if (startDate) {
@@ -45,16 +42,9 @@ export const sampleQueryStatusFilter = ({
       }
       if (filterValue) {
         // console.log('Filter', filterValue);
-        const {
-          regions,
-          officerNames,
-          labAnalystNames,
-          statuses,
-        } = filterValue;
+        const { regions, officerNames, labAnalystNames, statuses } = filterValue;
         if (regions && regions.length > 0) {
-          check =
-            check &&
-            (regions.includes('All') || regions.includes(item.depositedBy));
+          check = check && (regions.includes('All') || regions.includes(item.depositedBy));
         }
         if (officerNames && officerNames.length > 0) {
           check = check && officerNames.includes(item.sendBy);
@@ -63,10 +53,7 @@ export const sampleQueryStatusFilter = ({
           check = check && labAnalystNames.includes(item.receivedBy);
         }
         if (statuses && statuses.length > 0) {
-          check =
-            check &&
-            (statuses.includes('All') ||
-              statuses.includes(item.sampleStatusCd));
+          check = check && (statuses.includes('All') || statuses.includes(item.sampleStatusCd));
         }
       }
       return check;
@@ -79,9 +66,7 @@ export const sampleQueryStatusFilter = ({
   });
 };
 
-export const SAMPLE_QUERY_STATUS_SEARCH = actionCreator(
-  'SAMPLE_QUERY_STATUS_SEARCH',
-);
+export const SAMPLE_QUERY_STATUS_SEARCH = actionCreator('SAMPLE_QUERY_STATUS_SEARCH');
 export const sampleQueryStatusSearch = () => async dispatch => {
   try {
     dispatch({

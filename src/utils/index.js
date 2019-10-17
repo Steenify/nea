@@ -52,14 +52,14 @@ const sortFunc = (a, b, sortValue) => {
   const secondDate = moment(second, dateTimeFormatStrings, true);
   if (firstDate.isValid() && secondDate.isValid()) {
     if (desc) {
-      return firstDate.isSameOrBefore(secondDate);
+      return firstDate.isSameOrBefore(secondDate) ? 1 : -1;
     }
-    return firstDate.isSameOrAfter(secondDate);
+    return firstDate.isSameOrAfter(secondDate) ? 1 : -1;
   }
   if (desc) {
-    return first <= second;
+    return first <= second ? 1 : -1;
   }
-  return first >= second;
+  return first >= second ? 1 : -1;
 };
 
 export { getData, storeData, actionCreator, sortFunc };

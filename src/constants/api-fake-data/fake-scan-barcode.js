@@ -1,3 +1,5 @@
+import moment from 'moment';
+
 const dataSuccess = [
   {
     errorMessageList: [''],
@@ -114,7 +116,7 @@ const getSample = barcodeId => {
   const index = dataSuccess.findIndex(item => item.sampleVO.barcodeId === barcodeId);
   if (index > -1) {
     const sample = dataSuccess[index];
-    sample.sampleVO.scannedTime = new Date();
+    sample.sampleVO.scannedTime = moment();
     return sample;
   }
   return {
