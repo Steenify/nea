@@ -73,11 +73,7 @@ export const sampleQueryStatusSearch = () => async dispatch => {
       type: SAMPLE_QUERY_STATUS_SEARCH.PENDING,
     });
 
-    const {
-      status,
-      //data
-    } = await getQueriesStatus();
-    const data = dataSuccess;
+    const { status, data } = await getQueriesStatus();
 
     if (status === 200 && data.status === 'Pass') {
       dispatch({

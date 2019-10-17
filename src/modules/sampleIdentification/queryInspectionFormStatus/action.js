@@ -28,15 +28,12 @@ export const formQueryStatusFilter = ({
       if (searchType && searchText) {
         // console.log('Search', searchType, searchText);
         check =
-          searchText === '' ||
-          item[searchType].toLowerCase().includes(searchText.toLowerCase());
+          searchText === '' || item[searchType].toLowerCase().includes(searchText.toLowerCase());
       }
       if (datePickerValue) {
         // console.log('Date Picker', datePickerValue);
         const { startDate } = datePickerValue;
-        const endDate = datePickerValue.endDate
-          ? datePickerValue.endDate
-          : today;
+        const endDate = datePickerValue.endDate ? datePickerValue.endDate : today;
         const dateCompare = Moment(item[datePickerValue.selectedValue]);
         check = endDate.diff(dateCompare) >= 0 && check;
         if (startDate) {
@@ -47,15 +44,10 @@ export const formQueryStatusFilter = ({
         // console.log('Filter', filterValue);
         const { regions, statuses } = filterValue;
         if (regions && regions.length > 0) {
-          check =
-            check &&
-            (regions.includes('All') || regions.includes(item.depositedBy));
+          check = check && (regions.includes('All') || regions.includes(item.depositedBy));
         }
         if (statuses && statuses.length > 0) {
-          check =
-            check &&
-            (statuses.includes('All') ||
-              statuses.includes(item.sampleStatusCd));
+          check = check && (statuses.includes('All') || statuses.includes(item.sampleStatusCd));
         }
       }
       return check;
@@ -68,20 +60,15 @@ export const formQueryStatusFilter = ({
   });
 };
 
-export const FORM_QUERY_STATUS_SEARCH = actionCreator(
-  'FORM_QUERY_STATUS_SEARCH',
-);
+export const FORM_QUERY_STATUS_SEARCH = actionCreator('FORM_QUERY_STATUS_SEARCH');
 export const formQueryStatusSearch = () => async dispatch => {
   try {
     dispatch({
       type: FORM_QUERY_STATUS_SEARCH.PENDING,
     });
 
-    const {
-      status,
-      //data
-    } = await getQueryInspectionFormStatuses();
-    const data = dataSuccess;
+    const { status, data } = await getQueryInspectionFormStatuses();
+    //const data = dataSuccess;
 
     if (status === 200 && data.status === 'Pass') {
       dispatch({

@@ -35,12 +35,12 @@ const columns = [
   },
   {
     Header: 'RO',
-    accessor: 'depositedBy',
+    accessor: 'ro',
     width: 100,
   },
   {
     Header: 'Officer Name',
-    accessor: 'sendBy',
+    accessor: 'depositedBy',
   },
   {
     Header: 'Sample ID',
@@ -53,7 +53,7 @@ const columns = [
   },
   {
     Header: 'Lab Analyst Name',
-    accessor: 'receivedBy',
+    accessor: 'inspectorName',
   },
   {
     Header: 'Status',

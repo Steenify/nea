@@ -207,6 +207,7 @@ class ClaimTask extends Component {
             <div className="navbar navbar-expand filterMainWrapper">
               <div className="collapse navbar-collapse" id="navbarSupportedContent">
                 <SearchBox
+                  autoFocus
                   name="barcode"
                   placeholder="Please scan or enter Barcode ID"
                   value={barcodeId}

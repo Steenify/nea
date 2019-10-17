@@ -26,26 +26,26 @@ import './style.scss';
 const columns = [
   {
     Header: 'Date and Time Collected',
-    accessor: 'receivedDate',
+    accessor: 'depositedDate',
   },
   {
     Header: 'RO',
-    accessor: 'depositedBy',
+    accessor: 'ro',
     width: 100,
   },
   {
     Header: 'Officer Name',
-    accessor: 'sendBy',
+    accessor: 'depositedBy',
   },
   {
     Header: 'Inspection Form ID',
-    accessor: 'inspectionid',
+    accessor: 'form3Id',
     Cell: cellInfo => (
       <Link
         className="text-blue"
         to={`/sample-identification/detail/${cellInfo.row._original.sampleId}`}
       >
-        {cellInfo.row.inspectionid}
+        {cellInfo.row.form3Id}
       </Link>
     ),
   },
@@ -55,11 +55,11 @@ const columns = [
   },
   {
     Header: 'Status',
-    accessor: 'sampleStatusCd',
+    accessor: 'form3Status',
   },
   {
     Header: 'Submitted as at',
-    accessor: 'sampleStatusCd',
+    accessor: 'receivedDate',
   },
 ];
 
