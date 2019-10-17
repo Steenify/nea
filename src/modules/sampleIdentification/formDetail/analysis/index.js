@@ -2,11 +2,13 @@
 /* eslint-disable func-names */
 /* eslint-disable react/jsx-one-expression-per-line */
 import React from 'react';
+import update from 'react-addons-update';
 import { UncontrolledCollapse, CardBody, Card } from 'reactstrap';
 
 import { SampleFindingStatus, SpecimenTypes } from 'constants/data-list';
 
 import ReadOnlyFindings from './readonlyFindings';
+import EditableFindings from './editableFindings';
 
 // import Dropbox from 'components/pages/';
 // import Review from '../review';
@@ -17,41 +19,17 @@ class AnalysisTab extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
-      selectedSpecimen: '',
-      selectedSpecimenIndex: 0,
-      selectedSpecies: '',
-      selectedSpeciesIndex: 0,
-      sampleTreatment: 'research',
+      editingFindingIds: [],
     };
   }
 
-  onSelectSpecimen = event => {
-    const selectedSpecimen = event.target.value;
-    const index = SpecimenTypes.findIndex(item => item.name === selectedSpecimen);
-    this.setState({
-      selectedSpecimen,
-      selectedSpecimenIndex: index,
-      selectedSpecies: SpecimenTypes[index].species[0],
-      selectedSpeciesIndex: 0,
-    });
+  onEditingFinding = id => {
+    this.setState(prevState => ({
+      editingFindingIds: update(prevState.editingFindingIds, { $push: [id] }),
+    }));
   };
 
-  onSelectSpecies = selectedSpecies => {
-    const { selectedSpecimenIndex } = this.state;
-    const index = SpecimenTypes[selectedSpecimenIndex].species.findIndex(
-      item => item.name === selectedSpecies,
-    );
-    this.setState({
-      selectedSpecies,
-      selectedSpeciesIndex: index,
-    });
-  };
-
-  onChangeSampleTreatment = sampleTreatment => {
-    this.setState({
-      sampleTreatment,
-    });
-  };
+  onAddFinding = () => {};
 
   renderSpecimenStage = specimenStage => {
     if (!specimenStage || specimenStage === '') {
@@ -247,237 +225,9 @@ class AnalysisTab extends React.Component {
     return { isFindingEdittable };
   };
 
-  renderEditableFindings = (finding, fIndex) => {
-    const { selectedSpecimenIndex, selectedSpeciesIndex } = this.state;
-    const { species } = SpecimenTypes[selectedSpecimenIndex];
-    //const { specimenStage } = SpecimenTypes[selectedSpecimenIndex].species[selectedSpeciesIndex];
-    const {
-      findingsId,
-      findingStatus,
-      specimenName,
-      speciesName,
-      vectorOfDisease,
-      sampleTreatment,
-      purpose,
-      researcherName,
-      specimenStage,
-      specimenType,
-      remarks,
-    } = finding;
-    const { isFindingEdittable } = this.getClassNameFromFindingStatus(findingStatus);
-    return (
-      <div key={`editable_findings_${findingsId}`}>
-        <div className="row section">
-          <div className="col-md-9 col-xl-6">
-            <div className="row nea-select-box form-group">
-              <div className="col-md-4 col-xl-3">
-                <label className="col-form-label">Findings 1</label>
-              </div>
-              <div className="col-md-8 col-xl-9">
-                <select className="form-control" placeholder="Please select">
-                  {SampleFindingStatus.map((item, index) => (
-                    <option value={item} key={`finding_status_select_${index.toString()}`}>
-                      {item}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-          </div>
-          <div className="col-md-3 col-xl-6">
-            <div className="nea-btn-group">
-              <button type="button" className="btn btn-outline-primary mr-2">
-                Clear
-              </button>
-              <button type="button" className="btn btn-primary">
-                Save
-              </button>
-            </div>
-          </div>
-        </div>
-        <div className="row section">
-          <div className="col-md-12 col-xl-6">
-            <div className="nea-select-box form-group row">
-              <div className="col-md-3 col-xl-3">
-                <label className="col-form-label">Specimen</label>
-              </div>
-              <div className="col-md-9 col-xl-9">
-                <select
-                  className="form-control"
-                  value={specimenName}
-                  placeholder="Please select"
-                  onChange={this.onSelectSpecimen}
-                >
-                  {SpecimenTypes.map((specimen, index) => (
-                    <option key={`specimen_type_${index.toString()}`} value={specimen.name}>
-                      {specimen.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-          </div>
-          <div className="col-md-12 col-xl-6 form-nea__checkgroup">
-            <div className="form-nea__checkgroup-toggle show">
-              <div className="row">
-                <div className="col-md-3 col-xl-12">
-                  <p style={{ padding: '13px 0', marginBottom: 0 }}>Specimen Stage</p>
-                </div>
-                <div className="col-md-9 col-xl-12">{this.renderSpecimenStage(specimenStage)}</div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="row section">
-          <div className="col-md-9 col-xl-6">
-            <div className="nea-select-box form-group">
-              <div className="row">
-                <div className="col-md-4 col-xl-3">
-                  <label className="col-form-label">Species</label>
-                </div>
-                <div className="col-md-8 col-xl-9">
-                  <select
-                    className="form-control"
-                    value={speciesName}
-                    placeholder="Please select"
-                    onChange={e => this.onSelectSpecies(e.target.value)}
-                  >
-                    {species.map((item, index) => (
-                      <option value={item.name} key={`species_type_${index.toString()}`}>
-                        {item.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="row section">
-          <div className="col-md-12 col-xl-6">
-            <div className="nea-text-box form-group">
-              <div className="row">
-                <div className="col-md-3">
-                  <label className="col-form-label">Vector of Diseases</label>
-                </div>
-                <div className="col-md-9">
-                  <input
-                    type="text"
-                    className="form-control textField"
-                    name=""
-                    readOnly
-                    value={vectorOfDisease}
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="row section">
-          <div className="col-xl-6 col-md-12">
-            <div className="form-group mb-md-3">
-              <div className="row">
-                <div className="col-3">
-                  <label className="col-form-label">Sample Treatment</label>
-                </div>
-                <div className="col-9 btn-group btn-group-toggle" data-toggle="buttons">
-                  <label
-                    className={`btn btn-primary ${sampleTreatment === 'Destroy' ? 'active' : ''}`}
-                  >
-                    <input
-                      type="radio"
-                      name="options"
-                      id="option1"
-                      value="Destroy"
-                      onChange={e => this.onChangeSampleTreatment(e.target.value)}
-                    />
-                    Destroy
-                  </label>
-                  <label
-                    className={`btn btn-primary ${sampleTreatment === 'Research' ? 'active' : ''}`}
-                  >
-                    <input
-                      type="radio"
-                      name="options"
-                      id="option2"
-                      value="Research"
-                      onChange={e => this.onChangeSampleTreatment(e.target.value)}
-                    />
-                    Research
-                  </label>
-                </div>
-              </div>
-            </div>
-          </div>
-          {sampleTreatment === 'research' && (
-            <div className="col-xl-6 col-md-12 form-nea__checkgroup">
-              <div className="form-nea__checkgroup-toggle show">
-                <div className="nea-select-box form-group marginBottom15">
-                  <div className="row">
-                    <div className="col-md-3 col-xl-5">
-                      <label className="col-form-label">Purpose</label>
-                    </div>
-                    <div className="col-md-9 col-xl-7">
-                      <select className="form-control" value={purpose} placeholder="Please select">
-                        <option>Purpose 1</option>
-                        <option>Purpose 2</option>
-                      </select>
-                    </div>
-                  </div>
-                </div>
-                <div className="nea-text-box form-group">
-                  <div className="row">
-                    <div className="col-md-3 col-xl-5">
-                      <label className="col-form-label">Officer Name</label>
-                    </div>
-                    <div className="col-md-9 col-xl-7">
-                      <input
-                        type="text"
-                        className="form-control textField"
-                        placeholder="Officer Name"
-                        value={researcherName}
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-        <div className="row section">
-          <div className="col-12">
-            <div className="nea-text-box form-group">
-              <div className="row">
-                <div className="col-3">
-                  <label className="col-form-label">Remarks</label>
-                </div>
-                <div className="col-9">
-                  {/* <textarea  className="form-control" name="" rows="3" placeholder="Officer Name" value="Lorem ipsum, dolor sit amet consectetur adipisicing elit. Praesentium quos nihil modi. Mollitia at odio molestias hic, provident aliquam magnam incidunt esse accusantium voluptate sapiente architecto tempore repellat quis eius?"></textarea>  */}
-                  <textarea className="form-control" name="" id="" rows="3" placeholder="Remarks">
-                    {remarks}
-                  </textarea>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  };
-
   render() {
-    const {
-      selectedSpecimen,
-      selectedSpecimenIndex,
-      selectedSpecies,
-      selectedSpeciesIndex,
-      sampleTreatment,
-    } = this.state;
+    const { editingFindingIds } = this.state;
     const { detail } = this.props;
-    const { species } = SpecimenTypes[selectedSpecimenIndex];
-    const { vectorOfDisease, specimenStage } = SpecimenTypes[selectedSpecimenIndex].species[
-      selectedSpeciesIndex
-    ];
 
     if (!detail) {
       return null;
@@ -576,25 +326,38 @@ class AnalysisTab extends React.Component {
                               </div>
                             </div>
                             {/* Edit Findings */}
-                            {update && (
-                              <div>
-                                {findings &&
-                                  findings.map((finding, fIndex) => (
-                                    <ReadOnlyFindings finding={finding} index={fIndex + 1} />
-                                  ))}
+                            <div>
+                              {findings &&
+                                findings.map((finding, fIndex) => {
+                                  if (editingFindingIds.includes(finding.findingsId)) {
+                                    return (
+                                      <EditableFindings
+                                        key={`editable_findings_${finding.findingsId}`}
+                                        finding={finding}
+                                        index={fIndex + 1}
+                                      />
+                                    );
+                                  }
+                                  return (
+                                    <ReadOnlyFindings
+                                      key={`readonly_finding_${finding.findingsId}`}
+                                      finding={finding}
+                                      index={fIndex + 1}
+                                      isShowEdit={update}
+                                      onPressEdit={() => this.onEditingFinding(finding.findingsId)}
+                                    />
+                                  );
+                                })}
+                              {update && (
                                 <button
                                   className="btn btn-outline-primary m-4 add-findings"
                                   type="button"
+                                  onClick={this.onAddFinding}
                                 >
                                   Add Findings
                                 </button>
-                              </div>
-                            )}
-                            {!update &&
-                              findings &&
-                              findings.map((finding, fIndex) => (
-                                <ReadOnlyFindings finding={finding} index={fIndex + 1} />
-                              ))}
+                              )}
+                            </div>
                           </CardBody>
                         </Card>
                       </UncontrolledCollapse>

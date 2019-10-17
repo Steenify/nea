@@ -20,6 +20,8 @@ const SampleFindingStatus = [
   'Others',
 ];
 
+const RodentSpecimenTypes = ['Droppings', 'Others'];
+
 const SpecimenTypes = [
   {
     name: 'Mosquito',
@@ -406,38 +408,32 @@ const SpecimenTypes = [
     species: [
       {
         name: 'Periplaneta americana (American cockroach)',
-        vectorOfDisease:
-          'Food-borne diseases, Cholera, Typhoid, Salmonellosis, Dysentery',
+        vectorOfDisease: 'Food-borne diseases, Cholera, Typhoid, Salmonellosis, Dysentery',
         specimenStage: ['Adult', 'Nymph', 'Ootheca'],
       },
       {
         name: 'Periplaneta brunnea (Brown cockroach)',
-        vectorOfDisease:
-          'Food-borne diseases, Cholera, Typhoid, Salmonellosis, Dysentery',
+        vectorOfDisease: 'Food-borne diseases, Cholera, Typhoid, Salmonellosis, Dysentery',
         specimenStage: ['Adult', 'Nymph', 'Ootheca'],
       },
       {
         name: 'Periplaneta australasiae (Australian cockroach)',
-        vectorOfDisease:
-          'Food-borne diseases, Cholera, Typhoid, Salmonellosis, Dysentery',
+        vectorOfDisease: 'Food-borne diseases, Cholera, Typhoid, Salmonellosis, Dysentery',
         specimenStage: ['Adult', 'Nymph', 'Ootheca'],
       },
       {
         name: 'Blattella germanica (German cockroach)',
-        vectorOfDisease:
-          'Food-borne diseases, Cholera, Typhoid, Salmonellosis, Dysentery',
+        vectorOfDisease: 'Food-borne diseases, Cholera, Typhoid, Salmonellosis, Dysentery',
         specimenStage: ['Adult', 'Nymph', 'Ootheca'],
       },
       {
         name: 'Supella supellectilium (Brown-banded cockroach)',
-        vectorOfDisease:
-          'Food-borne diseases, Cholera, Typhoid, Salmonellosis, Dysentery',
+        vectorOfDisease: 'Food-borne diseases, Cholera, Typhoid, Salmonellosis, Dysentery',
         specimenStage: ['Adult', 'Nymph', 'Ootheca'],
       },
       {
         name: 'Oriental Cockroach',
-        vectorOfDisease:
-          'Food-borne diseases, Cholera, Typhoid, Salmonellosis, Dysentery',
+        vectorOfDisease: 'Food-borne diseases, Cholera, Typhoid, Salmonellosis, Dysentery',
         specimenStage: ['Adult', 'Nymph', 'Ootheca'],
       },
     ],
@@ -557,8 +553,7 @@ const SpecimenTypes = [
       },
       {
         name: 'Cockroach',
-        vectorOfDisease:
-          'Food-borne diseases, Cholera, Typhoid, Salmonellosis, Dysentery',
+        vectorOfDisease: 'Food-borne diseases, Cholera, Typhoid, Salmonellosis, Dysentery',
         specimenStage: [],
       },
       {
@@ -620,4 +615,4 @@ const SpecimenTypes = [
   },
 ];
 
-export { SampleFindingStatus, SpecimenTypes, SampleRejectReasons };
+export { SampleFindingStatus, SpecimenTypes, SampleRejectReasons, RodentSpecimenTypes };

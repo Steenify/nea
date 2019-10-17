@@ -625,6 +625,7 @@ class ReceiveSample extends Component {
                   value={barcodeId}
                   onChangeText={text => this.setState({ barcodeId: text })}
                   autoFocus
+                  disabled={isSubmitted}
                 />
               </div>
             </div>
