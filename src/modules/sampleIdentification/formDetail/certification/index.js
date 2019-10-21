@@ -73,16 +73,20 @@ class CertificationTab extends Component {
     const { onSubmit } = this.props;
     const { isEmailChecked, selectedEmailGroup } = this.state;
 
-    if (isEmailChecked && selectedEmailGroup.length === 0) {
-      toast.error('Please select at least one email group');
+    if (isEmailChecked) {
+      if (selectedEmailGroup.length === 0) {
+        toast.error('Please select at least one email group');
+      } else {
+        onSubmit(selectedEmailGroup);
+      }
     } else {
-      onSubmit(selectedEmailGroup);
+      onSubmit();
     }
   };
 
   render() {
     const { isEmailChecked, selectedEmailGroup, filteredEmailGroups } = this.state;
-    const { detail, isSubmitted } = this.props;
+    const { detail } = this.props;
     const { certifiedByName, certifiedByDesignation, certifiedDate, update, emailGroups } = detail;
 
     if (!update) {
@@ -203,6 +207,20 @@ class CertificationTab extends Component {
                       ))}
                     </div>
                   </div>
+                </div>
+                <div className="col-md-6 col-xl-8">
+                  {selectedEmailGroup &&
+                    selectedEmailGroup.map((item, index) => (
+                      <label
+                        className="email-groups mr-2 bg-light-blue"
+                        key={`certified_emails_${index.toString()}`}
+                      >
+                        {item}
+                        <span onClick={() => this.onSelectEmailGroup(item)} className="btn">
+                          X
+                        </span>
+                      </label>
+                    ))}
                 </div>
               </div>
               <div className="row justify-content-end mt-5">

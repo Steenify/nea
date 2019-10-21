@@ -1,11 +1,19 @@
 import update from 'react-addons-update';
-import { GET_SAMPLE_INFO, FORM_DETAIL_CERTIFY_FINDINGS, FORM_DETAIL_RESET_REDUCER } from './action';
+import {
+  GET_SAMPLE_INFO,
+  FORM_DETAIL_CERTIFY_FINDINGS,
+  FORM_DETAIL_RESET_REDUCER,
+  FORM_DETAIL_ADD_FINDINGS,
+  FORM_DETAIL_SUBMIT_FINDINGS,
+  FORM_DETAIL_TOGGLE_FINDINGS,
+} from './action';
 
 const initialState = {
   ui: {
     isLoading: false,
     errorMessage: null,
     isSubmitted: false,
+    editingFindingIds: new Set(),
   },
   data: {
     formDetail: null,
@@ -16,6 +24,7 @@ const reducer = (state = initialState, action) => {
   const { type, payload } = action;
 
   switch (type) {
+    case FORM_DETAIL_SUBMIT_FINDINGS.PENDING:
     case FORM_DETAIL_CERTIFY_FINDINGS.PENDING:
     case GET_SAMPLE_INFO.PENDING: {
       return update(state, {
@@ -44,6 +53,20 @@ const reducer = (state = initialState, action) => {
         },
       });
     }
+    case FORM_DETAIL_SUBMIT_FINDINGS.SUCCESS: {
+      const {
+        ui: { editingFindingIds },
+      } = state;
+      if (editingFindingIds.has(payload)) editingFindingIds.delete(payload);
+      return update(state, {
+        ui: {
+          isLoading: { $set: false },
+          errorMessage: { $set: null },
+          editingFindingIds: { $set: editingFindingIds },
+        },
+      });
+    }
+    case FORM_DETAIL_SUBMIT_FINDINGS.ERROR:
     case FORM_DETAIL_CERTIFY_FINDINGS.ERROR:
     case GET_SAMPLE_INFO.ERROR: {
       return update(state, {
@@ -55,6 +78,21 @@ const reducer = (state = initialState, action) => {
           formDetail: { $set: null },
         },
       });
+    }
+    case FORM_DETAIL_TOGGLE_FINDINGS: {
+      const {
+        ui: { editingFindingIds },
+      } = state;
+      if (editingFindingIds.has(payload)) editingFindingIds.delete(payload);
+      else editingFindingIds.add(payload);
+      return update(state, {
+        ui: {
+          editingFindingIds: { $set: editingFindingIds },
+        },
+      });
+    }
+    case FORM_DETAIL_ADD_FINDINGS: {
+      return state;
     }
     case FORM_DETAIL_RESET_REDUCER:
       return initialState;

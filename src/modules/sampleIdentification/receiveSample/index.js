@@ -12,6 +12,9 @@ import ReactTable from 'react-table';
 import Moment from 'moment';
 import Slider from 'react-slick';
 import { toast } from 'react-toastify';
+import { UncontrolledDropdown, DropdownToggle, DropdownMenu, DropdownItem } from 'reactstrap';
+
+import { ReactComponent as MeatballMenu } from 'assets/svg/meatball-menu.svg';
 
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
@@ -74,8 +77,8 @@ class ReceiveSample extends Component {
     const { barcodeId } = this.state;
     const { receiveValidateBarcodeAction } = this.props;
 
-    if (barcodeId) {
-      receiveValidateBarcodeAction({ barcodeId });
+    if (barcodeId && barcodeId.trim()) {
+      receiveValidateBarcodeAction({ barcodeId: barcodeId.trim() });
       this.setState({
         barcodeId: '',
       });
@@ -152,12 +155,6 @@ class ReceiveSample extends Component {
     if (rowInfo) {
       if (rowInfo.row._original.isUrgentCase) {
         className += 'bg-urgent';
-      } else {
-        const today = Moment();
-        const sendDateTime = new Date(rowInfo.row._original.sendDateTime);
-        if (today.diff(sendDateTime, 'days', true) > 2) {
-          className += '';
-        }
       }
       if (scannedSample && rowInfo.row.barcodeId === scannedSample.barcodeId) {
         className += ' selected';
@@ -389,7 +386,9 @@ class ReceiveSample extends Component {
     } = this.props;
 
     if (isSubmitted) {
-      resetReceiveSampleReducerAction();
+      resetReceiveSampleReducerAction().then(() => {
+        if (this.searchBox.inputRef) this.searchBox.inputRef.focus();
+      });
     } else {
       const receiveList = filteredTaskList.map(item => {
         if (item.rejReasonOth || (item.rejReasonCdList && item.rejReasonCdList.length > 0)) {
@@ -468,6 +467,7 @@ class ReceiveSample extends Component {
       {
         Header: 'Action',
         headerClassName: 'th-center',
+        className: 'rt-overflow-visible justify-content-center',
         width: 300,
         Cell: cellInfo => {
           const { barcodeId, _original, senderName } = cellInfo.row;
@@ -476,58 +476,60 @@ class ReceiveSample extends Component {
             _original.rejReasonOth
           ) {
             return (
-              <div style={{ width: '100%' }}>
-                <button
-                  type="button"
-                  className="btn btn-sec-small half-width"
-                  onClick={() => this.toggleReviewReasonModal(_original)}
-                >
-                  View Reason
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-sec-small half-width"
-                  onClick={() =>
-                    this.toggleConfirmModal({
-                      sample: _original,
-                      isReacceptSample: true,
-                    })
-                  }
-                >
-                  Re-accept
-                </button>
-              </div>
+              <UncontrolledDropdown>
+                <DropdownToggle tag="span">
+                  <MeatballMenu height={32} />
+                </DropdownToggle>
+                <DropdownMenu>
+                  <DropdownItem onClick={() => this.toggleReviewReasonModal(_original)}>
+                    View Reason
+                  </DropdownItem>
+                  <DropdownItem divider />
+                  <DropdownItem
+                    onClick={() =>
+                      this.toggleConfirmModal({
+                        sample: _original,
+                        isReacceptSample: true,
+                      })
+                    }
+                  >
+                    Reaccept
+                  </DropdownItem>
+                </DropdownMenu>
+              </UncontrolledDropdown>
             );
           }
           if (scannedSample && scannedSample.barcodeId === barcodeId) {
             if (!senderName && !_original.isUrgentCase) {
               return (
-                <div style={{ width: '100%' }}>
-                  <button
-                    type="button"
-                    className="btn btn-sec-small half-width"
-                    onClick={() =>
-                      this.toggleConfirmModal({
-                        sample: _original,
-                        isReacceptSample: false,
-                      })
-                    }
-                  >
-                    Accept
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-sec-small  half-width"
-                    onClick={() =>
-                      this.toggleReasonModal({
-                        sample: _original,
-                        isReviewReason: false,
-                      })
-                    }
-                  >
-                    Reject
-                  </button>
-                </div>
+                <UncontrolledDropdown>
+                  <DropdownToggle tag="span">
+                    <MeatballMenu height={32} />
+                  </DropdownToggle>
+                  <DropdownMenu>
+                    <DropdownItem
+                      onClick={() =>
+                        this.toggleConfirmModal({
+                          sample: _original,
+                          isReacceptSample: false,
+                        })
+                      }
+                    >
+                      Accept
+                    </DropdownItem>
+                    <DropdownItem divider />
+                    <DropdownItem
+                      onClick={() =>
+                        this.toggleReasonModal({
+                          sample: _original,
+                          isReviewReason: false,
+                        })
+                      }
+                    >
+                      Reject
+                    </DropdownItem>
+                  </DropdownMenu>
+                </UncontrolledDropdown>
               );
             }
             return (
@@ -626,6 +628,9 @@ class ReceiveSample extends Component {
                   onChangeText={text => this.setState({ barcodeId: text })}
                   autoFocus
                   disabled={isSubmitted}
+                  ref={ref => {
+                    this.searchBox = ref;
+                  }}
                 />
               </div>
             </div>

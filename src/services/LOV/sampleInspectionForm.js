@@ -1,6 +1,7 @@
 /* eslint-disable implicit-arrow-linebreak */
 /* eslint-disable import/prefer-default-export */
 import { request } from 'utils/request';
+import { SampleFindingStatus, SpecimenTypes, RodentSpecimenTypes } from 'constants/data-list';
 
 const SPECIMEN_ADMINISTRATION_API = {
   GET_SPECIMENS: '/starhub-nea-vcs2/api-documentation/Administration/mastercd/searchByMasterCode',
@@ -14,7 +15,7 @@ const SPECIMEN_ADMINISTRATION_API = {
     '/starhub-nea-vcs2/api-documentation/Administration/mastercd/searchByMasterCode',
 };
 
-export const getSpecimensService = (
+export const getSpecimenLOV = (
   data = {
     mastCode: 'VCS_SPM_CD',
   },
@@ -25,7 +26,7 @@ export const getSpecimensService = (
     params: data,
   });
 
-export const getSpeciesForSpecimenService = (
+export const getSpeciesForSpecimenLOV = (
   data = {
     specimenName: 'string',
   },
@@ -36,7 +37,7 @@ export const getSpeciesForSpecimenService = (
     params: data,
   });
 
-export const getSpecimenStageService = (
+export const getSpecimenStageLOV = (
   data = {
     specimenName: 'string',
   },
@@ -47,7 +48,7 @@ export const getSpecimenStageService = (
     params: data,
   });
 
-export const getSurveyPurposeService = (
+export const getSurveyPurposeLOV = (
   data = {
     mastCode: 'VCS_RSH_PP',
   },
@@ -58,7 +59,7 @@ export const getSurveyPurposeService = (
     params: data,
   });
 
-export const getSampleTreatmentService = (
+export const getSampleTreatmentLOV = (
   data = {
     mastCode: 'VCS_SMP_TT',
   },
@@ -68,3 +69,9 @@ export const getSampleTreatmentService = (
     method: 'GET',
     params: data,
   });
+
+export const getFindingStatusLOV = (
+  data = {
+    mastCode: 'VCS_SMP_TT',
+  },
+) => ({ status: 200, data: SampleFindingStatus });

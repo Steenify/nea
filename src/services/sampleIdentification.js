@@ -3,6 +3,8 @@
 import { request } from 'utils/request';
 
 const SAMPLE_IDENTIFICATION_API = {
+  CLAIM_SAMPLE:
+    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/identify/claimSample',
   GET_LIST_TASKS_CLAIM:
     '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/identify/commonpool',
   VALIDATE_SCANNED_BARCODE:
@@ -20,25 +22,26 @@ const SAMPLE_IDENTIFICATION_API = {
   SUBMIT_RECEIVED_SAMPLE:
     '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/recSamp/submitReceivedSamples',
   CERTIFY_FINDINGS:
-    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/ident/certifyForm3',
+    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/ident/certifyForm',
+  SUBMIT_FINDINGS:
+    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/ident/submitFindings',
 };
 
-export const getListTasksClaim = (
-  data = {
-    roCdList: ['string'],
-  },
-) =>
+export const getListTasksClaim = (data = { roCdList: ['string'] }) =>
   request({
     url: SAMPLE_IDENTIFICATION_API.GET_LIST_TASKS_CLAIM,
     method: 'POST',
     data,
   });
 
-export const validateScannedBarcode = (
-  data = {
-    barcodeId: 'string',
-  },
-) =>
+export const claimSampleService = (data = { barcodeId: 'string' }) =>
+  request({
+    url: SAMPLE_IDENTIFICATION_API.CLAIM_SAMPLE,
+    method: 'POST',
+    data,
+  });
+
+export const validateScannedBarcode = (data = { barcodeId: 'string' }) =>
   request({
     url: SAMPLE_IDENTIFICATION_API.VALIDATE_SCANNED_BARCODE,
     method: 'POST',
@@ -109,6 +112,32 @@ export const certifyFindings = (
 ) =>
   request({
     url: SAMPLE_IDENTIFICATION_API.CERTIFY_FINDINGS,
+    method: 'POST',
+    data,
+  });
+
+export const submitFindingService = (
+  data = {
+    barcodeId: 'string',
+    sampleId: 'string',
+    sampleIdFindingsVo: {
+      findingsId: 'string',
+      specimenCd: 'string',
+      speciesCd: 'string',
+      remarks: 'string',
+      sampleTreatmentCd: 'string',
+      speciesStage: ['string'],
+      maleCount: 0,
+      femaleCount: 0,
+      unidentifiedCount: 0,
+      status: 'string',
+      vectorOfDiseaseCd: 'string',
+      genderCd: 'string',
+    },
+  },
+) =>
+  request({
+    url: SAMPLE_IDENTIFICATION_API.SUBMIT_FINDINGS,
     method: 'POST',
     data,
   });

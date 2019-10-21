@@ -140,9 +140,7 @@ class MyWorkspace extends Component {
       if (rowInfo.row._original.isUrgentCase) {
         return { className: 'bg-urgent' };
       }
-      const today = Moment();
-      const breedingDate = Moment(rowInfo.row._original.breedingDate, dateTimeFormatStrings);
-      if (today.diff(breedingDate, 'days', true) > 2) {
+      if (rowInfo.row._original.isPrioritized) {
         return { className: 'bg-late' };
       }
     }

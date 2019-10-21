@@ -61,35 +61,6 @@ const columns = [
   },
 ];
 
-const filterData = [
-  {
-    type: FilterType.SELECT,
-    id: 'regions',
-    title: 'RO',
-    values: ['All', 'CRO', 'ERO', 'WRO'],
-  },
-  {
-    type: FilterType.SEARCH,
-    id: 'officerNames',
-    title: 'Officer Name',
-    values: ['RO Officer 1', 'Ben Wong', 'Alex Jones'],
-    api: '',
-  },
-  {
-    type: FilterType.SEARCH,
-    id: 'labAnalystNames',
-    title: 'Lab Analyst Name',
-    values: ['RO Officer 1', 'Ben Wong', 'Alex Jones'],
-    api: '',
-  },
-  {
-    type: FilterType.SELECT,
-    id: 'statuses',
-    title: 'Status',
-    values: ['All', 'Sending to EHI', 'Received by EHI', 'Pending ID', 'ID Completed', 'Rejected'],
-  },
-];
-
 const searchData = [
   {
     label: 'Sample ID',
@@ -138,7 +109,9 @@ class QuerySampleStatus extends Component {
 
   componentDidMount() {
     const { sampleQueryStatusSearchAction } = this.props;
-    sampleQueryStatusSearchAction();
+    sampleQueryStatusSearchAction().then(() => {
+      if (this.filterRef) this.filterRef.onClear();
+    });
   }
 
   filterTaskList = () => {
@@ -228,9 +201,7 @@ class QuerySampleStatus extends Component {
       if (rowInfo.row._original.isUrgentCase) {
         return { className: 'bg-urgent' };
       }
-      const today = Moment();
-      const breedingDate = new Date(rowInfo.row._original.breedingDate);
-      if (today.diff(breedingDate, 'days', true) > 2) {
+      if (rowInfo.row._original.isPrioritized) {
         return { className: 'bg-late' };
       }
     }
@@ -241,9 +212,42 @@ class QuerySampleStatus extends Component {
     const { page, pageSize, sortValue, searchText } = this.state;
     const {
       ui: { isLoading },
-      data: { filteredTaskList },
+      data: { filteredTaskList, taskList },
       fontSize,
     } = this.props;
+    const filterData = [
+      {
+        type: FilterType.SELECT,
+        id: 'regions',
+        title: 'RO',
+        values: ['All', 'CRO', 'ERO', 'WRO'],
+      },
+      {
+        type: FilterType.SEARCH,
+        id: 'officerNames',
+        title: 'Officer Name',
+        values: Array.from(new Set(taskList.map(item => item.receivedBy))),
+      },
+      {
+        type: FilterType.SEARCH,
+        id: 'labAnalystNames',
+        title: 'Lab Analyst Name',
+        values: Array.from(new Set(taskList.map(item => item.receivedBy))),
+      },
+      {
+        type: FilterType.SELECT,
+        id: 'statuses',
+        title: 'Status',
+        values: [
+          'All',
+          'Sending to EHI',
+          'Received by EHI',
+          'Pending ID',
+          'ID Completed',
+          'Rejected',
+        ],
+      },
+    ];
     return (
       <Fragment>
         <Header />
@@ -269,6 +273,9 @@ class QuerySampleStatus extends Component {
                   selectData={dateSelectData}
                 />
                 <Filter
+                  ref={ref => {
+                    this.filterRef = ref;
+                  }}
                   className="navbar-nav filterWrapper"
                   onChange={this.onChangeFilter}
                   data={filterData}

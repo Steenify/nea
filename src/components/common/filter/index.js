@@ -33,7 +33,6 @@ class Filter extends Component {
     });
     const selectedValues = data.map(item => []);
     this.state = {
-      data,
       filteredDataValues,
       selectedValues,
       open: false,
@@ -70,7 +69,8 @@ class Filter extends Component {
   };
 
   filterSearch = (index, text) => {
-    const { data, filteredDataValues } = this.state;
+    const { data } = this.props;
+    const { filteredDataValues } = this.state;
     const filteredValues = data[index].values.filter(item =>
       item.toLowerCase().includes(text.toLowerCase()),
     );
@@ -108,7 +108,6 @@ class Filter extends Component {
     });
 
     this.setState({
-      ...data,
       selectedValues,
       filteredDataValues,
     });
@@ -117,8 +116,8 @@ class Filter extends Component {
   };
 
   onApply = () => {
-    const { onChange } = this.props;
-    const { selectedValues, data } = this.state;
+    const { onChange, data } = this.props;
+    const { selectedValues } = this.state;
     const returnData = {};
     const filteredDataValues = [];
     data.map((item, index) => {
@@ -133,8 +132,8 @@ class Filter extends Component {
   };
 
   render() {
-    const { className } = this.props;
-    const { data, filteredDataValues, selectedValues, open } = this.state;
+    const { className, data } = this.props;
+    const { filteredDataValues, selectedValues, open } = this.state;
     return (
       <ul className={`filter__toggle  ${className || ''}`}>
         <li className={`nav-item dropdown position-static ${open ? 'show' : ''}`}>
@@ -239,11 +238,13 @@ Filter.defaultProps = {
   statusFilter: true,
 };
 
-const mapStateToProps = () => ({});
+export default Filter;
 
-const mapDispatchToProps = {};
+// const mapStateToProps = () => ({});
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(Filter);
+// const mapDispatchToProps = {};
+
+// export default connect(
+//   mapStateToProps,
+//   mapDispatchToProps,
+// )(Filter);

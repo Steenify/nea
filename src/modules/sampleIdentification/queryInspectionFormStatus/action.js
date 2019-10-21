@@ -31,13 +31,12 @@ export const formQueryStatusFilter = ({
           searchText === '' || item[searchType].toLowerCase().includes(searchText.toLowerCase());
       }
       if (datePickerValue) {
-        // console.log('Date Picker', datePickerValue);
         const { startDate } = datePickerValue;
-        const endDate = datePickerValue.endDate ? datePickerValue.endDate : today;
+        const endDate = (datePickerValue.endDate ? datePickerValue.endDate : today).endOf('day');
         const dateCompare = Moment(item[datePickerValue.selectedValue]);
         check = endDate.diff(dateCompare) >= 0 && check;
         if (startDate) {
-          check = dateCompare.diff(startDate) >= 0 && check;
+          check = dateCompare.diff(startDate.startOf('day')) >= 0 && check;
         }
       }
       if (filterValue) {

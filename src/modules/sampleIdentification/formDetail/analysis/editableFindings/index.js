@@ -3,18 +3,39 @@ import { Formik, Field, Form, ErrorMessage, FieldArray } from 'formik';
 
 import { SampleFindingStatus, SpecimenTypes, RodentSpecimenTypes } from 'constants/data-list';
 
+import { getFindingStatusLOV } from 'services/LOV/sampleInspectionForm';
+
+import { submitFindingAction } from '../../action';
+
 const LarvalInstars = ['1', '2', '3', '4'];
 
 class EditableFindings extends React.Component {
   constructor(props) {
     super(props);
     this.state = {
+      statusLOV: [],
+      specimenLOV: [],
+      specimenTypeLOV: ['Droppings', 'Others'],
+      specimenStageLOV: [],
+      speciesLOV: [],
+      vectorOfDiseaseLOV: '',
+      purposeLOV: [],
+      sampleTreatment: [],
+
       selectedSpecimen: '',
       selectedSpecimenIndex: 0,
       selectedSpecies: '',
       selectedSpeciesIndex: 0,
       sampleTreatment: 'research',
     };
+  }
+
+  async componentDidMount() {
+    const statusResponse = await getFindingStatusLOV();
+
+    this.setState({
+      statusLOV: statusResponse.status === 200 ? statusResponse.data : [],
+    });
   }
 
   onSelectSpecimen = event => {
@@ -36,12 +57,6 @@ class EditableFindings extends React.Component {
     this.setState({
       selectedSpecies,
       selectedSpeciesIndex: index,
-    });
-  };
-
-  onChangeSampleTreatment = sampleTreatment => {
-    this.setState({
-      sampleTreatment,
     });
   };
 
@@ -216,8 +231,6 @@ class EditableFindings extends React.Component {
     return <ul className="form-nea__checkgroup mt-1-tablet">{resultHtml}</ul>;
   };
 
-  onClickSave = () => {};
-
   onClickClear = () => {};
 
   render() {
@@ -235,7 +248,7 @@ class EditableFindings extends React.Component {
       // specimenType,
       // remarks,
     } = finding;
-    const { selectedSpecimenIndex, selectedSpeciesIndex } = this.state;
+    const { selectedSpecimenIndex, selectedSpeciesIndex, statusLOV } = this.state;
     const { species } = SpecimenTypes[selectedSpecimenIndex];
     // const { vectorOfDisease, specimenStage } = SpecimenTypes[selectedSpecimenIndex].species[
     //   selectedSpeciesIndex
@@ -248,10 +261,29 @@ class EditableFindings extends React.Component {
             isLarvalInstarSelected: LarvalInstars.some(item => specimenStage.includes(item)),
           }}
           onSubmit={(values, actions) => {
-            console.log(values);
+            if (onSave) {
+              const data = {
+                barcodeId: 'string',
+                sampleId: 'string',
+                sampleIdFindingsVo: {
+                  findingsId: 'string',
+                  specimenCd: 'string',
+                  speciesCd: 'string',
+                  remarks: values.remarks,
+                  sampleTreatmentCd: 'string',
+                  speciesStage: ['string'],
+                  maleCount: values.maleCount,
+                  femaleCount: values.femaleCount,
+                  unidentifiedCount: values.unidentifiedCount,
+                  status: 'string',
+                  vectorOfDiseaseCd: 'string',
+                  genderCd: 'string',
+                },
+              };
+              onSave(data);
+            }
             actions.setSubmitting(false);
             actions.setErrors({});
-            actions.setStatus({ msg: 'Set some arbitrary status or data' });
           }}
           render={({ values, errors, status, touched, isSubmitting, setFieldValue }) => (
             <Form>
@@ -268,7 +300,7 @@ class EditableFindings extends React.Component {
                         className="form-control"
                         placeholder="Please select"
                       >
-                        {SampleFindingStatus.map((item, sIndex) => (
+                        {statusLOV.map((item, sIndex) => (
                           <option value={item} key={`finding_status_select_${sIndex.toString()}`}>
                             {item}
                           </option>
@@ -287,12 +319,7 @@ class EditableFindings extends React.Component {
                     >
                       Clear
                     </button>
-                    <button
-                      type="submit"
-                      className="btn btn-primary"
-                      disabled={isSubmitting}
-                      onClick={this.onClickSave}
-                    >
+                    <button type="submit" className="btn btn-primary" disabled={isSubmitting}>
                       Save
                     </button>
                   </div>
