@@ -4,15 +4,12 @@
 /* eslint-disable react/jsx-one-expression-per-line */
 import React from 'react';
 import { connect } from 'react-redux';
-import update from 'react-addons-update';
-import { UncontrolledCollapse, CardBody, Card } from 'reactstrap';
-
-import { SampleFindingStatus, SpecimenTypes } from 'constants/data-list';
 
 import Accordion from 'components/common/accordion';
 import ReadOnlyFindings from './readonlyFindings';
 import EditableFindings from './editableFindings';
 import { addFindingAction, submitFindingAction, toggleFindingAction } from '../action';
+import { toast } from 'react-toastify';
 
 // import Dropbox from 'components/pages/';
 // import Review from '../review';
@@ -28,27 +25,8 @@ class AnalysisTab extends React.Component {
   }
 
   onAddFindingForSample = sampleId => {
-    const { habitatGroups } = this.state;
-    let habitatIndex = -1;
-    let sampleIndex = -1;
-    habitatGroups.forEach((habitat, hIndex) => {
-      if (habitat.samples) {
-        habitat.samples.forEach((sample, sIndex) => {
-          if (sample.sampleId === sampleId) {
-            habitatIndex = hIndex;
-            sampleIndex = sIndex;
-          }
-        });
-      }
-    });
-    if (habitatGroups[habitatIndex].samples[sampleIndex].findings) {
-      habitatGroups[habitatIndex].samples[sampleIndex].findings.push({});
-    } else {
-      habitatGroups[habitatIndex].samples[sampleIndex].findings = [{}];
-    }
-    this.setState({
-      habitatGroups,
-    });
+    const { addFindingAction } = this.props;
+    addFindingAction(sampleId);
   };
 
   getClassNameFromSampleStatus = status => {
@@ -82,7 +60,6 @@ class AnalysisTab extends React.Component {
 
   onSubmitFindings = params => {
     const { submitFindingAction } = this.props;
-    console.log(params);
     submitFindingAction(params);
   };
 
@@ -131,6 +108,7 @@ class AnalysisTab extends React.Component {
                   );
                   return (
                     <Accordion
+                      key={`habitat_${hIndex + 1}_sample_${sIndex + 1}`}
                       id={`habitat_${hIndex + 1}_sample_${sIndex + 1}`}
                       isEdit={update}
                       headerColor={headerColor}
@@ -188,7 +166,7 @@ class AnalysisTab extends React.Component {
                       <div>
                         {findings &&
                           findings.map((finding, fIndex) => {
-                            if (editingFindingIds.has(finding.findingsId)) {
+                            if (!finding.findingsId || editingFindingIds.has(finding.findingsId)) {
                               return (
                                 <EditableFindings
                                   key={`editable_findings_${finding.findingsId}`}

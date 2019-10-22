@@ -1,7 +1,13 @@
 /* eslint-disable implicit-arrow-linebreak */
 /* eslint-disable import/prefer-default-export */
 import { request } from 'utils/request';
-import { SampleFindingStatus, SpecimenTypes, RodentSpecimenTypes } from 'constants/data-list';
+import {
+  SampleFindingStatusLOV,
+  SpecimensLOV,
+  RodentSpecimenTypeLOV,
+  PurposeLOV,
+  SampleTreatmentLOV,
+} from 'constants/data-list';
 
 const SPECIMEN_ADMINISTRATION_API = {
   GET_SPECIMENS: '/starhub-nea-vcs2/api-documentation/Administration/mastercd/searchByMasterCode',
@@ -13,6 +19,8 @@ const SPECIMEN_ADMINISTRATION_API = {
     '/starhub-nea-vcs2/api-documentation/Administration/mastercd/searchByMasterCode',
   GET_SAMPLE_TREATMENT:
     '/starhub-nea-vcs2/api-documentation/Administration/mastercd/searchByMasterCode',
+  GET_EMAIL_GROUPS:
+    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/ident/userNames',
 };
 
 export const getSpecimenLOV = (
@@ -74,4 +82,10 @@ export const getFindingStatusLOV = (
   data = {
     mastCode: 'VCS_SMP_TT',
   },
-) => ({ status: 200, data: SampleFindingStatus });
+) => ({ status: 200, data: SampleFindingStatusLOV });
+
+export const getEmailGroupsLOV = () =>
+  request({
+    url: SPECIMEN_ADMINISTRATION_API.GET_EMAIL_GROUPS,
+    method: 'GET',
+  });

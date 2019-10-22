@@ -1,7 +1,14 @@
+/* eslint-disable react/button-has-type */
 import React from 'react';
 import { Formik, Field, Form, ErrorMessage, FieldArray } from 'formik';
 
-import { SampleFindingStatus, SpecimenTypes, RodentSpecimenTypes } from 'constants/data-list';
+import {
+  SampleFindingStatusLOV,
+  SpecimensLOV,
+  RodentSpecimenTypeLOV,
+  PurposeLOV,
+  SampleTreatmentLOV,
+} from 'constants/data-list';
 
 import { getFindingStatusLOV } from 'services/LOV/sampleInspectionForm';
 
@@ -9,25 +16,23 @@ import { submitFindingAction } from '../../action';
 
 const LarvalInstars = ['1', '2', '3', '4'];
 
+const initialState = {
+  statusLOV: SampleFindingStatusLOV,
+  specimenLOV: SpecimensLOV,
+  specimenTypeLOV: RodentSpecimenTypeLOV,
+  specimenStageLOV: SpecimensLOV[0].species[0].specimenStage,
+  speciesLOV: SpecimensLOV[0].species,
+  vectorOfDiseaseLOV: SpecimensLOV[0].species[0].vectorOfDisease,
+  purposeLOV: PurposeLOV,
+  sampleTreatmentLOV: SampleTreatmentLOV,
+  selectedSpecimenIndex: 0,
+  selectedSpeciesIndex: 0,
+};
+
 class EditableFindings extends React.Component {
   constructor(props) {
     super(props);
-    this.state = {
-      statusLOV: [],
-      specimenLOV: [],
-      specimenTypeLOV: ['Droppings', 'Others'],
-      specimenStageLOV: [],
-      speciesLOV: [],
-      vectorOfDiseaseLOV: '',
-      purposeLOV: [],
-      sampleTreatment: [],
-
-      selectedSpecimen: '',
-      selectedSpecimenIndex: 0,
-      selectedSpecies: '',
-      selectedSpeciesIndex: 0,
-      sampleTreatment: 'research',
-    };
+    this.state = initialState;
   }
 
   async componentDidMount() {
@@ -38,29 +43,37 @@ class EditableFindings extends React.Component {
     });
   }
 
-  onSelectSpecimen = event => {
-    const selectedSpecimen = event.target.value;
-    const index = SpecimenTypes.findIndex(item => item.name === selectedSpecimen);
-    this.setState({
-      selectedSpecimen,
-      selectedSpecimenIndex: index,
-      selectedSpecies: SpecimenTypes[index].species[0],
-      selectedSpeciesIndex: 0,
-    });
+  onSelectSpecimen = selectedSpecimen => {
+    const { specimenLOV } = this.state;
+    const index = specimenLOV.findIndex(item => item.name === selectedSpecimen);
+    if (index === -1) {
+      this.setState({
+        selectedSpecimenIndex: -1,
+        specimenStageLOV: [],
+        speciesLOV: [],
+        vectorOfDiseaseLOV: '',
+      });
+    } else {
+      this.setState({
+        selectedSpecimenIndex: index,
+        specimenStageLOV: specimenLOV[index].species[0].specimenStage,
+        speciesLOV: specimenLOV[index].species,
+        vectorOfDiseaseLOV: specimenLOV[index].species[0].vectorOfDisease,
+      });
+    }
   };
 
   onSelectSpecies = selectedSpecies => {
-    const { selectedSpecimenIndex } = this.state;
-    const index = SpecimenTypes[selectedSpecimenIndex].species.findIndex(
-      item => item.name === selectedSpecies,
-    );
+    const { speciesLOV, selectedSpecimenIndex } = this.state;
+    const kIndex = speciesLOV.findIndex(item => item.name === selectedSpecies);
     this.setState({
-      selectedSpecies,
-      selectedSpeciesIndex: index,
+      specimenStageLOV: SpecimensLOV[selectedSpecimenIndex].species[kIndex].specimenStage,
+      vectorOfDiseaseLOV: SpecimensLOV[selectedSpecimenIndex].species[kIndex].vectorOfDisease,
     });
   };
 
   renderSpecimenStage = (finding, setFieldValue) => {
+    const { specimenStageLOV } = this.state;
     const {
       specimenStage,
       maleCount,
@@ -68,83 +81,86 @@ class EditableFindings extends React.Component {
       unidentifiedCount,
       isLarvalInstarSelected,
     } = finding;
-    if (!specimenStage || specimenStage === '') {
-      return <></>;
+    let selectedStages = [];
+    if (specimenStage && specimenStage.length > 0) {
+      selectedStages = specimenStage;
     }
 
     const adultCheck = stage => {
-      return stage === 'A';
+      return stage === 'Adult';
     };
     const larvalInstarCheck = stage => {
       return LarvalInstars.includes(stage);
     };
     const resultHtml = [];
 
-    resultHtml.push(
-      <li className="form-nea__block" key="specimen_stage_larval_instar">
-        <div className="nea-chkbx form-group">
-          <label className="custom-chckbbox">
-            Larval Instar
-            <Field
-              type="checkbox"
-              name="isLarvalInstarSelected"
-              className={`form-control ${isLarvalInstarSelected && 'checked'}`}
-              checked={isLarvalInstarSelected}
-              onChange={e => {
-                const check = e.target.checked;
-                const stages = new Set(specimenStage);
-                if (!check) {
-                  LarvalInstars.forEach(item => {
-                    stages.delete(item);
-                  });
-                  setFieldValue('specimenStage', Array.from(stages));
-                }
-                setFieldValue('isLarvalInstarSelected', check);
-              }}
+    if (specimenStageLOV.some(stage => larvalInstarCheck(stage))) {
+      resultHtml.push(
+        <li className="form-nea__block" key="specimen_stage_larval_instar">
+          <div className="nea-chkbx form-group">
+            <label className="custom-chckbbox">
+              Larval Instar
+              <Field
+                type="checkbox"
+                name="isLarvalInstarSelected"
+                className={`form-control ${isLarvalInstarSelected && 'checked'}`}
+                checked={isLarvalInstarSelected}
+                onChange={e => {
+                  const check = e.target.checked;
+                  const stages = new Set(selectedStages);
+                  if (!check) {
+                    LarvalInstars.forEach(item => {
+                      stages.delete(item);
+                    });
+                    setFieldValue('specimenStage', Array.from(stages));
+                  }
+                  setFieldValue('isLarvalInstarSelected', check);
+                }}
+              />
+              <span className="checkmark" />
+            </label>
+          </div>
+          {isLarvalInstarSelected && (
+            <FieldArray
+              name="specimenStage"
+              render={arrayHelpers => (
+                <ul className="form-nea__checkgroup-ul show">
+                  {LarvalInstars.map(item => (
+                    <li className="form-nea__inline" key={`specimen_stage_larval_instar_${item}`}>
+                      <div className="nea-chkbx form-group">
+                        <label className="custom-chckbbox">
+                          {item}
+                          <input
+                            className={`form-control ${selectedStages.includes(item) && 'checked'}`}
+                            name="specimenStage"
+                            type="checkbox"
+                            value={item.toString()}
+                            checked={selectedStages.includes(item)}
+                            onChange={e => {
+                              if (e.target.checked) arrayHelpers.push(item);
+                              else {
+                                const idx = selectedStages.indexOf(item);
+                                arrayHelpers.remove(idx);
+                              }
+                            }}
+                          />
+                          <span className="checkmark" />
+                        </label>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
             />
-            <span className="checkmark" />
-          </label>
-        </div>
-        {isLarvalInstarSelected && (
-          <FieldArray
-            name="specimenStage"
-            render={arrayHelpers => (
-              <ul className="form-nea__checkgroup-ul show">
-                {LarvalInstars.map(item => (
-                  <li className="form-nea__inline" key={`specimen_stage_larval_instar_${item}`}>
-                    <div className="nea-chkbx form-group">
-                      <label className="custom-chckbbox">
-                        {item}
-                        <input
-                          className={`form-control ${specimenStage.includes(item) && 'checked'}`}
-                          name="specimenStage"
-                          type="checkbox"
-                          value={item.toString()}
-                          checked={specimenStage.includes(item)}
-                          onChange={e => {
-                            if (e.target.checked) arrayHelpers.push(item);
-                            else {
-                              const idx = specimenStage.indexOf(item);
-                              arrayHelpers.remove(idx);
-                            }
-                          }}
-                        />
-                        <span className="checkmark" />
-                      </label>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            )}
-          />
-        )}
-      </li>,
-    );
-
-    specimenStage.forEach((stage, index) => {
+          )}
+        </li>,
+      );
+    }
+    specimenStageLOV.forEach((stage, index) => {
       if (adultCheck(stage)) {
         resultHtml.push(
           <FieldArray
+            key={`specimen_stage_field_array_${stage}`}
             name="specimenStage"
             render={arrayHelpers => (
               <li className="form-nea__block" key={`specimen_stage_${stage}_${index.toString()}`}>
@@ -152,15 +168,15 @@ class EditableFindings extends React.Component {
                   <label className="custom-chckbbox">
                     Adult
                     <input
-                      className={`form-control ${specimenStage.includes(stage) && 'checked'}`}
+                      className={`form-control ${selectedStages.includes(stage) && 'checked'}`}
                       name="specimenStage"
                       type="checkbox"
                       value={stage}
-                      checked={specimenStage.includes(stage)}
+                      checked={selectedStages.includes(stage)}
                       onChange={e => {
                         if (e.target.checked) arrayHelpers.push(stage);
                         else {
-                          const idx = specimenStage.indexOf(stage);
+                          const idx = selectedStages.indexOf(stage);
                           arrayHelpers.remove(idx);
                         }
                       }}
@@ -168,62 +184,82 @@ class EditableFindings extends React.Component {
                     <span className="checkmark" />
                   </label>
                 </div>
-                <ul className="form-nea__checkgroup-ul show">
-                  <li className="form-nea__inline sm-w-30p">
-                    <div className="form-group">
-                      <label className="custom-textbox">
-                        Male(s)
-                        <Field
-                          className="form-control textField"
-                          type="text"
-                          name="maleCount"
-                          placeholder="00"
-                        />
-                      </label>
-                    </div>
-                  </li>
-                  <li className="form-nea__inline sm-w-30p">
-                    <div className="form-group hasError">
-                      <label className="custom-textbox">
-                        Female(s)
-                        <Field
-                          className="form-control textField"
-                          type="text"
-                          name="femaleCount"
-                          placeholder="00"
-                        />
-                      </label>
-                    </div>
-                  </li>
-                  <li className="form-nea__inline sm-w-30p">
-                    <div className="form-group hasError">
-                      <label className="custom-textbox">
-                        Not Identifiable
-                        <Field
-                          className="form-control textField"
-                          type="text"
-                          name="unidentifiedCount"
-                          placeholder="00"
-                        />
-                      </label>
-                    </div>
-                  </li>
-                </ul>
+                {selectedStages.includes(stage) && (
+                  <ul className="form-nea__checkgroup-ul show">
+                    <li className="form-nea__inline sm-w-30p">
+                      <div className="form-group">
+                        <label className="custom-textbox">
+                          Male(s)
+                          <Field
+                            className="form-control textField"
+                            type="text"
+                            name="maleCount"
+                            placeholder="00"
+                          />
+                        </label>
+                      </div>
+                    </li>
+                    <li className="form-nea__inline sm-w-30p">
+                      <div className="form-group hasError">
+                        <label className="custom-textbox">
+                          Female(s)
+                          <Field
+                            className="form-control textField"
+                            type="text"
+                            name="femaleCount"
+                            placeholder="00"
+                          />
+                        </label>
+                      </div>
+                    </li>
+                    <li className="form-nea__inline sm-w-30p">
+                      <div className="form-group hasError">
+                        <label className="custom-textbox">
+                          Not Identifiable
+                          <Field
+                            className="form-control textField"
+                            type="text"
+                            name="unidentifiedCount"
+                            placeholder="00"
+                          />
+                        </label>
+                      </div>
+                    </li>
+                  </ul>
+                )}
               </li>
             )}
           />,
         );
       } else if (!larvalInstarCheck(stage)) {
         resultHtml.push(
-          <li className="form-nea__block" key={`specimen_stage_${stage}_${index.toString()}`}>
-            <div className="nea-chkbx form-group">
-              <label className="custom-chckbbox">
-                {stage}
-                <input className="form-control checked" type="checkbox" value={stage} checked />
-                <span className="checkmark" />
-              </label>
-            </div>
-          </li>,
+          <FieldArray
+            key={`specimen_stage_field_array_${stage}`}
+            name="specimenStage"
+            render={arrayHelpers => (
+              <li className="form-nea__block" key={`specimen_stage_${stage}_${index.toString()}`}>
+                <div className="nea-chkbx form-group">
+                  <label className="custom-chckbbox">
+                    {stage}
+                    <input
+                      className={`form-control ${selectedStages.includes(stage) && 'checked'}`}
+                      type="checkbox"
+                      value={stage}
+                      checked={selectedStages.includes(stage)}
+                      onChange={e => {
+                        if (e.target.checked) arrayHelpers.push(stage);
+                        else {
+                          const idx = selectedStages.indexOf(stage);
+                          arrayHelpers.remove(idx);
+                        }
+                      }}
+                    />
+                    <span className="checkmark" />
+                  </label>
+                </div>
+              </li>
+            )}
+          />,
         );
       }
     });
@@ -231,7 +267,11 @@ class EditableFindings extends React.Component {
     return <ul className="form-nea__checkgroup mt-1-tablet">{resultHtml}</ul>;
   };
 
-  onClickClear = () => {};
+  onClickClear = () => {
+    this.setState({
+      ...initialState,
+    });
+  };
 
   render() {
     const { finding, index, onClear, onSave } = this.props;
@@ -248,17 +288,42 @@ class EditableFindings extends React.Component {
       // specimenType,
       // remarks,
     } = finding;
-    const { selectedSpecimenIndex, selectedSpeciesIndex, statusLOV } = this.state;
-    const { species } = SpecimenTypes[selectedSpecimenIndex];
-    // const { vectorOfDisease, specimenStage } = SpecimenTypes[selectedSpecimenIndex].species[
-    //   selectedSpeciesIndex
-    // ];
+    const {
+      selectedSpecimenIndex,
+      selectedSpeciesIndex,
+      statusLOV,
+      specimenLOV,
+      specimenTypeLOV,
+      specimenStageLOV,
+      speciesLOV,
+      vectorOfDiseaseLOV,
+      purposeLOV,
+      sampleTreatmentLOV,
+    } = this.state;
     return (
       <div>
         <Formik
           initialValues={{
             ...finding,
-            isLarvalInstarSelected: LarvalInstars.some(item => specimenStage.includes(item)),
+            isLarvalInstarSelected:
+              specimenStage && specimenStage.length > 0
+                ? LarvalInstars.some(item => specimenStage.includes(item))
+                : false,
+          }}
+          validate={values => {
+            const errors = {};
+            errors.specimenName = !values.specimenName ? 'Required' : null;
+            if (values.sampleTreatment === 'Research') {
+              errors.purpose = !values.purpose ? 'Required' : null;
+              errors.researcherName = !values.researcherName ? 'Required' : null;
+            }
+            if (values.findingStatus === 'Others') {
+              errors.remarks = !values.remarks
+                ? 'Remark must be entered if Findings is ‘Others’'
+                : null;
+            }
+
+            return errors;
           }}
           onSubmit={(values, actions) => {
             if (onSave) {
@@ -312,7 +377,7 @@ class EditableFindings extends React.Component {
                 <div className="col-md-3 col-xl-6">
                   <div className="nea-btn-group">
                     <button
-                      type="button"
+                      type="reset"
                       className="btn btn-outline-primary mr-2"
                       disabled={isSubmitting}
                       onClick={this.onClickClear}
@@ -330,6 +395,11 @@ class EditableFindings extends React.Component {
                   <div className="nea-select-box form-group row">
                     <div className="col-md-3 col-xl-3">
                       <label className="col-form-label">Specimen</label>
+                      <ErrorMessage
+                        className="col-form-error-label"
+                        name="specimenName"
+                        component="div"
+                      />
                     </div>
                     <div className="col-md-9 col-xl-9">
                       <Field
@@ -337,9 +407,17 @@ class EditableFindings extends React.Component {
                         name="specimenName"
                         className="form-control"
                         placeholder="Please select"
+                        onChange={e => {
+                          const { value } = e.target;
+                          setFieldValue('specimenName', value);
+                          this.onSelectSpecimen(value);
+                        }}
                       >
-                        {SpecimenTypes.map((specimen, index) => (
-                          <option key={`specimen_type_${index.toString()}`} value={specimen.name}>
+                        {specimenLOV.map((specimen, index) => (
+                          <option
+                            key={`specimen_type_${index + 1}`}
+                            value={specimen.value !== undefined ? specimen.value : specimen.name}
+                          >
                             {specimen.name}
                           </option>
                         ))}
@@ -348,46 +426,48 @@ class EditableFindings extends React.Component {
                   </div>
                 </div>
                 <div className="col-md-12 col-xl-6 form-nea__checkgroup">
-                  <div className="form-nea__checkgroup-toggle show">
-                    {values.specimenName === 'Rodent' && (
-                      <div className="nea-select-box form-group marginBottom15">
-                        <div className="row">
-                          <div className="col-md-3 col-xl-5">
-                            <label className="col-form-label">Specimen Type</label>
-                          </div>
-                          <div className="col-md-9 col-xl-7">
-                            <Field
-                              component="select"
-                              name="specimenType"
-                              className="form-control"
-                              placeholder="Please select"
-                            >
-                              {RodentSpecimenTypes.map((specimen, rIndex) => (
-                                <option
-                                  key={`rodent_specimen_type_${rIndex.toString()}`}
-                                  value={specimen}
-                                >
-                                  {specimen}
-                                </option>
-                              ))}
-                            </Field>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-                    {values.specimenName !== 'Rodent' && (
-                      <div className="form-group marginBottom15">
-                        <div className="row">
-                          <div className="col-md-3 col-xl-12">
-                            <label className="col-form-label">Specimen Stage</label>
-                          </div>
-                          <div className="col-md-9 col-xl-12">
-                            {this.renderSpecimenStage(values, setFieldValue)}
+                  {values.specimenName && (
+                    <div className="form-nea__checkgroup-toggle show">
+                      {values.specimenName === 'Rodent' && (
+                        <div className="nea-select-box form-group marginBottom15">
+                          <div className="row">
+                            <div className="col-md-3 col-xl-5">
+                              <label className="col-form-label">Specimen Type</label>
+                            </div>
+                            <div className="col-md-9 col-xl-7">
+                              <Field
+                                component="select"
+                                name="specimenType"
+                                className="form-control"
+                                placeholder="Please select"
+                              >
+                                {specimenTypeLOV.map((specimen, rIndex) => (
+                                  <option
+                                    key={`rodent_specimen_type_${rIndex.toString()}`}
+                                    value={specimen}
+                                  >
+                                    {specimen}
+                                  </option>
+                                ))}
+                              </Field>
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    )}
-                  </div>
+                      )}
+                      {values.specimenName !== 'Rodent' && (
+                        <div className="form-group marginBottom15">
+                          <div className="row">
+                            <div className="col-md-3 col-xl-12">
+                              <label className="col-form-label">Specimen Stage</label>
+                            </div>
+                            <div className="col-md-9 col-xl-12">
+                              {this.renderSpecimenStage(values, setFieldValue)}
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
               <div className="row section">
@@ -403,9 +483,17 @@ class EditableFindings extends React.Component {
                           name="speciesName"
                           className="form-control"
                           placeholder="Please select"
+                          onChange={e => {
+                            const { value } = e.target;
+                            setFieldValue('speciesName', value);
+                            this.onSelectSpecies(value);
+                          }}
                         >
-                          {species.map((item, index) => (
-                            <option value={item.name} key={`species_type_${index.toString()}`}>
+                          {speciesLOV.map((item, index) => (
+                            <option
+                              value={item.value !== undefined ? item.value : item.name}
+                              key={`species_type_${index + 1}`}
+                            >
                               {item.name}
                             </option>
                           ))}
@@ -427,6 +515,7 @@ class EditableFindings extends React.Component {
                           type="text"
                           name="vectorOfDisease"
                           className="form-control textField"
+                          value={vectorOfDiseaseLOV}
                           readOnly
                         />
                       </div>
@@ -442,22 +531,17 @@ class EditableFindings extends React.Component {
                         <label className="col-form-label">Sample Treatment</label>
                       </div>
                       <div className="col-9 btn-group btn-group-toggle" data-toggle="buttons">
-                        <label
-                          className={`btn btn-primary ${
-                            values.sampleTreatment === 'Destroy' ? 'active' : ''
-                          }`}
-                        >
-                          <Field type="radio" name="sampleTreatment" value="Destroy" />
-                          Destroy
-                        </label>
-                        <label
-                          className={`btn btn-primary ${
-                            values.sampleTreatment === 'Research' ? 'active' : ''
-                          }`}
-                        >
-                          <Field type="radio" name="sampleTreatment" value="Research" />
-                          Research
-                        </label>
+                        {sampleTreatmentLOV.map((treatment, tIndex) => (
+                          <label
+                            key={`sample_treatment_${tIndex + 1}`}
+                            className={`btn btn-primary ${
+                              values.sampleTreatment === treatment ? 'active' : ''
+                            }`}
+                          >
+                            <Field type="radio" name="sampleTreatment" value={treatment} />
+                            {treatment}
+                          </label>
+                        ))}
                       </div>
                     </div>
                   </div>
@@ -469,6 +553,11 @@ class EditableFindings extends React.Component {
                         <div className="row">
                           <div className="col-md-3 col-xl-5">
                             <label className="col-form-label">Purpose</label>
+                            <ErrorMessage
+                              className="col-form-error-label"
+                              name="purpose"
+                              component="div"
+                            />
                           </div>
                           <div className="col-md-9 col-xl-7">
                             <Field
@@ -477,8 +566,11 @@ class EditableFindings extends React.Component {
                               className="form-control"
                               placeholder="Please select"
                             >
-                              <option value="purpose1">Purpose 1</option>
-                              <option value="purpose1">Purpose 2</option>
+                              {purposeLOV.map((purpose, pIndex) => (
+                                <option key={`purporse_LOV_${pIndex + 1}`} value={purpose}>
+                                  {purpose}
+                                </option>
+                              ))}
                             </Field>
                           </div>
                         </div>
@@ -487,6 +579,11 @@ class EditableFindings extends React.Component {
                         <div className="row">
                           <div className="col-md-3 col-xl-5">
                             <label className="col-form-label">Officer Name</label>
+                            <ErrorMessage
+                              className="col-form-error-label"
+                              name="researcherName"
+                              component="div"
+                            />
                           </div>
                           <div className="col-md-9 col-xl-7">
                             <Field
@@ -508,6 +605,11 @@ class EditableFindings extends React.Component {
                     <div className="row">
                       <div className="col-3">
                         <label className="col-form-label">Remarks</label>
+                        <ErrorMessage
+                          className="col-form-error-label"
+                          name="remarks"
+                          component="div"
+                        />
                       </div>
                       <div className="col-9">
                         <Field
@@ -525,208 +627,6 @@ class EditableFindings extends React.Component {
             </Form>
           )}
         />
-        {/* <div className="row section">
-          <div className="col-md-9 col-xl-6">
-            <div className="row nea-select-box form-group">
-              <div className="col-md-4 col-xl-3">
-                <label className="col-form-label">Findings {index}</label>
-              </div>
-              <div className="col-md-8 col-xl-9">
-                <select className="form-control" placeholder="Please select">
-                  {SampleFindingStatus.map((item, sIndex) => (
-                    <option value={item} key={`finding_status_select_${sIndex.toString()}`}>
-                      {item}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-          </div>
-          <div className="col-md-3 col-xl-6">
-            <div className="nea-btn-group">
-              <button
-                type="button"
-                className="btn btn-outline-primary mr-2"
-                onClick={this.onClickClear}
-              >
-                Clear
-              </button>
-              <button type="button" className="btn btn-primary" onClick={this.onClickSave}>
-                Save
-              </button>
-            </div>
-          </div>
-        </div>
-        <div className="row section">
-          <div className="col-md-12 col-xl-6">
-            <div className="nea-select-box form-group row">
-              <div className="col-md-3 col-xl-3">
-                <label className="col-form-label">Specimen</label>
-              </div>
-              <div className="col-md-9 col-xl-9">
-                <select
-                  className="form-control"
-                  value={specimenName}
-                  placeholder="Please select"
-                  onChange={this.onSelectSpecimen}
-                >
-                  {SpecimenTypes.map((specimen, index) => (
-                    <option key={`specimen_type_${index.toString()}`} value={specimen.name}>
-                      {specimen.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-          </div>
-          <div className="col-md-12 col-xl-6 form-nea__checkgroup">
-            <div className="form-nea__checkgroup-toggle show">
-              <div className="row">
-                <div className="col-md-3 col-xl-12">
-                  <p style={{ padding: '13px 0', marginBottom: 0 }}>Specimen Stage</p>
-                </div>
-                <div className="col-md-9 col-xl-12">{this.renderSpecimenStage(specimenStage)}</div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="row section">
-          <div className="col-md-9 col-xl-6">
-            <div className="nea-select-box form-group">
-              <div className="row">
-                <div className="col-md-4 col-xl-3">
-                  <label className="col-form-label">Species</label>
-                </div>
-                <div className="col-md-8 col-xl-9">
-                  <select
-                    className="form-control"
-                    value={speciesName}
-                    placeholder="Please select"
-                    onChange={e => this.onSelectSpecies(e.target.value)}
-                  >
-                    {species.map((item, index) => (
-                      <option value={item.name} key={`species_type_${index.toString()}`}>
-                        {item.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="row section">
-          <div className="col-md-12 col-xl-6">
-            <div className="nea-text-box form-group">
-              <div className="row">
-                <div className="col-md-3">
-                  <label className="col-form-label">Vector of Diseases</label>
-                </div>
-                <div className="col-md-9">
-                  <input
-                    type="text"
-                    className="form-control textField"
-                    name=""
-                    readOnly
-                    value={vectorOfDisease}
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="row section">
-          <div className="col-xl-6 col-md-12">
-            <div className="form-group mb-md-3">
-              <div className="row">
-                <div className="col-3">
-                  <label className="col-form-label">Sample Treatment</label>
-                </div>
-                <div className="col-9 btn-group btn-group-toggle" data-toggle="buttons">
-                  <label
-                    className={`btn btn-primary ${sampleTreatment === 'Destroy' ? 'active' : ''}`}
-                  >
-                    <input
-                      type="radio"
-                      name="options"
-                      id="option1"
-                      value="Destroy"
-                      onChange={e => this.onChangeSampleTreatment(e.target.value)}
-                    />
-                    Destroy
-                  </label>
-                  <label
-                    className={`btn btn-primary ${sampleTreatment === 'Research' ? 'active' : ''}`}
-                  >
-                    <input
-                      type="radio"
-                      name="options"
-                      id="option2"
-                      value="Research"
-                      onChange={e => this.onChangeSampleTreatment(e.target.value)}
-                    />
-                    Research
-                  </label>
-                </div>
-              </div>
-            </div>
-          </div>
-          {sampleTreatment === 'research' && (
-            <div className="col-xl-6 col-md-12 form-nea__checkgroup">
-              <div className="form-nea__checkgroup-toggle show">
-                <div className="nea-select-box form-group marginBottom15">
-                  <div className="row">
-                    <div className="col-md-3 col-xl-5">
-                      <label className="col-form-label">Purpose</label>
-                    </div>
-                    <div className="col-md-9 col-xl-7">
-                      <select className="form-control" value={purpose} placeholder="Please select">
-                        <option>Purpose 1</option>
-                        <option>Purpose 2</option>
-                      </select>
-                    </div>
-                  </div>
-                </div>
-                <div className="nea-text-box form-group">
-                  <div className="row">
-                    <div className="col-md-3 col-xl-5">
-                      <label className="col-form-label">Officer Name</label>
-                    </div>
-                    <div className="col-md-9 col-xl-7">
-                      <input
-                        type="text"
-                        className="form-control textField"
-                        placeholder="Officer Name"
-                        value={researcherName}
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-        <div className="row section">
-          <div className="col-12">
-            <div className="nea-text-box form-group">
-              <div className="row">
-                <div className="col-3">
-                  <label className="col-form-label">Remarks</label>
-                </div>
-                <div className="col-9">
-                  <textarea
-                    className="form-control"
-                    name=""
-                    id=""
-                    rows="3"
-                    placeholder="Remarks"
-                    value={remarks}
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div> */}
       </div>
     );
   }

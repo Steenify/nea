@@ -85,7 +85,7 @@ export const sampleQueryStatusSearch = () => async dispatch => {
         dispatch(
           sampleQueryStatusFilter({
             sortValue: {
-              id: 'breedingDate',
+              id: 'breedingDectionDate',
               label: 'Breeding Detection',
               desc: false,
             },

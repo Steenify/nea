@@ -8,7 +8,7 @@ const SampleRejectReasons = [
   'Others',
 ];
 
-const SampleFindingStatus = [
+const SampleFindingStatusLOV = [
   'Pending',
   'Identified',
   'Invalid - Unofficial seal',
@@ -20,9 +20,21 @@ const SampleFindingStatus = [
   'Others',
 ];
 
-const RodentSpecimenTypes = ['Droppings', 'Others'];
+const RodentSpecimenTypeLOV = ['Droppings', 'Others'];
 
-const SpecimenTypes = [
+const SpecimensLOV = [
+  {
+    name: '-- Select --',
+    value: '',
+    species: [
+      {
+        name: '-- Select --',
+        value: '',
+        vectorOfDisease: '',
+        specimenStage: [],
+      },
+    ],
+  },
   {
     name: 'Mosquito',
     species: [
@@ -615,4 +627,15 @@ const SpecimenTypes = [
   },
 ];
 
-export { SampleFindingStatus, SpecimenTypes, SampleRejectReasons, RodentSpecimenTypes };
+const PurposeLOV = ['Purpose 1', 'Purpose 2'];
+
+const SampleTreatmentLOV = ['Destroy', 'Research'];
+
+export {
+  SampleFindingStatusLOV,
+  SpecimensLOV,
+  SampleRejectReasons,
+  RodentSpecimenTypeLOV,
+  PurposeLOV,
+  SampleTreatmentLOV,
+};

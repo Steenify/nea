@@ -12,7 +12,7 @@ const SAMPLE_IDENTIFICATION_API = {
   GET_LIST_TASKS_MY_WORKSPACE:
     '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/identify/workspace',
   GET_QUERIES_STATUS:
-    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/query/search',
+    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/query/sampleStatus',
   GET_QUERY_INSPECTION_FORM_STATUSES:
     '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/form3/search',
   GET_SAMPLE_INFO:
@@ -61,8 +61,8 @@ export const getQueriesStatus = (
 ) =>
   request({
     url: SAMPLE_IDENTIFICATION_API.GET_QUERIES_STATUS,
-    method: 'POST',
-    data,
+    method: 'GET',
+    //data,
   });
 
 export const getQueryInspectionFormStatuses = (

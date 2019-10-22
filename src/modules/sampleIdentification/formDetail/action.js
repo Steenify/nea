@@ -105,9 +105,10 @@ export const submitFindingAction = params => async dispatch => {
 };
 
 export const FORM_DETAIL_ADD_FINDINGS = 'FORM_DETAIL_ADD_FINDINGS';
-export const addFindingAction = () => dispatch => {
+export const addFindingAction = sampleId => dispatch => {
   dispatch({
     type: FORM_DETAIL_ADD_FINDINGS,
+    payload: sampleId,
   });
 };
 

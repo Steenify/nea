@@ -27,7 +27,7 @@ import './style.scss';
 const columns = [
   {
     Header: 'Breeding Detection',
-    accessor: 'breedingDate',
+    accessor: 'breedingDectionDate',
   },
   {
     Header: 'Received by EHI',
@@ -40,7 +40,7 @@ const columns = [
   },
   {
     Header: 'Officer Name',
-    accessor: 'depositedBy',
+    accessor: 'officerName',
   },
   {
     Header: 'Sample ID',
@@ -53,11 +53,11 @@ const columns = [
   },
   {
     Header: 'Lab Analyst Name',
-    accessor: 'inspectorName',
+    accessor: 'officerName',
   },
   {
     Header: 'Status',
-    accessor: 'sampleStatusCd',
+    accessor: 'sampleStatus',
   },
 ];
 
@@ -68,18 +68,18 @@ const searchData = [
   },
   {
     label: 'Officer Name',
-    value: 'sendBy',
+    value: 'officerName',
   },
   {
     label: 'Lab Analyst Name',
-    value: 'receivedBy',
+    value: 'officerName',
   },
 ];
 
 const dateSelectData = [
   {
     label: 'Breeding Detection',
-    value: 'breedingDate',
+    value: 'breedingDectionDate',
   },
   {
     label: 'Received by EHI',
@@ -94,7 +94,7 @@ class QuerySampleStatus extends Component {
       page: 0,
       pageSize: 10,
       sortValue: {
-        id: 'breedingDate',
+        id: 'breedingDectionDate',
         label: 'Breeding Detection',
         desc: false,
       },
@@ -226,13 +226,13 @@ class QuerySampleStatus extends Component {
         type: FilterType.SEARCH,
         id: 'officerNames',
         title: 'Officer Name',
-        values: Array.from(new Set(taskList.map(item => item.receivedBy))),
+        values: Array.from(new Set(taskList.map(item => item.officerName))),
       },
       {
         type: FilterType.SEARCH,
         id: 'labAnalystNames',
         title: 'Lab Analyst Name',
-        values: Array.from(new Set(taskList.map(item => item.receivedBy))),
+        values: Array.from(new Set(taskList.map(item => item.officerName))),
       },
       {
         type: FilterType.SELECT,

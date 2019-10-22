@@ -92,7 +92,75 @@ const reducer = (state = initialState, action) => {
       });
     }
     case FORM_DETAIL_ADD_FINDINGS: {
-      return state;
+      const sampleId = payload;
+      const {
+        ui: { editingFindingIds },
+        data: {
+          formDetail: {
+            analysis: { habitatGroups },
+          },
+        },
+      } = state;
+      let habitatIndex = -1;
+      let sampleIndex = -1;
+      habitatGroups.forEach((habitat, hIndex) => {
+        if (habitat.samples) {
+          habitat.samples.forEach((sample, sIndex) => {
+            if (sample.sampleId === sampleId) {
+              habitatIndex = hIndex;
+              sampleIndex = sIndex;
+            }
+          });
+        }
+      });
+      if (habitatIndex === -1 || sampleIndex === -1) {
+        return update(state, {
+          ui: {
+            isLoading: { $set: false },
+            errorMessage: { $set: 'Failed to add findings' },
+          },
+        });
+      }
+      const findingsId =
+        Math.random()
+          .toString(36)
+          .substring(2, 15) +
+        Math.random()
+          .toString(36)
+          .substring(2, 15);
+      editingFindingIds.add(findingsId);
+      const findingEmpty = {
+        findingsId,
+        findingStatus: 'Pending',
+        specimenName: '',
+        speciesName: '',
+        vectorOfDisease: '',
+        purpose: '',
+        researcherName: '',
+        specimenStage: [],
+        specimenType: '',
+        remarks: '',
+        sampleTreatment: 'Destroy',
+      };
+      if (habitatGroups[habitatIndex].samples[sampleIndex].findings) {
+        habitatGroups[habitatIndex].samples[sampleIndex].findings.push(findingEmpty);
+      } else {
+        habitatGroups[habitatIndex].samples[sampleIndex].findings = [findingEmpty];
+      }
+      return update(state, {
+        ui: {
+          isLoading: { $set: false },
+          errorMessage: { $set: null },
+          editingFindingIds: { $set: editingFindingIds },
+        },
+        data: {
+          formDetail: {
+            analysis: {
+              habitatGroups: { $set: habitatGroups },
+            },
+          },
+        },
+      });
     }
     case FORM_DETAIL_RESET_REDUCER:
       return initialState;
