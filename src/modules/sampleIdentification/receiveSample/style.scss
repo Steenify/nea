@@ -32,18 +32,18 @@
 		justify-content: space-between;
 		width: 205px;
 		height: 64px;
-		background: $white;
-		border: 1px solid #354052;
+		background: $bg-white;
+		border: 1px solid $border-black;
 		border-radius: 6px;
 		padding: 12px 20px;
 		transition: all .3s ease-in-out;
 
 		span:not(.receive__label) {
-			font-weight: bold;
-			font-size: 36px;
+			font-family: $fontBold;
+			font-size: $font_size_xxxl;
 			line-height: 43px;
 			letter-spacing: 0.36px;
-			color: #0077FF;
+			color: $text-blue;
 		}
 
 		&:hover {
@@ -57,11 +57,10 @@
 	}
 
 	&__label {
-		font-size: 18px;
+		font-size: $font_size_l;
 		line-height: 20px;
 		letter-spacing: 0.18px;
-		color: #354052;
-		font-weight: bold;
-		width: 117px;
+		color: $text-black;
+		font-family: $fontBold;
 	}
 }
