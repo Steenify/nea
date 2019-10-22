@@ -19,9 +19,6 @@ import QueryInspectionFormStatus from 'modules/sampleIdentification/queryInspect
 import SampleDetail from 'modules/sampleIdentification/formDetail';
 import ReceiveSample from 'modules/sampleIdentification/receiveSample';
 
-
-import OfficerWorkspace from 'modules/vectorInspection/officerWorkspace';
-
 const App = () => (
   <Router>
     <div className="app__main">
@@ -30,6 +27,7 @@ const App = () => (
         <Route exact path="/" component={FlashScreen} />
         <Route exact path="/ui" component={Ui} />
         <Route exact path="/task/:id" component={TaskDetail} />
+        <Route exact path="/my-workspace" component={MyWorkspace} />
         <Route exact path="/claim-task" component={ClaimTask} />
         <Route exact path="/login" component={Login} />
 
@@ -48,9 +46,6 @@ const App = () => (
         />
         <Route exact path="/sample-identification/detail/:id" component={SampleDetail} />
         <Route exact path="/sample-identification/receive-sample" component={ReceiveSample} />
-
-        {/* Vector Inspection */}
-        <Route exact path="/vector-inspection/officer-workspace" component={OfficerWorkspace} />
 
         {/* Others */}
         <Route component={NotFound} />
