@@ -29,7 +29,7 @@ import './style.scss';
 const columns = [
   {
     Header: 'Breeding Detection',
-    accessor: 'breedingDate',
+    accessor: 'breedingDectionDate',
     headerClassName: 'header-right',
   },
   {
@@ -38,12 +38,12 @@ const columns = [
   },
   {
     Header: 'RO',
-    accessor: 'regionOfficeCode',
+    accessor: 'ro',
     width: 200,
   },
   {
     Header: 'Officer Name',
-    accessor: 'inspectorName',
+    accessor: 'officerName',
   },
   {
     Header: 'Barcode ID',
