@@ -1,6 +1,5 @@
 import { getListTasksClaim, claimSampleService } from 'services/sampleIdentification';
-import { actionCreator, sortFunc, dateTimeFormatStrings } from 'utils';
-import Moment from 'moment';
+import { actionCreator, sortFunc } from 'utils';
 import { toast } from 'react-toastify';
 
 export const SAMPLE_TASK_FILTER = 'SAMPLE_TASK_FILTER';
@@ -12,8 +11,6 @@ export const sampleTaskFilter = data => (dispatch, getState) => {
       },
     },
   } = getState();
-
-  const today = Moment();
   const regionList = taskList.filter(item => {
     const region = data.selectedRegion;
     return region === 'All' || item.regionOfficeCode === region;
@@ -44,8 +41,6 @@ export const sampleTaskSearch = () => async dispatch => {
     });
 
     const { status, data } = await getListTasksClaim();
-    // const data = dataSuccess;
-    // const status = 200;
 
     if (status === 200 && data.status === 'Pass') {
       dispatch({

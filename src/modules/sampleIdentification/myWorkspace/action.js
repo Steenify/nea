@@ -1,6 +1,5 @@
 import { getListTaskMyWorkspace } from 'services/sampleIdentification';
-import { actionCreator, dateTimeFormatStrings } from 'utils';
-import Moment from 'moment';
+import { actionCreator } from 'utils';
 
 export const SAMPLE_MY_WORKSPACE_FILTER = 'SAMPLE_MY_WORKSPACE_FILTER';
 export const sampleMyWorkspaceFilter = () => (dispatch, getState) => {
@@ -11,8 +10,6 @@ export const sampleMyWorkspaceFilter = () => (dispatch, getState) => {
       },
     },
   } = getState();
-
-  const today = Moment();
   const urgentList = taskList.filter(item => item.isUrgentCase);
 
   const lateList = taskList.filter(item => !item.isUrgentCase && item.isPrioritized);

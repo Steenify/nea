@@ -6,7 +6,6 @@ import {
   submitFindingService,
 } from 'services/sampleIdentification';
 import { actionCreator } from 'utils';
-import { dataSuccess } from 'constants/api-fake-data/fake-form-detail';
 import { toast } from 'react-toastify';
 
 export const GET_SAMPLE_INFO = actionCreator('GET_SAMPLE_INFO');
@@ -17,8 +16,6 @@ export const getSampleInfoWithBarcodeId = sampleId => async dispatch => {
     });
 
     const { status, data } = await getSampleInfo({ sampleId });
-    // const data = dataSuccess;
-    // const status = 200;
 
     if (status === 200) {
       if (data.status === 'Pass') {

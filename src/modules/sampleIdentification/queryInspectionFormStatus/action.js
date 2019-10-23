@@ -67,7 +67,6 @@ export const formQueryStatusSearch = () => async dispatch => {
     });
 
     const { status, data } = await getQueryInspectionFormStatuses();
-    //const data = dataSuccess;
 
     if (status === 200 && data.status === 'Pass') {
       dispatch({

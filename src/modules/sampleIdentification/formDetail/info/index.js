@@ -9,7 +9,7 @@ const InfoTab = props => {
   }
   const {
     premisesAddress,
-    inspectionStatus,
+    // inspectionStatus,
     regionOfficeCode,
     collectorName,
     collectorDesignation,

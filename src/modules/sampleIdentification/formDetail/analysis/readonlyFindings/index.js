@@ -133,7 +133,7 @@ class ReadOnlyFindings extends React.PureComponent {
   render() {
     const { finding, index, isShowEdit, onPressEdit } = this.props;
     const {
-      findingsId,
+      // findingsId,
       findingStatus,
       specimenName,
       speciesName,
@@ -141,7 +141,7 @@ class ReadOnlyFindings extends React.PureComponent {
       sampleTreatment,
       purpose,
       researcherName,
-      specimenStage,
+      // specimenStage,
       specimenType,
       remarks,
     } = finding;

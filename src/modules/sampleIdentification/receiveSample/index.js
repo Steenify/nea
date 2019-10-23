@@ -34,9 +34,6 @@ import {
   rejectSample,
   reacceptSample,
   acceptUrgentSample,
-  getSysFileConfigurations,
-  uploadRejectImage,
-  deleteRejectImage,
   submitReceivedSamples,
 } from './action';
 
@@ -668,9 +665,6 @@ const mapDispatchToProps = {
   rejectSampleAction: rejectSample,
   acceptUrgentSampleAction: acceptUrgentSample,
   reacceptSampleAction: reacceptSample,
-  getSysFileConfigurationsAction: getSysFileConfigurations,
-  uploadRejectImageAction: uploadRejectImage,
-  deleteRejectImageAction: deleteRejectImage,
   submitReceivedSamplesAction: submitReceivedSamples,
 };
 

@@ -1,6 +1,5 @@
 import React, { Component } from 'react';
 import { ReactComponent as SearchIcon } from 'assets/svg/search.svg';
-import { debounce } from 'lodash';
 import { toast } from 'react-toastify';
 import { getEmailGroupsLOV } from 'services/LOV/sampleInspectionForm';
 
@@ -17,7 +16,6 @@ class CertificationTab extends Component {
       filteredEmailGroups: [],
       emailGroupLOV: [],
     };
-    //this.onSearchEmail = debounce(this.onSearchEmail, 500);
   }
 
   async componentDidMount() {
@@ -84,7 +82,13 @@ class CertificationTab extends Component {
   render() {
     const { isEmailChecked, selectedEmailGroup, filteredEmailGroups } = this.state;
     const { detail, isSubmitted } = this.props;
-    const { certifiedByName, certifiedByDesignation, certifiedDate, update, emailGroups } = detail;
+    const {
+      certifiedByName,
+      certifiedByDesignation,
+      certifiedDate,
+      // update,
+      emailGroups,
+    } = detail;
 
     if (isSubmitted) {
       return (

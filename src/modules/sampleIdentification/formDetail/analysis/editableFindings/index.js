@@ -11,11 +11,10 @@ import {
 } from 'constants/data-list';
 
 import { getFindingStatusLOV } from 'services/LOV/sampleInspectionForm';
-import { toast } from 'react-toastify';
 import DropBox from 'components/common/dropbox';
 import CustomModal from 'components/common/modal';
 
-import { submitFindingAction } from '../../action';
+// import { submitFindingAction } from '../../action';
 
 const LarvalInstars = ['1', '2', '3', '4'];
 
@@ -79,13 +78,7 @@ class EditableFindings extends React.Component {
 
   renderSpecimenStage = (finding, setFieldValue) => {
     const { specimenStageLOV } = this.state;
-    const {
-      specimenStage,
-      maleCount,
-      femaleCount,
-      unidentifiedCount,
-      isLarvalInstarSelected,
-    } = finding;
+    const { specimenStage, isLarvalInstarSelected } = finding;
     let selectedStages = [];
     if (specimenStage && specimenStage.length > 0) {
       selectedStages = specimenStage;
@@ -292,9 +285,9 @@ class EditableFindings extends React.Component {
   };
 
   render() {
-    const { finding, index, onClear, onSave } = this.props;
+    const { finding, index, onSave } = this.props;
     const {
-      findingsId,
+      // findingsId,
       // findingStatus,
       // specimenName,
       // speciesName,
@@ -307,12 +300,12 @@ class EditableFindings extends React.Component {
       // remarks,
     } = finding;
     const {
-      selectedSpecimenIndex,
-      selectedSpeciesIndex,
+      // selectedSpecimenIndex,
+      // selectedSpeciesIndex,
       statusLOV,
       specimenLOV,
       specimenTypeLOV,
-      specimenStageLOV,
+      // specimenStageLOV,
       speciesLOV,
       vectorOfDiseaseLOV,
       purposeLOV,
@@ -350,7 +343,6 @@ class EditableFindings extends React.Component {
             return errors;
           }}
           onSubmit={(values, actions) => {
-            console.log(this.dropBoxRef.getFileIdList());
             if (onSave) {
               const data = {
                 barcodeId: 'string',
@@ -375,7 +367,7 @@ class EditableFindings extends React.Component {
             actions.setSubmitting(false);
             actions.setErrors({});
           }}
-          render={({ values, errors, status, touched, isSubmitting, setFieldValue }) => {
+          render={({ values, isSubmitting, setFieldValue }) => {
             const checkSpecimen = values.specimenName;
             const checkStatusInvalid =
               values.findingStatus !== 'Pending' && values.findingStatus !== 'Identified';

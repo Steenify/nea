@@ -2,10 +2,8 @@
 /* eslint-disable operator-linebreak */
 import { getQueriesStatus } from 'services/sampleIdentification';
 import { actionCreator, sortFunc, dateTimeFormatStrings } from 'utils';
-import { dataSuccess } from 'constants/api-fake-data/fake-sample-claim-tasks';
 import Moment from 'moment';
 import { toast } from 'react-toastify';
-import { throwError } from 'rxjs';
 
 export const SAMPLE_QUERY_STATUS_FILTER = 'SAMPLE_QUERY_STATUS_FILTER';
 export const sampleQueryStatusFilter = ({

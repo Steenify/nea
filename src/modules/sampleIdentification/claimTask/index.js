@@ -173,9 +173,9 @@ class ClaimTask extends Component {
     ];
 
     return (
-      <Fragment style={{ fontSize: `${fontSize}px` }}>
+      <Fragment>
         <Header />
-        <div className="main-content workspace__main">
+        <div className="main-content workspace__main" style={{ fontSize: `${fontSize}px` }}>
           <NavBar active="task" />
           <div className="contentWrapper">
             <div className="main-title">

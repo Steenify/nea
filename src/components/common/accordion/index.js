@@ -5,13 +5,24 @@ import { Collapse, CardBody, Card } from 'reactstrap';
 import { ReactComponent as ArrowDownIcon } from 'assets/svg/dropdown-arrow-down.svg';
 import { ReactComponent as ArrowUpIcon } from 'assets/svg/dropdown-arrow-up.svg';
 
-class Accordion extends React.PureComponent {
+class Accordion extends React.Component {
   constructor(props) {
     super(props);
     const { isOpen } = props;
     this.state = {
       isOpen: isOpen || false,
+      isUpdatedProp: false,
     };
+  }
+
+  static getDerivedStateFromProps(props, state) {
+    if (!state.isUpdatedProp && props.isOpen !== state.isOpen) {
+      return {
+        isOpen: props.isOpen,
+        isUpdatedProp: true,
+      };
+    }
+    return null;
   }
 
   toggle = () => {

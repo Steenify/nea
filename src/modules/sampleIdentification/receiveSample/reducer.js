@@ -6,9 +6,6 @@ import {
   RECEIVE_SAMPLE_REJECT,
   RECEIVE_SAMPLE_ACCEPT_URGENT,
   RECEIVE_SAMPLE_REACCEPT,
-  RECEIVE_SAMPLE_GET_FILE_CONFIGS,
-  RECEIVE_SAMPLE_UPLOAD_IMAGE,
-  RECEIVE_SAMPLE_DELETE_IMAGE,
   RECEIVE_SAMPLE_SUBMIT,
 } from './action';
 
@@ -64,60 +61,6 @@ const reducer = (state = initialState, action) => {
         data: {
           scannedSample: { $set: payload },
           filteredTaskList: newList,
-        },
-      });
-    }
-    case RECEIVE_SAMPLE_GET_FILE_CONFIGS.PENDING: {
-      return update(state, {
-        ui: {
-          isLoading: { $set: true },
-          loadingText: { $set: 'Loading sytem configurations' },
-        },
-      });
-    }
-    case RECEIVE_SAMPLE_GET_FILE_CONFIGS.SUCCESS: {
-      return update(state, {
-        ui: {
-          isLoading: { $set: false },
-          errorMessage: { $set: null },
-        },
-        data: {
-          fileSysConfiguration: { $set: payload },
-        },
-      });
-    }
-    case RECEIVE_SAMPLE_UPLOAD_IMAGE.PENDING: {
-      return update(state, {
-        ui: {
-          isLoading: { $set: true },
-          loadingText: { $set: 'Uploading image' },
-        },
-      });
-    }
-    case RECEIVE_SAMPLE_UPLOAD_IMAGE.SUCCESS: {
-      return update(state, {
-        ui: {
-          isLoading: { $set: false },
-          errorMessage: { $set: null },
-        },
-        data: {
-          uploadedFileId: { $set: payload.fileId },
-        },
-      });
-    }
-    case RECEIVE_SAMPLE_DELETE_IMAGE.PENDING: {
-      return update(state, {
-        ui: {
-          isLoading: { $set: true },
-          loadingText: { $set: 'Deleting image' },
-        },
-      });
-    }
-    case RECEIVE_SAMPLE_DELETE_IMAGE.SUCCESS: {
-      return update(state, {
-        ui: {
-          isLoading: { $set: false },
-          errorMessage: { $set: null },
         },
       });
     }

@@ -3,11 +3,9 @@ import { toast } from 'react-toastify';
 import { ReactComponent as AddImageIcon } from 'assets/svg/AddImage.svg';
 import { ReactComponent as PlusIcon } from 'assets/svg/plus_circle.svg';
 
+import InPageLoading from 'components/common/inPageLoading';
+
 import { getSysConfigurations, uploadFile, deleteFile } from 'services/fileOperations';
-import {
-  getSysConfigSuccess,
-  getSysConfigFail,
-} from 'constants/api-fake-data/fake-file-operatation';
 
 import './style.scss';
 
@@ -23,6 +21,7 @@ class DropBox extends Component {
       networkDisabled: false,
       networkErrors: [],
       fileList: fileList || [],
+      isLoading: false,
     };
     this.dropRef = React.createRef();
   }
@@ -92,7 +91,7 @@ class DropBox extends Component {
       this.setState({
         accept,
         maxSingleFileSize: data.maxSingleFileSize,
-        maxSingleFileSize: data.maxSingleFileSize,
+        maxGroupFileSize: data.maxGroupFileSize,
       });
     } else {
       this.setState({
@@ -117,11 +116,20 @@ class DropBox extends Component {
       return;
     }
     // TODO: check maxGroupFileSize
+
+    this.setState({
+      isLoading: true,
+    });
+
     const { status, data } = await uploadFile({
       file: {},
       fileStatus: '',
       submissionType,
       submissionId,
+    });
+
+    this.setState({
+      isLoading: false,
     });
 
     if (status === 200) {
@@ -162,7 +170,7 @@ class DropBox extends Component {
   };
 
   render() {
-    const { dragging, fileList, networkDisabled, networkErrors, accept } = this.state;
+    const { dragging, fileList, networkDisabled, networkErrors, accept, isLoading } = this.state;
     const { disabled } = this.props;
     return (
       <div>
@@ -214,6 +222,7 @@ class DropBox extends Component {
               ))}
           </ul>
         </div>
+        <InPageLoading isLoading={isLoading} />
       </div>
     );
   }
