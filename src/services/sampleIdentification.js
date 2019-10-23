@@ -14,7 +14,7 @@ const SAMPLE_IDENTIFICATION_API = {
   GET_QUERIES_STATUS:
     '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/query/sampleStatus',
   GET_QUERY_INSPECTION_FORM_STATUSES:
-    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/form3/search',
+    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/form/search',
   GET_SAMPLE_INFO:
     '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/identfy/sampleInfo',
   GET_FORM_WITH_FORM_ID:
