@@ -1,8 +1,10 @@
 const FileSubmissionRule = {
   sampleIdentification: {
-    type: 'SAMPIDN',
-    prefix: 'RECREJ',
+    rejectReceiveSample: {
+      type: 'SAMPIDN',
+      prefix: 'RECREJ',
+    },
   },
 };
 
-export default FileSubmissionRule;
+export { FileSubmissionRule };

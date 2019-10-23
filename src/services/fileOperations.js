@@ -39,7 +39,7 @@ export const deleteFile = (
   },
 ) =>
   request({
-    url: `${FILE_OPERATION_API.DOWNLOAD}?fileId=${data.fileId}`,
+    url: `${FILE_OPERATION_API.DELETE}?fileId=${data.fileId}`,
     method: 'DELETE',
   });
 

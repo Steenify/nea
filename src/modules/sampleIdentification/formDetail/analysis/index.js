@@ -8,11 +8,12 @@ import { connect } from 'react-redux';
 import Accordion from 'components/common/accordion';
 import ReadOnlyFindings from './readonlyFindings';
 import EditableFindings from './editableFindings';
-import { addFindingAction, submitFindingAction, toggleFindingAction } from '../action';
-import { toast } from 'react-toastify';
-
-// import Dropbox from 'components/pages/';
-// import Review from '../review';
+import {
+  addFindingAction,
+  submitFindingAction,
+  toggleFindingAction,
+  removeFindingAction,
+} from '../action';
 
 // import './style.scss';
 
@@ -61,6 +62,11 @@ class AnalysisTab extends React.Component {
   onSubmitFindings = params => {
     const { submitFindingAction } = this.props;
     submitFindingAction(params);
+  };
+
+  onRemoveFindings = finding => {
+    const { removeFindingAction } = this.props;
+    removeFindingAction(finding);
   };
 
   render() {
@@ -170,9 +176,11 @@ class AnalysisTab extends React.Component {
                               return (
                                 <EditableFindings
                                   key={`editable_findings_${finding.findingsId}`}
+                                  sampleId={sampleId}
                                   finding={finding}
                                   index={fIndex + 1}
                                   onSave={this.onSubmitFindings}
+                                  onRemove={this.onRemoveFindings}
                                 />
                               );
                             }
@@ -218,6 +226,7 @@ const mapDispatchToProps = {
   addFindingAction,
   submitFindingAction,
   toggleFindingAction,
+  removeFindingAction,
 };
 
 export default connect(

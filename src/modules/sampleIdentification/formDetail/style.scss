@@ -516,7 +516,7 @@ select.form-control[value]:not([value='']) {
 		padding: 1rem 1rem 0;
 		background-color: $bg-white;
 		width: 100%;
-		height: 210px;
+		max-height: 210px;
 		overflow-y: scroll;
 
 		@include max-ml {

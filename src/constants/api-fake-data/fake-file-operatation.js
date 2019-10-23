@@ -1,14 +1,14 @@
 const getSysConfigSuccess = {
   status: 'Pass',
   submissionId: 'RECREJ12345',
-  maxSingleFileSize: '1024000',
-  maxGroupFileSize: '2048000',
+  maxSingleFileSize: '10240000',
+  maxGroupFileSize: '20480000',
   allowedFileTypes: ['jpg', 'png'],
 };
 
 const getSysConfigFail = {
   status: 'Fail',
-  errorMessage: ['Submission Type is Invalid'],
+  errorMessageList: ['Submission Type is Invalid'],
 };
 
 const uploadSuccess = {

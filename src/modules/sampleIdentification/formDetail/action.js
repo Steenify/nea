@@ -112,6 +112,14 @@ export const addFindingAction = sampleId => dispatch => {
   });
 };
 
+export const FORM_DETAIL_REMOVE_FINDINGS = 'FORM_DETAIL_REMOVE_FINDINGS';
+export const removeFindingAction = data => dispatch => {
+  dispatch({
+    type: FORM_DETAIL_REMOVE_FINDINGS,
+    payload: data,
+  });
+};
+
 export const FORM_DETAIL_TOGGLE_FINDINGS = 'FORM_DETAIL_TOGGLE_FINDINGS';
 export const toggleFindingAction = findingIds => dispatch => {
   dispatch({

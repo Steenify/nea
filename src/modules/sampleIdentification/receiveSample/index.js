@@ -26,6 +26,7 @@ import BinaryImage from 'components/common/binaryImage';
 import InPageLoading from 'components/common/inPageLoading';
 import DropBox from 'components/common/dropbox';
 import { SampleRejectReasons } from 'constants/data-list';
+import { FileSubmissionRule } from 'constants/file-operation';
 import {
   receiveSampleFilter,
   receiveValidateBarcode,
@@ -164,27 +165,17 @@ class ReceiveSample extends Component {
   };
 
   onNextReasonModal = () => {
-    const { getSysFileConfigurationsAction } = this.props;
-    const { modalStep, rejReasonCdList, rejReasonOth, rejFileList, workingSample } = this.state;
+    const { modalStep, rejReasonCdList, rejReasonOth, workingSample } = this.state;
     if (modalStep === 1) {
       if (rejReasonCdList.length > 0 || rejReasonOth) {
-        getSysFileConfigurationsAction(workingSample.sampleId).then(
-          () => {
-            this.setState({
-              modalStep: 2,
-            });
-          },
-          () => {
-            this.setState({
-              modalStep: 2,
-              uploadDisabled: true,
-            });
-          },
-        );
+        this.setState({
+          modalStep: 2,
+        });
       } else {
         toast.error('Please select at least one reason');
       }
     } else {
+      const rejFileList = this.dropBoxRef.getFileList();
       this.onRejectSample({
         ...workingSample,
         rejReasonCdList,
@@ -263,76 +254,20 @@ class ReceiveSample extends Component {
     );
   };
 
-  onUploadImages = files => {
-    // TODO: check if send correct sample id
-    const { rejFileList } = this.state;
-    const {
-      data: {
-        fileSysConfiguration: { maxSingleFileSize },
-        scannedSample: { sampleId },
-      },
-      uploadRejectImageAction,
-    } = this.props;
-    const selectedFile = files[0];
-    if (selectedFile.size > maxSingleFileSize) {
-      toast.error('Selected file exceed max single file size allowed');
-      return;
-    }
-    uploadRejectImageAction(sampleId, selectedFile).then(() => {
-      // TODO: Need to get file ID from store
-      const temp = [...rejFileList];
-      temp.push({
-        fileId: '',
-        fileName: selectedFile.name,
-        file: selectedFile,
-      });
-      this.setState({
-        rejFileList: temp,
-      });
-    });
-  };
-
-  onDownloadImage = fileId => {};
-
-  onDeleteImage = index => {
-    const { rejFileList } = this.state;
-    const { deleteRejectImageAction } = this.props;
-    const temp = rejFileList;
-
-    deleteRejectImageAction(temp[index].fileId).then(() => {
-      temp.splice(index, 1);
-      this.setState({
-        rejFileList: temp,
-      });
-    });
-  };
-
   renderReasonModalStep2 = () => {
-    const { rejFileList, uploadDisabled } = this.state;
-    const {
-      data: { fileSysConfiguration },
-    } = this.props;
-    let accept = '';
-    if (!uploadDisabled) {
-      fileSysConfiguration.allowedFileTypes.forEach(item => {
-        accept += `.${item}, `;
-      });
-    }
+    const { rejFileList, workingSample } = this.state;
+    const submissionType = FileSubmissionRule.sampleIdentification.rejectReceiveSample.type;
+    const submissionId =
+      FileSubmissionRule.sampleIdentification.rejectReceiveSample.prefix + workingSample.sampleId;
     return (
-      <form>
-        <DropBox onUpload={this.onUploadImages} accept={accept} disabled={uploadDisabled} />
-        <div className="upload-drop-zone__file mt-4 mb-4">
-          <ul className="">
-            {rejFileList &&
-              rejFileList.map((item, index) => (
-                <li className="" id="" key={`image_upload__${index.toString()}`}>
-                  {`${item.fileName}`}
-                  <div className="remove-button" onClick={() => this.onDeleteImage(index)} />
-                </li>
-              ))}
-          </ul>
-        </div>
-      </form>
+      <DropBox
+        submissionType={submissionType}
+        submissionId={submissionId}
+        fileList={rejFileList}
+        ref={ref => {
+          this.dropBoxRef = ref;
+        }}
+      />
     );
   };
 

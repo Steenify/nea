@@ -172,41 +172,44 @@ class CertificationTab extends Component {
                         type="text"
                         className="searchTextfield"
                         placeholder="Enter"
+                        disabled={!isEmailChecked}
                         onChange={this.onSearchEmail}
                       />
                       <SearchIcon className="searchIcon" />
                     </div>
                     <div className="chkboxCont">
-                      {filteredEmailGroups.map((group, i) => (
-                        <div
-                          className="custom-control custom-checkbox marginBottom15"
-                          key={`email_group_${i}`}
-                        >
-                          <input
-                            type="checkbox"
-                            className="custom-control-input"
-                            id={`email_group_check_${i}`}
-                            checked={selectedEmailGroup.includes(group.configGroup)}
-                            onChange={() => this.onSelectEmailGroup(group.configGroup)}
-                          />
-                          <label
-                            className="custom-control-label"
-                            htmlFor={`email_group_check_${i}`}
+                      {isEmailChecked &&
+                        filteredEmailGroups.map((group, i) => (
+                          <div
+                            className="custom-control custom-checkbox marginBottom15"
+                            key={`email_group_${i}`}
                           >
-                            <p className="font-weight-bold mb-0">{group.configGroup}</p>
-                            {filteredEmailGroups[i].userNameList.split(',').map((email, k) => (
-                              <p className="small-grey-text mb-0" key={`email_group_${i}_${k}`}>
-                                {email}
-                              </p>
-                            ))}
-                          </label>
-                        </div>
-                      ))}
+                            <input
+                              type="checkbox"
+                              className="custom-control-input"
+                              id={`email_group_check_${i}`}
+                              checked={selectedEmailGroup.includes(group.configGroup)}
+                              onChange={() => this.onSelectEmailGroup(group.configGroup)}
+                            />
+                            <label
+                              className="custom-control-label"
+                              htmlFor={`email_group_check_${i}`}
+                            >
+                              <p className="font-weight-bold mb-0">{group.configGroup}</p>
+                              {filteredEmailGroups[i].userNameList.split(',').map((email, k) => (
+                                <p className="small-grey-text mb-0" key={`email_group_${i}_${k}`}>
+                                  {email}
+                                </p>
+                              ))}
+                            </label>
+                          </div>
+                        ))}
                     </div>
                   </div>
                 </div>
                 <div className="col-md-6 col-xl-8">
-                  {selectedEmailGroup &&
+                  {isEmailChecked &&
+                    selectedEmailGroup &&
                     selectedEmailGroup.map((item, index) => (
                       <label
                         className="email-groups mr-2 bg-light-blue"

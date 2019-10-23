@@ -11,6 +11,9 @@ import {
 } from 'constants/data-list';
 
 import { getFindingStatusLOV } from 'services/LOV/sampleInspectionForm';
+import { toast } from 'react-toastify';
+import DropBox from 'components/common/dropbox';
+import CustomModal from 'components/common/modal';
 
 import { submitFindingAction } from '../../action';
 
@@ -27,6 +30,8 @@ const initialState = {
   sampleTreatmentLOV: SampleTreatmentLOV,
   selectedSpecimenIndex: 0,
   selectedSpeciesIndex: 0,
+  rejFileList: [],
+  isShowRemoveModal: false,
 };
 
 class EditableFindings extends React.Component {
@@ -163,8 +168,11 @@ class EditableFindings extends React.Component {
             key={`specimen_stage_field_array_${stage}`}
             name="specimenStage"
             render={arrayHelpers => (
-              <li className="form-nea__block" key={`specimen_stage_${stage}_${index.toString()}`}>
-                <div className="nea-chkbx form-group">
+              <li
+                className="form-nea__block form-group"
+                key={`specimen_stage_${stage}_${index.toString()}`}
+              >
+                <div className="nea-chkbx form-group mb-0">
                   <label className="custom-chckbbox">
                     Adult
                     <input
@@ -273,6 +281,16 @@ class EditableFindings extends React.Component {
     });
   };
 
+  onRemoveFinding = () => {
+    const {
+      finding: { findingsId },
+      onRemove,
+      sampleId,
+    } = this.props;
+    if (onRemove) onRemove({ sampleId, findingsId });
+    this.setState({ isShowRemoveModal: false });
+  };
+
   render() {
     const { finding, index, onClear, onSave } = this.props;
     const {
@@ -299,6 +317,7 @@ class EditableFindings extends React.Component {
       vectorOfDiseaseLOV,
       purposeLOV,
       sampleTreatmentLOV,
+      isShowRemoveModal,
     } = this.state;
     return (
       <div>
@@ -312,20 +331,26 @@ class EditableFindings extends React.Component {
           }}
           validate={values => {
             const errors = {};
-            errors.specimenName = !values.specimenName ? 'Required' : null;
-            if (values.sampleTreatment === 'Research') {
-              errors.purpose = !values.purpose ? 'Required' : null;
-              errors.researcherName = !values.researcherName ? 'Required' : null;
-            }
-            if (values.findingStatus === 'Others') {
-              errors.remarks = !values.remarks
-                ? 'Remark must be entered if Findings is ‘Others’'
-                : null;
+            const checkStatusInvalid =
+              values.findingStatus !== 'Pending' && values.findingStatus !== 'Identified';
+            if (checkStatusInvalid) {
+              if (values.findingStatus === 'Others') {
+                errors.remarks = !values.remarks
+                  ? 'Remark must be entered if Findings is ‘Others’'
+                  : null;
+              }
+            } else {
+              errors.specimenName = !values.specimenName ? 'Required' : null;
+              if (values.sampleTreatment === 'Research') {
+                errors.purpose = !values.purpose ? 'Required' : null;
+                errors.researcherName = !values.researcherName ? 'Required' : null;
+              }
             }
 
             return errors;
           }}
           onSubmit={(values, actions) => {
+            console.log(this.dropBoxRef.getFileIdList());
             if (onSave) {
               const data = {
                 barcodeId: 'string',
@@ -350,256 +375,336 @@ class EditableFindings extends React.Component {
             actions.setSubmitting(false);
             actions.setErrors({});
           }}
-          render={({ values, errors, status, touched, isSubmitting, setFieldValue }) => (
-            <Form>
-              <div className="row section">
-                <div className="col-md-9 col-xl-6">
-                  <div className="row nea-select-box form-group">
-                    <div className="col-md-4 col-xl-3">
-                      <label className="col-form-label">Findings {index}</label>
-                    </div>
-                    <div className="col-md-8 col-xl-9">
-                      <Field
-                        component="select"
-                        name="findingStatus"
-                        className="form-control"
-                        placeholder="Please select"
-                      >
-                        {statusLOV.map((item, sIndex) => (
-                          <option value={item} key={`finding_status_select_${sIndex.toString()}`}>
-                            {item}
-                          </option>
-                        ))}
-                      </Field>
-                    </div>
-                  </div>
-                </div>
-                <div className="col-md-3 col-xl-6">
-                  <div className="nea-btn-group">
-                    <button
-                      type="reset"
-                      className="btn btn-outline-primary mr-2"
-                      disabled={isSubmitting}
-                      onClick={this.onClickClear}
-                    >
-                      Clear
-                    </button>
-                    <button type="submit" className="btn btn-primary" disabled={isSubmitting}>
-                      Save
-                    </button>
-                  </div>
-                </div>
-              </div>
-              <div className="row section">
-                <div className="col-md-12 col-xl-6">
-                  <div className="nea-select-box form-group row">
-                    <div className="col-md-3 col-xl-3">
-                      <label className="col-form-label">Specimen</label>
-                      <ErrorMessage
-                        className="col-form-error-label"
-                        name="specimenName"
-                        component="div"
-                      />
-                    </div>
-                    <div className="col-md-9 col-xl-9">
-                      <Field
-                        component="select"
-                        name="specimenName"
-                        className="form-control"
-                        placeholder="Please select"
-                        onChange={e => {
-                          const { value } = e.target;
-                          setFieldValue('specimenName', value);
-                          this.onSelectSpecimen(value);
-                        }}
-                      >
-                        {specimenLOV.map((specimen, index) => (
-                          <option
-                            key={`specimen_type_${index + 1}`}
-                            value={specimen.value !== undefined ? specimen.value : specimen.name}
-                          >
-                            {specimen.name}
-                          </option>
-                        ))}
-                      </Field>
-                    </div>
-                  </div>
-                </div>
-                <div className="col-md-12 col-xl-6 form-nea__checkgroup">
-                  {values.specimenName && (
-                    <div className="form-nea__checkgroup-toggle show">
-                      {values.specimenName === 'Rodent' && (
-                        <div className="nea-select-box form-group marginBottom15">
-                          <div className="row">
-                            <div className="col-md-3 col-xl-5">
-                              <label className="col-form-label">Specimen Type</label>
-                            </div>
-                            <div className="col-md-9 col-xl-7">
-                              <Field
-                                component="select"
-                                name="specimenType"
-                                className="form-control"
-                                placeholder="Please select"
-                              >
-                                {specimenTypeLOV.map((specimen, rIndex) => (
-                                  <option
-                                    key={`rodent_specimen_type_${rIndex.toString()}`}
-                                    value={specimen}
-                                  >
-                                    {specimen}
-                                  </option>
-                                ))}
-                              </Field>
-                            </div>
-                          </div>
-                        </div>
-                      )}
-                      {values.specimenName !== 'Rodent' && (
-                        <div className="form-group marginBottom15">
-                          <div className="row">
-                            <div className="col-md-3 col-xl-12">
-                              <label className="col-form-label">Specimen Stage</label>
-                            </div>
-                            <div className="col-md-9 col-xl-12">
-                              {this.renderSpecimenStage(values, setFieldValue)}
-                            </div>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  )}
-                </div>
-              </div>
-              <div className="row section">
-                <div className="col-md-9 col-xl-6">
-                  <div className="nea-select-box form-group">
-                    <div className="row">
-                      <div className="col-md-4 col-xl-3">
-                        <label className="col-form-label">Species</label>
+          render={({ values, errors, status, touched, isSubmitting, setFieldValue }) => {
+            const checkSpecimen = values.specimenName;
+            const checkStatusInvalid =
+              values.findingStatus !== 'Pending' && values.findingStatus !== 'Identified';
+            return (
+              <Form>
+                <div className="row section">
+                  <div className="col-md-9 col-xl-6">
+                    <div className="row nea-select-box form-group">
+                      <div className="col-md-3 col-xl-3">
+                        <label className="col-form-label">Findings {index}</label>
                       </div>
-                      <div className="col-md-8 col-xl-9">
+                      <div className="col-md-9 col-xl-9">
                         <Field
                           component="select"
-                          name="speciesName"
+                          name="findingStatus"
                           className="form-control"
                           placeholder="Please select"
-                          onChange={e => {
-                            const { value } = e.target;
-                            setFieldValue('speciesName', value);
-                            this.onSelectSpecies(value);
-                          }}
                         >
-                          {speciesLOV.map((item, index) => (
-                            <option
-                              value={item.value !== undefined ? item.value : item.name}
-                              key={`species_type_${index + 1}`}
-                            >
-                              {item.name}
+                          {statusLOV.map((item, sIndex) => (
+                            <option value={item} key={`finding_status_select_${sIndex.toString()}`}>
+                              {item}
                             </option>
                           ))}
                         </Field>
                       </div>
                     </div>
                   </div>
-                </div>
-              </div>
-              <div className="row section">
-                <div className="col-md-12 col-xl-6">
-                  <div className="nea-text-box form-group">
-                    <div className="row">
-                      <div className="col-md-3">
-                        <label className="col-form-label">Vector of Diseases</label>
-                      </div>
-                      <div className="col-md-9">
-                        <Field
-                          type="text"
-                          name="vectorOfDisease"
-                          className="form-control textField"
-                          value={vectorOfDiseaseLOV}
-                          readOnly
-                        />
-                      </div>
+                  <div className="col-md-3 col-xl-6">
+                    <div className="nea-btn-group">
+                      <button
+                        type="button"
+                        className="btn btn-outline-danger mr-2"
+                        disabled={isSubmitting}
+                        onClick={() => this.setState({ isShowRemoveModal: true })}
+                      >
+                        Remove
+                      </button>
+                      <button
+                        type="reset"
+                        className="btn btn-outline-primary mr-2"
+                        disabled={isSubmitting}
+                        onClick={this.onClickClear}
+                      >
+                        Clear
+                      </button>
+                      <button type="submit" className="btn btn-primary" disabled={isSubmitting}>
+                        Save
+                      </button>
                     </div>
                   </div>
                 </div>
-              </div>
-              <div className="row section">
-                <div className="col-xl-6 col-md-12">
-                  <div className="form-group mb-md-3">
-                    <div className="row">
-                      <div className="col-3">
-                        <label className="col-form-label">Sample Treatment</label>
-                      </div>
-                      <div className="col-9 btn-group btn-group-toggle" data-toggle="buttons">
-                        {sampleTreatmentLOV.map((treatment, tIndex) => (
-                          <label
-                            key={`sample_treatment_${tIndex + 1}`}
-                            className={`btn btn-primary ${
-                              values.sampleTreatment === treatment ? 'active' : ''
-                            }`}
-                          >
-                            <Field type="radio" name="sampleTreatment" value={treatment} />
-                            {treatment}
-                          </label>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                {values.sampleTreatment === 'Research' && (
-                  <div className="col-xl-6 col-md-12 form-nea__checkgroup">
-                    <div className="form-nea__checkgroup-toggle show">
-                      <div className="nea-select-box form-group marginBottom15">
-                        <div className="row">
-                          <div className="col-md-3 col-xl-5">
-                            <label className="col-form-label">Purpose</label>
+                {!checkStatusInvalid && (
+                  <>
+                    <div className="row section">
+                      <div className="col-md-12 col-xl-6">
+                        <div className="nea-select-box form-group row">
+                          <div className="col-md-3 col-xl-3">
+                            <label className="col-form-label">Specimen</label>
                             <ErrorMessage
                               className="col-form-error-label"
-                              name="purpose"
+                              name="specimenName"
                               component="div"
                             />
                           </div>
-                          <div className="col-md-9 col-xl-7">
+                          <div className="col-md-9 col-xl-9">
                             <Field
                               component="select"
-                              name="purpose"
+                              name="specimenName"
                               className="form-control"
                               placeholder="Please select"
+                              onChange={e => {
+                                const { value } = e.target;
+                                setFieldValue('specimenName', value);
+                                this.onSelectSpecimen(value);
+                              }}
                             >
-                              {purposeLOV.map((purpose, pIndex) => (
-                                <option key={`purporse_LOV_${pIndex + 1}`} value={purpose}>
-                                  {purpose}
+                              {specimenLOV.map((specimen, index) => (
+                                <option
+                                  key={`specimen_type_${index + 1}`}
+                                  value={
+                                    specimen.value !== undefined ? specimen.value : specimen.name
+                                  }
+                                >
+                                  {specimen.name}
                                 </option>
                               ))}
                             </Field>
                           </div>
                         </div>
                       </div>
-                      <div className="nea-text-box form-group">
-                        <div className="row">
-                          <div className="col-md-3 col-xl-5">
-                            <label className="col-form-label">Officer Name</label>
-                            <ErrorMessage
-                              className="col-form-error-label"
-                              name="researcherName"
-                              component="div"
-                            />
+                      <div className="col-md-12 col-xl-6 form-nea__checkgroup">
+                        {checkSpecimen && (
+                          <div className="form-nea__checkgroup-toggle show">
+                            {values.specimenName === 'Rodent' && (
+                              <div className="nea-select-box form-group marginBottom15">
+                                <div className="row">
+                                  <div className="col-md-3 col-xl-5">
+                                    <label className="col-form-label">Specimen Type</label>
+                                  </div>
+                                  <div className="col-md-9 col-xl-7">
+                                    <Field
+                                      component="select"
+                                      name="specimenType"
+                                      className="form-control"
+                                      placeholder="Please select"
+                                    >
+                                      {specimenTypeLOV.map((specimen, rIndex) => (
+                                        <option
+                                          key={`rodent_specimen_type_${rIndex.toString()}`}
+                                          value={specimen}
+                                        >
+                                          {specimen}
+                                        </option>
+                                      ))}
+                                    </Field>
+                                  </div>
+                                </div>
+                              </div>
+                            )}
+                            {values.specimenName !== 'Rodent' && (
+                              <div className="form-group marginBottom15">
+                                <div className="row">
+                                  <div className="col-md-3 col-xl-12">
+                                    <label className="col-form-label">Specimen Stage</label>
+                                  </div>
+                                  <div className="col-md-9 col-xl-12">
+                                    {this.renderSpecimenStage(values, setFieldValue)}
+                                  </div>
+                                </div>
+                              </div>
+                            )}
+                            <div className="nea-text-box form-group">
+                              <div className="row">
+                                <div className="col-3">
+                                  <label className="col-form-label">Remarks</label>
+                                  <ErrorMessage
+                                    className="col-form-error-label"
+                                    name="remarks"
+                                    component="div"
+                                  />
+                                </div>
+                                <div className="col-9">
+                                  <Field
+                                    component="textarea"
+                                    name="remarks"
+                                    className="form-control"
+                                    rows="3"
+                                    placeholder="Remarks"
+                                  />
+                                </div>
+                              </div>
+                            </div>
                           </div>
-                          <div className="col-md-9 col-xl-7">
+                        )}
+                      </div>
+                    </div>
+                    <div className="row section">
+                      <div className="col-md-9 col-xl-6">
+                        <div className="nea-select-box form-group row">
+                          <div className="col-md-3 col-xl-3">
+                            <label className="col-form-label">Species</label>
+                          </div>
+                          <div className="col-md-9 col-xl-9">
+                            <Field
+                              component="select"
+                              name="speciesName"
+                              className="form-control"
+                              placeholder="Please select"
+                              disabled={!checkSpecimen}
+                              onChange={e => {
+                                const { value } = e.target;
+                                setFieldValue('speciesName', value);
+                                this.onSelectSpecies(value);
+                              }}
+                            >
+                              {checkSpecimen &&
+                                speciesLOV.map((item, index) => (
+                                  <option
+                                    value={item.value !== undefined ? item.value : item.name}
+                                    key={`species_type_${index + 1}`}
+                                  >
+                                    {item.name}
+                                  </option>
+                                ))}
+                            </Field>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="row section">
+                      <div className="col-md-12 col-xl-6">
+                        <div className="nea-text-box form-group row">
+                          <div className="col-md-3">
+                            <label className="col-form-label">Vector of Diseases</label>
+                          </div>
+                          <div className="col-md-9">
                             <Field
                               type="text"
-                              name="researcherName"
+                              name="vectorOfDisease"
                               className="form-control textField"
-                              placeholder="Officer Name"
+                              value={vectorOfDiseaseLOV}
+                              readOnly
                             />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="row section">
+                      <div className="col-xl-6 col-md-12">
+                        <div className="form-group mb-md-3">
+                          <div className="row">
+                            <div className="col-3">
+                              <label className="col-form-label">Sample Treatment</label>
+                            </div>
+                            <div className="col-9 btn-group btn-group-toggle" data-toggle="buttons">
+                              {sampleTreatmentLOV.map((treatment, tIndex) => (
+                                <label
+                                  key={`sample_treatment_${tIndex + 1}`}
+                                  className={`btn btn-primary ${
+                                    values.sampleTreatment === treatment ? 'active' : ''
+                                  }`}
+                                >
+                                  <Field type="radio" name="sampleTreatment" value={treatment} />
+                                  {treatment}
+                                </label>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      {values.sampleTreatment === 'Research' && (
+                        <div className="col-xl-6 col-md-12 form-nea__checkgroup">
+                          <div className="form-nea__checkgroup-toggle show">
+                            <div className="nea-select-box form-group marginBottom15">
+                              <div className="row">
+                                <div className="col-md-3 col-xl-5">
+                                  <label className="col-form-label">Purpose</label>
+                                  <ErrorMessage
+                                    className="col-form-error-label"
+                                    name="purpose"
+                                    component="div"
+                                  />
+                                </div>
+                                <div className="col-md-9 col-xl-7">
+                                  <Field
+                                    component="select"
+                                    name="purpose"
+                                    className="form-control"
+                                    placeholder="Please select"
+                                  >
+                                    {purposeLOV.map((purpose, pIndex) => (
+                                      <option key={`purporse_LOV_${pIndex + 1}`} value={purpose}>
+                                        {purpose}
+                                      </option>
+                                    ))}
+                                  </Field>
+                                </div>
+                              </div>
+                            </div>
+                            <div className="nea-text-box form-group">
+                              <div className="row">
+                                <div className="col-md-3 col-xl-5">
+                                  <label className="col-form-label">Officer Name</label>
+                                  <ErrorMessage
+                                    className="col-form-error-label"
+                                    name="researcherName"
+                                    component="div"
+                                  />
+                                </div>
+                                <div className="col-md-9 col-xl-7">
+                                  <Field
+                                    type="text"
+                                    name="researcherName"
+                                    className="form-control textField"
+                                    placeholder="Officer Name"
+                                  />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </>
+                )}
+                {checkStatusInvalid && (
+                  <div className="row section">
+                    <div className="col-md-12 col-xl-6">
+                      <div className="nea-text-box form-group row">
+                        <div className="col-3">
+                          <label className="col-form-label">Remarks</label>
+                          <ErrorMessage
+                            className="col-form-error-label"
+                            name="remarks"
+                            component="div"
+                          />
+                        </div>
+                        <div className="col-9">
+                          <Field
+                            component="textarea"
+                            name="remarks"
+                            className="form-control"
+                            rows="3"
+                            placeholder="Remarks"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <div className="col-md-12 col-xl-6 form-nea__checkgroup">
+                      <div className="form-nea__checkgroup-toggle show">
+                        <div className="form-group marginBottom15">
+                          <div className="row">
+                            <div className="col-md-3 col-xl-3">
+                              <label className="col-form-label">Images</label>
+                            </div>
+                            <div className="col-md-9 col-xl-9">
+                              <DropBox
+                                ref={ref => {
+                                  this.dropBoxRef = ref;
+                                }}
+                              />
+                            </div>
                           </div>
                         </div>
                       </div>
                     </div>
                   </div>
                 )}
-              </div>
-              <div className="row section">
+                {/* <div className="row section">
                 <div className="col-12">
                   <div className="nea-text-box form-group">
                     <div className="row">
@@ -623,9 +728,18 @@ class EditableFindings extends React.Component {
                     </div>
                   </div>
                 </div>
-              </div>
-            </Form>
-          )}
+              </div> */}
+              </Form>
+            );
+          }}
+        />
+        <CustomModal
+          isOpen={isShowRemoveModal}
+          headerTitle="Confirm remove finding."
+          cancelTitle="Cancel"
+          onCancel={() => this.setState({ isShowRemoveModal: false })}
+          confirmTitle="Confirm"
+          onConfirm={this.onRemoveFinding}
         />
       </div>
     );

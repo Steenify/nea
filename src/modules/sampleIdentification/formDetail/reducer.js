@@ -6,6 +6,7 @@ import {
   FORM_DETAIL_ADD_FINDINGS,
   FORM_DETAIL_SUBMIT_FINDINGS,
   FORM_DETAIL_TOGGLE_FINDINGS,
+  FORM_DETAIL_REMOVE_FINDINGS,
 } from './action';
 
 const initialState = {
@@ -147,6 +148,56 @@ const reducer = (state = initialState, action) => {
       } else {
         habitatGroups[habitatIndex].samples[sampleIndex].findings = [findingEmpty];
       }
+      return update(state, {
+        ui: {
+          isLoading: { $set: false },
+          errorMessage: { $set: null },
+          editingFindingIds: { $set: editingFindingIds },
+        },
+        data: {
+          formDetail: {
+            analysis: {
+              habitatGroups: { $set: habitatGroups },
+            },
+          },
+        },
+      });
+    }
+    case FORM_DETAIL_REMOVE_FINDINGS: {
+      const { findingsId, sampleId } = payload;
+      const {
+        ui: { editingFindingIds },
+        data: {
+          formDetail: {
+            analysis: { habitatGroups },
+          },
+        },
+      } = state;
+      let habitatIndex = -1;
+      let sampleIndex = -1;
+      habitatGroups.forEach((habitat, hIndex) => {
+        if (habitat.samples) {
+          habitat.samples.forEach((sample, sIndex) => {
+            if (sample.sampleId === sampleId) {
+              habitatIndex = hIndex;
+              sampleIndex = sIndex;
+            }
+          });
+        }
+      });
+      if (habitatIndex === -1 || sampleIndex === -1) {
+        return update(state, {
+          ui: {
+            isLoading: { $set: false },
+            errorMessage: { $set: 'Failed to remove findings' },
+          },
+        });
+      }
+      editingFindingIds.delete(findingsId);
+      const fIndex = habitatGroups[habitatIndex].samples[sampleIndex].findings.findIndex(
+        item => item.findingsId === findingsId,
+      );
+      habitatGroups[habitatIndex].samples[sampleIndex].findings.splice(fIndex, 1);
       return update(state, {
         ui: {
           isLoading: { $set: false },
