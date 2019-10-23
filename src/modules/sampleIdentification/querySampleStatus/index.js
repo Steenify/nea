@@ -43,11 +43,14 @@ const columns = [
     accessor: 'officerName',
   },
   {
-    Header: 'Sample ID',
-    accessor: 'sampleId',
+    Header: 'Barcode ID',
+    accessor: 'barcodeId',
     Cell: cellInfo => (
-      <Link className="text-blue" to={`/sample-identification/detail/${cellInfo.row.sampleId}`}>
-        {cellInfo.row.sampleId}
+      <Link
+        className="text-blue"
+        to={`/sample-identification/detail/${cellInfo.row._original.sampleId}`}
+      >
+        {cellInfo.row.barcodeId}
       </Link>
     ),
   },
@@ -63,8 +66,8 @@ const columns = [
 
 const searchData = [
   {
-    label: 'Sample ID',
-    value: 'sampleId',
+    label: 'Barcode ID',
+    value: 'barcodeId',
   },
   {
     label: 'Officer Name',
@@ -101,7 +104,7 @@ class QuerySampleStatus extends Component {
       filterValue: null,
       datePickerValue: null,
       searchText: '',
-      searchType: 'sampleId',
+      searchType: 'barcodeId',
     };
 
     this.filterTaskList = debounce(this.filterTaskList, 500);
