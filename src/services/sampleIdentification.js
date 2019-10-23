@@ -22,9 +22,9 @@ const SAMPLE_IDENTIFICATION_API = {
   SUBMIT_RECEIVED_SAMPLE:
     '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/recSamp/submitReceivedSamples',
   CERTIFY_FINDINGS:
-    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/ident/certifyForm',
+    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/identify/certifyForm',
   SUBMIT_FINDINGS:
-    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/ident/submitFindings',
+    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/identify/submitFindings',
 };
 
 export const getListTasksClaim = (data = { roCdList: ['string'] }) =>

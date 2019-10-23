@@ -3,7 +3,8 @@
 /* eslint-disable no-nested-ternary */
 /* eslint-disable react/jsx-fragments */
 import React, { Fragment, Component } from 'react';
-import { Link, withRouter } from 'react-router-dom';
+import { withRouter } from 'react-router-dom';
+import { storeData } from 'utils';
 
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
@@ -13,49 +14,10 @@ import Paging from 'components/common/pagination';
 import InPageLoading from 'components/common/inPageLoading';
 import { connect } from 'react-redux';
 import ReactTable from 'react-table';
-import Moment from 'moment';
-import { dateTimeFormatStrings } from 'utils';
 import { debounce } from 'lodash';
 import { sampleMyWorkspaceSearch, sampleMyWorkspaceFilter } from './action';
 
 import './style.scss';
-
-const columns = [
-  {
-    Header: 'Breeding Detection',
-    accessor: 'breedingDate',
-    headerClassName: 'header-right',
-  },
-  {
-    Header: 'Received at',
-    accessor: 'receivedDate',
-  },
-  {
-    Header: 'RO',
-    accessor: 'regionOfficeCode',
-    width: 200,
-  },
-  {
-    Header: 'Officer Name',
-    accessor: 'inspectorName',
-  },
-  {
-    Header: 'Barcode ID',
-    accessor: 'barcodeId',
-    Cell: cellInfo => (
-      <Link
-        className="text-blue"
-        to={`/sample-identification/detail/${cellInfo.row._original.sampleId}`}
-      >
-        {cellInfo.row.barcodeId}
-      </Link>
-    ),
-  },
-  {
-    Header: 'Status',
-    accessor: 'sampleStatusCd',
-  },
-];
 
 class MyWorkspace extends Component {
   constructor(props) {
@@ -147,20 +109,66 @@ class MyWorkspace extends Component {
     return {};
   };
 
+  navigateToDetail = (sampleId, barcodeId) => {
+    const { history } = this.props;
+    storeData('scanned_barcodeId', barcodeId);
+    history.push(`/sample-identification/detail/${sampleId}`);
+    this.setState({
+      barcodeId: '',
+    });
+  };
+
   render() {
-    const { page, pageSize, barcodeId } = this.state;
+    const { page, pageSize } = this.state;
     const {
       ui: { isLoading },
       data: { filteredTaskList, scannedSample },
       fontSize,
-      history,
-      resetClaimTaskReducerAction,
     } = this.props;
 
     if (scannedSample) {
-      history.push(`/sample-identification/detail/${barcodeId}`);
-      resetClaimTaskReducerAction();
+      this.navigateToDetail(scannedSample.sampleId, scannedSample.barcodeId);
     }
+
+    const columns = [
+      {
+        Header: 'Breeding Detection',
+        accessor: 'breedingDate',
+        headerClassName: 'header-right',
+      },
+      {
+        Header: 'Received at',
+        accessor: 'receivedDate',
+      },
+      {
+        Header: 'RO',
+        accessor: 'regionOfficeCode',
+        width: 200,
+      },
+      {
+        Header: 'Officer Name',
+        accessor: 'inspectorName',
+      },
+      {
+        Header: 'Barcode ID',
+        accessor: 'barcodeId',
+        Cell: cellInfo => (
+          <a
+            href="#"
+            className="text-blue"
+            onClick={() =>
+              this.navigateToDetail(cellInfo.row._original.sampleId, cellInfo.row.barcodeId)
+            }
+          >
+            {cellInfo.row.barcodeId}
+          </a>
+        ),
+      },
+      {
+        Header: 'Status',
+        accessor: 'sampleStatusCd',
+      },
+    ];
 
     return (
       <Fragment>

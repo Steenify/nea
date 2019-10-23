@@ -1,7 +1,7 @@
 /* eslint-disable no-console */
 /* eslint-disable operator-linebreak */
 import { getQueriesStatus } from 'services/sampleIdentification';
-import { actionCreator, sortFunc } from 'utils';
+import { actionCreator, sortFunc, dateTimeFormatStrings } from 'utils';
 import { dataSuccess } from 'constants/api-fake-data/fake-sample-claim-tasks';
 import Moment from 'moment';
 import { toast } from 'react-toastify';
@@ -22,8 +22,6 @@ export const sampleQueryStatusFilter = ({
       },
     },
   } = getState();
-
-  const today = Moment();
   const filteredList = taskList
     .filter(item => {
       let check = true;
@@ -33,10 +31,11 @@ export const sampleQueryStatusFilter = ({
           searchText === '' || item[searchType].toLowerCase().includes(searchText.toLowerCase());
       }
       if (datePickerValue) {
-        const { startDate } = datePickerValue;
-        const endDate = (datePickerValue.endDate ? datePickerValue.endDate : today).endOf('day');
-        const dateCompare = Moment(item[datePickerValue.selectedValue]);
-        check = endDate.diff(dateCompare) >= 0 && check;
+        const { startDate, endDate } = datePickerValue;
+        const dateCompare = Moment(item[datePickerValue.selectedValue], dateTimeFormatStrings);
+        if (endDate) {
+          check = endDate.endOf('day').diff(dateCompare) >= 0 && check;
+        }
         if (startDate) {
           check = dateCompare.diff(startDate.startOf('day')) >= 0 && check;
         }
@@ -45,16 +44,16 @@ export const sampleQueryStatusFilter = ({
         // console.log('Filter', filterValue);
         const { regions, officerNames, labAnalystNames, statuses } = filterValue;
         if (regions && regions.length > 0) {
-          check = check && (regions.includes('All') || regions.includes(item.depositedBy));
+          check = check && (regions.includes('All') || regions.includes(item.ro));
         }
         if (officerNames && officerNames.length > 0) {
-          check = check && officerNames.includes(item.sendBy);
+          check = check && officerNames.includes(item.officerName);
         }
         if (labAnalystNames && labAnalystNames.length > 0) {
-          check = check && labAnalystNames.includes(item.receivedBy);
+          check = check && labAnalystNames.includes(item.labAnalystName);
         }
         if (statuses && statuses.length > 0) {
-          check = check && (statuses.includes('All') || statuses.includes(item.sampleStatusCd));
+          check = check && (statuses.includes('All') || statuses.includes(item.sampleStatus));
         }
       }
       return check;

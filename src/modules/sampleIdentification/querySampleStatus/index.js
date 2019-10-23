@@ -4,7 +4,8 @@
 /* eslint-disable no-nested-ternary */
 /* eslint-disable react/jsx-fragments */
 import React, { Fragment, Component } from 'react';
-import { Link, withRouter } from 'react-router-dom';
+import { withRouter } from 'react-router-dom';
+import { storeData } from 'utils';
 
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
@@ -15,7 +16,6 @@ import Paging from 'components/common/pagination';
 import SearchBox from 'components/common/searchBox';
 import { connect } from 'react-redux';
 import ReactTable from 'react-table';
-import Moment from 'moment';
 import { debounce } from 'lodash';
 import DateRangePickerSelect from 'components/common/dateRangPickerSelect';
 import Filter, { FilterType } from 'components/common/filter';
@@ -23,46 +23,6 @@ import InPageLoading from 'components/common/inPageLoading';
 import { sampleQueryStatusSearch, sampleQueryStatusFilter } from './action';
 
 import './style.scss';
-
-const columns = [
-  {
-    Header: 'Breeding Detection',
-    accessor: 'breedingDectionDate',
-  },
-  {
-    Header: 'Received by EHI',
-    accessor: 'receivedDate',
-  },
-  {
-    Header: 'RO',
-    accessor: 'ro',
-    width: 100,
-  },
-  {
-    Header: 'Officer Name',
-    accessor: 'officerName',
-  },
-  {
-    Header: 'Barcode ID',
-    accessor: 'barcodeId',
-    Cell: cellInfo => (
-      <Link
-        className="text-blue"
-        to={`/sample-identification/detail/${cellInfo.row._original.sampleId}`}
-      >
-        {cellInfo.row.barcodeId}
-      </Link>
-    ),
-  },
-  {
-    Header: 'Lab Analyst Name',
-    accessor: 'officerName',
-  },
-  {
-    Header: 'Status',
-    accessor: 'sampleStatus',
-  },
-];
 
 const searchData = [
   {
@@ -211,6 +171,12 @@ class QuerySampleStatus extends Component {
     return {};
   };
 
+  navigateToDetail = (sampleId, barcodeId) => {
+    const { history } = this.props;
+    storeData('scanned_barcodeId', barcodeId);
+    history.push(`/sample-identification/detail/${sampleId}`);
+  };
+
   render() {
     const { page, pageSize, sortValue, searchText } = this.state;
     const {
@@ -223,7 +189,7 @@ class QuerySampleStatus extends Component {
         type: FilterType.SELECT,
         id: 'regions',
         title: 'RO',
-        values: ['All', 'CRO', 'ERO', 'WRO'],
+        values: ['CRO', 'ERO', 'WRO'],
       },
       {
         type: FilterType.SEARCH,
@@ -241,14 +207,49 @@ class QuerySampleStatus extends Component {
         type: FilterType.SELECT,
         id: 'statuses',
         title: 'Status',
-        values: [
-          'All',
-          'Sending to EHI',
-          'Received by EHI',
-          'Pending ID',
-          'ID Completed',
-          'Rejected',
-        ],
+        values: ['Sending to EHI', 'Received by EHI', 'Pending ID', 'ID Completed', 'Rejected'],
+      },
+    ];
+    const columns = [
+      {
+        Header: 'Breeding Detection',
+        accessor: 'breedingDectionDate',
+      },
+      {
+        Header: 'Received by EHI',
+        accessor: 'receivedDate',
+      },
+      {
+        Header: 'RO',
+        accessor: 'ro',
+        width: 100,
+      },
+      {
+        Header: 'Officer Name',
+        accessor: 'officerName',
+      },
+      {
+        Header: 'Barcode ID',
+        accessor: 'barcodeId',
+        Cell: cellInfo => (
+          <a
+            href="#"
+            className="text-blue"
+            onClick={() =>
+              this.navigateToDetail(cellInfo.row._original.sampleId, cellInfo.row.barcodeId)
+            }
+          >
+            {cellInfo.row.barcodeId}
+          </a>
+        ),
+      },
+      {
+        Header: 'Lab Analyst Name',
+        accessor: 'labAnalystName',
+      },
+      {
+        Header: 'Status',
+        accessor: 'sampleStatus',
       },
     ];
     return (

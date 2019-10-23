@@ -4,6 +4,7 @@
 /* eslint-disable react/jsx-one-expression-per-line */
 import React from 'react';
 import { connect } from 'react-redux';
+import { getData, storeData } from 'utils';
 
 import Accordion from 'components/common/accordion';
 import ReadOnlyFindings from './readonlyFindings';
@@ -22,7 +23,17 @@ class AnalysisTab extends React.Component {
     super(props);
     this.state = {
       habitatGroups: props.detail.habitatGroups,
+      scannedBarcodeId: '',
     };
+  }
+
+  async componentDidMount() {
+    const scannedBarcodeId = await getData('scanned_barcodeId');
+    storeData('scanned_barcodeId', '');
+    console.log('scannedBarcodeId', scannedBarcodeId);
+    this.setState({
+      scannedBarcodeId,
+    });
   }
 
   onAddFindingForSample = sampleId => {
@@ -70,7 +81,7 @@ class AnalysisTab extends React.Component {
   };
 
   render() {
-    const { habitatGroups } = this.state;
+    const { habitatGroups, scannedBarcodeId } = this.state;
     const {
       detail,
       ui: { editingFindingIds },
@@ -117,6 +128,7 @@ class AnalysisTab extends React.Component {
                       key={`habitat_${hIndex + 1}_sample_${sIndex + 1}`}
                       id={`habitat_${hIndex + 1}_sample_${sIndex + 1}`}
                       isEdit={update}
+                      isOpen={scannedBarcodeId === barcodeId}
                       headerColor={headerColor}
                       headerChildren={
                         <>

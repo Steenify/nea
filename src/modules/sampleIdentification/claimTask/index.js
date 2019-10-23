@@ -4,7 +4,8 @@
 /* eslint-disable no-nested-ternary */
 /* eslint-disable react/jsx-fragments */
 import React, { Fragment, Component } from 'react';
-import { Link, withRouter } from 'react-router-dom';
+import { withRouter } from 'react-router-dom';
+import { storeData } from 'utils';
 
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
@@ -25,39 +26,6 @@ import {
 } from './action';
 
 import './style.scss';
-
-const columns = [
-  {
-    Header: 'Breeding Detection',
-    accessor: 'breedingDectionDate',
-    headerClassName: 'header-right',
-  },
-  {
-    Header: 'Received at',
-    accessor: 'receivedDate',
-  },
-  {
-    Header: 'RO',
-    accessor: 'ro',
-    width: 200,
-  },
-  {
-    Header: 'Officer Name',
-    accessor: 'officerName',
-  },
-  {
-    Header: 'Barcode ID',
-    accessor: 'barcodeId',
-    Cell: cellInfo => (
-      <Link
-        className="text-blue"
-        to={`/sample-identification/detail/${cellInfo.row._original.sampleId}`}
-      >
-        {cellInfo.row.barcodeId}
-      </Link>
-    ),
-  },
-];
 
 class ClaimTask extends Component {
   constructor(props) {
@@ -100,16 +68,12 @@ class ClaimTask extends Component {
   onSubmitBarcode = event => {
     event.preventDefault();
     const { barcodeId } = this.state;
-    const { claimSampleAction, resetClaimTaskReducerAction, history } = this.props;
+    const { claimSampleAction } = this.props;
 
     if (barcodeId && barcodeId.trim()) {
       claimSampleAction({ barcodeId: barcodeId.trim() }).then(() => {
         // TODO: need to get Sample Id in order to push to detail
-        history.push(`/sample-identification/detail/${barcodeId}`);
-        resetClaimTaskReducerAction();
-        this.setState({
-          barcodeId: '',
-        });
+        this.navigateToDetail(barcodeId, barcodeId);
       });
     }
   };
@@ -149,6 +113,16 @@ class ClaimTask extends Component {
     return {};
   };
 
+  navigateToDetail = (sampleId, barcodeId) => {
+    const { resetClaimTaskReducerAction, history } = this.props;
+    storeData('scanned_barcodeId', barcodeId);
+    resetClaimTaskReducerAction();
+    this.setState({
+      barcodeId: '',
+    });
+    history.push(`/sample-identification/detail/${sampleId}`);
+  };
+
   render() {
     const { page, pageSize, sortValue, selectedRegion, barcodeId } = this.state;
     const {
@@ -161,6 +135,42 @@ class ClaimTask extends Component {
     const centralCount = taskList.filter(item => item.regionOfficeCode === 'CRO').length;
     const eastCount = taskList.filter(item => item.regionOfficeCode === 'ERO').length;
     const westCount = taskList.filter(item => item.regionOfficeCode === 'WRO').length;
+
+    const columns = [
+      {
+        Header: 'Breeding Detection',
+        accessor: 'breedingDectionDate',
+        headerClassName: 'header-right',
+      },
+      {
+        Header: 'Received at',
+        accessor: 'receivedDate',
+      },
+      {
+        Header: 'RO',
+        accessor: 'ro',
+        width: 200,
+      },
+      {
+        Header: 'Officer Name',
+        accessor: 'officerName',
+      },
+      {
+        Header: 'Barcode ID',
+        accessor: 'barcodeId',
+        Cell: cellInfo => (
+          <a
+            href="#"
+            className="text-blue"
+            onClick={() =>
+              this.navigateToDetail(cellInfo.row._original.sampleId, cellInfo.row.barcodeId)
+            }
+          >
+            {cellInfo.row.barcodeId}
+          </a>
+        ),
+      },
+    ];
 
     return (
       <Fragment style={{ fontSize: `${fontSize}px` }}>
@@ -178,25 +188,25 @@ class ClaimTask extends Component {
                     className={selectedRegion === 'All' ? 'active' : ''}
                     onClick={() => this.onSelectRegion('All')}
                   >
-                    <a>All ({allCount})</a>
+                    <a href="#">All ({allCount})</a>
                   </li>
                   <li
                     className={selectedRegion === 'CRO' ? 'active' : ''}
                     onClick={() => this.onSelectRegion('CRO')}
                   >
-                    <a>CRO ({centralCount})</a>
+                    <a href="#">CRO ({centralCount})</a>
                   </li>
                   <li
                     className={selectedRegion === 'ERO' ? 'active' : ''}
                     onClick={() => this.onSelectRegion('ERO')}
                   >
-                    <a>ERO ({eastCount})</a>
+                    <a href="#">ERO ({eastCount})</a>
                   </li>
                   <li
                     className={selectedRegion === 'WRO' ? 'active' : ''}
                     onClick={() => this.onSelectRegion('WRO')}
                   >
-                    <a>WRO ({westCount})</a>
+                    <a href="#">WRO ({westCount})</a>
                   </li>
                 </ul>
               </div>

@@ -95,6 +95,16 @@ class Filter extends Component {
     });
   };
 
+  onCheckAll = index => {
+    const { data } = this.props;
+    const { selectedValues } = this.state;
+    const isCheckedAll = selectedValues[index].length === data[index].values.length;
+    selectedValues[index] = isCheckedAll ? [] : [...data[index].values];
+    this.setState({
+      selectedValues,
+    });
+  };
+
   onClear = () => {
     const { onChange, data } = this.props;
     const returnData = {};
@@ -191,27 +201,51 @@ class Filter extends Component {
                       </div>
                     </div>
                   )}
-                  {item.type === FilterType.SELECT &&
-                    item.values.map((value, i) => (
+                  {item.type === FilterType.SELECT && (
+                    <>
                       <div
                         className="custom-control custom-checkbox"
-                        key={`filter_select_value__${i}`}
+                        key={`filter_select_value__All`}
                       >
                         <input
                           type="checkbox"
                           className="custom-control-input"
-                          id={`custom_select_check__${index}_${i}`}
-                          checked={selectedValues[index].includes(value)}
-                          onChange={() => this.onChangeValue(index, value)}
+                          id={`custom_select_check__${index}_All`}
+                          checked={
+                            selectedValues[index] &&
+                            selectedValues[index].length === item.values.length
+                          }
+                          onChange={() => this.onCheckAll(index)}
                         />
                         <label
                           className="custom-control-label"
-                          htmlFor={`custom_select_check__${index}_${i}`}
+                          htmlFor={`custom_select_check__${index}_All`}
                         >
-                          {value}
+                          All
                         </label>
                       </div>
-                    ))}
+                      {item.values.map((value, i) => (
+                        <div
+                          className="custom-control custom-checkbox"
+                          key={`filter_select_value__${i + 1}`}
+                        >
+                          <input
+                            type="checkbox"
+                            className="custom-control-input"
+                            id={`custom_select_check__${index}_${i}`}
+                            checked={selectedValues[index].includes(value)}
+                            onChange={() => this.onChangeValue(index, value)}
+                          />
+                          <label
+                            className="custom-control-label"
+                            htmlFor={`custom_select_check__${index}_${i}`}
+                          >
+                            {value}
+                          </label>
+                        </div>
+                      ))}
+                    </>
+                  )}
                 </div>
               ))}
             </div>

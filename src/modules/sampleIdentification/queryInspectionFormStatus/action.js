@@ -1,8 +1,7 @@
 /* eslint-disable no-console */
 /* eslint-disable operator-linebreak */
 import { getQueryInspectionFormStatuses } from 'services/sampleIdentification';
-import { actionCreator, sortFunc } from 'utils';
-import { dataSuccess } from 'constants/api-fake-data/fake-sample-claim-tasks';
+import { actionCreator, sortFunc, dateTimeFormatStrings } from 'utils';
 import Moment from 'moment';
 
 export const FORM_QUERY_STATUS_FILTER = 'FORM_QUERY_STATUS_FILTER';
@@ -21,7 +20,6 @@ export const formQueryStatusFilter = ({
     },
   } = getState();
 
-  const today = Moment();
   const filteredList = taskList
     .filter(item => {
       let check = true;
@@ -31,10 +29,12 @@ export const formQueryStatusFilter = ({
           searchText === '' || item[searchType].toLowerCase().includes(searchText.toLowerCase());
       }
       if (datePickerValue) {
-        const { startDate } = datePickerValue;
-        const endDate = (datePickerValue.endDate ? datePickerValue.endDate : today).endOf('day');
-        const dateCompare = Moment(item[datePickerValue.selectedValue]);
-        check = endDate.diff(dateCompare) >= 0 && check;
+        const { startDate, endDate } = datePickerValue;
+        const dateCompare = Moment(item[datePickerValue.selectedValue], dateTimeFormatStrings);
+        console.log('date compare', dateCompare);
+        if (endDate) {
+          check = endDate.endOf('day').diff(dateCompare) >= 0 && check;
+        }
         if (startDate) {
           check = dateCompare.diff(startDate.startOf('day')) >= 0 && check;
         }
