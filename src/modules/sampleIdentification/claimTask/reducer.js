@@ -2,7 +2,7 @@ import update from 'react-addons-update';
 import {
   SAMPLE_TASK_SEARCH,
   SAMPLE_TASK_FILTER,
-  VALIDATE_BARCODE,
+  CLAIM_SAMPLE,
   RESET_CLAIM_TASK_REDUCER,
 } from './action';
 
@@ -54,13 +54,13 @@ const reducer = (state = initialState, action) => {
           filteredTaskList: { $set: payload },
         },
       });
-    case VALIDATE_BARCODE.PENDING:
+    case CLAIM_SAMPLE.PENDING:
       return update(state, {
         ui: {
           isLoading: { $set: true },
         },
       });
-    case VALIDATE_BARCODE.SUCCESS:
+    case CLAIM_SAMPLE.SUCCESS:
       return update(state, {
         ui: {
           isLoading: { $set: false },
@@ -70,7 +70,7 @@ const reducer = (state = initialState, action) => {
           scannedSample: { $set: payload },
         },
       });
-    case VALIDATE_BARCODE.ERROR:
+    case CLAIM_SAMPLE.ERROR:
       return update(state, {
         ui: {
           isLoading: { $set: false },

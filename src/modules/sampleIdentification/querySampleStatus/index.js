@@ -27,7 +27,7 @@ import './style.scss';
 const columns = [
   {
     Header: 'Breeding Detection',
-    accessor: 'breedingDate',
+    accessor: 'breedingDectionDate',
   },
   {
     Header: 'Received by EHI',
@@ -35,12 +35,12 @@ const columns = [
   },
   {
     Header: 'RO',
-    accessor: 'depositedBy',
+    accessor: 'ro',
     width: 100,
   },
   {
     Header: 'Officer Name',
-    accessor: 'sendBy',
+    accessor: 'officerName',
   },
   {
     Header: 'Sample ID',
@@ -53,40 +53,11 @@ const columns = [
   },
   {
     Header: 'Lab Analyst Name',
-    accessor: 'receivedBy',
+    accessor: 'officerName',
   },
   {
     Header: 'Status',
-    accessor: 'sampleStatusCd',
-  },
-];
-
-const filterData = [
-  {
-    type: FilterType.SELECT,
-    id: 'regions',
-    title: 'RO',
-    values: ['All', 'CRO', 'ERO', 'WRO'],
-  },
-  {
-    type: FilterType.SEARCH,
-    id: 'officerNames',
-    title: 'Officer Name',
-    values: ['RO Officer 1', 'Ben Wong', 'Alex Jones'],
-    api: '',
-  },
-  {
-    type: FilterType.SEARCH,
-    id: 'labAnalystNames',
-    title: 'Lab Analyst Name',
-    values: ['RO Officer 1', 'Ben Wong', 'Alex Jones'],
-    api: '',
-  },
-  {
-    type: FilterType.SELECT,
-    id: 'statuses',
-    title: 'Status',
-    values: ['All', 'Sending to EHI', 'Received by EHI', 'Pending ID', 'ID Completed', 'Rejected'],
+    accessor: 'sampleStatus',
   },
 ];
 
@@ -97,18 +68,18 @@ const searchData = [
   },
   {
     label: 'Officer Name',
-    value: 'sendBy',
+    value: 'officerName',
   },
   {
     label: 'Lab Analyst Name',
-    value: 'receivedBy',
+    value: 'officerName',
   },
 ];
 
 const dateSelectData = [
   {
     label: 'Breeding Detection',
-    value: 'breedingDate',
+    value: 'breedingDectionDate',
   },
   {
     label: 'Received by EHI',
@@ -123,7 +94,7 @@ class QuerySampleStatus extends Component {
       page: 0,
       pageSize: 10,
       sortValue: {
-        id: 'breedingDate',
+        id: 'breedingDectionDate',
         label: 'Breeding Detection',
         desc: false,
       },
@@ -138,7 +109,9 @@ class QuerySampleStatus extends Component {
 
   componentDidMount() {
     const { sampleQueryStatusSearchAction } = this.props;
-    sampleQueryStatusSearchAction();
+    sampleQueryStatusSearchAction().then(() => {
+      if (this.filterRef) this.filterRef.onClear();
+    });
   }
 
   filterTaskList = () => {
@@ -228,9 +201,7 @@ class QuerySampleStatus extends Component {
       if (rowInfo.row._original.isUrgentCase) {
         return { className: 'bg-urgent' };
       }
-      const today = Moment();
-      const breedingDate = new Date(rowInfo.row._original.breedingDate);
-      if (today.diff(breedingDate, 'days', true) > 2) {
+      if (rowInfo.row._original.isPrioritized) {
         return { className: 'bg-late' };
       }
     }
@@ -241,9 +212,42 @@ class QuerySampleStatus extends Component {
     const { page, pageSize, sortValue, searchText } = this.state;
     const {
       ui: { isLoading },
-      data: { filteredTaskList },
+      data: { filteredTaskList, taskList },
       fontSize,
     } = this.props;
+    const filterData = [
+      {
+        type: FilterType.SELECT,
+        id: 'regions',
+        title: 'RO',
+        values: ['All', 'CRO', 'ERO', 'WRO'],
+      },
+      {
+        type: FilterType.SEARCH,
+        id: 'officerNames',
+        title: 'Officer Name',
+        values: Array.from(new Set(taskList.map(item => item.officerName))),
+      },
+      {
+        type: FilterType.SEARCH,
+        id: 'labAnalystNames',
+        title: 'Lab Analyst Name',
+        values: Array.from(new Set(taskList.map(item => item.officerName))),
+      },
+      {
+        type: FilterType.SELECT,
+        id: 'statuses',
+        title: 'Status',
+        values: [
+          'All',
+          'Sending to EHI',
+          'Received by EHI',
+          'Pending ID',
+          'ID Completed',
+          'Rejected',
+        ],
+      },
+    ];
     return (
       <Fragment>
         <Header />
@@ -269,6 +273,9 @@ class QuerySampleStatus extends Component {
                   selectData={dateSelectData}
                 />
                 <Filter
+                  ref={ref => {
+                    this.filterRef = ref;
+                  }}
                   className="navbar-nav filterWrapper"
                   onChange={this.onChangeFilter}
                   data={filterData}

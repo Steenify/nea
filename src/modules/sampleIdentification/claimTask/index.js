@@ -1,3 +1,4 @@
+/* eslint-disable no-shadow */
 /* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 /* eslint-disable no-nested-ternary */
@@ -15,13 +16,11 @@ import Paging from 'components/common/pagination';
 import InPageLoading from 'components/common/inPageLoading';
 import { connect } from 'react-redux';
 import ReactTable from 'react-table';
-import Moment from 'moment';
 import { debounce } from 'lodash';
-import { dateTimeFormatStrings } from 'utils';
 import {
   sampleTaskSearch,
   sampleTaskFilter,
-  validateBarcode,
+  claimSampleAction,
   resetClaimTaskReducer,
 } from './action';
 
@@ -101,10 +100,17 @@ class ClaimTask extends Component {
   onSubmitBarcode = event => {
     event.preventDefault();
     const { barcodeId } = this.state;
-    const { validateBarcodeAction } = this.props;
+    const { claimSampleAction, resetClaimTaskReducerAction, history } = this.props;
 
-    if (barcodeId) {
-      validateBarcodeAction({ barcodeId });
+    if (barcodeId && barcodeId.trim()) {
+      claimSampleAction({ barcodeId: barcodeId.trim() }).then(() => {
+        // TODO: need to get Sample Id in order to push to detail
+        history.push(`/sample-identification/detail/${barcodeId}`);
+        resetClaimTaskReducerAction();
+        this.setState({
+          barcodeId: '',
+        });
+      });
     }
   };
 
@@ -136,9 +142,7 @@ class ClaimTask extends Component {
       if (rowInfo.row._original.isUrgentCase) {
         return { className: 'bg-urgent' };
       }
-      const today = Moment();
-      const breedingDate = Moment(rowInfo.row._original.breedingDate, dateTimeFormatStrings);
-      if (today.diff(breedingDate, 'days', true) > 2) {
+      if (rowInfo.row._original.isPrioritized) {
         return { className: 'bg-late' };
       }
     }
@@ -149,16 +153,9 @@ class ClaimTask extends Component {
     const { page, pageSize, sortValue, selectedRegion, barcodeId } = this.state;
     const {
       ui: { isLoading },
-      data: { filteredTaskList, taskList, scannedSample },
+      data: { filteredTaskList, taskList },
       fontSize,
-      history,
-      resetClaimTaskReducerAction,
     } = this.props;
-
-    if (scannedSample) {
-      history.push(`/sample-identification/detail/${scannedSample.sampleId}`);
-      resetClaimTaskReducerAction();
-    }
 
     const allCount = taskList.length;
     const centralCount = taskList.filter(item => item.regionOfficeCode === 'CRO').length;
@@ -166,7 +163,7 @@ class ClaimTask extends Component {
     const westCount = taskList.filter(item => item.regionOfficeCode === 'WRO').length;
 
     return (
-      <Fragment>
+      <Fragment style={{ fontSize: `${fontSize}px` }}>
         <Header />
         <div className="main-content workspace__main">
           <NavBar active="task" />
@@ -207,6 +204,7 @@ class ClaimTask extends Component {
             <div className="navbar navbar-expand filterMainWrapper">
               <div className="collapse navbar-collapse" id="navbarSupportedContent">
                 <SearchBox
+                  autoFocus
                   name="barcode"
                   placeholder="Please scan or enter Barcode ID"
                   value={barcodeId}
@@ -264,7 +262,7 @@ const mapStateToProps = ({ global, sampleIdentificationReducers: { claimTask } }
 const mapDispatchToProps = {
   sampleTaskSearchAction: sampleTaskSearch,
   sampleTaskFilterAction: sampleTaskFilter,
-  validateBarcodeAction: validateBarcode,
+  claimSampleAction,
   resetClaimTaskReducerAction: resetClaimTaskReducer,
 };
 

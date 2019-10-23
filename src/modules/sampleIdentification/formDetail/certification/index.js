@@ -2,27 +2,9 @@ import React, { Component } from 'react';
 import { ReactComponent as SearchIcon } from 'assets/svg/search.svg';
 import { debounce } from 'lodash';
 import { toast } from 'react-toastify';
+import { getEmailGroupsLOV } from 'services/LOV/sampleInspectionForm';
 
 // import './style.scss';
-
-const EmailGroups = [
-  {
-    groupName: 'Group 1',
-    emails: ['Aloysius Tan', 'Amily Tan'],
-  },
-  {
-    groupName: 'Group 2',
-    emails: ['Ben Wong', 'James Hanz'],
-  },
-  {
-    groupName: 'Group 3',
-    emails: ['Kratos Khan', 'Ryan Higa'],
-  },
-  {
-    groupName: 'Group 4',
-    emails: ['John Smith', 'Anthony Cumberbatch'],
-  },
-];
 
 class CertificationTab extends Component {
   constructor(props) {
@@ -32,9 +14,23 @@ class CertificationTab extends Component {
       ...detail,
       isEmailChecked: false,
       selectedEmailGroup: [],
-      filteredEmailGroups: EmailGroups,
+      filteredEmailGroups: [],
+      emailGroupLOV: [],
     };
     //this.onSearchEmail = debounce(this.onSearchEmail, 500);
+  }
+
+  async componentDidMount() {
+    const statusResponse = await getEmailGroupsLOV();
+    const emailGroupLOV =
+      statusResponse.status === 200 && statusResponse.data.status === 'Pass'
+        ? statusResponse.data.list
+        : [];
+
+    this.setState({
+      emailGroupLOV,
+      filteredEmailGroups: emailGroupLOV,
+    });
   }
 
   toggleEmail = () => {
@@ -58,11 +54,12 @@ class CertificationTab extends Component {
   };
 
   onSearchEmail = event => {
+    const { emailGroupLOV } = this.state;
     const text = event.target.value.toLocaleLowerCase();
-    const emailGroups = EmailGroups.filter(
+    const emailGroups = emailGroupLOV.filter(
       group =>
-        group.groupName.toLocaleLowerCase().includes(text) ||
-        group.emails.filter(email => email.toLocaleLowerCase().includes(text)).length > 0,
+        group.configGroup.toLocaleLowerCase().includes(text) ||
+        group.userNameList.toLocaleLowerCase().includes(text),
     );
     this.setState({
       filteredEmailGroups: emailGroups,
@@ -73,10 +70,14 @@ class CertificationTab extends Component {
     const { onSubmit } = this.props;
     const { isEmailChecked, selectedEmailGroup } = this.state;
 
-    if (isEmailChecked && selectedEmailGroup.length === 0) {
-      toast.error('Please select at least one email group');
+    if (isEmailChecked) {
+      if (selectedEmailGroup.length === 0) {
+        toast.error('Please select at least one email group');
+      } else {
+        onSubmit(selectedEmailGroup);
+      }
     } else {
-      onSubmit(selectedEmailGroup);
+      onSubmit();
     }
   };
 
@@ -85,7 +86,7 @@ class CertificationTab extends Component {
     const { detail, isSubmitted } = this.props;
     const { certifiedByName, certifiedByDesignation, certifiedDate, update, emailGroups } = detail;
 
-    if (!update) {
+    if (isSubmitted) {
       return (
         <div>
           <div className="tab-pane__group shadow-sm">
@@ -185,15 +186,15 @@ class CertificationTab extends Component {
                             type="checkbox"
                             className="custom-control-input"
                             id={`email_group_check_${i}`}
-                            checked={selectedEmailGroup.includes(group.groupName)}
-                            onChange={() => this.onSelectEmailGroup(group.groupName)}
+                            checked={selectedEmailGroup.includes(group.configGroup)}
+                            onChange={() => this.onSelectEmailGroup(group.configGroup)}
                           />
                           <label
                             className="custom-control-label"
                             htmlFor={`email_group_check_${i}`}
                           >
-                            <p className="font-weight-bold mb-0">{group.groupName}</p>
-                            {filteredEmailGroups[i].emails.map((email, k) => (
+                            <p className="font-weight-bold mb-0">{group.configGroup}</p>
+                            {filteredEmailGroups[i].userNameList.split(',').map((email, k) => (
                               <p className="small-grey-text mb-0" key={`email_group_${i}_${k}`}>
                                 {email}
                               </p>
@@ -203,6 +204,20 @@ class CertificationTab extends Component {
                       ))}
                     </div>
                   </div>
+                </div>
+                <div className="col-md-6 col-xl-8">
+                  {selectedEmailGroup &&
+                    selectedEmailGroup.map((item, index) => (
+                      <label
+                        className="email-groups mr-2 bg-light-blue"
+                        key={`certified_emails_${index.toString()}`}
+                      >
+                        {item}
+                        <span onClick={() => this.onSelectEmailGroup(item)} className="btn">
+                          X
+                        </span>
+                      </label>
+                    ))}
                 </div>
               </div>
               <div className="row justify-content-end mt-5">

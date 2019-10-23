@@ -1,6 +1,7 @@
-import { getListTasksClaim, validateScannedBarcode } from 'services/sampleIdentification';
+import { getListTasksClaim, claimSampleService } from 'services/sampleIdentification';
 import { actionCreator, sortFunc, dateTimeFormatStrings } from 'utils';
 import Moment from 'moment';
+import { toast } from 'react-toastify';
 
 export const SAMPLE_TASK_FILTER = 'SAMPLE_TASK_FILTER';
 export const sampleTaskFilter = data => (dispatch, getState) => {
@@ -22,17 +23,11 @@ export const sampleTaskFilter = data => (dispatch, getState) => {
     .sort((a, b) => sortFunc(a, b, data.sortValue));
 
   const lateList = regionList
-    .filter(item => {
-      const breedingDate = Moment(item.breedingDate, dateTimeFormatStrings);
-      return !item.isUrgentCase && today.diff(breedingDate, 'days', true) > 2;
-    })
+    .filter(item => !item.isUrgentCase && item.isPrioritized)
     .sort((a, b) => sortFunc(a, b, data.sortValue));
 
   const normalList = regionList
-    .filter(item => {
-      const breedingDate = Moment(item.breedingDate, dateTimeFormatStrings);
-      return !item.isUrgentCase && today.diff(breedingDate, 'days', true) <= 2;
-    })
+    .filter(item => !item.isUrgentCase && !item.isPrioritized)
     .sort((a, b) => sortFunc(a, b, data.sortValue));
 
   dispatch({
@@ -79,37 +74,34 @@ export const sampleTaskSearch = () => async dispatch => {
   }
 };
 
-export const VALIDATE_BARCODE = actionCreator('VALIDATE_BARCODE');
-export const validateBarcode = params => async dispatch => {
+export const CLAIM_SAMPLE = actionCreator('CLAIM_SAMPLE');
+export const claimSampleAction = params => async dispatch => {
   try {
     dispatch({
-      type: VALIDATE_BARCODE.PENDING,
+      type: CLAIM_SAMPLE.PENDING,
     });
 
-    const { status, data } = await validateScannedBarcode(params);
-    //const data = dataSuccess;
+    const { status, data } = await claimSampleService(params);
 
     if (status === 200 && data.status === 'Pass') {
       if (data.status === 'Pass') {
         dispatch({
-          type: VALIDATE_BARCODE.SUCCESS,
-          payload: data.sampleVO,
+          type: CLAIM_SAMPLE.SUCCESS,
+          // payload: data.sampleVO,
         });
       } else {
-        dispatch({
-          type: VALIDATE_BARCODE.ERROR,
-          payload: data.errorMessageList.join(', '),
-        });
+        throw data.errorMessageList.join(', ');
       }
     } else {
-      dispatch({
-        type: VALIDATE_BARCODE.ERROR,
-      });
+      throw String(`HTTP code ${status}`);
     }
   } catch (error) {
+    toast.error(error);
     dispatch({
-      type: VALIDATE_BARCODE.ERROR,
+      type: CLAIM_SAMPLE.ERROR,
+      payload: error,
     });
+    throw error;
   }
 };
 

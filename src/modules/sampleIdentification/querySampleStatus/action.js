@@ -4,6 +4,8 @@ import { getQueriesStatus } from 'services/sampleIdentification';
 import { actionCreator, sortFunc } from 'utils';
 import { dataSuccess } from 'constants/api-fake-data/fake-sample-claim-tasks';
 import Moment from 'moment';
+import { toast } from 'react-toastify';
+import { throwError } from 'rxjs';
 
 export const SAMPLE_QUERY_STATUS_FILTER = 'SAMPLE_QUERY_STATUS_FILTER';
 export const sampleQueryStatusFilter = ({
@@ -31,13 +33,12 @@ export const sampleQueryStatusFilter = ({
           searchText === '' || item[searchType].toLowerCase().includes(searchText.toLowerCase());
       }
       if (datePickerValue) {
-        // console.log('Date Picker', datePickerValue);
         const { startDate } = datePickerValue;
-        const endDate = datePickerValue.endDate ? datePickerValue.endDate : today;
+        const endDate = (datePickerValue.endDate ? datePickerValue.endDate : today).endOf('day');
         const dateCompare = Moment(item[datePickerValue.selectedValue]);
         check = endDate.diff(dateCompare) >= 0 && check;
         if (startDate) {
-          check = dateCompare.diff(startDate) >= 0 && check;
+          check = dateCompare.diff(startDate.startOf('day')) >= 0 && check;
         }
       }
       if (filterValue) {
@@ -73,36 +74,35 @@ export const sampleQueryStatusSearch = () => async dispatch => {
       type: SAMPLE_QUERY_STATUS_SEARCH.PENDING,
     });
 
-    const {
-      status,
-      //data
-    } = await getQueriesStatus();
-    const data = dataSuccess;
+    const { status, data } = await getQueriesStatus();
 
-    if (status === 200 && data.status === 'Pass') {
-      dispatch({
-        type: SAMPLE_QUERY_STATUS_SEARCH.SUCCESS,
-        payload: data.sampleIdList,
-      });
-      dispatch(
-        sampleQueryStatusFilter({
-          sortValue: {
-            id: 'breedingDate',
-            label: 'Breeding Detection',
-            desc: false,
-          },
-        }),
-      );
+    if (status === 200) {
+      if (data.status === 'Pass') {
+        dispatch({
+          type: SAMPLE_QUERY_STATUS_SEARCH.SUCCESS,
+          payload: data.sampleIdList,
+        });
+        dispatch(
+          sampleQueryStatusFilter({
+            sortValue: {
+              id: 'breedingDectionDate',
+              label: 'Breeding Detection',
+              desc: false,
+            },
+          }),
+        );
+        return data.sampleIdList;
+      }
+      throw data.errorMessageList.join(', ');
     } else {
-      dispatch({
-        type: SAMPLE_QUERY_STATUS_SEARCH.ERROR,
-        payload: 'Status not pass',
-      });
+      throw String(`HTTP code ${status}`);
     }
   } catch (error) {
+    toast.error(error);
     dispatch({
       type: SAMPLE_QUERY_STATUS_SEARCH.ERROR,
       payload: error,
     });
+    throw error;
   }
 };

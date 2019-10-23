@@ -15,15 +15,9 @@ export const sampleMyWorkspaceFilter = () => (dispatch, getState) => {
   const today = Moment();
   const urgentList = taskList.filter(item => item.isUrgentCase);
 
-  const lateList = taskList.filter(item => {
-    const breedingDate = Moment(item.breedingDate, dateTimeFormatStrings);
-    return !item.isUrgentCase && today.diff(breedingDate, 'days', true) > 2;
-  });
+  const lateList = taskList.filter(item => !item.isUrgentCase && item.isPrioritized);
 
-  const normalList = taskList.filter(item => {
-    const breedingDate = Moment(item.breedingDate, dateTimeFormatStrings);
-    return !item.isUrgentCase && today.diff(breedingDate, 'days', true) <= 2;
-  });
+  const normalList = taskList.filter(item => !item.isUrgentCase && !item.isPrioritized);
 
   dispatch({
     type: SAMPLE_MY_WORKSPACE_FILTER,

@@ -217,25 +217,6 @@ export const receiveSampleFilter = data => (dispatch, getState) => {
     .filter(item => !item.isUrgentCase)
     .sort((a, b) => sortFunc(a, b, data.sortValue));
 
-  // const lateList = filteredTaskList
-  //   .filter(item => {
-  //     const sendDateTime = Moment(item.sendDateTime, dateTimeFormatStrings);
-  //     return !item.isUrgentCase && today.diff(sendDateTime, 'days', true) > 2;
-  //   })
-  //   .sort((a, b) => sortFunc(a, b, data.sortValue));
-
-  // const normalList = filteredTaskList
-  //   .filter(item => {
-  //     const sendDateTime = Moment(item.sendDateTime, dateTimeFormatStrings);
-  //     return !item.isUrgentCase && today.diff(sendDateTime, 'days', true) <= 2;
-  //   })
-  //   .sort((a, b) => sortFunc(a, b, data.sortValue));
-
-  // const noSenderList = filteredTaskList
-  //   .filter(item => {
-  //     return !item.senderName && !item.isUrgentCase;
-  //   })
-  //   .sort((a, b) => sortFunc(a, b, data.sortValue));
   dispatch({
     type: RECEIVE_SAMPLE_FILTER,
     payload: [...urgentList, ...notUrgentList],
@@ -267,7 +248,7 @@ export const acceptUrgentSample = data => dispatch => {
 };
 
 export const RECEIVE_SAMPLE_RESET_REDUCER = 'RECEIVE_SAMPLE_RESET_REDUCER';
-export const resetReceiveSampleReducer = () => dispatch => {
+export const resetReceiveSampleReducer = () => async dispatch => {
   resetRandom();
   dispatch({
     type: RECEIVE_SAMPLE_RESET_REDUCER,

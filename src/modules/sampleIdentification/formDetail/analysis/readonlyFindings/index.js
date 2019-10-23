@@ -146,7 +146,7 @@ class ReadOnlyFindings extends React.PureComponent {
       remarks,
     } = finding;
     return (
-      <div key={`static_finding_${findingsId}`}>
+      <div>
         <div className="row section">
           <div className="col-6">
             <div className=" row">
@@ -164,7 +164,11 @@ class ReadOnlyFindings extends React.PureComponent {
                 <small className="mr-3" style={{ alignSelf: 'center' }}>
                   Save as at <span>01/02/2019 18:00</span>
                 </small>
-                <button type="button" className="btn btn-outline-primary">
+                <button
+                  type="button"
+                  className="btn btn-outline-primary"
+                  onClick={onPressEdit && onPressEdit}
+                >
                   Edit
                 </button>
               </div>
@@ -212,9 +216,9 @@ class ReadOnlyFindings extends React.PureComponent {
             {specimenName !== 'Rodent' && (
               <div className="label-group">
                 <label className="col-form-label">Specimen Stage</label>
-                <p className="col-form-label font-weight-bold">
+                <div className="col-form-label font-weight-bold">
                   {this.renderSpecimenStage(finding)}
-                </p>
+                </div>
               </div>
             )}
             <div className="label-group">
