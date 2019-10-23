@@ -111,7 +111,7 @@ class Filter extends Component {
       selectedValues,
       filteredDataValues,
     });
-    this.handleToggleState();
+    //this.handleToggleState();
     onChange(returnData);
   };
 
