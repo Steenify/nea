@@ -9,6 +9,7 @@ import TaskDetail from 'pages/taskdetail';
 import MyWorkspace from 'pages/myworkspace';
 import ClaimTask from 'pages/claimtask';
 import Login from 'pages/login';
+import DepositSendSamples from 'pages/deposit-send-samples';
 // import DetailPage from 'pages/detail';
 
 // Sample Identification
@@ -32,6 +33,7 @@ const App = () => (
         <Route exact path="/my-workspace" component={MyWorkspace} />
         <Route exact path="/claim-task" component={ClaimTask} />
         <Route exact path="/login" component={Login} />
+        <Route exact path="/deposit-send-samples" component={DepositSendSamples} />
 
         {/* Sample Identification */}
         <Route exact path="/sample-identification/claim-task" component={SampleClaimTask} />
