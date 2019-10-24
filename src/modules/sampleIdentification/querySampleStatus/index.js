@@ -171,10 +171,10 @@ class QuerySampleStatus extends Component {
     return {};
   };
 
-  navigateToDetail = (sampleId, barcodeId) => {
+  navigateToDetail = barcodeId => {
     const { history } = this.props;
     storeData('scanned_barcodeId', barcodeId);
-    history.push(`/sample-identification/detail/${sampleId}`);
+    history.push(`/sample-identification/detail/${barcodeId}`);
   };
 
   render() {
@@ -235,9 +235,7 @@ class QuerySampleStatus extends Component {
           <a
             href="#"
             className="text-blue"
-            onClick={() =>
-              this.navigateToDetail(cellInfo.row._original.sampleId, cellInfo.row.barcodeId)
-            }
+            onClick={() => this.navigateToDetail(cellInfo.row.barcodeId)}
           >
             {cellInfo.row.barcodeId}
           </a>

@@ -22,7 +22,7 @@ const SAMPLE_IDENTIFICATION_API = {
   SUBMIT_RECEIVED_SAMPLE:
     '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/recSamp/submitReceivedSamples',
   CERTIFY_FINDINGS:
-    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/identify/certifyForm',
+    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/identify/certifyInspectionForm',
   SUBMIT_FINDINGS:
     '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/identify/submitFindings',
 };
@@ -78,7 +78,7 @@ export const getQueryInspectionFormStatuses = (
 
 export const getSampleInfo = (
   data = {
-    sampleId: 'string',
+    barcodeId: 'string',
   },
 ) =>
   request({
@@ -120,19 +120,24 @@ export const submitFindingService = (
   data = {
     barcodeId: 'string',
     sampleId: 'string',
-    sampleIdFindingsVo: {
+    sampleFindingsVO: {
       findingsId: 'string',
-      specimenCd: 'string',
-      speciesCd: 'string',
+      specimenCode: 'string',
+      speciesCode: 'string',
       remarks: 'string',
-      sampleTreatmentCd: 'string',
-      speciesStage: ['string'],
+      specimenTypeCode: 'string',
+      sampleTreatmentCode: 'string',
+      researchPurpose: 'string',
+      researchBy: 'string',
+      specimenStages: ['string'],
       maleCount: 0,
       femaleCount: 0,
       unidentifiedCount: 0,
       status: 'string',
-      vectorOfDiseaseCd: 'string',
-      genderCd: 'string',
+    },
+    sampleRejectionVO: {
+      remarks: 'string',
+      fileIdList: ['string'],
     },
   },
 ) =>

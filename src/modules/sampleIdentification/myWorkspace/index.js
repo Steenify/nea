@@ -109,10 +109,10 @@ class MyWorkspace extends Component {
     return {};
   };
 
-  navigateToDetail = (sampleId, barcodeId) => {
+  navigateToDetail = barcodeId => {
     const { history } = this.props;
     storeData('scanned_barcodeId', barcodeId);
-    history.push(`/sample-identification/detail/${sampleId}`);
+    history.push(`/sample-identification/detail/${barcodeId}`);
     this.setState({
       barcodeId: '',
     });
@@ -127,7 +127,7 @@ class MyWorkspace extends Component {
     } = this.props;
 
     if (scannedSample) {
-      this.navigateToDetail(scannedSample.sampleId, scannedSample.barcodeId);
+      this.navigateToDetail(scannedSample.barcodeId);
     }
 
     const columns = [
@@ -156,9 +156,7 @@ class MyWorkspace extends Component {
           <a
             href="#"
             className="text-blue"
-            onClick={() =>
-              this.navigateToDetail(cellInfo.row._original.sampleId, cellInfo.row.barcodeId)
-            }
+            onClick={() => this.navigateToDetail(cellInfo.row.barcodeId)}
           >
             {cellInfo.row.barcodeId}
           </a>

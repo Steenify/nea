@@ -9,13 +9,13 @@ import { actionCreator } from 'utils';
 import { toast } from 'react-toastify';
 
 export const GET_SAMPLE_INFO = actionCreator('GET_SAMPLE_INFO');
-export const getSampleInfoWithBarcodeId = sampleId => async dispatch => {
+export const getSampleInfoWithBarcodeId = barcodeId => async dispatch => {
   try {
     dispatch({
       type: GET_SAMPLE_INFO.PENDING,
     });
 
-    const { status, data } = await getSampleInfo({ sampleId });
+    const { status, data } = await getSampleInfo({ barcodeId });
 
     if (status === 200) {
       if (data.status === 'Pass') {

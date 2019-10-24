@@ -78,7 +78,7 @@ class QueryInspectionFormStatus extends Component {
       filterValue: null,
       datePickerValue: null,
       searchText: '',
-      searchType: 'sampleId',
+      searchType: 'form3Id',
     };
 
     this.filterTaskList = debounce(this.filterTaskList, 500);
@@ -172,10 +172,10 @@ class QueryInspectionFormStatus extends Component {
     );
   };
 
-  navigateToDetail = (sampleId, barcodeId) => {
+  navigateToDetail = barcodeId => {
     const { history } = this.props;
     storeData('scanned_barcodeId', barcodeId);
-    history.push(`/sample-identification/detail/${sampleId}`);
+    history.push(`/sample-identification/detail/${barcodeId}`);
   };
 
   render() {
@@ -207,12 +207,7 @@ class QueryInspectionFormStatus extends Component {
           <a
             href="#"
             className="text-blue"
-            onClick={() =>
-              this.navigateToDetail(
-                cellInfo.row._original.sampleId,
-                cellInfo.row._original.barcodeId,
-              )
-            }
+            onClick={() => this.navigateToDetail(cellInfo.row._original.barcodeId)}
           >
             {cellInfo.row.form3Id}
           </a>

@@ -41,9 +41,9 @@ class Accordion extends React.Component {
             {headerChildren}
 
             {isOpen ? (
-              <ArrowDownIcon className="ml-auto" width={24} height={24} />
-            ) : (
               <ArrowUpIcon className="ml-auto" width={24} height={24} />
+            ) : (
+              <ArrowDownIcon className="ml-auto" width={24} height={24} />
             )}
           </div>
         </div>

@@ -20,7 +20,7 @@ const SPECIMEN_ADMINISTRATION_API = {
   GET_SAMPLE_TREATMENT:
     '/starhub-nea-vcs2/api-documentation/Administration/mastercd/searchByMasterCode',
   GET_EMAIL_GROUPS:
-    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/identify/userNames',
+    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/identify/getCertifyGroups',
 };
 
 export const getSpecimenLOV = (
