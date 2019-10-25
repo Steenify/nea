@@ -10,7 +10,8 @@
 	a {
 		font-family: $fontBold;
 		position: relative;
-		padding: 15px 30px 35px 65px;
+		margin: 15px 30px 35px 65px;
+		display: inline-block;
 
 		&:before {
 			content: '';
@@ -18,8 +19,8 @@
 			height: 20px;
 			width: 20px;
 			position: absolute;
-			top: 16px;
-			left: 36px;
+			top: 1px;
+			left: -29px;
 		}
 	}
 }

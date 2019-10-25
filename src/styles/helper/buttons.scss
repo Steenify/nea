@@ -64,3 +64,26 @@
 	}
 	&.badge-light { border: 1px solid $border-black; background-color: transparent; }
 }
+
+
+.add-line-item{
+    
+    .add-line--a{
+        display: inline-block;
+        
+        .add-line-plus{
+            color: $text-white;
+            background: $bg-black;
+            font-size: $font_size_xxl;
+            border-radius: 50px;
+            padding: 1px 6px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .add-line-text{
+            font-size: $font_size_l;
+            font-weight: bold;
+        }
+    }
+}

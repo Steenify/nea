@@ -21,6 +21,7 @@ import SampleDetail from 'modules/sampleIdentification/formDetail';
 import ReceiveSample from 'modules/sampleIdentification/receiveSample';
 
 import OfficerWorkspace from 'modules/vectorInspection/officerWorkspace';
+import OfficerSof from 'modules/vectorInspection/officerSof';
 
 const App = () => (
   <Router>
@@ -53,6 +54,7 @@ const App = () => (
 
         {/* Vector Inspection */}
         <Route exact path="/vector-inspection/officer-workspace" component={OfficerWorkspace} />
+        <Route exact path="/vector-inspection/officer-sof" component={OfficerSof} />
 
         {/* Others */}
         <Route component={NotFound} />
