@@ -1,4 +1,6 @@
 import update from 'react-addons-update';
+import _ from 'lodash';
+
 import {
   GET_SAMPLE_INFO,
   FORM_DETAIL_CERTIFY_FINDINGS,
@@ -55,15 +57,55 @@ const reducer = (state = initialState, action) => {
       });
     }
     case FORM_DETAIL_SUBMIT_FINDINGS.SUCCESS: {
+      const data = payload;
       const {
         ui: { editingFindingIds },
+        data: {
+          formDetail: {
+            analysis: { habitatGroups },
+          },
+        },
       } = state;
-      if (editingFindingIds.has(payload)) editingFindingIds.delete(payload);
+      let habitatIndex = -1;
+      let sampleIndex = -1;
+      let findingIndex = -1;
+      habitatGroups.forEach((habitat, hIndex) => {
+        if (habitat.samples) {
+          habitat.samples.forEach((sample, sIndex) => {
+            if (sample.findings) {
+              sample.findings.forEach((finding, fIndex) => {
+                if (finding.findingsId === data.findingsId) {
+                  habitatIndex = hIndex;
+                  sampleIndex = sIndex;
+                  findingIndex = fIndex;
+                }
+              });
+            }
+          });
+        }
+      });
+      if (habitatIndex === -1 || sampleIndex === -1 || findingIndex === -1) {
+        return update(state, {
+          ui: {
+            isLoading: { $set: false },
+            errorMessage: { $set: 'Failed to submit findings' },
+          },
+        });
+      }
+      if (editingFindingIds.has(data.findingsId)) editingFindingIds.delete(data.findingsId);
+      habitatGroups[habitatIndex].samples[sampleIndex].findings[findingIndex] = data;
       return update(state, {
         ui: {
           isLoading: { $set: false },
           errorMessage: { $set: null },
           editingFindingIds: { $set: editingFindingIds },
+        },
+        data: {
+          formDetail: {
+            analysis: {
+              habitatGroups: { $set: habitatGroups },
+            },
+          },
         },
       });
     }
@@ -122,13 +164,7 @@ const reducer = (state = initialState, action) => {
           },
         });
       }
-      const findingsId =
-        Math.random()
-          .toString(36)
-          .substring(2, 15) +
-        Math.random()
-          .toString(36)
-          .substring(2, 15);
+      const findingsId = _.uniqueId('local_finding_');
       editingFindingIds.add(findingsId);
       const findingEmpty = {
         findingsId,
@@ -141,7 +177,7 @@ const reducer = (state = initialState, action) => {
         specimenStage: [],
         specimenType: '',
         remarks: '',
-        sampleTreatment: 'Destroy',
+        sampleTreatment: '',
       };
       if (habitatGroups[habitatIndex].samples[sampleIndex].findings) {
         habitatGroups[habitatIndex].samples[sampleIndex].findings.push(findingEmpty);

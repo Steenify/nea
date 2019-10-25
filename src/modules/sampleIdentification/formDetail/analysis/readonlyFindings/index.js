@@ -1,4 +1,5 @@
 import React from 'react';
+import BinaryImageGallery from 'components/common/binaryImageGallery';
 
 const LarvalInstars = ['1', '2', '3', '4'];
 
@@ -118,7 +119,13 @@ class ReadOnlyFindings extends React.PureComponent {
             <div className="nea-chkbx form-group">
               <label className="custom-chckbbox">
                 {stage}
-                <input className="form-control checked" type="checkbox" value={stage} checked />
+                <input
+                  className="form-control checked"
+                  type="checkbox"
+                  value={stage}
+                  checked
+                  readOnly
+                />
                 <span className="checkmark" />
               </label>
             </div>
@@ -144,7 +151,10 @@ class ReadOnlyFindings extends React.PureComponent {
       // specimenStage,
       specimenType,
       remarks,
+      fileIdList,
     } = finding;
+    const checkFindingStatus =
+      !findingStatus || findingStatus === 'Pending' || findingStatus === 'Identified';
     return (
       <div>
         <div className="row section">
@@ -175,58 +185,88 @@ class ReadOnlyFindings extends React.PureComponent {
             </div>
           )}
         </div>
-        <div className="row section">
-          <div className="col-6">
-            <div className="label-group">
-              <label className="col-form-label">Specimen</label>
-              <p className="col-form-label font-weight-bold">{specimenName}</p>
-            </div>
-            <div className="label-group">
-              <label className="col-form-label">Species</label>
-              <p className="col-form-label font-weight-bold font-italic">{speciesName}</p>
-            </div>
-            <div className="label-group">
-              <label className="col-form-label">Vector of Disease</label>
-              <p className="col-form-label font-weight-bold font-italic">{vectorOfDisease}</p>
-            </div>
-            <div className="label-group">
-              <label className="col-form-label">Sample Treatment</label>
-              <p className="col-form-label font-weight-bold">{sampleTreatment}</p>
-            </div>
-            {sampleTreatment === 'Research' && (
-              <>
-                <div className="label-group">
-                  <label className="col-form-label">Purpose</label>
-                  <p className="col-form-label font-weight-bold">{purpose}</p>
-                </div>
-                <div className="label-group">
-                  <label className="col-form-label">Officer Name</label>
-                  <p className="col-form-label font-weight-bold">{researcherName}</p>
-                </div>
-              </>
-            )}
-          </div>
-          <div className="col-6">
-            {specimenName === 'Rodent' && (
+        {checkFindingStatus && (
+          <div className="row section">
+            <div className="col-6">
               <div className="label-group">
-                <label className="col-form-label">Specimen Type</label>
-                <p className="col-form-label font-weight-bold">{specimenType}</p>
+                <label className="col-form-label">Specimen</label>
+                <p className="col-form-label font-weight-bold">{specimenName}</p>
               </div>
-            )}
-            {specimenName !== 'Rodent' && (
               <div className="label-group">
-                <label className="col-form-label">Specimen Stage</label>
-                <div className="col-form-label font-weight-bold">
-                  {this.renderSpecimenStage(finding)}
-                </div>
+                <label className="col-form-label">Species</label>
+                <p className="col-form-label font-weight-bold font-italic">{speciesName}</p>
               </div>
-            )}
-            <div className="label-group">
-              <label className="col-form-label">Remarks</label>
-              <p className="col-form-label font-weight-bold">{remarks}</p>
+              <div className="label-group">
+                <label className="col-form-label">Vector of Disease</label>
+                <p className="col-form-label font-weight-bold font-italic">{vectorOfDisease}</p>
+              </div>
+              <div className="label-group">
+                <label className="col-form-label">Sample Treatment</label>
+                <p className="col-form-label font-weight-bold">{sampleTreatment}</p>
+              </div>
+              {sampleTreatment === 'Research' && (
+                <>
+                  <div className="label-group">
+                    <label className="col-form-label">Purpose</label>
+                    <p className="col-form-label font-weight-bold">{purpose}</p>
+                  </div>
+                  <div className="label-group">
+                    <label className="col-form-label">Officer Name</label>
+                    <p className="col-form-label font-weight-bold">{researcherName}</p>
+                  </div>
+                </>
+              )}
+            </div>
+            <div className="col-6">
+              {specimenName === 'Rodent' && (
+                <div className="label-group">
+                  <label className="col-form-label">Specimen Type</label>
+                  <p className="col-form-label font-weight-bold">{specimenType}</p>
+                </div>
+              )}
+              {specimenName !== 'Rodent' && (
+                <div className="label-group">
+                  <label className="col-form-label">Specimen Stage</label>
+                  <div className="col-form-label font-weight-bold">
+                    {this.renderSpecimenStage(finding)}
+                  </div>
+                </div>
+              )}
+              <div className="label-group">
+                <label className="col-form-label">Remarks</label>
+                <p className="col-form-label font-weight-bold">{remarks}</p>
+              </div>
             </div>
           </div>
-        </div>
+        )}
+        {!checkFindingStatus && (
+          <div className="row section">
+            <div className="col-md-12 col-xl-6">
+              <div className="nea-text-box form-group row">
+                <div className="col-3">
+                  <label className="col-form-label">Remarks</label>
+                </div>
+                <div className="col-9">
+                  <p className="col-form-label font-weight-bold">{remarks}</p>
+                </div>
+              </div>
+            </div>
+            <div className="col-md-12 col-xl-6 form-nea__checkgroup">
+              <div className="form-nea__checkgroup-toggle show">
+                <div className="form-group marginBottom15">
+                  <div className="row">
+                    <div className="col-md-3 col-xl-3">
+                      <label className="col-form-label">Images</label>
+                    </div>
+                    <div className="col-md-9 col-xl-9">
+                      <BinaryImageGallery fileIdList={fileIdList} />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     );
   }

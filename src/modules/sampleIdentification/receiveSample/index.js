@@ -545,7 +545,7 @@ class ReceiveSample extends Component {
       <Fragment>
         <Header />
         <div className="main-content workspace__main">
-          <NavBar active="receive-sample" />
+          <NavBar active="Receive Sample" />
           <div className="contentWrapper">
             <div className="main-title">
               <h1>Receive Sample</h1>

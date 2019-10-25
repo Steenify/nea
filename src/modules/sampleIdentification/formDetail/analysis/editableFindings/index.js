@@ -1,6 +1,7 @@
 /* eslint-disable react/button-has-type */
 import React from 'react';
 import { Formik, Field, Form, ErrorMessage, FieldArray } from 'formik';
+import { isEmpty } from 'lodash';
 
 import {
   SampleFindingStatusLOV,
@@ -13,6 +14,7 @@ import {
 import { getFindingStatusLOV } from 'services/LOV/sampleInspectionForm';
 import DropBox from 'components/common/dropbox';
 import CustomModal from 'components/common/modal';
+import { toast } from 'react-toastify';
 
 // import { submitFindingAction } from '../../action';
 
@@ -40,14 +42,21 @@ class EditableFindings extends React.Component {
   }
 
   async componentDidMount() {
+    const {
+      finding: { specimenName, speciesName },
+    } = this.props;
     const statusResponse = await getFindingStatusLOV();
 
     this.setState({
       statusLOV: statusResponse.status === 200 ? statusResponse.data : [],
     });
+
+    // this.onSelectSpecimen(specimenName, () => {
+    //   // this.onSelectSpecies(speciesName);
+    // });
   }
 
-  onSelectSpecimen = selectedSpecimen => {
+  onSelectSpecimen = (selectedSpecimen, callback) => {
     const { specimenLOV } = this.state;
     const index = specimenLOV.findIndex(item => item.name === selectedSpecimen);
     if (index === -1) {
@@ -58,12 +67,17 @@ class EditableFindings extends React.Component {
         vectorOfDiseaseLOV: '',
       });
     } else {
-      this.setState({
-        selectedSpecimenIndex: index,
-        specimenStageLOV: specimenLOV[index].species[0].specimenStage,
-        speciesLOV: specimenLOV[index].species,
-        vectorOfDiseaseLOV: specimenLOV[index].species[0].vectorOfDisease,
-      });
+      this.setState(
+        {
+          selectedSpecimenIndex: index,
+          specimenStageLOV: specimenLOV[index].species[0].specimenStage,
+          speciesLOV: specimenLOV[index].species,
+          vectorOfDiseaseLOV: specimenLOV[index].species[0].vectorOfDisease,
+        },
+        () => {
+          if (callback) callback();
+        },
+      );
     }
   };
 
@@ -298,6 +312,7 @@ class EditableFindings extends React.Component {
       specimenStage,
       // specimenType,
       // remarks,
+      fileIdList,
     } = finding;
     const {
       // selectedSpecimenIndex,
@@ -327,47 +342,37 @@ class EditableFindings extends React.Component {
             const checkStatusInvalid =
               values.findingStatus !== 'Pending' && values.findingStatus !== 'Identified';
             if (checkStatusInvalid) {
-              if (values.findingStatus === 'Others') {
-                errors.remarks = !values.remarks
-                  ? 'Remark must be entered if Findings is ‘Others’'
-                  : null;
+              if (values.findingStatus === 'Others' && !values.remarks) {
+                errors.remarks = 'Remark must be entered if Findings is ‘Others’';
               }
             } else {
-              errors.specimenName = !values.specimenName ? 'Required' : null;
-              if (values.sampleTreatment === 'Research') {
-                errors.purpose = !values.purpose ? 'Required' : null;
-                errors.researcherName = !values.researcherName ? 'Required' : null;
+              if (!values.specimenName) errors.specimenName = 'Required';
+              if (!values.speciesName) errors.speciesName = 'Required';
+              if (!values.sampleTreatment) errors.sampleTreatment = 'Required';
+              else if (values.sampleTreatment === 'Research') {
+                if (!values.purpose) errors.purpose = 'Required';
+                if (!values.researcherName) errors.researcherName = 'Required';
               }
             }
-
             return errors;
           }}
           onSubmit={(values, actions) => {
             if (onSave) {
-              const data = {
-                barcodeId: 'string',
-                sampleId: 'string',
-                sampleIdFindingsVo: {
-                  findingsId: 'string',
-                  specimenCd: 'string',
-                  speciesCd: 'string',
-                  remarks: values.remarks,
-                  sampleTreatmentCd: 'string',
-                  speciesStage: ['string'],
-                  maleCount: values.maleCount,
-                  femaleCount: values.femaleCount,
-                  unidentifiedCount: values.unidentifiedCount,
-                  status: 'string',
-                  vectorOfDiseaseCd: 'string',
-                  genderCd: 'string',
-                },
-              };
-              onSave(data);
+              const checkStatusInvalid =
+                values.findingStatus !== 'Pending' && values.findingStatus !== 'Identified';
+              const fileIdList = checkStatusInvalid
+                ? this.dropBoxRef.getFileList().map(file => file.fileId)
+                : [];
+              onSave({
+                ...values,
+                vectorOfDisease: vectorOfDiseaseLOV,
+                fileIdList,
+              });
             }
             actions.setSubmitting(false);
             actions.setErrors({});
           }}
-          render={({ values, isSubmitting, setFieldValue }) => {
+          render={({ values, errors, isSubmitting, setFieldValue }) => {
             const checkSpecimen = values.specimenName;
             const checkStatusInvalid =
               values.findingStatus !== 'Pending' && values.findingStatus !== 'Identified';
@@ -462,28 +467,26 @@ class EditableFindings extends React.Component {
                         {checkSpecimen && (
                           <div className="form-nea__checkgroup-toggle show">
                             {values.specimenName === 'Rodent' && (
-                              <div className="nea-select-box form-group marginBottom15">
-                                <div className="row">
-                                  <div className="col-md-3 col-xl-5">
-                                    <label className="col-form-label">Specimen Type</label>
-                                  </div>
-                                  <div className="col-md-9 col-xl-7">
-                                    <Field
-                                      component="select"
-                                      name="specimenType"
-                                      className="form-control"
-                                      placeholder="Please select"
-                                    >
-                                      {specimenTypeLOV.map((specimen, rIndex) => (
-                                        <option
-                                          key={`rodent_specimen_type_${rIndex.toString()}`}
-                                          value={specimen}
-                                        >
-                                          {specimen}
-                                        </option>
-                                      ))}
-                                    </Field>
-                                  </div>
+                              <div className="nea-select-box form-group marginBottom15 row">
+                                <div className="col-md-3 col-xl-3">
+                                  <label className="col-form-label">Specimen Type</label>
+                                </div>
+                                <div className="col-md-9 col-xl-9">
+                                  <Field
+                                    component="select"
+                                    name="specimenType"
+                                    className="form-control"
+                                    placeholder="Please select"
+                                  >
+                                    {specimenTypeLOV.map((specimen, rIndex) => (
+                                      <option
+                                        key={`rodent_specimen_type_${rIndex.toString()}`}
+                                        value={specimen}
+                                      >
+                                        {specimen}
+                                      </option>
+                                    ))}
+                                  </Field>
                                 </div>
                               </div>
                             )}
@@ -529,6 +532,11 @@ class EditableFindings extends React.Component {
                         <div className="nea-select-box form-group row">
                           <div className="col-md-3 col-xl-3">
                             <label className="col-form-label">Species</label>
+                            <ErrorMessage
+                              className="col-form-error-label"
+                              name="speciesName"
+                              component="div"
+                            />
                           </div>
                           <div className="col-md-9 col-xl-9">
                             <Field
@@ -581,6 +589,11 @@ class EditableFindings extends React.Component {
                           <div className="row">
                             <div className="col-3">
                               <label className="col-form-label">Sample Treatment</label>
+                              <ErrorMessage
+                                className="col-form-error-label"
+                                name="sampleTreatment"
+                                component="div"
+                              />
                             </div>
                             <div className="col-9 btn-group btn-group-toggle" data-toggle="buttons">
                               {sampleTreatmentLOV.map((treatment, tIndex) => (
@@ -685,6 +698,7 @@ class EditableFindings extends React.Component {
                             </div>
                             <div className="col-md-9 col-xl-9">
                               <DropBox
+                                fileIdList={fileIdList}
                                 ref={ref => {
                                   this.dropBoxRef = ref;
                                 }}

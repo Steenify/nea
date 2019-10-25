@@ -5,14 +5,20 @@ import { ReactComponent as PlusIcon } from 'assets/svg/plus_circle.svg';
 
 import InPageLoading from 'components/common/inPageLoading';
 
-import { getSysConfigurations, uploadFile, deleteFile } from 'services/fileOperations';
+import {
+  getSysConfigurations,
+  uploadFile,
+  deleteFile,
+  downloadFile,
+} from 'services/fileOperations';
+import { downloadSuccess } from 'constants/api-fake-data/fake-file-operatation';
 
 import './style.scss';
 
 class DropBox extends Component {
   constructor(props) {
     super(props);
-    const { fileList } = props;
+    const { fileList, fileIdList } = props;
     this.state = {
       dragging: false,
       accept: '',
@@ -21,6 +27,7 @@ class DropBox extends Component {
       networkDisabled: false,
       networkErrors: [],
       fileList: fileList || [],
+      fileIdList: fileIdList || [],
       isLoading: false,
     };
     this.dropRef = React.createRef();
@@ -34,6 +41,7 @@ class DropBox extends Component {
     div.addEventListener('drop', this.handleDrop);
 
     this.getFileSysConfigurations();
+    this.getPreviousFile();
   }
 
   componentWillUnmount() {
@@ -77,6 +85,38 @@ class DropBox extends Component {
   handleChangeFiles = e => {
     e.preventDefault();
     this.onUploadFiles(e.target.files);
+  };
+
+  getPreviousFile = () => {
+    const { fileIdList } = this.state;
+    if (fileIdList && fileIdList.length > 0) {
+      fileIdList.forEach(fileId => {
+        this.downloadPreviousFile(fileId);
+      });
+    }
+  };
+
+  downloadPreviousFile = async fileId => {
+    const { fileList } = this.state;
+    const { status, data } = await downloadFile({ fileId });
+
+    if (status === 200 && data.status === 'Pass') {
+      fileList.push({
+        fileId: data.fileId,
+        fileName: data.fileName + '.' + data.fileType,
+        file: data.fileData,
+      });
+    } else {
+      fileList.push({
+        fileId,
+        fileName: 'Unable to load this image.',
+        file: {},
+      });
+    }
+
+    this.setState({
+      fileList,
+    });
   };
 
   getFileSysConfigurations = async () => {

@@ -174,7 +174,7 @@ class ClaimTask extends Component {
       <Fragment>
         <Header />
         <div className="main-content workspace__main" style={{ fontSize: `${fontSize}px` }}>
-          <NavBar active="task" />
+          <NavBar active="Claim Task" />
           <div className="contentWrapper">
             <div className="main-title">
               <h1>Claim Task</h1>

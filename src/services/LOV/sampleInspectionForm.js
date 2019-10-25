@@ -29,6 +29,7 @@ export const getSpecimenLOV = (
   },
 ) =>
   request({
+    host: 'https://virtserver.swaggerhub.com',
     url: SPECIMEN_ADMINISTRATION_API.GET_SPECIMENS,
     method: 'GET',
     params: data,
@@ -86,6 +87,7 @@ export const getFindingStatusLOV = (
 
 export const getEmailGroupsLOV = () =>
   request({
+    host: 'https://virtserver.swaggerhub.com',
     url: SPECIMEN_ADMINISTRATION_API.GET_EMAIL_GROUPS,
     method: 'GET',
   });

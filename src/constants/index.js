@@ -4,7 +4,7 @@ const defautToken = '';
 
 const hostConfigs = {
   development: {
-    HostAPI: 'https://virtserver.swaggerhub.com',
+    HostAPI: 'http://104.215.187.41:8080',
     grantType: 'Bearer',
     defautToken: '',
   },
@@ -20,6 +20,13 @@ const hostConfigs = {
   },
 };
 
-const sampleLateThreshold = 2;
+const UserRole = {
+  Admin: 'Admin',
+  EHI_Analyst: 'EHI_Analyst',
+  EHI_Admin: 'EHI_Admin',
+  RO_Officer: 'RO_Officer',
+  Team_Leader: 'Team_Leader',
+  Manager: 'Manager',
+};
 
-export { HostAPI, grantType, defautToken, hostConfigs, sampleLateThreshold };
+export { HostAPI, grantType, defautToken, hostConfigs, UserRole };

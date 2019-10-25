@@ -30,7 +30,6 @@ class AnalysisTab extends React.Component {
   async componentDidMount() {
     const scannedBarcodeId = await getData('scanned_barcodeId');
     storeData('scanned_barcodeId', '');
-    console.log('scannedBarcodeId', scannedBarcodeId);
     this.setState({
       scannedBarcodeId,
     });
@@ -72,6 +71,7 @@ class AnalysisTab extends React.Component {
 
   onSubmitFindings = params => {
     const { submitFindingAction } = this.props;
+    // console.log(params);
     submitFindingAction(params);
   };
 

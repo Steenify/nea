@@ -6,7 +6,7 @@
 		position: relative;
 
 		& .leftNavCont {
-			width: 220px;
+			width: 260px;
 			position: fixed;
 			min-height: 100vh;
 			background-color: $bg-blue;
@@ -33,23 +33,19 @@
 					margin-bottom: 1px;
 
 					&.dashboard {
-						background: url(../../../assets/svg/dahboard.svg) no-repeat 20px
-							13px;
+						background: url(../../../assets/svg/dahboard.svg) no-repeat 20px 13px;
 					}
 
 					&.cPool {
-						background: url(../../../assets/svg/common-pool.svg) no-repeat 20px
-							13px;
+						background: url(../../../assets/svg/common-pool.svg) no-repeat 20px 13px;
 					}
 
 					&.workspace {
-						background: url(../../../assets/svg/workspace.svg) no-repeat 20px
-							13px;
+						background: url(../../../assets/svg/workspace.svg) no-repeat 20px 13px;
 					}
 
 					&.qrySample {
-						background: url(../../../assets/svg/query-sample.svg) no-repeat 20px
-							13px;
+						background: url(../../../assets/svg/query-sample.svg) no-repeat 20px 13px;
 					}
 
 					&.rpt {

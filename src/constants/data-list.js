@@ -39,6 +39,12 @@ const SpecimensLOV = [
     name: 'Mosquito',
     species: [
       {
+        name: '-- Select --',
+        value: '',
+        vectorOfDisease: '',
+        specimenStage: [],
+      },
+      {
         name: 'Aedes (Stegomyia) aegypti',
         vectorOfDisease: 'Dengue, Chikungunya and Zika',
         specimenStage: ['1', '2', '3', '4', 'Pupa', 'Adult'],
@@ -309,6 +315,12 @@ const SpecimensLOV = [
     name: 'Fly',
     species: [
       {
+        name: '-- Select --',
+        value: '',
+        vectorOfDisease: '',
+        specimenStage: [],
+      },
+      {
         name: 'Musca domestica (House fly)',
         vectorOfDisease: 'Cholera, typhoid fever',
         specimenStage: ['1', '2', '3', '4', 'Pupa', 'Adult'],
@@ -394,6 +406,12 @@ const SpecimensLOV = [
     name: 'Flea',
     species: [
       {
+        name: '-- Select --',
+        value: '',
+        vectorOfDisease: '',
+        specimenStage: [],
+      },
+      {
         name: 'Ctenocephalides canis (Dog flea)',
         vectorOfDisease: 'Murine typhus',
         specimenStage: ['Adult'],
@@ -418,6 +436,12 @@ const SpecimensLOV = [
   {
     name: 'Cockroach',
     species: [
+      {
+        name: '-- Select --',
+        value: '',
+        vectorOfDisease: '',
+        specimenStage: [],
+      },
       {
         name: 'Periplaneta americana (American cockroach)',
         vectorOfDisease: 'Food-borne diseases, Cholera, Typhoid, Salmonellosis, Dysentery',
@@ -453,6 +477,12 @@ const SpecimensLOV = [
   {
     name: 'Bee/Hornet/Wasp',
     species: [
+      {
+        name: '-- Select --',
+        value: '',
+        vectorOfDisease: '',
+        specimenStage: [],
+      },
       {
         name: 'Apis indica (Honey bee)',
         vectorOfDisease: 'Non vector',
@@ -524,6 +554,12 @@ const SpecimensLOV = [
     name: 'Rodent',
     species: [
       {
+        name: '-- Select --',
+        value: '',
+        vectorOfDisease: '',
+        specimenStage: [],
+      },
+      {
         name: 'Mus musculus',
         vectorOfDisease: 'Plague, Murine typhus, Salmonellosis',
         specimenStage: [],
@@ -578,6 +614,12 @@ const SpecimensLOV = [
   {
     name: 'Others',
     species: [
+      {
+        name: '-- Select --',
+        value: '',
+        vectorOfDisease: '',
+        specimenStage: [],
+      },
       {
         name: 'Ticks',
         vectorOfDisease: 'Spotted fever, Tick fever, Tularaemia',

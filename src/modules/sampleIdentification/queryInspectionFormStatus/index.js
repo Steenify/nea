@@ -230,7 +230,7 @@ class QueryInspectionFormStatus extends Component {
       <Fragment>
         <Header />
         <div className="main-content workspace__main">
-          <NavBar active="query-form-status" />
+          <NavBar active="Query Inspection Form Status" />
           <div className="contentWrapper">
             <div className="main-title">
               <h1>Query Inspection Form Status</h1>

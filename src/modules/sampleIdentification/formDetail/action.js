@@ -83,7 +83,8 @@ export const submitFindingAction = params => async dispatch => {
       if (data.status === 'Pass') {
         dispatch({
           type: FORM_DETAIL_SUBMIT_FINDINGS.SUCCESS,
-          payload: data,
+          // payload: data,
+          payload: params,
         });
       } else {
         throw data.errorMessageList.join(', ');

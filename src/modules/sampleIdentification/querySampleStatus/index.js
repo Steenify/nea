@@ -254,7 +254,7 @@ class QuerySampleStatus extends Component {
       <Fragment>
         <Header />
         <div className="main-content workspace__main">
-          <NavBar active="query-sample-status" />
+          <NavBar active="Query Sample Status" />
           <div className="contentWrapper">
             <div className="main-title">
               <h1>Query Sample Status</h1>

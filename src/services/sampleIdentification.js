@@ -3,28 +3,16 @@
 import { request } from 'utils/request';
 
 const SAMPLE_IDENTIFICATION_API = {
-  CLAIM_SAMPLE:
-    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/identify/claimSample',
-  GET_LIST_TASKS_CLAIM:
-    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/identify/commonpool',
-  VALIDATE_SCANNED_BARCODE:
-    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/recSamp/validateBarcode',
-  GET_LIST_TASKS_MY_WORKSPACE:
-    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/identify/workspace',
-  GET_QUERIES_STATUS:
-    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/query/sampleStatus',
-  GET_QUERY_INSPECTION_FORM_STATUSES:
-    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/form/search',
-  GET_SAMPLE_INFO:
-    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/identfy/sampleInfo',
-  GET_FORM_WITH_FORM_ID:
-    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/form3/',
-  SUBMIT_RECEIVED_SAMPLE:
-    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/recSamp/submitReceivedSamples',
-  CERTIFY_FINDINGS:
-    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/identify/certifyInspectionForm',
-  SUBMIT_FINDINGS:
-    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/identify/submitFindings',
+  CLAIM_SAMPLE: '/vcs2/app/sampleId/identify/claimSample',
+  GET_LIST_TASKS_CLAIM: '/vcs2/app/sampleId/identify/commonpool',
+  VALIDATE_SCANNED_BARCODE: '/vcs2/app/sampleId/recSamp/validateBarcode',
+  GET_LIST_TASKS_MY_WORKSPACE: '/vcs2/app/sampleId/identify/workspace',
+  GET_QUERIES_STATUS: '/vcs2/app/sampleId/query/sampleStatus',
+  GET_QUERY_INSPECTION_FORM_STATUSES: '/vcs2/app/inspmgmt/queryinspectionform/listing',
+  GET_SAMPLE_INFO: '/vcs2/app/sampleId/identify/sampleInfo',
+  SUBMIT_RECEIVED_SAMPLE: '/vcs2/app/sampleId/recSamp/submitReceivedSamples',
+  CERTIFY_FINDINGS: '/vcs2/app/sampleId/identify/certifyInspectionForm',
+  SUBMIT_FINDINGS: '/vcs2/app/sampleId/identify/submitFindings',
 };
 
 export const getListTasksClaim = (data = { roCdList: ['string'] }) =>
@@ -51,18 +39,13 @@ export const validateScannedBarcode = (data = { barcodeId: 'string' }) =>
 export const getListTaskMyWorkspace = () =>
   request({
     url: SAMPLE_IDENTIFICATION_API.GET_LIST_TASKS_MY_WORKSPACE,
-    method: 'POST',
+    method: 'GET',
   });
 
-export const getQueriesStatus = (
-  data = {
-    roCdList: ['string'],
-  },
-) =>
+export const getQueriesStatus = () =>
   request({
     url: SAMPLE_IDENTIFICATION_API.GET_QUERIES_STATUS,
     method: 'GET',
-    //data,
   });
 
 export const getQueryInspectionFormStatuses = (
