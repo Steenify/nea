@@ -408,7 +408,10 @@ const NavBar = props => {
             }
 
             return (
-              <li className={`${menu.className} ${active === menu.name ? 'active' : ''}`}>
+              <li
+                key={`navbar_menu_${mIndex + 1}`}
+                className={`${menu.className} ${active === menu.name ? 'active' : ''}`}
+              >
                 {menu.name}
                 <ul className="subNav">
                   {menu.subMenus &&

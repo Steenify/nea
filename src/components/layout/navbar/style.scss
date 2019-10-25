@@ -8,8 +8,9 @@
 		& .leftNavCont {
 			width: 260px;
 			position: fixed;
-			min-height: 100vh;
+			height: 100vh;
 			background-color: $bg-blue;
+			overflow: auto;
 
 			@include max-ml {
 				display: none;
@@ -98,6 +99,7 @@
 					&:nth-child(2) {
 						background-color: transparent;
 					}
+
 					&:last-child {
 						transform: rotate(-45deg) translate(5px, -5px);
 					}
