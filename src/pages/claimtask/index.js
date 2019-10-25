@@ -15,14 +15,10 @@ import Sort from 'components/common/sort';
 import Paging from 'components/common/pagination';
 import InPageLoading from 'components/common/inPageLoading';
 import AuditTaskFilter from 'components/common/audit-task-filter';
+import { toast } from 'react-toastify';
 
 import { ReactComponent as SearchIcon } from 'assets/svg/search.svg';
-import {
-  commonPoolSearch,
-  commonPoolFilter,
-  commonPoolClaim,
-  hideClaimModal,
-} from './action';
+import { commonPoolSearch, commonPoolFilter, commonPoolClaim, hideClaimModal } from './action';
 
 import './style.scss';
 
@@ -203,7 +199,7 @@ class ClaimTask extends Component {
     const { selectedTask } = this.state;
     const { commonPoolClaimAction } = this.props;
     if (selectedTask.length === 0) {
-      alert('Please select any tasks first.');
+      toast.error('Please select any tasks first.');
     } else {
       commonPoolClaimAction(selectedTask);
     }
@@ -230,15 +226,10 @@ class ClaimTask extends Component {
       fontSize,
     } = this.props;
 
-    let doubleCheckSelectingAll = this.checkSelectAll(
-      selectedTask,
-      filteredTaskList,
-    );
+    let doubleCheckSelectingAll = this.checkSelectAll(selectedTask, filteredTaskList);
     console.log(doubleCheckSelectingAll, isSelectingAllTask);
     doubleCheckSelectingAll =
-      doubleCheckSelectingAll === isSelectingAllTask
-        ? isSelectingAllTask
-        : doubleCheckSelectingAll;
+      doubleCheckSelectingAll === isSelectingAllTask ? isSelectingAllTask : doubleCheckSelectingAll;
 
     const columns = [
       {
@@ -370,10 +361,7 @@ class ClaimTask extends Component {
               totalItems={filteredTaskList.length}
               onChangePageSize={this.onChangePageSize}
             />
-            <div
-              className="workspace__table"
-              style={{ fontSize: `${fontSize}px` }}
-            >
+            <div className="workspace__table" style={{ fontSize: `${fontSize}px` }}>
               <ReactTable
                 data={filteredTaskList}
                 columns={columns}
@@ -405,9 +393,7 @@ class ClaimTask extends Component {
             <Footer />
           </div>
           <Modal isOpen={showClaimModal} toggle={this.toggleClaimModal}>
-            <ModalHeader toggle={this.toggleClaimModal}>
-              Claim Result
-            </ModalHeader>
+            <ModalHeader toggle={this.toggleClaimModal}>Claim Result</ModalHeader>
             <ModalBody>
               {claimFailedTasks.length === 0 ? (
                 'Successfully claimed selected tasks'

@@ -3,42 +3,33 @@
 import { request } from 'utils/request';
 
 const SAMPLE_IDENTIFICATION_API = {
-  GET_LIST_TASKS_CLAIM:
-    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/identify/commonpool',
-  VALIDATE_SCANNED_BARCODE:
-    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/recSamp/validateBarcode',
-  GET_LIST_TASKS_MY_WORKSPACE:
-    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/identify/workspace',
-  GET_QUERIES_STATUS:
-    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/query/search',
-  GET_QUERY_INSPECTION_FORM_STATUSES:
-    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/form3/search',
-  GET_SAMPLE_INFO:
-    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/identfy/sampleInfo',
-  GET_FORM_WITH_FORM_ID:
-    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/form3/',
-  SUBMIT_RECEIVED_SAMPLE:
-    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/recSamp/submitReceivedSamples',
-  CERTIFY_FINDINGS:
-    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/ident/certifyForm3',
+  CLAIM_SAMPLE: '/vcs2/app/sampleId/identify/claimSample',
+  GET_LIST_TASKS_CLAIM: '/vcs2/app/sampleId/identify/commonpool',
+  VALIDATE_SCANNED_BARCODE: '/vcs2/app/sampleId/recSamp/validateBarcode',
+  GET_LIST_TASKS_MY_WORKSPACE: '/vcs2/app/sampleId/identify/workspace',
+  GET_QUERIES_STATUS: '/vcs2/app/sampleId/query/sampleStatus',
+  GET_QUERY_INSPECTION_FORM_STATUSES: '/vcs2/app/inspmgmt/queryinspectionform/listing',
+  GET_SAMPLE_INFO: '/vcs2/app/sampleId/identify/sampleInfo',
+  SUBMIT_RECEIVED_SAMPLE: '/vcs2/app/sampleId/recSamp/submitReceivedSamples',
+  CERTIFY_FINDINGS: '/vcs2/app/sampleId/identify/certifyInspectionForm',
+  SUBMIT_FINDINGS: '/vcs2/app/sampleId/identify/submitFindings',
 };
 
-export const getListTasksClaim = (
-  data = {
-    roCdList: ['string'],
-  },
-) =>
+export const getListTasksClaim = (data = { roCdList: ['string'] }) =>
   request({
     url: SAMPLE_IDENTIFICATION_API.GET_LIST_TASKS_CLAIM,
     method: 'POST',
     data,
   });
 
-export const validateScannedBarcode = (
-  data = {
-    barcodeId: 'string',
-  },
-) =>
+export const claimSampleService = (data = { barcodeId: 'string' }) =>
+  request({
+    url: SAMPLE_IDENTIFICATION_API.CLAIM_SAMPLE,
+    method: 'POST',
+    data,
+  });
+
+export const validateScannedBarcode = (data = { barcodeId: 'string' }) =>
   request({
     url: SAMPLE_IDENTIFICATION_API.VALIDATE_SCANNED_BARCODE,
     method: 'POST',
@@ -48,18 +39,13 @@ export const validateScannedBarcode = (
 export const getListTaskMyWorkspace = () =>
   request({
     url: SAMPLE_IDENTIFICATION_API.GET_LIST_TASKS_MY_WORKSPACE,
-    method: 'POST',
+    method: 'GET',
   });
 
-export const getQueriesStatus = (
-  data = {
-    roCdList: ['string'],
-  },
-) =>
+export const getQueriesStatus = () =>
   request({
     url: SAMPLE_IDENTIFICATION_API.GET_QUERIES_STATUS,
-    method: 'POST',
-    data,
+    method: 'GET',
   });
 
 export const getQueryInspectionFormStatuses = (
@@ -75,7 +61,7 @@ export const getQueryInspectionFormStatuses = (
 
 export const getSampleInfo = (
   data = {
-    sampleId: 'string',
+    barcodeId: 'string',
   },
 ) =>
   request({
@@ -109,6 +95,37 @@ export const certifyFindings = (
 ) =>
   request({
     url: SAMPLE_IDENTIFICATION_API.CERTIFY_FINDINGS,
+    method: 'POST',
+    data,
+  });
+
+export const submitFindingService = (
+  data = {
+    barcodeId: 'string',
+    sampleId: 'string',
+    sampleFindingsVO: {
+      findingsId: 'string',
+      specimenCode: 'string',
+      speciesCode: 'string',
+      remarks: 'string',
+      specimenTypeCode: 'string',
+      sampleTreatmentCode: 'string',
+      researchPurpose: 'string',
+      researchBy: 'string',
+      specimenStages: ['string'],
+      maleCount: 0,
+      femaleCount: 0,
+      unidentifiedCount: 0,
+      status: 'string',
+    },
+    sampleRejectionVO: {
+      remarks: 'string',
+      fileIdList: ['string'],
+    },
+  },
+) =>
+  request({
+    url: SAMPLE_IDENTIFICATION_API.SUBMIT_FINDINGS,
     method: 'POST',
     data,
   });

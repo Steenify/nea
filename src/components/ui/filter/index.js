@@ -1,15 +1,25 @@
 /* eslint-disable jsx-a11y/anchor-is-valid */
 /* eslint-disable no-script-url */
-import React from 'react';
+import React, { useState } from 'react';
+
 import { connect } from 'react-redux';
 import { ReactComponent as Search } from 'assets/svg/search.svg';
 import { ReactComponent as Filters } from 'assets/svg/filter.svg';
 import { ReactComponent as Sort } from 'assets/svg/sort.svg';
 
+import { TabContent, TabPane, Nav, NavItem, NavLink, Card, Button, CardTitle, CardText, Row, Col } from 'reactstrap';
+import classnames from 'classnames';
+
 import './style.scss';
 
 const Filter = props => {
   const { className } = props;
+
+  const [activeTab, setActiveTab] = useState('1');
+
+  const toggle = tab => {
+    if(activeTab !== tab) setActiveTab(tab);
+  }
 
   return (
     <div className={`filter__main ${className || ''}`}>
@@ -17,9 +27,27 @@ const Filter = props => {
         <div className="row">
           <div className="col-lg-5">
             <div className="searchWrapper">
+            <Nav tabs>
+              <NavItem>
+                <NavLink
+                  className={classnames({ active: activeTab === '1' })}
+                  onClick={() => { toggle('1'); }}
+                >
+                  Deposit
+                </NavLink>
+              </NavItem>
+              <NavItem>
+                <NavLink
+                  className={classnames({ active: activeTab === '2' })}
+                  onClick={() => { toggle('2'); }}
+                >
+                  Sent to EHI
+                </NavLink>
+              </NavItem>
+            </Nav>
               <input
                 type="text"
-                className="searchTextfield"
+                className="searchTextfield navtab-search"
                 placeholder="Please scan or enter Barcode ID"
               />
               <Search className="searchIcon" />

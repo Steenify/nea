@@ -4,7 +4,8 @@
 /* eslint-disable no-nested-ternary */
 /* eslint-disable react/jsx-fragments */
 import React, { Fragment, Component } from 'react';
-import { Link, withRouter } from 'react-router-dom';
+import { withRouter } from 'react-router-dom';
+import { storeData } from 'utils';
 
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
@@ -15,7 +16,6 @@ import Paging from 'components/common/pagination';
 import SearchBox from 'components/common/searchBox';
 import { connect } from 'react-redux';
 import ReactTable from 'react-table';
-import Moment from 'moment';
 import { debounce } from 'lodash';
 import DateRangePickerSelect from 'components/common/dateRangPickerSelect';
 import Filter, { FilterType } from 'components/common/filter';
@@ -24,91 +24,25 @@ import { sampleQueryStatusSearch, sampleQueryStatusFilter } from './action';
 
 import './style.scss';
 
-const columns = [
-  {
-    Header: 'Breeding Detection',
-    accessor: 'breedingDate',
-  },
-  {
-    Header: 'Received by EHI',
-    accessor: 'receivedDate',
-  },
-  {
-    Header: 'RO',
-    accessor: 'depositedBy',
-    width: 100,
-  },
-  {
-    Header: 'Officer Name',
-    accessor: 'sendBy',
-  },
-  {
-    Header: 'Sample ID',
-    accessor: 'sampleId',
-    Cell: cellInfo => (
-      <Link className="text-blue" to={`/sample-identification/detail/${cellInfo.row.sampleId}`}>
-        {cellInfo.row.sampleId}
-      </Link>
-    ),
-  },
-  {
-    Header: 'Lab Analyst Name',
-    accessor: 'receivedBy',
-  },
-  {
-    Header: 'Status',
-    accessor: 'sampleStatusCd',
-  },
-];
-
-const filterData = [
-  {
-    type: FilterType.SELECT,
-    id: 'regions',
-    title: 'RO',
-    values: ['All', 'CRO', 'ERO', 'WRO'],
-  },
-  {
-    type: FilterType.SEARCH,
-    id: 'officerNames',
-    title: 'Officer Name',
-    values: ['RO Officer 1', 'Ben Wong', 'Alex Jones'],
-    api: '',
-  },
-  {
-    type: FilterType.SEARCH,
-    id: 'labAnalystNames',
-    title: 'Lab Analyst Name',
-    values: ['RO Officer 1', 'Ben Wong', 'Alex Jones'],
-    api: '',
-  },
-  {
-    type: FilterType.SELECT,
-    id: 'statuses',
-    title: 'Status',
-    values: ['All', 'Sending to EHI', 'Received by EHI', 'Pending ID', 'ID Completed', 'Rejected'],
-  },
-];
-
 const searchData = [
   {
-    label: 'Sample ID',
-    value: 'sampleId',
+    label: 'Barcode ID',
+    value: 'barcodeId',
   },
   {
     label: 'Officer Name',
-    value: 'sendBy',
+    value: 'officerName',
   },
   {
     label: 'Lab Analyst Name',
-    value: 'receivedBy',
+    value: 'officerName',
   },
 ];
 
 const dateSelectData = [
   {
     label: 'Breeding Detection',
-    value: 'breedingDate',
+    value: 'breedingDectionDate',
   },
   {
     label: 'Received by EHI',
@@ -123,14 +57,14 @@ class QuerySampleStatus extends Component {
       page: 0,
       pageSize: 10,
       sortValue: {
-        id: 'breedingDate',
+        id: 'breedingDectionDate',
         label: 'Breeding Detection',
         desc: false,
       },
       filterValue: null,
       datePickerValue: null,
       searchText: '',
-      searchType: 'sampleId',
+      searchType: 'barcodeId',
     };
 
     this.filterTaskList = debounce(this.filterTaskList, 500);
@@ -138,7 +72,9 @@ class QuerySampleStatus extends Component {
 
   componentDidMount() {
     const { sampleQueryStatusSearchAction } = this.props;
-    sampleQueryStatusSearchAction();
+    sampleQueryStatusSearchAction().then(() => {
+      if (this.filterRef) this.filterRef.onClear();
+    });
   }
 
   filterTaskList = () => {
@@ -228,27 +164,97 @@ class QuerySampleStatus extends Component {
       if (rowInfo.row._original.isUrgentCase) {
         return { className: 'bg-urgent' };
       }
-      const today = Moment();
-      const breedingDate = new Date(rowInfo.row._original.breedingDate);
-      if (today.diff(breedingDate, 'days', true) > 2) {
+      if (rowInfo.row._original.isPrioritized) {
         return { className: 'bg-late' };
       }
     }
     return {};
   };
 
+  navigateToDetail = barcodeId => {
+    const { history } = this.props;
+    storeData('scanned_barcodeId', barcodeId);
+    history.push(`/sample-identification/detail/${barcodeId}`);
+  };
+
   render() {
     const { page, pageSize, sortValue, searchText } = this.state;
     const {
       ui: { isLoading },
-      data: { filteredTaskList },
+      data: { filteredTaskList, taskList },
       fontSize,
     } = this.props;
+    const filterData = [
+      {
+        type: FilterType.SELECT,
+        id: 'regions',
+        title: 'RO',
+        values: ['CRO', 'ERO', 'WRO'],
+      },
+      {
+        type: FilterType.SEARCH,
+        id: 'officerNames',
+        title: 'Officer Name',
+        values: Array.from(new Set(taskList.map(item => item.officerName))),
+      },
+      {
+        type: FilterType.SEARCH,
+        id: 'labAnalystNames',
+        title: 'Lab Analyst Name',
+        values: Array.from(new Set(taskList.map(item => item.officerName))),
+      },
+      {
+        type: FilterType.SELECT,
+        id: 'statuses',
+        title: 'Status',
+        values: ['Sending to EHI', 'Received by EHI', 'Pending ID', 'ID Completed', 'Rejected'],
+      },
+    ];
+    const columns = [
+      {
+        Header: 'Breeding Detection',
+        accessor: 'breedingDectionDate',
+      },
+      {
+        Header: 'Received by EHI',
+        accessor: 'receivedDate',
+      },
+      {
+        Header: 'RO',
+        accessor: 'ro',
+        width: 100,
+      },
+      {
+        Header: 'Officer Name',
+        accessor: 'officerName',
+      },
+      {
+        Header: 'Barcode ID',
+        accessor: 'barcodeId',
+        Cell: cellInfo => (
+          <a
+            href="#"
+            className="text-blue"
+            onClick={() => this.navigateToDetail(cellInfo.row.barcodeId)}
+          >
+            {cellInfo.row.barcodeId}
+          </a>
+        ),
+      },
+      {
+        Header: 'Lab Analyst Name',
+        accessor: 'labAnalystName',
+      },
+      {
+        Header: 'Status',
+        accessor: 'sampleStatus',
+      },
+    ];
     return (
       <Fragment>
         <Header />
         <div className="main-content workspace__main">
-          <NavBar active="query-sample-status" />
+          <NavBar active="Query Sample Status" />
           <div className="contentWrapper">
             <div className="main-title">
               <h1>Query Sample Status</h1>
@@ -269,6 +275,9 @@ class QuerySampleStatus extends Component {
                   selectData={dateSelectData}
                 />
                 <Filter
+                  ref={ref => {
+                    this.filterRef = ref;
+                  }}
                   className="navbar-nav filterWrapper"
                   onChange={this.onChangeFilter}
                   data={filterData}

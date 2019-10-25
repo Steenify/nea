@@ -12,6 +12,9 @@ import ReactTable from 'react-table';
 import Moment from 'moment';
 import Slider from 'react-slick';
 import { toast } from 'react-toastify';
+import { UncontrolledDropdown, DropdownToggle, DropdownMenu, DropdownItem } from 'reactstrap';
+
+import { ReactComponent as MeatballMenu } from 'assets/svg/meatball-menu.svg';
 
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
@@ -23,6 +26,7 @@ import BinaryImage from 'components/common/binaryImage';
 import InPageLoading from 'components/common/inPageLoading';
 import DropBox from 'components/common/dropbox';
 import { SampleRejectReasons } from 'constants/data-list';
+import { FileSubmissionRule } from 'constants/file-operation';
 import {
   receiveSampleFilter,
   receiveValidateBarcode,
@@ -30,9 +34,6 @@ import {
   rejectSample,
   reacceptSample,
   acceptUrgentSample,
-  getSysFileConfigurations,
-  uploadRejectImage,
-  deleteRejectImage,
   submitReceivedSamples,
 } from './action';
 
@@ -74,8 +75,8 @@ class ReceiveSample extends Component {
     const { barcodeId } = this.state;
     const { receiveValidateBarcodeAction } = this.props;
 
-    if (barcodeId) {
-      receiveValidateBarcodeAction({ barcodeId });
+    if (barcodeId && barcodeId.trim()) {
+      receiveValidateBarcodeAction({ barcodeId: barcodeId.trim() });
       this.setState({
         barcodeId: '',
       });
@@ -152,12 +153,6 @@ class ReceiveSample extends Component {
     if (rowInfo) {
       if (rowInfo.row._original.isUrgentCase) {
         className += 'bg-urgent';
-      } else {
-        const today = Moment();
-        const sendDateTime = new Date(rowInfo.row._original.sendDateTime);
-        if (today.diff(sendDateTime, 'days', true) > 2) {
-          className += '';
-        }
       }
       if (scannedSample && rowInfo.row.barcodeId === scannedSample.barcodeId) {
         className += ' selected';
@@ -167,27 +162,17 @@ class ReceiveSample extends Component {
   };
 
   onNextReasonModal = () => {
-    const { getSysFileConfigurationsAction } = this.props;
-    const { modalStep, rejReasonCdList, rejReasonOth, rejFileList, workingSample } = this.state;
+    const { modalStep, rejReasonCdList, rejReasonOth, workingSample } = this.state;
     if (modalStep === 1) {
       if (rejReasonCdList.length > 0 || rejReasonOth) {
-        getSysFileConfigurationsAction(workingSample.sampleId).then(
-          () => {
-            this.setState({
-              modalStep: 2,
-            });
-          },
-          () => {
-            this.setState({
-              modalStep: 2,
-              uploadDisabled: true,
-            });
-          },
-        );
+        this.setState({
+          modalStep: 2,
+        });
       } else {
         toast.error('Please select at least one reason');
       }
     } else {
+      const rejFileList = this.dropBoxRef.getFileList();
       this.onRejectSample({
         ...workingSample,
         rejReasonCdList,
@@ -266,76 +251,20 @@ class ReceiveSample extends Component {
     );
   };
 
-  onUploadImages = files => {
-    // TODO: check if send correct sample id
-    const { rejFileList } = this.state;
-    const {
-      data: {
-        fileSysConfiguration: { maxSingleFileSize },
-        scannedSample: { sampleId },
-      },
-      uploadRejectImageAction,
-    } = this.props;
-    const selectedFile = files[0];
-    if (selectedFile.size > maxSingleFileSize) {
-      toast.error('Selected file exceed max single file size allowed');
-      return;
-    }
-    uploadRejectImageAction(sampleId, selectedFile).then(() => {
-      // TODO: Need to get file ID from store
-      const temp = [...rejFileList];
-      temp.push({
-        fileId: '',
-        fileName: selectedFile.name,
-        file: selectedFile,
-      });
-      this.setState({
-        rejFileList: temp,
-      });
-    });
-  };
-
-  onDownloadImage = fileId => {};
-
-  onDeleteImage = index => {
-    const { rejFileList } = this.state;
-    const { deleteRejectImageAction } = this.props;
-    const temp = rejFileList;
-
-    deleteRejectImageAction(temp[index].fileId).then(() => {
-      temp.splice(index, 1);
-      this.setState({
-        rejFileList: temp,
-      });
-    });
-  };
-
   renderReasonModalStep2 = () => {
-    const { rejFileList, uploadDisabled } = this.state;
-    const {
-      data: { fileSysConfiguration },
-    } = this.props;
-    let accept = '';
-    if (!uploadDisabled) {
-      fileSysConfiguration.allowedFileTypes.forEach(item => {
-        accept += `.${item}, `;
-      });
-    }
+    const { rejFileList, workingSample } = this.state;
+    const submissionType = FileSubmissionRule.sampleIdentification.rejectReceiveSample.type;
+    const submissionId =
+      FileSubmissionRule.sampleIdentification.rejectReceiveSample.prefix + workingSample.sampleId;
     return (
-      <form>
-        <DropBox onUpload={this.onUploadImages} accept={accept} disabled={uploadDisabled} />
-        <div className="upload-drop-zone__file mt-4 mb-4">
-          <ul className="">
-            {rejFileList &&
-              rejFileList.map((item, index) => (
-                <li className="" id="" key={`image_upload__${index.toString()}`}>
-                  {`${item.fileName}`}
-                  <div className="remove-button" onClick={() => this.onDeleteImage(index)} />
-                </li>
-              ))}
-          </ul>
-        </div>
-      </form>
+      <DropBox
+        submissionType={submissionType}
+        submissionId={submissionId}
+        fileList={rejFileList}
+        ref={ref => {
+          this.dropBoxRef = ref;
+        }}
+      />
     );
   };
 
@@ -389,7 +318,9 @@ class ReceiveSample extends Component {
     } = this.props;
 
     if (isSubmitted) {
-      resetReceiveSampleReducerAction();
+      resetReceiveSampleReducerAction().then(() => {
+        if (this.searchBox.inputRef) this.searchBox.inputRef.focus();
+      });
     } else {
       const receiveList = filteredTaskList.map(item => {
         if (item.rejReasonOth || (item.rejReasonCdList && item.rejReasonCdList.length > 0)) {
@@ -468,6 +399,7 @@ class ReceiveSample extends Component {
       {
         Header: 'Action',
         headerClassName: 'th-center',
+        className: 'rt-overflow-visible justify-content-center',
         width: 300,
         Cell: cellInfo => {
           const { barcodeId, _original, senderName } = cellInfo.row;
@@ -476,58 +408,60 @@ class ReceiveSample extends Component {
             _original.rejReasonOth
           ) {
             return (
-              <div style={{ width: '100%' }}>
-                <button
-                  type="button"
-                  className="btn btn-sec-small half-width"
-                  onClick={() => this.toggleReviewReasonModal(_original)}
-                >
-                  View Reason
-                </button>
-                <button
-                  type="button"
-                  className="btn btn-sec-small half-width"
-                  onClick={() =>
-                    this.toggleConfirmModal({
-                      sample: _original,
-                      isReacceptSample: true,
-                    })
-                  }
-                >
-                  Re-accept
-                </button>
-              </div>
+              <UncontrolledDropdown>
+                <DropdownToggle tag="span">
+                  <MeatballMenu height={32} />
+                </DropdownToggle>
+                <DropdownMenu>
+                  <DropdownItem onClick={() => this.toggleReviewReasonModal(_original)}>
+                    View Reason
+                  </DropdownItem>
+                  <DropdownItem divider />
+                  <DropdownItem
+                    onClick={() =>
+                      this.toggleConfirmModal({
+                        sample: _original,
+                        isReacceptSample: true,
+                      })
+                    }
+                  >
+                    Reaccept
+                  </DropdownItem>
+                </DropdownMenu>
+              </UncontrolledDropdown>
             );
           }
           if (scannedSample && scannedSample.barcodeId === barcodeId) {
             if (!senderName && !_original.isUrgentCase) {
               return (
-                <div style={{ width: '100%' }}>
-                  <button
-                    type="button"
-                    className="btn btn-sec-small half-width"
-                    onClick={() =>
-                      this.toggleConfirmModal({
-                        sample: _original,
-                        isReacceptSample: false,
-                      })
-                    }
-                  >
-                    Accept
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-sec-small  half-width"
-                    onClick={() =>
-                      this.toggleReasonModal({
-                        sample: _original,
-                        isReviewReason: false,
-                      })
-                    }
-                  >
-                    Reject
-                  </button>
-                </div>
+                <UncontrolledDropdown>
+                  <DropdownToggle tag="span">
+                    <MeatballMenu height={32} />
+                  </DropdownToggle>
+                  <DropdownMenu>
+                    <DropdownItem
+                      onClick={() =>
+                        this.toggleConfirmModal({
+                          sample: _original,
+                          isReacceptSample: false,
+                        })
+                      }
+                    >
+                      Accept
+                    </DropdownItem>
+                    <DropdownItem divider />
+                    <DropdownItem
+                      onClick={() =>
+                        this.toggleReasonModal({
+                          sample: _original,
+                          isReviewReason: false,
+                        })
+                      }
+                    >
+                      Reject
+                    </DropdownItem>
+                  </DropdownMenu>
+                </UncontrolledDropdown>
               );
             }
             return (
@@ -611,7 +545,7 @@ class ReceiveSample extends Component {
       <Fragment>
         <Header />
         <div className="main-content workspace__main">
-          <NavBar active="receive-sample" />
+          <NavBar active="Receive Sample" />
           <div className="contentWrapper">
             <div className="main-title">
               <h1>Receive Sample</h1>
@@ -625,6 +559,10 @@ class ReceiveSample extends Component {
                   value={barcodeId}
                   onChangeText={text => this.setState({ barcodeId: text })}
                   autoFocus
+                  disabled={isSubmitted}
+                  ref={ref => {
+                    this.searchBox = ref;
+                  }}
                 />
               </div>
             </div>
@@ -727,9 +665,6 @@ const mapDispatchToProps = {
   rejectSampleAction: rejectSample,
   acceptUrgentSampleAction: acceptUrgentSample,
   reacceptSampleAction: reacceptSample,
-  getSysFileConfigurationsAction: getSysFileConfigurations,
-  uploadRejectImageAction: uploadRejectImage,
-  deleteRejectImageAction: deleteRejectImage,
   submitReceivedSamplesAction: submitReceivedSamples,
 };
 

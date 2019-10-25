@@ -1,9 +1,11 @@
+/* eslint-disable no-shadow */
 /* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 /* eslint-disable no-nested-ternary */
 /* eslint-disable react/jsx-fragments */
 import React, { Fragment, Component } from 'react';
-import { Link, withRouter } from 'react-router-dom';
+import { withRouter } from 'react-router-dom';
+import { storeData } from 'utils';
 
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
@@ -15,50 +17,15 @@ import Paging from 'components/common/pagination';
 import InPageLoading from 'components/common/inPageLoading';
 import { connect } from 'react-redux';
 import ReactTable from 'react-table';
-import Moment from 'moment';
 import { debounce } from 'lodash';
-import { dateTimeFormatStrings } from 'utils';
 import {
   sampleTaskSearch,
   sampleTaskFilter,
-  validateBarcode,
+  claimSampleAction,
   resetClaimTaskReducer,
 } from './action';
 
 import './style.scss';
-
-const columns = [
-  {
-    Header: 'Breeding Detection',
-    accessor: 'breedingDate',
-    headerClassName: 'header-right',
-  },
-  {
-    Header: 'Received at',
-    accessor: 'receivedDate',
-  },
-  {
-    Header: 'RO',
-    accessor: 'regionOfficeCode',
-    width: 200,
-  },
-  {
-    Header: 'Officer Name',
-    accessor: 'inspectorName',
-  },
-  {
-    Header: 'Barcode ID',
-    accessor: 'barcodeId',
-    Cell: cellInfo => (
-      <Link
-        className="text-blue"
-        to={`/sample-identification/detail/${cellInfo.row._original.sampleId}`}
-      >
-        {cellInfo.row.barcodeId}
-      </Link>
-    ),
-  },
-];
 
 class ClaimTask extends Component {
   constructor(props) {
@@ -101,10 +68,13 @@ class ClaimTask extends Component {
   onSubmitBarcode = event => {
     event.preventDefault();
     const { barcodeId } = this.state;
-    const { validateBarcodeAction } = this.props;
+    const { claimSampleAction } = this.props;
 
-    if (barcodeId) {
-      validateBarcodeAction({ barcodeId });
+    if (barcodeId && barcodeId.trim()) {
+      claimSampleAction({ barcodeId: barcodeId.trim() }).then(() => {
+        // TODO: need to get Sample Id in order to push to detail
+        this.navigateToDetail(barcodeId, barcodeId);
+      });
     }
   };
 
@@ -136,40 +106,75 @@ class ClaimTask extends Component {
       if (rowInfo.row._original.isUrgentCase) {
         return { className: 'bg-urgent' };
       }
-      const today = Moment();
-      const breedingDate = Moment(rowInfo.row._original.breedingDate, dateTimeFormatStrings);
-      if (today.diff(breedingDate, 'days', true) > 2) {
+      if (rowInfo.row._original.isPrioritized) {
         return { className: 'bg-late' };
       }
     }
     return {};
   };
 
+  navigateToDetail = barcodeId => {
+    const { resetClaimTaskReducerAction, history } = this.props;
+    storeData('scanned_barcodeId', barcodeId);
+    resetClaimTaskReducerAction();
+    this.setState({
+      barcodeId: '',
+    });
+    history.push(`/sample-identification/detail/${barcodeId}`);
+  };
+
   render() {
     const { page, pageSize, sortValue, selectedRegion, barcodeId } = this.state;
     const {
       ui: { isLoading },
-      data: { filteredTaskList, taskList, scannedSample },
+      data: { filteredTaskList, taskList },
       fontSize,
-      history,
-      resetClaimTaskReducerAction,
     } = this.props;
-
-    if (scannedSample) {
-      history.push(`/sample-identification/detail/${scannedSample.sampleId}`);
-      resetClaimTaskReducerAction();
-    }
 
     const allCount = taskList.length;
     const centralCount = taskList.filter(item => item.regionOfficeCode === 'CRO').length;
     const eastCount = taskList.filter(item => item.regionOfficeCode === 'ERO').length;
     const westCount = taskList.filter(item => item.regionOfficeCode === 'WRO').length;
 
+    const columns = [
+      {
+        Header: 'Breeding Detection',
+        accessor: 'breedingDectionDate',
+        headerClassName: 'header-right',
+      },
+      {
+        Header: 'Received at',
+        accessor: 'receivedDate',
+      },
+      {
+        Header: 'RO',
+        accessor: 'ro',
+        width: 200,
+      },
+      {
+        Header: 'Officer Name',
+        accessor: 'officerName',
+      },
+      {
+        Header: 'Barcode ID',
+        accessor: 'barcodeId',
+        Cell: cellInfo => (
+          <a
+            href="#"
+            className="text-blue"
+            onClick={() => this.navigateToDetail(cellInfo.row.barcodeId)}
+          >
+            {cellInfo.row.barcodeId}
+          </a>
+        ),
+      },
+    ];
+
     return (
       <Fragment>
         <Header />
-        <div className="main-content workspace__main">
-          <NavBar active="task" />
+        <div className="main-content workspace__main" style={{ fontSize: `${fontSize}px` }}>
+          <NavBar active="Claim Task" />
           <div className="contentWrapper">
             <div className="main-title">
               <h1>Claim Task</h1>
@@ -181,25 +186,25 @@ class ClaimTask extends Component {
                     className={selectedRegion === 'All' ? 'active' : ''}
                     onClick={() => this.onSelectRegion('All')}
                   >
-                    <a>All ({allCount})</a>
+                    <a href="#">All ({allCount})</a>
                   </li>
                   <li
                     className={selectedRegion === 'CRO' ? 'active' : ''}
                     onClick={() => this.onSelectRegion('CRO')}
                   >
-                    <a>CRO ({centralCount})</a>
+                    <a href="#">CRO ({centralCount})</a>
                   </li>
                   <li
                     className={selectedRegion === 'ERO' ? 'active' : ''}
                     onClick={() => this.onSelectRegion('ERO')}
                   >
-                    <a>ERO ({eastCount})</a>
+                    <a href="#">ERO ({eastCount})</a>
                   </li>
                   <li
                     className={selectedRegion === 'WRO' ? 'active' : ''}
                     onClick={() => this.onSelectRegion('WRO')}
                   >
-                    <a>WRO ({westCount})</a>
+                    <a href="#">WRO ({westCount})</a>
                   </li>
                 </ul>
               </div>
@@ -207,6 +212,7 @@ class ClaimTask extends Component {
             <div className="navbar navbar-expand filterMainWrapper">
               <div className="collapse navbar-collapse" id="navbarSupportedContent">
                 <SearchBox
+                  autoFocus
                   name="barcode"
                   placeholder="Please scan or enter Barcode ID"
                   value={barcodeId}
@@ -264,7 +270,7 @@ const mapStateToProps = ({ global, sampleIdentificationReducers: { claimTask } }
 const mapDispatchToProps = {
   sampleTaskSearchAction: sampleTaskSearch,
   sampleTaskFilterAction: sampleTaskFilter,
-  validateBarcodeAction: validateBarcode,
+  claimSampleAction,
   resetClaimTaskReducerAction: resetClaimTaskReducer,
 };
 

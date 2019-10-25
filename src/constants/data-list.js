@@ -8,7 +8,7 @@ const SampleRejectReasons = [
   'Others',
 ];
 
-const SampleFindingStatus = [
+const SampleFindingStatusLOV = [
   'Pending',
   'Identified',
   'Invalid - Unofficial seal',
@@ -20,10 +20,30 @@ const SampleFindingStatus = [
   'Others',
 ];
 
-const SpecimenTypes = [
+const RodentSpecimenTypeLOV = ['Droppings', 'Others'];
+
+const SpecimensLOV = [
+  {
+    name: '-- Select --',
+    value: '',
+    species: [
+      {
+        name: '-- Select --',
+        value: '',
+        vectorOfDisease: '',
+        specimenStage: [],
+      },
+    ],
+  },
   {
     name: 'Mosquito',
     species: [
+      {
+        name: '-- Select --',
+        value: '',
+        vectorOfDisease: '',
+        specimenStage: [],
+      },
       {
         name: 'Aedes (Stegomyia) aegypti',
         vectorOfDisease: 'Dengue, Chikungunya and Zika',
@@ -295,6 +315,12 @@ const SpecimenTypes = [
     name: 'Fly',
     species: [
       {
+        name: '-- Select --',
+        value: '',
+        vectorOfDisease: '',
+        specimenStage: [],
+      },
+      {
         name: 'Musca domestica (House fly)',
         vectorOfDisease: 'Cholera, typhoid fever',
         specimenStage: ['1', '2', '3', '4', 'Pupa', 'Adult'],
@@ -380,6 +406,12 @@ const SpecimenTypes = [
     name: 'Flea',
     species: [
       {
+        name: '-- Select --',
+        value: '',
+        vectorOfDisease: '',
+        specimenStage: [],
+      },
+      {
         name: 'Ctenocephalides canis (Dog flea)',
         vectorOfDisease: 'Murine typhus',
         specimenStage: ['Adult'],
@@ -405,39 +437,39 @@ const SpecimenTypes = [
     name: 'Cockroach',
     species: [
       {
+        name: '-- Select --',
+        value: '',
+        vectorOfDisease: '',
+        specimenStage: [],
+      },
+      {
         name: 'Periplaneta americana (American cockroach)',
-        vectorOfDisease:
-          'Food-borne diseases, Cholera, Typhoid, Salmonellosis, Dysentery',
+        vectorOfDisease: 'Food-borne diseases, Cholera, Typhoid, Salmonellosis, Dysentery',
         specimenStage: ['Adult', 'Nymph', 'Ootheca'],
       },
       {
         name: 'Periplaneta brunnea (Brown cockroach)',
-        vectorOfDisease:
-          'Food-borne diseases, Cholera, Typhoid, Salmonellosis, Dysentery',
+        vectorOfDisease: 'Food-borne diseases, Cholera, Typhoid, Salmonellosis, Dysentery',
         specimenStage: ['Adult', 'Nymph', 'Ootheca'],
       },
       {
         name: 'Periplaneta australasiae (Australian cockroach)',
-        vectorOfDisease:
-          'Food-borne diseases, Cholera, Typhoid, Salmonellosis, Dysentery',
+        vectorOfDisease: 'Food-borne diseases, Cholera, Typhoid, Salmonellosis, Dysentery',
         specimenStage: ['Adult', 'Nymph', 'Ootheca'],
       },
       {
         name: 'Blattella germanica (German cockroach)',
-        vectorOfDisease:
-          'Food-borne diseases, Cholera, Typhoid, Salmonellosis, Dysentery',
+        vectorOfDisease: 'Food-borne diseases, Cholera, Typhoid, Salmonellosis, Dysentery',
         specimenStage: ['Adult', 'Nymph', 'Ootheca'],
       },
       {
         name: 'Supella supellectilium (Brown-banded cockroach)',
-        vectorOfDisease:
-          'Food-borne diseases, Cholera, Typhoid, Salmonellosis, Dysentery',
+        vectorOfDisease: 'Food-borne diseases, Cholera, Typhoid, Salmonellosis, Dysentery',
         specimenStage: ['Adult', 'Nymph', 'Ootheca'],
       },
       {
         name: 'Oriental Cockroach',
-        vectorOfDisease:
-          'Food-borne diseases, Cholera, Typhoid, Salmonellosis, Dysentery',
+        vectorOfDisease: 'Food-borne diseases, Cholera, Typhoid, Salmonellosis, Dysentery',
         specimenStage: ['Adult', 'Nymph', 'Ootheca'],
       },
     ],
@@ -445,6 +477,12 @@ const SpecimenTypes = [
   {
     name: 'Bee/Hornet/Wasp',
     species: [
+      {
+        name: '-- Select --',
+        value: '',
+        vectorOfDisease: '',
+        specimenStage: [],
+      },
       {
         name: 'Apis indica (Honey bee)',
         vectorOfDisease: 'Non vector',
@@ -516,6 +554,12 @@ const SpecimenTypes = [
     name: 'Rodent',
     species: [
       {
+        name: '-- Select --',
+        value: '',
+        vectorOfDisease: '',
+        specimenStage: [],
+      },
+      {
         name: 'Mus musculus',
         vectorOfDisease: 'Plague, Murine typhus, Salmonellosis',
         specimenStage: [],
@@ -557,8 +601,7 @@ const SpecimenTypes = [
       },
       {
         name: 'Cockroach',
-        vectorOfDisease:
-          'Food-borne diseases, Cholera, Typhoid, Salmonellosis, Dysentery',
+        vectorOfDisease: 'Food-borne diseases, Cholera, Typhoid, Salmonellosis, Dysentery',
         specimenStage: [],
       },
       {
@@ -571,6 +614,12 @@ const SpecimenTypes = [
   {
     name: 'Others',
     species: [
+      {
+        name: '-- Select --',
+        value: '',
+        vectorOfDisease: '',
+        specimenStage: [],
+      },
       {
         name: 'Ticks',
         vectorOfDisease: 'Spotted fever, Tick fever, Tularaemia',
@@ -620,4 +669,15 @@ const SpecimenTypes = [
   },
 ];
 
-export { SampleFindingStatus, SpecimenTypes, SampleRejectReasons };
+const PurposeLOV = ['Purpose 1', 'Purpose 2'];
+
+const SampleTreatmentLOV = ['Destroy', 'Research'];
+
+export {
+  SampleFindingStatusLOV,
+  SpecimensLOV,
+  SampleRejectReasons,
+  RodentSpecimenTypeLOV,
+  PurposeLOV,
+  SampleTreatmentLOV,
+};

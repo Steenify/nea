@@ -1,7 +1,5 @@
-// import { fakeRequest } from 'utils/request';
 import { searchAnalystTasks } from 'services';
 import { actionCreator } from 'utils';
-// import { dataSuccess } from 'constants/fake-analyst-tasks';
 
 export const ANALYST_TASK_SEARCH = actionCreator('ANALYST_TASK_SEARCH');
 export const analystTaskSearch = () => async dispatch => {
@@ -11,7 +9,6 @@ export const analystTaskSearch = () => async dispatch => {
     });
 
     const { status, data } = await searchAnalystTasks();
-    //const data = dataSuccess;
 
     if (status === 200 && data.status === 'Pass') {
       dispatch({
@@ -39,9 +36,7 @@ export const analystTaskFilter = data => (dispatch, getState) => {
   } = getState();
   const filteredList = taskList
     .filter(item => {
-      let checkSearch = item[data.searchType]
-        .toLowerCase()
-        .includes(data.searchText.toLowerCase());
+      let checkSearch = item[data.searchType].toLowerCase().includes(data.searchText.toLowerCase());
       const { statuses, divisions, premises } = data.filterValue;
       if (statuses.length > 0 && !statuses.includes('All')) {
         checkSearch = checkSearch && statuses.includes(item.status);

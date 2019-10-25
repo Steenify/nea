@@ -30,7 +30,7 @@ const dataSuccess = [
       regionOfficeCode: 'CRO',
       isUrgentCase: false,
       sampleStatusDesc: 'Sending to EHI',
-      sampleId: 'HH02-M06-300119',
+      sampleId: 'HH02-M06-300120',
     },
   },
   {

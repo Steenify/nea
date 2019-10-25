@@ -9,6 +9,7 @@ import TaskDetail from 'pages/taskdetail';
 import MyWorkspace from 'pages/myworkspace';
 import ClaimTask from 'pages/claimtask';
 import Login from 'pages/login';
+
 // import DetailPage from 'pages/detail';
 
 // Sample Identification
@@ -18,6 +19,11 @@ import QuerySampleStatus from 'modules/sampleIdentification/querySampleStatus';
 import QueryInspectionFormStatus from 'modules/sampleIdentification/queryInspectionFormStatus';
 import SampleDetail from 'modules/sampleIdentification/formDetail';
 import ReceiveSample from 'modules/sampleIdentification/receiveSample';
+
+import DepositSendSamples from 'modules/vectorInspection/deposit-send-samples';
+import OfficerWorkspace from 'modules/vectorInspection/officerWorkspace';
+import OfficerSof from 'modules/vectorInspection/officerSof';
+
 
 const App = () => (
   <Router>
@@ -30,6 +36,7 @@ const App = () => (
         <Route exact path="/my-workspace" component={MyWorkspace} />
         <Route exact path="/claim-task" component={ClaimTask} />
         <Route exact path="/login" component={Login} />
+        
 
         {/* Sample Identification */}
         <Route exact path="/sample-identification/claim-task" component={SampleClaimTask} />
@@ -46,6 +53,12 @@ const App = () => (
         />
         <Route exact path="/sample-identification/detail/:id" component={SampleDetail} />
         <Route exact path="/sample-identification/receive-sample" component={ReceiveSample} />
+
+        {/* Vector Inspection */}
+
+        <Route exact path="/vector-inspection/deposit-send-samples" component={DepositSendSamples} />
+        <Route exact path="/vector-inspection/officer-workspace" component={OfficerWorkspace} />
+        <Route exact path="/vector-inspection/officer-sof" component={OfficerSof} />
 
         {/* Others */}
         <Route component={NotFound} />

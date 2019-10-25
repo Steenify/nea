@@ -1,8 +1,7 @@
 /* eslint-disable no-console */
 /* eslint-disable operator-linebreak */
 import { getQueryInspectionFormStatuses } from 'services/sampleIdentification';
-import { actionCreator, sortFunc } from 'utils';
-import { dataSuccess } from 'constants/api-fake-data/fake-sample-claim-tasks';
+import { actionCreator, sortFunc, dateTimeFormatStrings } from 'utils';
 import Moment from 'moment';
 
 export const FORM_QUERY_STATUS_FILTER = 'FORM_QUERY_STATUS_FILTER';
@@ -21,41 +20,33 @@ export const formQueryStatusFilter = ({
     },
   } = getState();
 
-  const today = Moment();
   const filteredList = taskList
     .filter(item => {
       let check = true;
       if (searchType && searchText) {
         // console.log('Search', searchType, searchText);
         check =
-          searchText === '' ||
-          item[searchType].toLowerCase().includes(searchText.toLowerCase());
+          searchText === '' || item[searchType].toLowerCase().includes(searchText.toLowerCase());
       }
       if (datePickerValue) {
-        // console.log('Date Picker', datePickerValue);
-        const { startDate } = datePickerValue;
-        const endDate = datePickerValue.endDate
-          ? datePickerValue.endDate
-          : today;
-        const dateCompare = Moment(item[datePickerValue.selectedValue]);
-        check = endDate.diff(dateCompare) >= 0 && check;
+        const { startDate, endDate } = datePickerValue;
+        const dateCompare = Moment(item[datePickerValue.selectedValue], dateTimeFormatStrings);
+        console.log('date compare', dateCompare);
+        if (endDate) {
+          check = endDate.endOf('day').diff(dateCompare) >= 0 && check;
+        }
         if (startDate) {
-          check = dateCompare.diff(startDate) >= 0 && check;
+          check = dateCompare.diff(startDate.startOf('day')) >= 0 && check;
         }
       }
       if (filterValue) {
         // console.log('Filter', filterValue);
         const { regions, statuses } = filterValue;
         if (regions && regions.length > 0) {
-          check =
-            check &&
-            (regions.includes('All') || regions.includes(item.depositedBy));
+          check = check && (regions.includes('All') || regions.includes(item.depositedBy));
         }
         if (statuses && statuses.length > 0) {
-          check =
-            check &&
-            (statuses.includes('All') ||
-              statuses.includes(item.sampleStatusCd));
+          check = check && (statuses.includes('All') || statuses.includes(item.sampleStatusCd));
         }
       }
       return check;
@@ -68,20 +59,14 @@ export const formQueryStatusFilter = ({
   });
 };
 
-export const FORM_QUERY_STATUS_SEARCH = actionCreator(
-  'FORM_QUERY_STATUS_SEARCH',
-);
+export const FORM_QUERY_STATUS_SEARCH = actionCreator('FORM_QUERY_STATUS_SEARCH');
 export const formQueryStatusSearch = () => async dispatch => {
   try {
     dispatch({
       type: FORM_QUERY_STATUS_SEARCH.PENDING,
     });
 
-    const {
-      status,
-      //data
-    } = await getQueryInspectionFormStatuses();
-    const data = dataSuccess;
+    const { status, data } = await getQueryInspectionFormStatuses();
 
     if (status === 200 && data.status === 'Pass') {
       dispatch({

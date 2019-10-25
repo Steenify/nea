@@ -19,6 +19,10 @@ position: relative;
 	border: solid 1px $border-light-grey2;
 	padding: 10px; 
 	font-size: $font_size;
+
+	&.navtab-search{
+		width: calc(100% - 210px);
+	}
 }
 
 & .searchIcon {
@@ -40,6 +44,28 @@ position: relative;
 .filterWrapper {
 background-color: $bg-white;
 padding: 15px 30px;
+
+	.nav-tabs{
+		border-bottom: none;
+
+		.nav-link{
+			background-color: $bg-light-grey;
+			color: $bg-black;
+			border-radius: 10px;
+			height: 45px;
+
+			&:hover{
+				border-bottom: none;
+				color: $bg-black !important;
+				font-weight: normal;
+			}
+
+			&.active{
+				background-color: $bg-blue;
+				color: $bg-white !important;
+			}
+		}
+	}
 
 & .filterSortWrapper {
 	padding-top: 10px;

@@ -3,9 +3,9 @@ import { ReactComponent as SearchIcon } from 'assets/svg/search.svg';
 import './style.scss';
 
 class SearchBox extends Component {
-  constructor(props) {
-    super(props);
-  }
+  // constructor(props) {
+  //   super(props);
+  // }
 
   componentDidMount() {
     const { autoFocus } = this.props;
@@ -23,6 +23,7 @@ class SearchBox extends Component {
       searchTypes,
       onChangeSearchType,
       value,
+      disabled,
     } = this.props;
 
     return (
@@ -52,6 +53,7 @@ class SearchBox extends Component {
                   ref={input => {
                     this.inputRef = input;
                   }}
+                  disabled={disabled}
                 />
 
                 <SearchIcon className="searchIcon" />

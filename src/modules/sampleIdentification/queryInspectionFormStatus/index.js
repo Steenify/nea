@@ -3,7 +3,8 @@
 /* eslint-disable no-nested-ternary */
 /* eslint-disable react/jsx-fragments */
 import React, { Fragment, Component } from 'react';
-import { Link, withRouter } from 'react-router-dom';
+import { withRouter } from 'react-router-dom';
+import { storeData } from 'utils';
 
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
@@ -18,50 +19,9 @@ import ReactTable from 'react-table';
 import { debounce } from 'lodash';
 import DateRangePickerSelect from 'components/common/dateRangPickerSelect';
 import Filter, { FilterType } from 'components/common/filter';
-import { ReactComponent as SearchIcon } from 'assets/svg/search.svg';
 import { formQueryStatusSearch, formQueryStatusFilter } from './action';
 
 import './style.scss';
-
-const columns = [
-  {
-    Header: 'Date and Time Collected',
-    accessor: 'receivedDate',
-  },
-  {
-    Header: 'RO',
-    accessor: 'depositedBy',
-    width: 100,
-  },
-  {
-    Header: 'Officer Name',
-    accessor: 'sendBy',
-  },
-  {
-    Header: 'Inspection Form ID',
-    accessor: 'inspectionid',
-    Cell: cellInfo => (
-      <Link
-        className="text-blue"
-        to={`/sample-identification/detail/${cellInfo.row._original.sampleId}`}
-      >
-        {cellInfo.row.inspectionid}
-      </Link>
-    ),
-  },
-  {
-    Header: 'Lab Analyst Name',
-    accessor: 'receivedBy',
-  },
-  {
-    Header: 'Status',
-    accessor: 'sampleStatusCd',
-  },
-  {
-    Header: 'Submitted as at',
-    accessor: 'sampleStatusCd',
-  },
-];
 
 const filterData = [
   {
@@ -95,8 +55,8 @@ const searchData = [
 
 const dateSelectData = [
   {
-    label: 'Breeding Detection',
-    value: 'breedingDate',
+    label: 'Date and Time Collected',
+    value: 'depositedDate',
   },
   {
     label: 'Received at',
@@ -111,14 +71,14 @@ class QueryInspectionFormStatus extends Component {
       page: 0,
       pageSize: 10,
       sortValue: {
-        id: 'breedingDate',
-        label: 'Breeding Detection',
+        id: 'depositedDate',
+        label: 'Date and Time Collected',
         desc: false,
       },
       filterValue: null,
       datePickerValue: null,
       searchText: '',
-      searchType: 'sampleId',
+      searchType: 'form3Id',
     };
 
     this.filterTaskList = debounce(this.filterTaskList, 500);
@@ -212,6 +172,12 @@ class QueryInspectionFormStatus extends Component {
     );
   };
 
+  navigateToDetail = barcodeId => {
+    const { history } = this.props;
+    storeData('scanned_barcodeId', barcodeId);
+    history.push(`/sample-identification/detail/${barcodeId}`);
+  };
+
   render() {
     const { page, pageSize, sortValue, searchText } = this.state;
     const {
@@ -219,11 +185,52 @@ class QueryInspectionFormStatus extends Component {
       data: { filteredTaskList },
       fontSize,
     } = this.props;
+
+    const columns = [
+      {
+        Header: 'Date and Time Collected',
+        accessor: 'depositedDate',
+      },
+      {
+        Header: 'RO',
+        accessor: 'ro',
+        width: 100,
+      },
+      {
+        Header: 'Officer Name',
+        accessor: 'depositedBy',
+      },
+      {
+        Header: 'Inspection Form ID',
+        accessor: 'form3Id',
+        Cell: cellInfo => (
+          <a
+            href="#"
+            className="text-blue"
+            onClick={() => this.navigateToDetail(cellInfo.row._original.barcodeId)}
+          >
+            {cellInfo.row.form3Id}
+          </a>
+        ),
+      },
+      {
+        Header: 'Lab Analyst Name',
+        accessor: 'receivedBy',
+      },
+      {
+        Header: 'Status',
+        accessor: 'form3Status',
+      },
+      {
+        Header: 'Submitted as at',
+        accessor: 'receivedDate',
+      },
+    ];
     return (
       <Fragment>
         <Header />
         <div className="main-content workspace__main">
-          <NavBar active="query-form-status" />
+          <NavBar active="Query Inspection Form Status" />
           <div className="contentWrapper">
             <div className="main-title">
               <h1>Query Inspection Form Status</h1>

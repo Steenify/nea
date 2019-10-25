@@ -11,13 +11,14 @@ export const request = async ({
   headers = {},
   _token,
 }) => {
-  const token = _token || await getData('token');
+  const token = _token || (await getData('token'));
   const res = await axios({
     url: `${host || hostConfigs.development.HostAPI}${url}`,
     method,
     data,
     params,
     headers: {
+      'Access-Control-Allow-Origin': '*',
       'Content-Type': 'application/json',
       Authorization: `${grantType} ${token}`,
       ...headers,
@@ -26,13 +27,14 @@ export const request = async ({
   return res;
 };
 
-export const fakeRequest = (response) => new Promise((resolve) => {
-  setTimeout(() => {
-    resolve({
-      status: 200,
-      data: response,
-    });
-  }, 1500);
-});
+export const fakeRequest = response =>
+  new Promise(resolve => {
+    setTimeout(() => {
+      resolve({
+        status: 200,
+        data: response,
+      });
+    }, 1500);
+  });
 
 export default request;

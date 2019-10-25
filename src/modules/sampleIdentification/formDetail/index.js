@@ -7,7 +7,6 @@ import React, { Fragment, Component } from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'react-router-dom';
 import { TabContent, TabPane, Nav, NavItem, NavLink } from 'reactstrap';
-import queryString from 'query-string';
 
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
