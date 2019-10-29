@@ -12,6 +12,10 @@
 
 		& a {
 			padding: 10px 40px;
+
+			@include max-md {
+				padding: 10px 20px;
+			}
 		}
 		&.active a {
 			color: $bg-blue;
