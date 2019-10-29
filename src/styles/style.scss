@@ -1,4 +1,3 @@
-
 /*.main-content {
 	padding-top: 108px;
 }*/
@@ -162,7 +161,7 @@
 .main-title {
 	//padding: 15px 30px 35px 30px;
 	padding: 35px 30px 35px 30px;
-} 
+}
 
 .main-title h1 {
 	// font-family: 'LATOBold';
@@ -194,64 +193,71 @@
 	font-weight: bold;
 }*/
 
-/*.filterWrapper {
-	background-color: #fff;
+.filterWrapper {
+	background-color: $bg-white;
 	padding: 15px 30px;
-}
 
-.searchWrapper {
-	position: relative;
-}
+	.nav-tabs {
+		border-bottom: none;
 
-.searchWrapper .searchTextfield {
-	width: 100%;
-	border-radius: 5px;
-	border: solid 1px #ccc;
-	padding: 10px;
-	font-size: 16px;
-}
+		.nav-link {
+			background-color: $bg-light-grey;
+			color: $bg-black;
+			border-radius: 10px;
+			height: 45px;
 
-.searchWrapper .searchIcon {
-	position: absolute;
-	right: 10px;
-	top: 13px;
-	width: 20px;
-	z-index: 9;
-	cursor: pointer;
-}
+			&:hover {
+				border-bottom: none;
+				color: $bg-black !important;
+				font-weight: normal;
+			}
 
-.filterWrapper .filterSortWrapper {
-	padding-top: 10px;
-	text-align: right;
-}
-
-.filterWrapper .filterCont,
-.filterWrapper .sortCont {
-	display: inline-block;
-	font-size: 16px;
-}
-
-.filterWrapper .sortCont svg,
-.filterWrapper .filterCont svg {
-	padding-left: 10px;
-	width: 30px;
-}
-
-.filterWrapper .filterCont {
-	display: inline-block;
-	padding-right: 50px;
-}
-
-@media (max-width: 991px) {
-	.searchWrapper {
-		width: 100%;
+			&.active {
+				background-color: $bg-blue;
+				color: $bg-white !important;
+			}
+		}
 	}
 
-	.filterWrapper .filterSortWrapper {
-		text-align: left;
-		padding-top: 15px;
+	& .filterSortWrapper {
+		padding-top: 10px;
+		text-align: right;
+
+		@include max-lg {
+			text-align: left;
+			padding-top: 15px;
+		}
 	}
-}*/
+
+	& .filterCont {
+		display: inline-block;
+		font-size: $font_size;
+		padding-right: 50px;
+
+		& svg {
+			padding-left: 10px;
+			width: 30px;
+		}
+	}
+	& .sortCont {
+		display: inline-block;
+		font-size: $font_size;
+
+		& svg {
+			padding-left: 10px;
+			width: 30px;
+		}
+
+		& .btn-link {
+			text-decoration: none;
+			color: $text-black;
+
+			&:hover {
+				border: solid 1px #fff;
+			}
+		}
+	}
+}
 
 /*.showListCont {
 	padding: 12px 30px;

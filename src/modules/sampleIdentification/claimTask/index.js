@@ -9,21 +9,14 @@ import { storeData } from 'utils';
 
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
-import ShowList from 'components/ui/showlist';
 import Footer from 'components/ui/footer';
 import Sort from 'components/common/sort';
 import SearchBox from 'components/common/searchBox';
-import Paging from 'components/common/pagination';
 import InPageLoading from 'components/common/inPageLoading';
 import { connect } from 'react-redux';
-import ReactTable from 'react-table';
+import DataTable from 'components/common/data-table';
 import { debounce } from 'lodash';
-import {
-  sampleTaskSearch,
-  sampleTaskFilter,
-  claimSampleAction,
-  resetClaimTaskReducer,
-} from './action';
+import { sampleTaskSearch, sampleTaskFilter, claimSampleAction, resetClaimTaskReducer } from './action';
 
 import './style.scss';
 
@@ -59,12 +52,6 @@ class ClaimTask extends Component {
     });
   };
 
-  onChangePageSize = event => {
-    this.setState({
-      pageSize: event.target.value,
-    });
-  };
-
   onSubmitBarcode = event => {
     event.preventDefault();
     const { barcodeId } = this.state;
@@ -76,12 +63,6 @@ class ClaimTask extends Component {
         this.navigateToDetail(barcodeId, barcodeId);
       });
     }
-  };
-
-  onChangePage = number => {
-    this.setState({
-      page: number,
-    });
   };
 
   onChangeSort = sortValue => {
@@ -124,7 +105,7 @@ class ClaimTask extends Component {
   };
 
   render() {
-    const { page, pageSize, sortValue, selectedRegion, barcodeId } = this.state;
+    const { sortValue, selectedRegion, barcodeId } = this.state;
     const {
       ui: { isLoading },
       data: { filteredTaskList, taskList },
@@ -159,11 +140,7 @@ class ClaimTask extends Component {
         Header: 'Barcode ID',
         accessor: 'barcodeId',
         Cell: cellInfo => (
-          <a
-            href="#"
-            className="text-blue"
-            onClick={() => this.navigateToDetail(cellInfo.row.barcodeId)}
-          >
+          <a href="#" className="text-blue" onClick={() => this.navigateToDetail(cellInfo.row.barcodeId)}>
             {cellInfo.row.barcodeId}
           </a>
         ),
@@ -182,28 +159,16 @@ class ClaimTask extends Component {
             <nav className="tab__main">
               <div className="tabsContainer">
                 <ul>
-                  <li
-                    className={selectedRegion === 'All' ? 'active' : ''}
-                    onClick={() => this.onSelectRegion('All')}
-                  >
+                  <li className={selectedRegion === 'All' ? 'active' : ''} onClick={() => this.onSelectRegion('All')}>
                     <a href="#">All ({allCount})</a>
                   </li>
-                  <li
-                    className={selectedRegion === 'CRO' ? 'active' : ''}
-                    onClick={() => this.onSelectRegion('CRO')}
-                  >
+                  <li className={selectedRegion === 'CRO' ? 'active' : ''} onClick={() => this.onSelectRegion('CRO')}>
                     <a href="#">CRO ({centralCount})</a>
                   </li>
-                  <li
-                    className={selectedRegion === 'ERO' ? 'active' : ''}
-                    onClick={() => this.onSelectRegion('ERO')}
-                  >
+                  <li className={selectedRegion === 'ERO' ? 'active' : ''} onClick={() => this.onSelectRegion('ERO')}>
                     <a href="#">ERO ({eastCount})</a>
                   </li>
-                  <li
-                    className={selectedRegion === 'WRO' ? 'active' : ''}
-                    onClick={() => this.onSelectRegion('WRO')}
-                  >
+                  <li className={selectedRegion === 'WRO' ? 'active' : ''} onClick={() => this.onSelectRegion('WRO')}>
                     <a href="#">WRO ({westCount})</a>
                   </li>
                 </ul>
@@ -228,29 +193,8 @@ class ClaimTask extends Component {
                 />
               </div>
             </div>
-            <ShowList
-              pageSize={pageSize}
-              totalItems={filteredTaskList.length}
-              onChangePageSize={this.onChangePageSize}
-            />
             <div style={{ fontSize: `${fontSize}px` }}>
-              <ReactTable
-                className="react__table"
-                data={filteredTaskList}
-                columns={columns}
-                page={page}
-                pageSize={pageSize}
-                showPagination={false}
-                //sorted={[sortValue]}
-                sortable={false}
-                style={{ marginBottom: 16 }}
-                getTrProps={this.getTrProps}
-              />
-              <Paging
-                number={page}
-                totalPages={filteredTaskList.length / pageSize}
-                onClickPager={this.onChangePage}
-              />
+              <DataTable data={filteredTaskList} columns={columns} getTrProps={this.getTrProps} />
             </div>
             <InPageLoading isLoading={isLoading} />
             <Footer />

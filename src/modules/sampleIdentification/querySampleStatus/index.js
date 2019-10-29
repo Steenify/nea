@@ -9,13 +9,11 @@ import { storeData } from 'utils';
 
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
-import ShowList from 'components/ui/showlist';
 import Footer from 'components/ui/footer';
 import Sort from 'components/common/sort';
-import Paging from 'components/common/pagination';
 import SearchBox from 'components/common/searchBox';
+import DataTable from 'components/common/data-table';
 import { connect } from 'react-redux';
-import ReactTable from 'react-table';
 import { debounce } from 'lodash';
 import DateRangePickerSelect from 'components/common/dateRangPickerSelect';
 import Filter, { FilterType } from 'components/common/filter';
@@ -112,18 +110,6 @@ class QuerySampleStatus extends Component {
         this.filterTaskList();
       },
     );
-  };
-
-  onChangePageSize = event => {
-    this.setState({
-      pageSize: event.target.value,
-    });
-  };
-
-  onChangePage = number => {
-    this.setState({
-      page: number,
-    });
   };
 
   onChangeFilter = data => {
@@ -232,11 +218,7 @@ class QuerySampleStatus extends Component {
         Header: 'Barcode ID',
         accessor: 'barcodeId',
         Cell: cellInfo => (
-          <a
-            href="#"
-            className="text-blue"
-            onClick={() => this.navigateToDetail(cellInfo.row.barcodeId)}
-          >
+          <a href="#" className="text-blue" onClick={() => this.navigateToDetail(cellInfo.row.barcodeId)}>
             {cellInfo.row.barcodeId}
           </a>
         ),
@@ -291,28 +273,8 @@ class QuerySampleStatus extends Component {
                 />
               </div>
             </div>
-            <ShowList
-              pageSize={pageSize}
-              totalItems={filteredTaskList.length}
-              onChangePageSize={this.onChangePageSize}
-            />
             <div style={{ fontSize: `${fontSize}px` }}>
-              <ReactTable
-                className="react__table"
-                data={filteredTaskList}
-                columns={columns}
-                page={page}
-                pageSize={pageSize}
-                showPagination={false}
-                sortable={false}
-                style={{ marginBottom: 16 }}
-                //getTrProps={this.getTrProps}
-              />
-              <Paging
-                number={page}
-                totalPages={filteredTaskList.length / pageSize}
-                onClickPager={this.onChangePage}
-              />
+              <DataTable data={filteredTaskList} columns={columns} />
             </div>
             <InPageLoading isLoading={isLoading} />
             <Footer />
@@ -323,10 +285,7 @@ class QuerySampleStatus extends Component {
   }
 }
 
-const mapStateToProps = (
-  { global, sampleIdentificationReducers: { querySampleStatus } },
-  ownProps,
-) => ({
+const mapStateToProps = ({ global, sampleIdentificationReducers: { querySampleStatus } }, ownProps) => ({
   ...ownProps,
   ...querySampleStatus,
   fontSize: global.ui.fontSize,

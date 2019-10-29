@@ -6,10 +6,8 @@
 /* eslint-disable jsx-a11y/click-events-have-key-events */
 /* eslint-disable react/jsx-fragments */
 import React, { Fragment, Component } from 'react';
-import { Link, withRouter } from 'react-router-dom';
+import { withRouter } from 'react-router-dom';
 import { connect } from 'react-redux';
-import ReactTable from 'react-table';
-import Moment from 'moment';
 import Slider from 'react-slick';
 import { toast } from 'react-toastify';
 import { UncontrolledDropdown, DropdownToggle, DropdownMenu, DropdownItem } from 'reactstrap';
@@ -20,7 +18,7 @@ import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
 import Footer from 'components/ui/footer';
 import SearchBox from 'components/common/searchBox';
-import Paging from 'components/common/pagination';
+import DataTable from 'components/common/data-table';
 import CustomModal from 'components/common/modal';
 import BinaryImage from 'components/common/binaryImage';
 import InPageLoading from 'components/common/inPageLoading';
@@ -55,7 +53,6 @@ class ReceiveSample extends Component {
       rejFileList: [],
       isReviewReason: false,
       modalStep: 1,
-      uploadDisabled: false,
     };
   }
 
@@ -63,12 +60,6 @@ class ReceiveSample extends Component {
     const { resetReceiveSampleReducerAction } = this.props;
     resetReceiveSampleReducerAction();
   }
-
-  onChangePageSize = event => {
-    this.setState({
-      pageSize: event.target.value,
-    });
-  };
 
   onSubmitBarcode = event => {
     event.preventDefault();
@@ -81,12 +72,6 @@ class ReceiveSample extends Component {
         barcodeId: '',
       });
     }
-  };
-
-  onChangePage = number => {
-    this.setState({
-      page: number,
-    });
   };
 
   onRejectSample = data => {
@@ -254,8 +239,7 @@ class ReceiveSample extends Component {
   renderReasonModalStep2 = () => {
     const { rejFileList, workingSample } = this.state;
     const submissionType = FileSubmissionRule.sampleIdentification.rejectReceiveSample.type;
-    const submissionId =
-      FileSubmissionRule.sampleIdentification.rejectReceiveSample.prefix + workingSample.sampleId;
+    const submissionId = FileSubmissionRule.sampleIdentification.rejectReceiveSample.prefix + workingSample.sampleId;
     return (
       <DropBox
         submissionType={submissionType}
@@ -356,9 +340,7 @@ class ReceiveSample extends Component {
 
     const rejectedCount = filteredTaskList.filter(item => {
       if (isSubmitted) {
-        return (
-          (item.rejectReasonList && item.rejectReasonList.length > 0) || item.rejectReasonOther
-        );
+        return (item.rejectReasonList && item.rejectReasonList.length > 0) || item.rejectReasonOther;
       }
       return (item.rejReasonCdList && item.rejReasonCdList.length > 0) || item.rejReasonOth;
     }).length;
@@ -403,19 +385,14 @@ class ReceiveSample extends Component {
         width: 300,
         Cell: cellInfo => {
           const { barcodeId, _original, senderName } = cellInfo.row;
-          if (
-            (_original.rejReasonCdList && _original.rejReasonCdList.length > 0) ||
-            _original.rejReasonOth
-          ) {
+          if ((_original.rejReasonCdList && _original.rejReasonCdList.length > 0) || _original.rejReasonOth) {
             return (
               <UncontrolledDropdown>
                 <DropdownToggle tag="span">
                   <MeatballMenu height={32} />
                 </DropdownToggle>
                 <DropdownMenu>
-                  <DropdownItem onClick={() => this.toggleReviewReasonModal(_original)}>
-                    View Reason
-                  </DropdownItem>
+                  <DropdownItem onClick={() => this.toggleReviewReasonModal(_original)}>View Reason</DropdownItem>
                   <DropdownItem divider />
                   <DropdownItem
                     onClick={() =>
@@ -580,29 +557,14 @@ class ReceiveSample extends Component {
               </div>
             </div>
             <div style={{ fontSize: `${fontSize}px` }}>
-              <ReactTable
-                className="react__table"
+              <DataTable
                 data={filteredTaskList}
                 columns={isSubmitted ? columnPostSubmit : columnPreSubmit}
-                page={page}
-                pageSize={pageSize}
-                showPagination={false}
-                sortable={false}
-                style={{ marginBottom: 16 }}
                 getTrProps={this.getTrProps}
-              />
-              <Paging
-                number={page}
-                totalPages={filteredTaskList.length / pageSize}
-                onClickPager={this.onChangePage}
               />
               {(acceptedCount > 0 || rejectedCount > 0) && (
                 <div className="text-center mb-5">
-                  <button
-                    type="button"
-                    className="btn btn-pri"
-                    onClick={this.onSubmitReceivedSample}
-                  >
+                  <button type="button" className="btn btn-pri" onClick={this.onSubmitReceivedSample}>
                     {isSubmitted ? 'OK' : 'Submit'}
                   </button>
                 </div>
@@ -618,9 +580,7 @@ class ReceiveSample extends Component {
               onCancel={() => this.toggleReasonModal({ isClearData: true })}
               confirmTitle={modalStep === 1 ? 'Next' : 'Submit'}
               onConfirm={this.onNextReasonModal}
-              content={
-                modalStep === 1 ? this.renderReasonModalStep1() : this.renderReasonModalStep2()
-              }
+              content={modalStep === 1 ? this.renderReasonModalStep1() : this.renderReasonModalStep2()}
             />
             <CustomModal
               isOpen={isShowRejectModal && isReviewReason}
@@ -634,9 +594,7 @@ class ReceiveSample extends Component {
             />
             <CustomModal
               isOpen={isShowConfirmModal}
-              headerTitle={
-                isReacceptSample ? 'Do you want to re-accept' : 'Is this an urgent case ?'
-              }
+              headerTitle={isReacceptSample ? 'Do you want to re-accept' : 'Is this an urgent case ?'}
               cancelTitle="Cancel"
               onCancel={this.toggleConfirmModal}
               confirmTitle="Accept"
@@ -649,10 +607,7 @@ class ReceiveSample extends Component {
   }
 }
 
-const mapStateToProps = (
-  { global, sampleIdentificationReducers: { receiveSample } },
-  ownProps,
-) => ({
+const mapStateToProps = ({ global, sampleIdentificationReducers: { receiveSample } }, ownProps) => ({
   ...ownProps,
   ...receiveSample,
   fontSize: global.ui.fontSize,

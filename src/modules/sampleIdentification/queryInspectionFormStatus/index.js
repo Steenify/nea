@@ -8,14 +8,12 @@ import { storeData } from 'utils';
 
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
-import ShowList from 'components/ui/showlist';
 import Footer from 'components/ui/footer';
 import Sort from 'components/common/sort';
 import SearchBox from 'components/common/searchBox';
-import Paging from 'components/common/pagination';
 import InPageLoading from 'components/common/inPageLoading';
 import { connect } from 'react-redux';
-import ReactTable from 'react-table';
+import DataTable from 'components/common/data-table';
 import { debounce } from 'lodash';
 import DateRangePickerSelect from 'components/common/dateRangPickerSelect';
 import Filter, { FilterType } from 'components/common/filter';
@@ -127,18 +125,6 @@ class QueryInspectionFormStatus extends Component {
     );
   };
 
-  onChangePageSize = event => {
-    this.setState({
-      pageSize: event.target.value,
-    });
-  };
-
-  onChangePage = number => {
-    this.setState({
-      page: number,
-    });
-  };
-
   onChangeFilter = data => {
     this.setState(
       {
@@ -204,11 +190,7 @@ class QueryInspectionFormStatus extends Component {
         Header: 'Inspection Form ID',
         accessor: 'form3Id',
         Cell: cellInfo => (
-          <a
-            href="#"
-            className="text-blue"
-            onClick={() => this.navigateToDetail(cellInfo.row._original.barcodeId)}
-          >
+          <a href="#" className="text-blue" onClick={() => this.navigateToDetail(cellInfo.row._original.barcodeId)}>
             {cellInfo.row.form3Id}
           </a>
         ),
@@ -250,11 +232,7 @@ class QueryInspectionFormStatus extends Component {
                   onChange={this.onChangeDatePicker}
                   selectData={dateSelectData}
                 />
-                <Filter
-                  className="navbar-nav filterWrapper"
-                  onChange={this.onChangeFilter}
-                  data={filterData}
-                />
+                <Filter className="navbar-nav filterWrapper" onChange={this.onChangeFilter} data={filterData} />
                 <Sort
                   className="navbar-nav sortWrapper"
                   data={columns}
@@ -264,27 +242,8 @@ class QueryInspectionFormStatus extends Component {
                 />
               </div>
             </div>
-            <ShowList
-              pageSize={pageSize}
-              totalItems={filteredTaskList.length}
-              onChangePageSize={this.onChangePageSize}
-            />
             <div style={{ fontSize: `${fontSize}px` }}>
-              <ReactTable
-                className="react__table"
-                data={filteredTaskList}
-                columns={columns}
-                page={page}
-                pageSize={pageSize}
-                showPagination={false}
-                sortable={false}
-                style={{ marginBottom: 16 }}
-              />
-              <Paging
-                number={page}
-                totalPages={filteredTaskList.length / pageSize}
-                onClickPager={this.onChangePage}
-              />
+              <DataTable data={filteredTaskList} columns={columns} getTrProps={this.getTrProps} />
             </div>
             <InPageLoading isLoading={isLoading} />
             <Footer />
@@ -295,10 +254,7 @@ class QueryInspectionFormStatus extends Component {
   }
 }
 
-const mapStateToProps = (
-  { global, sampleIdentificationReducers: { queryInspectionFormStatus } },
-  ownProps,
-) => ({
+const mapStateToProps = ({ global, sampleIdentificationReducers: { queryInspectionFormStatus } }, ownProps) => ({
   ...ownProps,
   ...queryInspectionFormStatus,
   fontSize: global.ui.fontSize,

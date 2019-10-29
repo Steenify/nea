@@ -8,12 +8,10 @@ import { storeData } from 'utils';
 
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
-import ShowList from 'components/ui/showlist';
 import Footer from 'components/ui/footer';
-import Paging from 'components/common/pagination';
+import DataTable from 'components/common/data-table';
 import InPageLoading from 'components/common/inPageLoading';
 import { connect } from 'react-redux';
-import ReactTable from 'react-table';
 import { debounce } from 'lodash';
 import { sampleMyWorkspaceSearch, sampleMyWorkspaceFilter } from './action';
 
@@ -52,12 +50,6 @@ class MyWorkspace extends Component {
     });
   };
 
-  onChangePageSize = event => {
-    this.setState({
-      pageSize: event.target.value,
-    });
-  };
-
   onSubmitBarcode = event => {
     event.preventDefault();
     const { barcodeId } = this.state;
@@ -66,12 +58,6 @@ class MyWorkspace extends Component {
     if (barcodeId) {
       validateBarcodeAction({ barcodeId });
     }
-  };
-
-  onChangePage = number => {
-    this.setState({
-      page: number,
-    });
   };
 
   toggleSort = () => {
@@ -119,7 +105,6 @@ class MyWorkspace extends Component {
   };
 
   render() {
-    const { page, pageSize } = this.state;
     const {
       ui: { isLoading },
       data: { filteredTaskList, scannedSample },
@@ -153,11 +138,7 @@ class MyWorkspace extends Component {
         Header: 'Barcode ID',
         accessor: 'barcodeId',
         Cell: cellInfo => (
-          <a
-            href="#"
-            className="text-blue"
-            onClick={() => this.navigateToDetail(cellInfo.row.barcodeId)}
-          >
+          <a href="#" className="text-blue" onClick={() => this.navigateToDetail(cellInfo.row.barcodeId)}>
             {cellInfo.row.barcodeId}
           </a>
         ),
@@ -177,28 +158,8 @@ class MyWorkspace extends Component {
             <div className="main-title">
               <h1>My Workspace</h1>
             </div>
-            <ShowList
-              pageSize={pageSize}
-              totalItems={filteredTaskList.length}
-              onChangePageSize={this.onChangePageSize}
-            />
             <div style={{ fontSize: `${fontSize}px` }}>
-              <ReactTable
-                className="react__table"
-                data={filteredTaskList}
-                columns={columns}
-                page={page}
-                pageSize={pageSize}
-                showPagination={false}
-                sortable={false}
-                style={{ marginBottom: 16 }}
-                getTrProps={this.getTrProps}
-              />
-              <Paging
-                number={page}
-                totalPages={filteredTaskList.length / pageSize}
-                onClickPager={this.onChangePage}
-              />
+              <DataTable data={filteredTaskList} columns={columns} getTrProps={this.getTrProps} />
             </div>
             <InPageLoading isLoading={isLoading} />
             <Footer />

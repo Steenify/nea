@@ -131,13 +131,13 @@ const RO_Officer_Menu = [
   {
     name: 'Deposit/Send Sample',
     type: MenuType.nav,
-    href: '#',
+    href: '/vector-inspection/deposit-send-samples',
     className: 'cPool',
   },
   {
     name: 'My Workspace',
     type: MenuType.nav,
-    href: '#',
+    href: '/vector-inspection/officer-workspace',
     className: 'workspace',
   },
   {
