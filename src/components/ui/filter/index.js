@@ -24,33 +24,63 @@ const Filter = props => {
   return (
     <div className={`filter__main ${className || ''}`}>
       <div className="filterWrapper">
+        
         <div className="row">
           <div className="col-lg-5">
-            <div className="searchWrapper">
-            <Nav tabs>
-              <NavItem>
-                <NavLink
-                  className={classnames({ active: activeTab === '1' })}
-                  onClick={() => { toggle('1'); }}
-                >
-                  Deposit
-                </NavLink>
-              </NavItem>
-              <NavItem>
-                <NavLink
-                  className={classnames({ active: activeTab === '2' })}
-                  onClick={() => { toggle('2'); }}
-                >
-                  Sent to EHI
-                </NavLink>
-              </NavItem>
-            </Nav>
+            <div className="main--search">
+              <div className="searchWrapper">
               <input
                 type="text"
-                className="searchTextfield navtab-search"
+                className="searchTextfield"
                 placeholder="Please scan or enter Barcode ID"
               />
               <Search className="searchIcon" />
+            </div>
+            </div>
+            <div className="tabs-search">
+              <div className="searchWrapper">
+                    <Nav tabs className="navtab-tabs">
+                      <NavItem>
+                        <NavLink
+                          className={classnames({ active: activeTab === '1' })}
+                          onClick={() => { toggle('1'); }}
+                        >
+                          Deposit
+                        </NavLink>
+                      </NavItem>
+                      <NavItem>
+                        <NavLink
+                          className={classnames({ active: activeTab === '2' })}
+                          onClick={() => { toggle('2'); }}
+                        >
+                          Sent to EHI
+                        </NavLink>
+                      </NavItem>
+                    </Nav>
+                    <input
+                      type="text"
+                      className="searchTextfield navtab-search"
+                      placeholder="Please scan or enter Barcode ID"
+                    />
+                    <Search className="searchIcon" />
+                  </div>
+            </div>
+            <div className="dropdown--search">
+              <div className="searchWrapper">
+                <div className="nea-select-box navtab-select form-group">
+                    <select className="form-control" value="" placeholder="Please select">
+                      <option>Option</option>
+                      <option>Option</option>
+                      <option>Option</option>
+                    </select>
+                </div>
+                <input
+                  type="text"
+                  className="searchTextfield navtab-search"
+                  placeholder="Please scan or enter Barcode ID"
+                />
+                <Search className="searchIcon" />
+              </div>
             </div>
           </div>
           <div className="col-lg-7 filterSortWrapper">
@@ -64,6 +94,7 @@ const Filter = props => {
             </div>
           </div>
         </div>
+        
       </div>
     </div>
   );

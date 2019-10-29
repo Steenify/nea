@@ -15,9 +15,23 @@
 			}
 
 			.showList {
-				width: 110px;
+				width: 130px;
 				display: inline-block;
+				position: relative;
 				margin-bottom: 0;
+
+				&:after{
+					content: '';
+					background: url(/static/media/down-arrow.3ea845bf.svg) no-repeat;
+					display: block;
+					position: absolute;
+					top: 50%;
+					right: 20px;
+					width: 16px;
+					height: 16px;
+					background-size: 16px 16px;
+					transform: translateY(-50%);
+				}
 
 				& select {
 				    font-size: $font_size;

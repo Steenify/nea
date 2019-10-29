@@ -18,7 +18,7 @@
 		font-size: $font_size;
 
 		&.navtab-search {
-			width: calc(100% - 210px);
+			width: calc(100% - 205px);
 		}
 	}
 
@@ -43,24 +43,41 @@
 	padding: 15px 30px;
 
 	.nav-tabs {
-		border-bottom: none;
+		&.navtab-tabs {
+			border-bottom: none;
+			float: left;
 
-		.nav-link {
-			background-color: $bg-light-grey;
-			color: $bg-black;
-			border-radius: 10px;
-			height: 45px;
+			.nav-link {
+				background-color: $bg-light-grey;
+				color: $bg-black;
+				border-radius: 10px;
+				height: 45px;
 
-			&:hover {
-				border-bottom: none;
-				color: $bg-black !important;
-				font-weight: normal;
+				&:hover {
+					border-bottom: none;
+					color: $bg-black !important;
+					font-weight: normal;
+				}
+
+				&.active {
+					background-color: $bg-blue;
+					color: $bg-white !important;
+				}
 			}
+		}
+	}
 
-			&.active {
-				background-color: $bg-blue;
-				color: $bg-white !important;
-			}
+	.navtab-select{
+		float: left;
+		width: 205px;
+		height: 43px;
+	
+		.form-control {
+			height: 46px;
+		}
+		
+		&:after {
+			right: 20px !important;
 		}
 	}
 
