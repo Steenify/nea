@@ -12,6 +12,12 @@ export const request = async ({
   _token,
 }) => {
   const token = _token || (await getData('token'));
+  console.log({
+    'Access-Control-Allow-Origin': '*',
+    'Content-Type': 'application/json',
+    Authorization: `${grantType} ${token}`,
+    ...headers,
+  });
   const res = await axios({
     url: `${host || hostConfigs.development.HostAPI}${url}`,
     method,

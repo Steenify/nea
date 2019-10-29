@@ -110,15 +110,22 @@ class DepositSendSamples extends Component {
   };
 
   getTrProps = (state, rowInfo) => {
+    const {
+      data: { scannedSample },
+    } = this.props;
+    let className = '';
     if (rowInfo) {
-      if (rowInfo.row._original.isUrgentCase) {
-        return { className: 'bg-urgent' };
+      if (rowInfo.row._original.isScanned) {
+        className += ' bg-scanned';
       }
-      if (rowInfo.row._original.isPrioritized) {
-        return { className: 'bg-late' };
+      if (scannedSample && rowInfo.row.barcodeId === scannedSample.barcodeId) {
+        className += ' selected';
+      }
+      if (rowInfo.row._original.hasBottomDivider) {
+        className += ' bottom-divider';
       }
     }
-    return {};
+    return { className };
   };
 
   render() {
@@ -244,7 +251,11 @@ class DepositSendSamples extends Component {
               </div>
             </div>
             <div style={{ fontSize: `${fontSize}px` }}>
-              <DataTable data={filteredSamples} columns={isDepositType ? depositColumns : sendColumns} />
+              <DataTable
+                data={filteredSamples}
+                columns={isDepositType ? depositColumns : sendColumns}
+                getTrProps={this.getTrProps}
+              />
             </div>
             <InPageLoading isLoading={isLoading} />
             <Footer />

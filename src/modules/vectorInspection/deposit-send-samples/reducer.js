@@ -1,4 +1,5 @@
 import update from 'react-addons-update';
+import moment from 'moment';
 import {
   VECTOR_INSPECTION_DEPOSIT_SEND_FILTER,
   VECTOR_INSPECTION_DEPOSIT_LISTING,
@@ -56,18 +57,29 @@ const reducer = (state = initialState, action) => {
         },
         data: {
           samples: { $set: payload },
-          filteredSamples: { $set: payload },
         },
       });
     }
     case VECTOR_INSPECTION_VALIDATE_DEPOSIT.SUCCESS:
     case VECTOR_INSPECTION_VALIDATE_SEND.SUCCESS: {
+      const scannedSample = { ...payload, scannedTime: moment() };
+      const {
+        data: { samples },
+      } = state;
+      const index = samples.findIndex(sample => sample.barcodeId === scannedSample.barcodeId);
+      samples.push({ ...scannedSample, isScanned: true });
+      // if (index >= 0) {
+      //   samples[index] = { ...scannedSample, isScanned: true };
+      // } else {
+      //   samples.push({ ...scannedSample, isScanned: true });
+      // }
       return update(state, {
         ui: {
           isLoading: { $set: false },
         },
         data: {
-          scannedSample: { $set: payload },
+          samples: { $set: samples },
+          scannedSample: { $set: scannedSample },
         },
       });
     }
@@ -80,7 +92,6 @@ const reducer = (state = initialState, action) => {
         },
         data: {
           samples: { $set: payload },
-          filteredSamples: { $set: payload },
         },
       });
     }

@@ -10,58 +10,50 @@ import { actionCreator, sortFunc, dateTimeFormatStrings } from 'utils';
 import Moment from 'moment';
 import { toast } from 'react-toastify';
 
+const defaultFilterData = {
+  datePickerValue: {
+    startDate: null,
+    endDate: null,
+    selectedValue: 'breedingDetectionDateTime',
+  },
+};
+
 export const VECTOR_INSPECTION_DEPOSIT_SEND_FILTER = 'VECTOR_INSPECTION_DEPOSIT_SEND_FILTER';
-export const sampleQueryStatusFilter = ({ searchText, searchType, sortValue, filterValue, datePickerValue }) => (
-  dispatch,
-  getState,
-) => {
+export const sampleQueryStatusFilter = (data = defaultFilterData) => (dispatch, getState) => {
   const {
-    sampleIdentificationReducers: {
-      querySampleStatus: {
-        data: { taskList },
+    vectorInspectionReducers: {
+      depositSendSamples: {
+        data: { samples },
       },
     },
   } = getState();
-  const filteredList = taskList
-    .filter(item => {
-      let check = true;
-      if (searchType && searchText) {
-        // console.log('Search', searchType, searchText);
-        check = searchText === '' || item[searchType].toLowerCase().includes(searchText.toLowerCase());
+
+  const scannedList = samples
+    .filter(sample => sample.isScanned)
+    .sort((a, b) => sortFunc(a, b, { id: 'scannedTime', desc: true }));
+  if (scannedList.length > 0) {
+    scannedList[scannedList.length - 1].hasBottomDivider = true;
+  }
+
+  const { datePickerValue } = data;
+  const normalList = samples.filter(sample => {
+    let check = !sample.isScanned;
+    if (datePickerValue) {
+      const { startDate, endDate } = datePickerValue;
+      const dateCompare = Moment(sample[datePickerValue.selectedValue], dateTimeFormatStrings);
+      if (endDate) {
+        check = endDate.endOf('day').diff(dateCompare) >= 0 && check;
       }
-      if (datePickerValue) {
-        const { startDate, endDate } = datePickerValue;
-        const dateCompare = Moment(item[datePickerValue.selectedValue], dateTimeFormatStrings);
-        if (endDate) {
-          check = endDate.endOf('day').diff(dateCompare) >= 0 && check;
-        }
-        if (startDate) {
-          check = dateCompare.diff(startDate.startOf('day')) >= 0 && check;
-        }
+      if (startDate) {
+        check = dateCompare.diff(startDate.startOf('day')) >= 0 && check;
       }
-      if (filterValue) {
-        // console.log('Filter', filterValue);
-        const { regions, officerNames, labAnalystNames, statuses } = filterValue;
-        if (regions && regions.length > 0) {
-          check = check && (regions.includes('All') || regions.includes(item.ro));
-        }
-        if (officerNames && officerNames.length > 0) {
-          check = check && officerNames.includes(item.officerName);
-        }
-        if (labAnalystNames && labAnalystNames.length > 0) {
-          check = check && labAnalystNames.includes(item.labAnalystName);
-        }
-        if (statuses && statuses.length > 0) {
-          check = check && (statuses.includes('All') || statuses.includes(item.sampleStatus));
-        }
-      }
-      return check;
-    })
-    .sort((a, b) => sortFunc(a, b, sortValue));
+    }
+    return check;
+  });
 
   dispatch({
     type: VECTOR_INSPECTION_DEPOSIT_SEND_FILTER,
-    payload: filteredList,
+    payload: [...scannedList, ...normalList],
   });
 };
 
@@ -80,6 +72,7 @@ export const getDepositListingAction = () => async dispatch => {
           type: VECTOR_INSPECTION_DEPOSIT_LISTING.SUCCESS,
           payload: data.samples,
         });
+        dispatch(sampleQueryStatusFilter());
         return data.samples;
       }
       throw data.errorMessageList.join(', ');
@@ -111,6 +104,7 @@ export const getSendListingAction = () => async dispatch => {
           type: VECTOR_INSPECTION_SEND_LISTING.SUCCESS,
           payload: data.samples,
         });
+        dispatch(sampleQueryStatusFilter());
         return data.samples;
       }
       throw data.errorMessageList.join(', ');
@@ -142,6 +136,7 @@ export const validateBarcodeSendAction = barcodeId => async dispatch => {
           type: VECTOR_INSPECTION_VALIDATE_SEND.SUCCESS,
           payload: data.sample,
         });
+        dispatch(sampleQueryStatusFilter());
         return data.sample;
       }
       throw data.errorMessageList.join(', ');
@@ -173,6 +168,7 @@ export const validateBarcodeDepositAction = barcodeId => async dispatch => {
           type: VECTOR_INSPECTION_VALIDATE_DEPOSIT.SUCCESS,
           payload: data.sample,
         });
+        dispatch(sampleQueryStatusFilter());
         return data.sample;
       }
       throw data.errorMessageList.join(', ');
@@ -204,6 +200,7 @@ export const submitDepositAction = params => async dispatch => {
           type: VECTOR_INSPECTION_SUBMIT_DEPOSIT.SUCCESS,
           payload: data.samples,
         });
+        dispatch(sampleQueryStatusFilter());
         return data.samples;
       }
       throw data.errorMessageList.join(', ');
@@ -235,6 +232,7 @@ export const submitSendAction = params => async dispatch => {
           type: VECTOR_INSPECTION_SUBMIT_SEND.SUCCESS,
           payload: data.samples,
         });
+        dispatch(sampleQueryStatusFilter());
         return data.samples;
       }
       throw data.errorMessageList.join(', ');
