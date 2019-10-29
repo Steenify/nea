@@ -16,7 +16,7 @@ const SAMPLE_IDENTIFICATION_API = {
 export const getListTasksClaim = (data = { roCdList: ['string'] }) =>
   request({
     url: SAMPLE_IDENTIFICATION_API.GET_LIST_TASKS_CLAIM,
-    method: 'POST',
+    method: 'GET',
     data,
   });
 
@@ -30,7 +30,7 @@ export const claimSampleService = (data = { barcodeId: 'string' }) =>
 export const validateScannedBarcode = (data = { barcodeId: 'string' }) =>
   request({
     url: SAMPLE_IDENTIFICATION_API.VALIDATE_SCANNED_BARCODE,
-    method: 'POST',
+    method: 'GET',
     data,
   });
 
@@ -53,7 +53,7 @@ export const getQueryInspectionFormStatuses = (
 ) =>
   request({
     url: SAMPLE_IDENTIFICATION_API.GET_QUERY_INSPECTION_FORM_STATUSES,
-    method: 'POST',
+    method: 'GET',
     data,
   });
 
