@@ -22,14 +22,14 @@ const AddInfo = () => {
                     <Label check>
                       <Input type="radio" name="radio1" />{' '} No
                     </Label>
-                  </FormGroup>  
+                  </FormGroup>
                 </div>
-              </div>  
+              </div>
             </div>
             <div className="col-md-5 col-lg-7">
               <div className="bold-text">Remarks</div>
               <div>
-                <textarea className="remarksTextarea"></textarea>
+                <textarea className="textareaField"></textarea>
               </div>
             </div>
           </div>
@@ -51,13 +51,13 @@ const AddInfo = () => {
                     <Label check>
                       <Input type="radio" name="radio1" />{' '} No
                     </Label>
-                  </FormGroup>  
+                  </FormGroup>
                 </div>
-              </div>  
+              </div>
             </div>
             <div className="col-md-5 col-lg-7">
               <div className="add-line-item">
-                <a href="#" className="add-line--a"> 
+                <a href="#" className="add-line--a">
                 <span className="add-line-plus">+</span>
                 <span className="add-line-text">Add Remarks</span>
                 </a>
@@ -82,13 +82,13 @@ const AddInfo = () => {
                     <Label check>
                       <Input type="radio" name="radio1" />{' '} No
                     </Label>
-                  </FormGroup>  
+                  </FormGroup>
                 </div>
-              </div>  
+              </div>
             </div>
             <div className="col-md-5 col-lg-7">
               <div className="add-line-item">
-                <a href="#" className="add-line--a"> 
+                <a href="#" className="add-line--a">
                 <span className="add-line-plus">+</span>
                 <span className="add-line-text">Add Remarks</span>
                 </a>
@@ -113,13 +113,13 @@ const AddInfo = () => {
                     <Label check>
                       <Input type="radio" name="radio1" />{' '} No
                     </Label>
-                  </FormGroup>  
+                  </FormGroup>
                 </div>
-              </div>  
+              </div>
             </div>
             <div className="col-md-5 col-lg-7">
               <div className="add-line-item">
-                <a href="#" className="add-line--a"> 
+                <a href="#" className="add-line--a">
                 <span className="add-line-plus">+</span>
                 <span className="add-line-text">Add Remarks</span>
                 </a>
@@ -144,13 +144,13 @@ const AddInfo = () => {
                     <Label check>
                       <Input type="radio" name="radio1" />{' '} No
                     </Label>
-                  </FormGroup>  
+                  </FormGroup>
                 </div>
-              </div>  
+              </div>
             </div>
             <div className="col-md-5 col-lg-7">
               <div className="add-line-item">
-                <a href="#" className="add-line--a"> 
+                <a href="#" className="add-line--a">
                 <span className="add-line-plus">+</span>
                 <span className="add-line-text">Add Remarks</span>
                 </a>
@@ -175,13 +175,13 @@ const AddInfo = () => {
                     <Label check>
                       <Input type="radio" name="radio1" />{' '} No
                     </Label>
-                  </FormGroup>  
+                  </FormGroup>
                 </div>
-              </div>  
+              </div>
             </div>
             <div className="col-md-5 col-lg-7">
               <div className="add-line-item">
-                <a href="#" className="add-line--a"> 
+                <a href="#" className="add-line--a">
                 <span className="add-line-plus">+</span>
                 <span className="add-line-text">Add Remarks</span>
                 </a>

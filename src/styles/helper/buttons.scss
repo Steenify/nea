@@ -2,7 +2,7 @@
 -------------------------------------------------- */
 .btn { border-radius: .7rem; }
 .btn.btn-pri {
-	padding: 10px 15px;
+	padding: 12px 25px;
 	border-radius: 10px;
 	background-color: $bg-blue;
 	color: $text-white;
@@ -67,10 +67,10 @@
 
 
 .add-line-item{
-    
+
     .add-line--a{
         display: inline-block;
-        
+
         .add-line-plus{
             color: $text-white;
             background: $bg-black;
@@ -80,7 +80,7 @@
             font-weight: bold;
             margin-right: 10px;
         }
-        
+
         .add-line-text{
             font-size: $font_size_l;
             font-weight: bold;
@@ -93,6 +93,16 @@
 
 	& a {
 		background: url(../../assets/img/download-icon.png) no-repeat $bg-light-grey 15px 15px;
+		padding: 15px 20px 15px 50px;
+		border-radius: 10px;
+	}
+}
+
+.uploadBtn {
+	display: inline-block;
+
+	& a {
+		background: url(../../assets/img/upload-icon.png) no-repeat $bg-light-grey 15px 15px;
 		padding: 15px 20px 15px 50px;
 		border-radius: 10px;
 	}
