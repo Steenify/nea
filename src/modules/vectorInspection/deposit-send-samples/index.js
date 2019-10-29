@@ -11,6 +11,8 @@ import SearchBox from 'components/common/searchBox';
 import DateRangePickerSelect from 'components/common/dateRangPickerSelect';
 import InPageLoading from 'components/common/inPageLoading';
 
+import Arrow from 'assets/img/receive-number-arrow.png';
+
 import {
   getDepositListingAction,
   getSendListingAction,
@@ -210,6 +212,35 @@ class DepositSendSamples extends Component {
                   onChange={this.onChangeDatePicker}
                   selectData={isDepositType ? depositDateSelectData : sendDateSelectData}
                 />
+              </div>
+            </div>
+            <div className="main-title">
+              <div className="receive__numbers">
+                <div className="receive__number receive__accepted">
+                  <span className="receive__label">Total Sample Collected</span>
+                  <span>30</span>
+                </div>
+
+                <img src={Arrow} className="receive__arrow"/>
+
+                <div className="receive__number receive__accepted">
+                  <span className="receive__label">Total Sample Deposited</span>
+                  <span>20</span>
+                </div>
+
+                <img src={Arrow} className="receive__arrow"/>
+
+                <div className="receive__number receive__accepted">
+                  <span className="receive__label">Collected by Sender</span>
+                  <span>20</span>
+                </div>
+
+                <img src={Arrow} className="receive__arrow"/>
+
+                <div className="receive__number receive__accepted">
+                  <span className="receive__label">Received by EHI</span>
+                  <span>0</span>
+                </div>
               </div>
             </div>
             <div style={{ fontSize: `${fontSize}px` }}>
