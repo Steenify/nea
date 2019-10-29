@@ -87,3 +87,13 @@
         }
     }
 }
+
+.downloadBtn {
+	display: inline-block;
+
+	& a {
+		background: url(../../assets/img/download-icon.png) no-repeat $bg-light-grey 15px 15px;
+		padding: 15px 20px 15px 50px;
+		border-radius: 10px;
+	}
+}

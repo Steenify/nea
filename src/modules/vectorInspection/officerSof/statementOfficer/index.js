@@ -181,6 +181,13 @@ const StatementOfcer = () => {
                 <div className="col-md-2"><strong>01/01/2019</strong></div>
               </div>
             </div>
+            <div className="row">
+              <div className="col-md-12 paddingTop10 paddingBottom30">
+                <div className="downloadBtn">
+                  <a href="#">Download Statement of Officer</a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
