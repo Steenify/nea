@@ -4,6 +4,7 @@ import uiReducer from 'pages/ui/reducer';
 import myWorkspaceReducer from 'pages/myworkspace/reducer';
 import claimTaskReducer from 'pages/claimtask/reducer';
 import sampleIdentificationReducers from 'modules/sampleIdentification/reducer';
+import vectorInspectionReducers from 'modules/vectorInspection/reducer';
 import { GLOBAL_ACTIONS } from './actions';
 
 const initialState = {
@@ -50,4 +51,5 @@ export default combineReducers({
   myWorkspaceReducer,
   claimTaskReducer,
   sampleIdentificationReducers,
+  vectorInspectionReducers,
 });

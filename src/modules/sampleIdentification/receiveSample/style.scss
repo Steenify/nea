@@ -24,6 +24,19 @@
 .receive {
 	&__numbers {
 		display: flex;
+
+		.receive__arrow{
+			width: auto;
+			height: auto;
+			padding: 15px 15px 15px 0px;
+		}
+
+		@include max-ml{
+			width: 100%;
+			overflow: hidden;
+			overflow-x: scroll;
+			padding: 20px 0px;
+		}
 	}
 
 	&__number {

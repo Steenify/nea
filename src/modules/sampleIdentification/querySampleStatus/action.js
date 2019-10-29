@@ -1,5 +1,3 @@
-/* eslint-disable no-console */
-/* eslint-disable operator-linebreak */
 import { getQueriesStatus } from 'services/sampleIdentification';
 import { actionCreator, sortFunc, dateTimeFormatStrings } from 'utils';
 import Moment from 'moment';
