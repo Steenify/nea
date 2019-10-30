@@ -24,6 +24,8 @@ import DepositSendSamples from 'modules/vectorInspection/deposit-send-samples';
 import OfficerWorkspace from 'modules/vectorInspection/officerWorkspace';
 import OfficerSof from 'modules/vectorInspection/officerSof';
 import InsertCallLetter from 'modules/vectorInspection/insertCallLetter';
+import LatestInspection1 from 'modules/vectorInspection/latestInspection1';
+import LatestInspection3 from 'modules/vectorInspection/latestInspection3';
 
 
 const App = () => (
@@ -61,6 +63,9 @@ const App = () => (
         <Route exact path="/vector-inspection/officer-workspace" component={OfficerWorkspace} />
         <Route exact path="/vector-inspection/officer-sof" component={OfficerSof} />
         <Route exact path="/vector-inspection/insert-call-letter" component={InsertCallLetter} />
+        <Route exact path="/vector-inspection/latest-inspection1" component={LatestInspection1} />
+        <Route exact path="/vector-inspection/latest-inspection3" component={LatestInspection3} />
+
 
         {/* Others */}
         <Route component={NotFound} />
