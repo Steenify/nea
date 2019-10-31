@@ -1471,39 +1471,43 @@ h3 {
 /* TEXT COLORS
 -------------------------------------------------- */
 .text-black {
-	color: #354052;
+	color: $text-black;
 }
 
 .text-white {
-	color: #ffffff;
+	color: $text-white;
 }
 
 .text-light-grey {
-	color: #f5f5f5;
+	color: $text-light-grey;
 }
 
 .text-medium-grey {
-	color: #757575;
+	color: $text-medium-grey;
 }
 
 .text-blue {
-	color: #0077ff;
+	color: $text-blue;
 }
 
 .text-green {
-	color: #7ac046;
+	color: $text-green;
 }
 
 .text-orange {
-	color: #ffa60e;
+	color: $text-orange;
 }
 
 .text-red {
-	color: #d6004e;
+	color: $text-red;
+}
+
+.text-dark-red {
+	color: $text-dark-red;
 }
 
 .text-magenta {
-	color: #f7149f;
+	color: $text-magenta;
 }
 
 /* HR COLORS
@@ -1562,6 +1566,10 @@ h3 {
 	background-color: #e3f3ff;
 }
 
+.bg-medium-grey {
+	background-color: $bg-medium-grey;
+}
+
 .bg-blue {
 	background-color: #0077ff;
 }
@@ -1571,8 +1579,13 @@ h3 {
 }
 
 .bg-green {
-	background-color: #7ac046;
+	background-color: $bg-green;
 }
+
+.bg-green2 {
+	background-color: $bg-green2;
+}
+
 
 .bg-light-orange {
 	background-color: #ffd71e;
