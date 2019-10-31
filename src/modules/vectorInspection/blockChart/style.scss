@@ -65,7 +65,7 @@
 		float: left;
 		width: 12.5%;
 
-		@include max-ml {
+		@include max-xl {
 			width: 20%;
 			padding-bottom: 20px;
 		}
@@ -79,7 +79,7 @@
 	& .gravitrapLHS {
 		color: #ffffff;
 		background-color: #7988a1;
-		padding:15px 0;
+		padding:12px 0;
 		width: 30%;
 		display: inline-block;
 		border-top-left-radius: 10px;
@@ -89,10 +89,25 @@
 	& .gravitrapRHS {
 		color: #006FA0;
 		background-color: #BED73B;
-		padding:15px 0;
+		padding:12px 0;
 		width: 70%;
 		display: inline-block;
 		border-top-right-radius: 10px;
 		border-bottom-right-radius: 10px;
+	}
+}
+
+.twoBtnsCont {
+	text-align: center;
+
+	& ul li {
+		width: 35%;
+		display: inline-block;
+		padding: 0 30px;
+		border-right: solid 1px $border-light-grey2;
+
+		&:last-child {
+			border-right: none;
+		}
 	}
 }

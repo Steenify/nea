@@ -782,8 +782,34 @@ class BlockChart extends Component {
                     </div>
                   </div>
                 </div>
-                <div className="col-md-2 offset-md-3">
-                  <a href="#" className="btn-sec">Breeding Summary</a>
+                <div className="col-md-3 offset-md-2 marginTop30 text-right">
+                  <a href="#" className="btn btn-sec">Breeding Summary</a>
+                </div>
+              </div>
+              <div className="row">
+                <div className="col-md-12">
+                  <div className="twoBtnsCont paddingTop30 paddingBottom30">
+                    <ul>
+                      <li>
+                        <div className="paddingBottom10">Generate Call Letter for inaccessible units</div>
+                        <div>
+                          <a href="#" className="btn btn-pri">Generate Call Letter</a>
+                        </div>
+                      </li>
+                      <li>
+                        <div className="paddingBottom10">Total number of S35 served for this block : 5</div>
+                        <div>
+                          <a href="#" className="btn btn-pri">View S35</a>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+                  <div className="text-center paddingTop30 paddingBottom30">
+                    <div className="paddingBottom10">Generate Call Letter for inaccessible units</div>
+                    <div>
+                      <a href="#" className="btn btn-pri">Confirm</a>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
