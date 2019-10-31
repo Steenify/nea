@@ -5,13 +5,13 @@ import { actionCreator } from 'utils';
 import { toast } from 'react-toastify';
 
 export const GET_SAMPLE_INFO = actionCreator('GET_SAMPLE_INFO');
-export const getSampleInfoWithBarcodeId = barcodeId => async dispatch => {
+export const getSampleInfoWithBarcodeId = params => async dispatch => {
   try {
     dispatch({
       type: GET_SAMPLE_INFO.PENDING,
     });
 
-    const { status, data } = await getSampleInfo({ barcodeId });
+    const { status, data } = await getSampleInfo(params);
 
     if (status === 200) {
       if (data.status === 'Pass') {
@@ -36,13 +36,13 @@ export const getSampleInfoWithBarcodeId = barcodeId => async dispatch => {
 };
 
 export const FORM_DETAIL_CERTIFY_FINDINGS = actionCreator('FORM_DETAIL_CERTIFY_FINDINGS');
-export const certifyFindingWithEmails = emails => async dispatch => {
+export const certifyFindingWithEmails = params => async dispatch => {
   try {
     dispatch({
       type: FORM_DETAIL_CERTIFY_FINDINGS.PENDING,
     });
 
-    const { status, data } = await certifyFindings({ emailList: emails });
+    const { status, data } = await certifyFindings(params);
 
     if (status === 200) {
       if (data.status === 'Pass') {
@@ -57,7 +57,11 @@ export const certifyFindingWithEmails = emails => async dispatch => {
       throw String(`HTTP Status ${status}`);
     }
   } catch (error) {
-    toast.error(error);
+    if (typeof error === 'object') {
+      toast.error(error.message);
+    } else {
+      toast.error(error);
+    }
     dispatch({
       type: FORM_DETAIL_CERTIFY_FINDINGS.ERROR,
       payload: error,

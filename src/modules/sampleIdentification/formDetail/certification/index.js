@@ -21,9 +21,7 @@ class CertificationTab extends Component {
   async componentDidMount() {
     const statusResponse = await getEmailGroupsLOV();
     const emailGroupLOV =
-      statusResponse.status === 200 && statusResponse.data.status === 'Pass'
-        ? statusResponse.data.list
-        : [];
+      statusResponse.status === 200 && statusResponse.data.status === 'Pass' ? statusResponse.data.list : [];
 
     this.setState({
       emailGroupLOV,
@@ -56,8 +54,7 @@ class CertificationTab extends Component {
     const text = event.target.value.toLocaleLowerCase();
     const emailGroups = emailGroupLOV.filter(
       group =>
-        group.configGroup.toLocaleLowerCase().includes(text) ||
-        group.userNameList.toLocaleLowerCase().includes(text),
+        group.configGroup.toLocaleLowerCase().includes(text) || group.userNameList.toLocaleLowerCase().includes(text),
     );
     this.setState({
       filteredEmailGroups: emailGroups,
@@ -82,13 +79,11 @@ class CertificationTab extends Component {
   render() {
     const { isEmailChecked, selectedEmailGroup, filteredEmailGroups } = this.state;
     const { detail, isSubmitted } = this.props;
-    const {
-      certifiedByName,
-      certifiedByDesignation,
-      certifiedDate,
-      // update,
-      emailGroups,
-    } = detail;
+    const certifiedByName = detail ? detail.certifiedByName || null : null;
+    const certifiedByDesignation = detail ? detail.certifiedByDesignation || null : null;
+    const certifiedDate = detail ? detail.certifiedDate || null : null;
+    // const update = detail ? detail.certifiedByName || null : null;
+    const emailGroups = detail ? detail.emailGroups || [] : [];
 
     if (isSubmitted) {
       return (
@@ -100,8 +95,8 @@ class CertificationTab extends Component {
                   <div className="col-12">
                     <div className="label-group mb-4">
                       <p className="col-form-label">
-                        The specimen(s) and results of the findings as indicated in the Analysis
-                        section are certified on {certifiedDate}.
+                        The specimen(s) and results of the findings as indicated in the Analysis section are certified
+                        on {certifiedDate}.
                       </p>
                     </div>
                   </div>
@@ -115,10 +110,7 @@ class CertificationTab extends Component {
                   <div className="col-md-6 col-xl-6">
                     {emailGroups &&
                       emailGroups.map((item, index) => (
-                        <label
-                          className="email-groups mr-2 bg-light-blue"
-                          key={`certified_emails_${index.toString()}`}
-                        >
+                        <label className="email-groups mr-2 bg-light-blue" key={`certified_emails_${index.toString()}`}>
                           {item}
                         </label>
                       ))}
@@ -148,8 +140,7 @@ class CertificationTab extends Component {
                 <div className="col-12">
                   <div className="label-group mb-4">
                     <p className="col-form-label">
-                      I certify that I have examined the speciment(s) and the result of my findings
-                      are indicated above
+                      I certify that I have examined the speciment(s) and the result of my findings are indicated above
                     </p>
                   </div>
                 </div>
@@ -184,10 +175,7 @@ class CertificationTab extends Component {
                     <div className="chkboxCont">
                       {isEmailChecked &&
                         filteredEmailGroups.map((group, i) => (
-                          <div
-                            className="custom-control custom-checkbox marginBottom15"
-                            key={`email_group_${i}`}
-                          >
+                          <div className="custom-control custom-checkbox marginBottom15" key={`email_group_${i}`}>
                             <input
                               type="checkbox"
                               className="custom-control-input"
@@ -195,10 +183,7 @@ class CertificationTab extends Component {
                               checked={selectedEmailGroup.includes(group.configGroup)}
                               onChange={() => this.onSelectEmailGroup(group.configGroup)}
                             />
-                            <label
-                              className="custom-control-label"
-                              htmlFor={`email_group_check_${i}`}
-                            >
+                            <label className="custom-control-label" htmlFor={`email_group_check_${i}`}>
                               <p className="font-weight-bold mb-0">{group.configGroup}</p>
                               {filteredEmailGroups[i].userNameList.split(',').map((email, k) => (
                                 <p className="small-grey-text mb-0" key={`email_group_${i}_${k}`}>
@@ -215,10 +200,7 @@ class CertificationTab extends Component {
                   {isEmailChecked &&
                     selectedEmailGroup &&
                     selectedEmailGroup.map((item, index) => (
-                      <label
-                        className="email-groups mr-2 bg-light-blue"
-                        key={`certified_emails_${index.toString()}`}
-                      >
+                      <label className="email-groups mr-2 bg-light-blue" key={`certified_emails_${index.toString()}`}>
                         {item}
                         <span onClick={() => this.onSelectEmailGroup(item)} className="btn">
                           X

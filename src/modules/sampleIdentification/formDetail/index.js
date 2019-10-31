@@ -7,6 +7,7 @@ import React, { Fragment, Component } from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'react-router-dom';
 import { TabContent, TabPane, Nav, NavItem, NavLink } from 'reactstrap';
+import queryString from 'query-string';
 
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
@@ -17,11 +18,7 @@ import InPageLoading from 'components/common/inPageLoading';
 import InfoTab from './info';
 import AnalysisTab from './analysis';
 import CertificationTab from './certification';
-import {
-  getSampleInfoWithBarcodeId,
-  certifyFindingWithEmails,
-  resetFormDetailReducer,
-} from './action';
+import { getSampleInfoWithBarcodeId, certifyFindingWithEmails, resetFormDetailReducer } from './action';
 
 import './style.scss';
 
@@ -38,14 +35,27 @@ class FormDetail extends Component {
     const {
       resetFormDetailReducerAction,
       getSampleInfoWithBarcodeIdAction,
-      match: { params },
+      // match: { params },
+      location: { search },
     } = this.props;
-    resetFormDetailReducerAction();
-    getSampleInfoWithBarcodeIdAction(params.id).then(() => {
-      this.setState({
-        isDetailLoaded: true,
+
+    const { barcodeId, inspectionId } = queryString.parse(search);
+
+    if (barcodeId) {
+      resetFormDetailReducerAction();
+      getSampleInfoWithBarcodeIdAction({ barcodeId }).then(() => {
+        this.setState({
+          isDetailLoaded: true,
+        });
       });
-    });
+    } else if (inspectionId) {
+      resetFormDetailReducerAction();
+      getSampleInfoWithBarcodeIdAction({ inspectionId }).then(() => {
+        this.setState({
+          isDetailLoaded: true,
+        });
+      });
+    }
   }
 
   toggle = tab => {
@@ -63,8 +73,12 @@ class FormDetail extends Component {
   };
 
   onCeritfyFindings = emails => {
-    const { certifyFindingWithEmailsAction } = this.props;
-    certifyFindingWithEmailsAction(emails);
+    const {
+      certifyFindingWithEmailsAction,
+      data: { formDetail },
+    } = this.props;
+    const inspectionId = formDetail.info ? formDetail.info.inspectionId || null : null;
+    certifyFindingWithEmailsAction({ inspectionId, emailList: emails });
   };
 
   render() {
@@ -84,33 +98,23 @@ class FormDetail extends Component {
               <div className="paddingBottom50">
                 <div className="go-back">
                   <a href="#" onClick={this.handleBack}>
-                    Back to Inspection ID:{' '}
-                    {formDetail && formDetail.info && formDetail.info.inspectionId}
+                    Back to Inspection ID: {formDetail && formDetail.info && formDetail.info.inspectionId}
                   </a>
                 </div>
                 <div className="tabsContainer">
                   <Nav tabs>
                     <NavItem>
-                      <NavLink
-                        className={`${activeTab === '1' ? 'active' : ''}`}
-                        onClick={() => this.toggle('1')}
-                      >
+                      <NavLink className={`${activeTab === '1' ? 'active' : ''}`} onClick={() => this.toggle('1')}>
                         Info
                       </NavLink>
                     </NavItem>
                     <NavItem>
-                      <NavLink
-                        className={`${activeTab === '2' ? 'active' : ''}`}
-                        onClick={() => this.toggle('2')}
-                      >
+                      <NavLink className={`${activeTab === '2' ? 'active' : ''}`} onClick={() => this.toggle('2')}>
                         Analysis
                       </NavLink>
                     </NavItem>
                     <NavItem>
-                      <NavLink
-                        className={`${activeTab === '3' ? 'active' : ''}`}
-                        onClick={() => this.toggle('3')}
-                      >
+                      <NavLink className={`${activeTab === '3' ? 'active' : ''}`} onClick={() => this.toggle('3')}>
                         Certification
                       </NavLink>
                     </NavItem>
