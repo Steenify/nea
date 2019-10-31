@@ -11,16 +11,11 @@ import {
 
 const SPECIMEN_ADMINISTRATION_API = {
   GET_SPECIMENS: '/starhub-nea-vcs2/api-documentation/Administration/mastercd/searchByMasterCode',
-  GET_SPECIES_FOR_SPECIMEN:
-    '/starhub-nea-vcs2/api-documentation/Administration/specimen/getSpeciesForSpecimen',
-  GET_SPECIMEN_STAGE:
-    '/starhub-nea-vcs2/api-documentation/Administration/specimen/getSpecimenStage',
-  GET_SURVEY_PURPOSE:
-    '/starhub-nea-vcs2/api-documentation/Administration/mastercd/searchByMasterCode',
-  GET_SAMPLE_TREATMENT:
-    '/starhub-nea-vcs2/api-documentation/Administration/mastercd/searchByMasterCode',
-  GET_EMAIL_GROUPS:
-    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/identify/getCertifyGroups',
+  GET_SPECIES_FOR_SPECIMEN: '/starhub-nea-vcs2/api-documentation/Administration/specimen/getSpeciesForSpecimen',
+  GET_SPECIMEN_STAGE: '/starhub-nea-vcs2/api-documentation/Administration/specimen/getSpecimenStage',
+  GET_SURVEY_PURPOSE: '/starhub-nea-vcs2/api-documentation/Administration/mastercd/searchByMasterCode',
+  GET_SAMPLE_TREATMENT: '/starhub-nea-vcs2/api-documentation/Administration/mastercd/searchByMasterCode',
+  GET_EMAIL_GROUPS: '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/identify/getCertifyGroups',
 };
 
 export const getSpecimenLOV = (
@@ -41,6 +36,7 @@ export const getSpeciesForSpecimenLOV = (
   },
 ) =>
   request({
+    host: 'https://virtserver.swaggerhub.com',
     url: SPECIMEN_ADMINISTRATION_API.GET_SPECIES_FOR_SPECIMEN,
     method: 'GET',
     params: data,
@@ -52,6 +48,7 @@ export const getSpecimenStageLOV = (
   },
 ) =>
   request({
+    host: 'https://virtserver.swaggerhub.com',
     url: SPECIMEN_ADMINISTRATION_API.GET_SPECIMEN_STAGE,
     method: 'GET',
     params: data,
@@ -63,6 +60,7 @@ export const getSurveyPurposeLOV = (
   },
 ) =>
   request({
+    host: 'https://virtserver.swaggerhub.com',
     url: SPECIMEN_ADMINISTRATION_API.GET_SURVEY_PURPOSE,
     method: 'GET',
     params: data,
@@ -74,6 +72,7 @@ export const getSampleTreatmentLOV = (
   },
 ) =>
   request({
+    host: 'https://virtserver.swaggerhub.com',
     url: SPECIMEN_ADMINISTRATION_API.GET_SAMPLE_TREATMENT,
     method: 'GET',
     params: data,

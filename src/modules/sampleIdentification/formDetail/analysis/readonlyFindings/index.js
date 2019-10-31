@@ -50,89 +50,79 @@ class ReadOnlyFindings extends React.PureComponent {
       );
     }
 
-    specimenStage.forEach((stage, index) => {
-      if (adultCheck(stage)) {
-        resultHtml.push(
-          <li className="form-nea__block" key={`specimen_stage_${stage}_${index.toString()}`}>
-            <div className="nea-chkbx form-group">
-              <label className="custom-chckbbox">
-                Adult
-                <input
-                  className="form-control checked"
-                  type="checkbox"
-                  value={stage}
-                  checked
-                  disabled
-                />
-                <span className="checkmark" />
-              </label>
-            </div>
-            <ul className="form-nea__checkgroup-ul show">
-              <li className="form-nea__inline sm-w-30p">
-                <div className="form-group">
-                  <label className="custom-textbox">
-                    Male(s)
-                    <input
-                      className="form-control textField"
-                      type="text"
-                      value={maleCount}
-                      placeholder="00"
-                      disabled
-                    />
-                  </label>
-                </div>
-              </li>
-              <li className="form-nea__inline sm-w-30p">
-                <div className="form-group hasError">
-                  <label className="custom-textbox">
-                    Female(s)
-                    <input
-                      className="form-control textField"
-                      type="text"
-                      value={femaleCount}
-                      placeholder="00"
-                      disabled
-                    />
-                  </label>
-                </div>
-              </li>
-              <li className="form-nea__inline sm-w-30p">
-                <div className="form-group hasError">
-                  <label className="custom-textbox">
-                    Not Identifiable
-                    <input
-                      className="form-control textField"
-                      type="text"
-                      value={unidentifiedCount}
-                      placeholder="00"
-                      disabled
-                    />
-                  </label>
-                </div>
-              </li>
-            </ul>
-          </li>,
-        );
-      } else if (!larvalInstarCheck(stage)) {
-        resultHtml.push(
-          <li className="form-nea__block" key={`specimen_stage_${stage}_${index.toString()}`}>
-            <div className="nea-chkbx form-group">
-              <label className="custom-chckbbox">
-                {stage}
-                <input
-                  className="form-control checked"
-                  type="checkbox"
-                  value={stage}
-                  checked
-                  readOnly
-                />
-                <span className="checkmark" />
-              </label>
-            </div>
-          </li>,
-        );
-      }
-    });
+    if (Array.isArray(specimenStage)) {
+      specimenStage.forEach((stage, index) => {
+        if (adultCheck(stage)) {
+          resultHtml.push(
+            <li className="form-nea__block" key={`specimen_stage_${stage}_${index.toString()}`}>
+              <div className="nea-chkbx form-group">
+                <label className="custom-chckbbox">
+                  Adult
+                  <input className="form-control checked" type="checkbox" value={stage} checked disabled />
+                  <span className="checkmark" />
+                </label>
+              </div>
+              <ul className="form-nea__checkgroup-ul show">
+                <li className="form-nea__inline sm-w-30p">
+                  <div className="form-group">
+                    <label className="custom-textbox">
+                      Male(s)
+                      <input
+                        className="form-control textField"
+                        type="text"
+                        value={maleCount}
+                        placeholder="00"
+                        disabled
+                      />
+                    </label>
+                  </div>
+                </li>
+                <li className="form-nea__inline sm-w-30p">
+                  <div className="form-group hasError">
+                    <label className="custom-textbox">
+                      Female(s)
+                      <input
+                        className="form-control textField"
+                        type="text"
+                        value={femaleCount}
+                        placeholder="00"
+                        disabled
+                      />
+                    </label>
+                  </div>
+                </li>
+                <li className="form-nea__inline sm-w-30p">
+                  <div className="form-group hasError">
+                    <label className="custom-textbox">
+                      Not Identifiable
+                      <input
+                        className="form-control textField"
+                        type="text"
+                        value={unidentifiedCount}
+                        placeholder="00"
+                        disabled
+                      />
+                    </label>
+                  </div>
+                </li>
+              </ul>
+            </li>,
+          );
+        } else if (!larvalInstarCheck(stage)) {
+          resultHtml.push(
+            <li className="form-nea__block" key={`specimen_stage_${stage}_${index.toString()}`}>
+              <div className="nea-chkbx form-group">
+                <label className="custom-chckbbox">
+                  {stage}
+                  <input className="form-control checked" type="checkbox" value={stage} checked readOnly />
+                  <span className="checkmark" />
+                </label>
+              </div>
+            </li>,
+          );
+        }
+      });
+    }
 
     return <ul className="form-nea__checkgroup mt-1-tablet">{resultHtml}</ul>;
   };
@@ -153,8 +143,7 @@ class ReadOnlyFindings extends React.PureComponent {
       remarks,
       fileIdList,
     } = finding;
-    const checkFindingStatus =
-      !findingStatus || findingStatus === 'Pending' || findingStatus === 'Identified';
+    const checkFindingStatus = !findingStatus || findingStatus === 'Pending' || findingStatus === 'Identified';
     return (
       <div>
         <div className="row section">
@@ -174,11 +163,7 @@ class ReadOnlyFindings extends React.PureComponent {
                 <small className="mr-3" style={{ alignSelf: 'center' }}>
                   Save as at <span>01/02/2019 18:00</span>
                 </small>
-                <button
-                  type="button"
-                  className="btn btn-outline-primary"
-                  onClick={onPressEdit && onPressEdit}
-                >
+                <button type="button" className="btn btn-outline-primary" onClick={onPressEdit && onPressEdit}>
                   Edit
                 </button>
               </div>
@@ -227,9 +212,7 @@ class ReadOnlyFindings extends React.PureComponent {
               {specimenName !== 'Rodent' && (
                 <div className="label-group">
                   <label className="col-form-label">Specimen Stage</label>
-                  <div className="col-form-label font-weight-bold">
-                    {this.renderSpecimenStage(finding)}
-                  </div>
+                  <div className="col-form-label font-weight-bold">{this.renderSpecimenStage(finding)}</div>
                 </div>
               )}
               <div className="label-group">

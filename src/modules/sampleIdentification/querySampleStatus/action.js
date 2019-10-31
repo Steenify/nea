@@ -85,7 +85,7 @@ export const sampleQueryStatusSearch = () => async dispatch => {
         );
         return data.sampleIdList;
       }
-      throw data.errorMessageList.join(', ');
+      throw data.errorMessage.join(', ');
     } else {
       throw String(`HTTP code ${status}`);
     }

@@ -310,7 +310,7 @@ class ReceiveSample extends Component {
             barcodeId: item.barcodeId,
             rejReasonOth: item.rejReasonOth,
             rejReasonCdList: item.rejReasonCdList,
-            rejFileList: item.rejFileList,
+            rejFileList: item.rejFileList.map(item => item.fileId),
           };
         }
         return { barcodeId: item.barcodeId };

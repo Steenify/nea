@@ -27,7 +27,7 @@ export const receiveValidateBarcode = params => async dispatch => {
           }),
         );
       } else {
-        throw data.errorMessageList.join(', ');
+        throw data.errorMessage.join(', ');
       }
     } else {
       throw String(`HTTP code ${status}`);
@@ -55,10 +55,10 @@ export const submitReceivedSamples = params => async dispatch => {
       if (data.status === 'Pass') {
         dispatch({
           type: RECEIVE_SAMPLE_SUBMIT.SUCCESS,
-          payload: data.sampleIdList,
+          payload: data.samples,
         });
       } else {
-        throw data.errorMessageList.join(', ');
+        throw data.errorMessage.join(', ');
       }
     } else {
       throw String('HTTP Status not 200');

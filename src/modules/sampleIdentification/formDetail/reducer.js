@@ -124,9 +124,6 @@ const reducer = (state = initialState, action) => {
           isLoading: { $set: false },
           errorMessage: { $set: payload },
         },
-        data: {
-          formDetail: { $set: null },
-        },
       });
     }
     case FORM_DETAIL_TOGGLE_FINDINGS: {

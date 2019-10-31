@@ -1,18 +1,14 @@
 import { request } from 'utils/request';
 
 const VECTOR_INSPECTION_API = {
-  GET_DEPOSIT_LISTING:
-    '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/sample/deposit/listing',
-  GET_SEND_LISTING:
-    '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/sample/send/listing',
+  GET_DEPOSIT_LISTING: '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/sample/deposit/listing',
+  GET_SEND_LISTING: '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/sample/send/listing',
   VALIDATE_BARCODE_DEPOSIT:
     '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/sample/deposit/validatebarcode',
   VALIDATE_BARCODE_SEND:
     '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/sample/send/validatebarcode',
-  SUBMIT_DEPOSIT:
-    '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/sample/deposit/submit',
-  SUBMIT_SEND:
-    '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/sample/send/submit',
+  SUBMIT_DEPOSIT: '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/sample/deposit/submit',
+  SUBMIT_SEND: '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/sample/send/submit',
 };
 
 export const getDepositListingService = () =>

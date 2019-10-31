@@ -19,6 +19,9 @@ export const getSampleInfoWithBarcodeId = params => async dispatch => {
           type: GET_SAMPLE_INFO.SUCCESS,
           payload: data,
         });
+        if (data.errorMessage.length > 0) {
+          toast.error(data.errorMessage.join(', '));
+        }
       } else {
         throw data.errorMessage.join(', ');
       }

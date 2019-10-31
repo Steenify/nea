@@ -1,4 +1,5 @@
 import update from 'react-addons-update';
+import moment from 'moment';
 import {
   RECEIVE_SAMPLE_FILTER,
   RECEIVE_SAMPLE_VALIDATE_BARCODE,
@@ -49,9 +50,10 @@ const reducer = (state = initialState, action) => {
       });
     }
     case RECEIVE_SAMPLE_VALIDATE_BARCODE.SUCCESS: {
+      const scannedSample = { ...payload, scannedTime: moment() };
       const { filteredTaskList } = state.data;
-      const index = filteredTaskList.findIndex(item => item.barcodeId === payload.barcodeId);
-      const newList = index > -1 ? { $splice: [[index, 1, payload]] } : { $push: [payload] };
+      const index = filteredTaskList.findIndex(item => item.barcodeId === scannedSample.barcodeId);
+      const newList = index > -1 ? { $splice: [[index, 1, scannedSample]] } : { $push: [scannedSample] };
 
       return update(state, {
         ui: {
@@ -59,7 +61,7 @@ const reducer = (state = initialState, action) => {
           errorMessage: { $set: null },
         },
         data: {
-          scannedSample: { $set: payload },
+          scannedSample: { $set: scannedSample },
           filteredTaskList: newList,
         },
       });

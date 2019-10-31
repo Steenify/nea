@@ -77,11 +77,11 @@ class AnalysisTab extends React.Component {
   };
 
   render() {
-    const { habitatGroups, scannedBarcodeId } = this.state;
+    const { habitatGroups } = this.state;
     const {
-      detail,
       ui: { editingFindingIds },
       toggleFindingAction,
+      scannedBarcodeId,
     } = this.props;
     return (
       <div className="inspection_form_analysis">
@@ -117,7 +117,7 @@ class AnalysisTab extends React.Component {
                     <Accordion
                       key={`habitat_${hIndex + 1}_sample_${sIndex + 1}`}
                       id={`habitat_${hIndex + 1}_sample_${sIndex + 1}`}
-                      isEdit={update}
+                      isEdit={!update}
                       isOpen={scannedBarcodeId === barcodeId}
                       headerColor={headerColor}
                       headerChildren={
@@ -174,10 +174,11 @@ class AnalysisTab extends React.Component {
                       <div>
                         {findings &&
                           findings.map((finding, fIndex) => {
-                            if (!finding.findingsId || editingFindingIds.has(finding.findingsId)) {
+                            if (editingFindingIds.has(finding.findingsId)) {
                               return (
                                 <EditableFindings
                                   key={`editable_findings_${finding.findingsId}`}
+                                  barcodeId={barcodeId}
                                   sampleId={sampleId}
                                   finding={finding}
                                   index={fIndex + 1}
@@ -196,7 +197,7 @@ class AnalysisTab extends React.Component {
                               />
                             );
                           })}
-                        {update && (
+                        {!update && (
                           <button
                             className="btn btn-outline-primary m-4 add-findings"
                             type="button"

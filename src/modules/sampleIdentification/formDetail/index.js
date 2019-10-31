@@ -28,6 +28,7 @@ class FormDetail extends Component {
     this.state = {
       activeTab: '1',
       isDetailLoaded: false,
+      scannedBarcodeId: '',
     };
   }
 
@@ -46,6 +47,7 @@ class FormDetail extends Component {
       getSampleInfoWithBarcodeIdAction({ barcodeId }).then(() => {
         this.setState({
           isDetailLoaded: true,
+          scannedBarcodeId: barcodeId,
         });
       });
     } else if (inspectionId) {
@@ -82,7 +84,7 @@ class FormDetail extends Component {
   };
 
   render() {
-    const { activeTab, isDetailLoaded } = this.state;
+    const { activeTab, isDetailLoaded, scannedBarcodeId } = this.state;
     const {
       ui: { isLoading, isSubmitted },
       data: { formDetail },
@@ -124,7 +126,7 @@ class FormDetail extends Component {
                       <InfoTab detail={formDetail.info} />
                     </TabPane>
                     <TabPane tabId="2">
-                      <AnalysisTab detail={formDetail.analysis} />
+                      <AnalysisTab detail={formDetail.analysis} scannedBarcodeId={scannedBarcodeId} />
                     </TabPane>
                     <TabPane tabId="3">
                       <CertificationTab
