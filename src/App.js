@@ -9,6 +9,7 @@ import TaskDetail from 'pages/taskdetail';
 import MyWorkspace from 'pages/myworkspace';
 import ClaimTask from 'pages/claimtask';
 import Login from 'pages/login';
+import Dashboard from 'pages/dashboard';
 
 // import DetailPage from 'pages/detail';
 
@@ -29,7 +30,6 @@ import LatestInspection1 from 'modules/vectorInspection/latestInspection1';
 import LatestInspection3 from 'modules/vectorInspection/latestInspection3';
 import BlockChart from 'modules/vectorInspection/blockChart';
 
-
 const App = () => (
   <Router>
     <div className="app__main">
@@ -41,21 +41,13 @@ const App = () => (
         <Route exact path="/my-workspace" component={MyWorkspace} />
         <Route exact path="/claim-task" component={ClaimTask} />
         <Route exact path="/login" component={Login} />
-
+        <Route exact path="/dashboard" component={Dashboard} />
 
         {/* Sample Identification */}
         <Route exact path="/sample-identification/claim-task" component={SampleClaimTask} />
         <Route exact path="/sample-identification/my-workspace" component={SampleMyWorkspace} />
-        <Route
-          exact
-          path="/sample-identification/query-sample-status"
-          component={QuerySampleStatus}
-        />
-        <Route
-          exact
-          path="/sample-identification/query-inspection-form-status"
-          component={QueryInspectionFormStatus}
-        />
+        <Route exact path="/sample-identification/query-sample-status" component={QuerySampleStatus} />
+        <Route exact path="/sample-identification/query-inspection-form-status" component={QueryInspectionFormStatus} />
         <Route exact path="/sample-identification/detail/:id" component={SampleDetail} />
         <Route exact path="/sample-identification/receive-sample" component={ReceiveSample} />
 

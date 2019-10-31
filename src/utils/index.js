@@ -33,7 +33,9 @@ const actionCreator = (actionName, extraField = []) => {
 };
 
 export const dateTimeFormatStrings = [
+  'DD/MM/YYYY hh:mm',
   'DD/MM/YYYY hh:mm A',
+  'DD/MM/YYYY HH:mm',
   'DD/MM/YYYY HH:mm:ss',
   'YYYY/MM/DD HH:mm:ss',
 ];

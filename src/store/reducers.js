@@ -1,5 +1,8 @@
 import update from 'react-addons-update';
 import { combineReducers } from 'redux';
+
+import { getData } from 'utils';
+
 import uiReducer from 'pages/ui/reducer';
 import myWorkspaceReducer from 'pages/myworkspace/reducer';
 import claimTaskReducer from 'pages/claimtask/reducer';
@@ -12,7 +15,7 @@ const initialState = {
     loading: false,
     showMenu: false,
     fontSize: 16,
-    userRole: 'Admin',
+    userRole: getData('userRole'),
   },
   data: {},
 };

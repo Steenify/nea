@@ -13,11 +13,9 @@ export const sampleTaskFilter = data => (dispatch, getState) => {
   } = getState();
   const regionList = taskList.filter(item => {
     const region = data.selectedRegion;
-    return region === 'All' || item.regionOfficeCode === region;
+    return region === '' || item.ro === region;
   });
-  const urgentList = regionList
-    .filter(item => item.isUrgentCase)
-    .sort((a, b) => sortFunc(a, b, data.sortValue));
+  const urgentList = regionList.filter(item => item.isUrgentCase).sort((a, b) => sortFunc(a, b, data.sortValue));
 
   const lateList = regionList
     .filter(item => !item.isUrgentCase && item.isPrioritized)
@@ -45,16 +43,16 @@ export const sampleTaskSearch = () => async dispatch => {
     if (status === 200 && data.status === 'Pass') {
       dispatch({
         type: SAMPLE_TASK_SEARCH.SUCCESS,
-        payload: data.sampleIdList,
+        payload: data.claimTaskVOs,
       });
       dispatch(
         sampleTaskFilter({
           sortValue: {
-            id: 'breedingDate',
+            id: 'breedingDectionDate',
             label: 'Breeding Detection',
             desc: false,
           },
-          selectedRegion: 'All',
+          selectedRegion: '',
         }),
       );
     } else {
@@ -78,14 +76,14 @@ export const claimSampleAction = params => async dispatch => {
 
     const { status, data } = await claimSampleService(params);
 
-    if (status === 200 && data.status === 'Pass') {
+    if (status === 200) {
       if (data.status === 'Pass') {
         dispatch({
           type: CLAIM_SAMPLE.SUCCESS,
           // payload: data.sampleVO,
         });
       } else {
-        throw data.errorMessageList.join(', ');
+        throw data.errorMessage.join(', ');
       }
     } else {
       throw String(`HTTP code ${status}`);

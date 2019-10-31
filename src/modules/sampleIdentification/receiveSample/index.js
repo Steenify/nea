@@ -43,8 +43,6 @@ class ReceiveSample extends Component {
     this.state = {
       workingSample: null,
       barcodeId: '',
-      page: 0,
-      pageSize: 10,
       isShowConfirmModal: false,
       isReacceptSample: false,
       isShowRejectModal: false,
@@ -323,8 +321,6 @@ class ReceiveSample extends Component {
 
   render() {
     const {
-      page,
-      pageSize,
       isShowConfirmModal,
       isReacceptSample,
       isShowRejectModal,
@@ -561,6 +557,7 @@ class ReceiveSample extends Component {
                 data={filteredTaskList}
                 columns={isSubmitted ? columnPostSubmit : columnPreSubmit}
                 getTrProps={this.getTrProps}
+                pageSizeHidden
               />
               {(acceptedCount > 0 || rejectedCount > 0) && (
                 <div className="text-center mb-5">

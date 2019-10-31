@@ -18,7 +18,7 @@ const Admin_Menu = [
   {
     name: 'Dashboard',
     type: MenuType.nav,
-    href: '#',
+    href: '/dashboard',
     className: 'dashboard',
   },
   {
@@ -61,7 +61,7 @@ const EHI_Admin_Menu = [
   {
     name: 'Dashboard',
     type: MenuType.nav,
-    href: '#',
+    href: '/dashboard',
     className: 'dashboard',
   },
   {
@@ -82,7 +82,7 @@ const EHI_Analyst_Menu = [
   {
     name: 'Dashboard',
     type: MenuType.nav,
-    href: '#',
+    href: '/dashboard',
     className: 'dashboard',
   },
   {
@@ -102,11 +102,11 @@ const EHI_Analyst_Menu = [
     type: MenuType.subNav,
     className: 'subNav qrySample',
     subMenus: [
-      {
-        name: 'Receive Sample',
-        type: MenuType.nav,
-        href: '/sample-identification/receive-sample',
-      },
+      // {
+      //   name: 'Receive Sample',
+      //   type: MenuType.nav,
+      //   href: '/sample-identification/receive-sample',
+      // },
       {
         name: 'Query Sample Status',
         type: MenuType.nav,
@@ -125,7 +125,7 @@ const RO_Officer_Menu = [
   {
     name: 'Dashboard',
     type: MenuType.nav,
-    href: '#',
+    href: '/dashboard',
     className: 'dashboard',
   },
   {
@@ -202,13 +202,13 @@ const Team_Leader_Menu = [
   {
     name: 'Dashboard',
     type: MenuType.nav,
-    href: '#',
+    href: '/dashboard',
     className: 'dashboard',
   },
   {
     name: 'My Workspace',
     type: MenuType.nav,
-    href: '#',
+    href: '/my-workspace',
     className: 'workspace',
   },
   {
@@ -295,13 +295,13 @@ const Manager_Menu = [
   {
     name: 'Dashboard',
     type: MenuType.nav,
-    href: '#',
+    href: '/dashboard',
     className: 'dashboard',
   },
   {
     name: 'My Workspace',
     type: MenuType.nav,
-    href: '#',
+    href: '/my-workspace',
     className: 'workspace',
   },
   {
@@ -442,10 +442,7 @@ const NavBar = props => {
           </div>
         </div>
       </div>
-      <div
-        className="leftNavCont bg-blue cbp-spmenu cbp-spmenu-vertical cbp-spmenu-left"
-        id="cbp-spmenu-s1"
-      >
+      <div className="leftNavCont bg-blue cbp-spmenu cbp-spmenu-vertical cbp-spmenu-left" id="cbp-spmenu-s1">
         <div>
           <div className="leftNavTitle">Vector Control System 2</div>
           <ul className="leftNav"> {renderMenu()} </ul>

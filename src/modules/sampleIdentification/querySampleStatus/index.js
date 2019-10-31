@@ -33,7 +33,7 @@ const searchData = [
   },
   {
     label: 'Lab Analyst Name',
-    value: 'officerName',
+    value: 'analystName',
   },
 ];
 
@@ -52,8 +52,6 @@ class QuerySampleStatus extends Component {
   constructor(props) {
     super(props);
     this.state = {
-      page: 0,
-      pageSize: 10,
       sortValue: {
         id: 'breedingDectionDate',
         label: 'Breeding Detection',
@@ -84,9 +82,6 @@ class QuerySampleStatus extends Component {
       searchText,
       datePickerValue,
       filterValue,
-    });
-    this.setState({
-      page: 0,
     });
   };
 
@@ -164,7 +159,7 @@ class QuerySampleStatus extends Component {
   };
 
   render() {
-    const { page, pageSize, sortValue, searchText } = this.state;
+    const { sortValue, searchText } = this.state;
     const {
       ui: { isLoading },
       data: { filteredTaskList, taskList },
@@ -193,7 +188,7 @@ class QuerySampleStatus extends Component {
         type: FilterType.SELECT,
         id: 'statuses',
         title: 'Status',
-        values: ['Sending to EHI', 'Received by EHI', 'Pending ID', 'ID Completed', 'Rejected'],
+        values: ['Sending to EHI', 'Received by EHI', 'Pending Identification', 'Identified', 'Rejected'],
       },
     ];
     const columns = [
@@ -225,7 +220,7 @@ class QuerySampleStatus extends Component {
       },
       {
         Header: 'Lab Analyst Name',
-        accessor: 'labAnalystName',
+        accessor: 'analystName',
       },
       {
         Header: 'Status',

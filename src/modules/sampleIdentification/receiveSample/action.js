@@ -1,6 +1,5 @@
 import { validateScannedBarcode, submitReceivedSample } from 'services/sampleIdentification';
 import { actionCreator, sortFunc } from 'utils';
-import { resetRandom, getSample } from 'constants/api-fake-data/fake-scan-barcode';
 import { toast } from 'react-toastify';
 // API actions
 
@@ -11,9 +10,7 @@ export const receiveValidateBarcode = params => async dispatch => {
       type: RECEIVE_SAMPLE_VALIDATE_BARCODE.PENDING,
     });
 
-    //const { status, data } = await validateScannedBarcode(params);
-    const status = 200;
-    const data = getSample(params.barcodeId);
+    const { status, data } = await validateScannedBarcode(params);
 
     if (status === 200) {
       if (data.status === 'Pass') {
@@ -88,9 +85,7 @@ export const receiveSampleFilter = data => (dispatch, getState) => {
     },
   } = getState();
 
-  const urgentList = filteredTaskList
-    .filter(item => item.isUrgentCase)
-    .sort((a, b) => sortFunc(a, b, data.sortValue));
+  const urgentList = filteredTaskList.filter(item => item.isUrgentCase).sort((a, b) => sortFunc(a, b, data.sortValue));
 
   const notUrgentList = filteredTaskList
     .filter(item => !item.isUrgentCase)
@@ -128,7 +123,6 @@ export const acceptUrgentSample = data => dispatch => {
 
 export const RECEIVE_SAMPLE_RESET_REDUCER = 'RECEIVE_SAMPLE_RESET_REDUCER';
 export const resetReceiveSampleReducer = () => async dispatch => {
-  resetRandom();
   dispatch({
     type: RECEIVE_SAMPLE_RESET_REDUCER,
   });

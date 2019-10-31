@@ -14,9 +14,10 @@ const Login = ({ history, updateUserRoleAction }) => {
     const token = event.target.getAttribute('token');
     const dataRole = event.target.getAttribute('data-role');
     storeData('token', token);
+    storeData('userRole', dataRole);
     updateUserRoleAction(dataRole);
     if (history) {
-      history.push('/sample-identification/receive-sample');
+      history.push('/dashboard');
     }
   };
   return (

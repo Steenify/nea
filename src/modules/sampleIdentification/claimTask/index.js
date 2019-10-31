@@ -25,14 +25,12 @@ class ClaimTask extends Component {
     super(props);
     this.state = {
       barcodeId: '',
-      page: 0,
-      pageSize: 10,
       sortValue: {
-        id: 'breedingDate',
+        id: 'breedingDectionDate',
         label: 'Breeding Detection',
         desc: false,
       },
-      selectedRegion: 'All',
+      selectedRegion: '',
     };
 
     this.filterTaskList = debounce(this.filterTaskList, 500);
@@ -47,9 +45,6 @@ class ClaimTask extends Component {
     const { sampleTaskFilterAction } = this.props;
     const { sortValue, selectedRegion } = this.state;
     sampleTaskFilterAction({ sortValue, selectedRegion });
-    this.setState({
-      page: 0,
-    });
   };
 
   onSubmitBarcode = event => {
@@ -60,7 +55,7 @@ class ClaimTask extends Component {
     if (barcodeId && barcodeId.trim()) {
       claimSampleAction({ barcodeId: barcodeId.trim() }).then(() => {
         // TODO: need to get Sample Id in order to push to detail
-        this.navigateToDetail(barcodeId, barcodeId);
+        this.navigateToDetail(barcodeId);
       });
     }
   };
@@ -113,9 +108,9 @@ class ClaimTask extends Component {
     } = this.props;
 
     const allCount = taskList.length;
-    const centralCount = taskList.filter(item => item.regionOfficeCode === 'CRO').length;
-    const eastCount = taskList.filter(item => item.regionOfficeCode === 'ERO').length;
-    const westCount = taskList.filter(item => item.regionOfficeCode === 'WRO').length;
+    const centralCount = taskList.filter(item => item.ro === 'CRO').length;
+    const eastCount = taskList.filter(item => item.ro === 'ERO').length;
+    const westCount = taskList.filter(item => item.ro === 'WRO').length;
 
     const columns = [
       {
@@ -159,7 +154,7 @@ class ClaimTask extends Component {
             <nav className="tab__main">
               <div className="tabsContainer">
                 <ul>
-                  <li className={selectedRegion === 'All' ? 'active' : ''} onClick={() => this.onSelectRegion('All')}>
+                  <li className={selectedRegion === '' ? 'active' : ''} onClick={() => this.onSelectRegion('')}>
                     <a href="#">All ({allCount})</a>
                   </li>
                   <li className={selectedRegion === 'CRO' ? 'active' : ''} onClick={() => this.onSelectRegion('CRO')}>
