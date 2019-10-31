@@ -4,13 +4,10 @@ import Moment from 'moment';
 import { toast } from 'react-toastify';
 
 export const SAMPLE_QUERY_STATUS_FILTER = 'SAMPLE_QUERY_STATUS_FILTER';
-export const sampleQueryStatusFilter = ({
-  searchText,
-  searchType,
-  sortValue,
-  filterValue,
-  datePickerValue,
-}) => (dispatch, getState) => {
+export const sampleQueryStatusFilter = ({ searchText, searchType, sortValue, filterValue, datePickerValue }) => (
+  dispatch,
+  getState,
+) => {
   const {
     sampleIdentificationReducers: {
       querySampleStatus: {
@@ -24,7 +21,7 @@ export const sampleQueryStatusFilter = ({
       if (searchType && searchText) {
         // console.log('Search', searchType, searchText);
         check =
-          searchText === '' || item[searchType].toLowerCase().includes(searchText.toLowerCase());
+          searchText === '' || (item[searchType] && item[searchType].toLowerCase().includes(searchText.toLowerCase()));
       }
       if (datePickerValue) {
         const { startDate, endDate } = datePickerValue;
@@ -40,16 +37,16 @@ export const sampleQueryStatusFilter = ({
         // console.log('Filter', filterValue);
         const { regions, officerNames, labAnalystNames, statuses } = filterValue;
         if (regions && regions.length > 0) {
-          check = check && (regions.includes('All') || regions.includes(item.ro));
+          check = check && regions.includes(item.ro);
         }
         if (officerNames && officerNames.length > 0) {
           check = check && officerNames.includes(item.officerName);
         }
         if (labAnalystNames && labAnalystNames.length > 0) {
-          check = check && labAnalystNames.includes(item.labAnalystName);
+          check = check && labAnalystNames.includes(item.analystName);
         }
         if (statuses && statuses.length > 0) {
-          check = check && (statuses.includes('All') || statuses.includes(item.sampleStatus));
+          check = check && statuses.includes(item.sampleStatus);
         }
       }
       return check;

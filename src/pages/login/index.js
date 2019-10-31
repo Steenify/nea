@@ -14,9 +14,10 @@ const Login = ({ history, updateUserRoleAction }) => {
     const token = event.target.getAttribute('token');
     const dataRole = event.target.getAttribute('data-role');
     storeData('token', token);
+    storeData('userRole', dataRole);
     updateUserRoleAction(dataRole);
     if (history) {
-      history.push('/sample-identification/receive-sample');
+      history.push('/dashboard');
     }
   };
   return (
@@ -52,7 +53,7 @@ const Login = ({ history, updateUserRoleAction }) => {
                     <div className="">
                       <button
                         onClick={handleLogin}
-                        token="eyJlbmMiOiJBMjU2R0NNIiwiYWxnIjoiUlNBLU9BRVAtMjU2In0.Cfnlaf1avU6QjlRSRAYV9mctWPGxOWw1CCJEHjvYo8cISfDn2kPKA1yjvuinuNVgMxkenf4Y5vkjB3okybyJvlJaV16yBor4EihAPPdFz-B9DcxiAh93VKmE7LkJWaocM6fWTIwfwMT0pq7op1e2n3fP5EvVU-RonhLZjTzorsf3zz1hRzeYTHzBREuu4HY4N78qIpcDAe8qgsulQchevlXuhdZISFiyvQxM6xnTc_tgRYkHred3prVa_YWYCRFqTCnmBscd_O1zdtzfuh5cwDVOBb9eDemSelGKtoEHx3w43AmQhIOmlpNl6tBiXmaWmkslrGD3jT3hW8B-ES66sQ.QIz50sQoyp-io0q2M-fnjZDqIeTtCmio4O_uKc_YQxY.2fjryif2LNRDcxZPyziFhcmLuF547nSDNroxed11xZD4ZMn4pXJg0vSBBDpOnSUmIVJPaXh6Xx7srxFeDH-SzvS4GI__bWLTUxyz8xfPoeARYnzGe0085bKc0wK_r6FEdTdgNl1uxPzsSulP3b71nQsWnubqcrV8syzSJEDHYWGNea7fgudHE392z0deofadxZYJNYxnZmziRZeR94-b-cIygn1rQKM194ja0XfhOYKBkKvy0_VW8_n4BkHhplPjRy-Tmrb-rBCBpm3HPVwroyMJsskYhr20jiNfYPvcuNW2idCNThme39RU-yhNMsb9zBghoDXzi2r0Zu1l572TKW2xi1ERXPwa403ywfaAVvDJ8YtxFWFzugLPMVP_1RCf9sSx3NFPAPYmGFND3RPHa7mYrodPcpoGIMbXbOY_qo1BH8QZuYUgrZ67Hu3f7JtZTnZ4xO9uNX0jHTZESPcs-qNsVj6OvhEWjBHgVG0zTp0CAbZaKYORsz9OK2vNRLfALJjjnbsPEf6kEOT5_ZdMc56z9nEy36DDAQ9cqnsR5qUoW-03F-041VTPBm5XJyHUp81fe7wOM6FOU7rjSy3K_PYXVfowqEqQEIrbc1-YVUSZP173bpJyjmv8NN12-_qVhqdwj5amLP69ydm9Tf4GCQrdIWJMvv7gkuSqIOqNqkQgOxll3nk-UkBz-BVtWNgMvcu02YTvA3oMosPIxxpEHm1l7GYXsZEsG8w2BO7S3PsPIH5RkbwQoEbejUH_Hpj3CWhJTnP0HswiucY1EQC-7Bq3w0fAgpXyigC_Y-NBvmR55FYA40CrY4l9hUPZ9L2uqaCUjaI9Zye1aW40g1TeZ3eKNPbLQe7qZgT6Dzmw4yt8iibfclrfZmndttYvP5brPF1rHbCFlueeDjsjr1Iaz5t_cmISwpMc3n382_A1HueIoU-b2FQuEiRMEqNXDkLjBVO0ImIKndiyjNaapazDMFGTb_Oi5s-wiLh_hTZdCvE07UBKSBNeTPW07-xCcPAr9ucADhUFoFo.wJgK_F_3izWylR3eve67YQ"
+                        token="eyJlbmMiOiJBMjU2R0NNIiwiYWxnIjoiUlNBLU9BRVAtMjU2In0.wQ-V3G-_OuHwkKXs9xkabg5DM_V5gbeObBdwePD3_3269DrzsMPmMB8kmxNbaeYfJelkO8PAD3mxt_sLu1dh4OMhLP53Td6ETHeS6Q50F0_px0BeN0cOLg0O4KQBtBzB41fNmlDyNLUPAhcIX1QbUMMyLMw_zgiTX4l8xEL0fD-1k1KQPrDVPKQY5OdkvCvpVINCpruflaWmCeD6bYFhQcMS78OR7bySh8MkEssKFrzfq-fR0gyRvwXK_Ct2NtUdmLuV6kM7KJ4FRAMSyVkZn1j1Jm-qisiQqPvpoXAtcs7Urff64YkBiT6r_XCUMGuXJvjebyltCYUkL2c-PeAbnw.oOdGUsumtPYn3H2cMUpJWwhpKXMK438P6GfVhCIoMUk.vbgDjMdFO8DPwT3dapqScy5sNe8_oyg-kSKqHMiNxlhESYBSBXa69DHV1tdkIr-EFd5NgzoHWHgyKYNlnHpNup4FD8DHUbkqgUXbD4Aya-zrXeoM5956o1RhI56Yfy9VN3MQup_6KaZNZYqhJ6qBXZA2tNql_NZLrsSt3Gvh3VzkHmC_tPG46UqqTGh-ANwHUtpGRiMPL4Wp7q6mNMaELgCoWWHC-EzMvxNp-MMMntpF-NGaTHMwP0n9eu3xHL9xmNaWWBoUrbwTLkJvi8oocBiUc2CWrDETe6WwmKky7QTvuBT5Ik0DSeRU9MSqUvS5PUqycJNevmUJ4Y7kKEXx57z3evlAkaC1Gt7t-l2SxIiuF-x2nLltK5NFZZGGkrQu9ny9Fkx_Er8ka6KumTKICMK2z5qK6qxJaO33LS4TXMsq9Jlw7FsopZdLocAZloqXcaUvbx8yoatRkEinnRWrDpkw1OybHi6_AWUrbf99HOrBllmlqV0yBDxolDOSaz-4a6mSEoKcH0YVouhJwSqU9BeZjyD41gM.hLRTLGNdqE4Gn38DWIaMsg"
                         data-role={UserRole.EHI_Analyst}
                         type="button"
                         className="btn btn-pri mb-3"
@@ -63,7 +64,7 @@ const Login = ({ history, updateUserRoleAction }) => {
                     <div className="">
                       <button
                         onClick={handleLogin}
-                        token="eyJlbmMiOiJBMjU2R0NNIiwiYWxnIjoiUlNBLU9BRVAtMjU2In0.YiabDXnii9BlUpk6YsCvNr9v6wfxDxPL40XQ0BCAuoHwgC4Wl7cM3O0Fud8Qzm5xa_-MwgmfxrWsb8rQ5MFnOttnNlPlAs86-Y-XKsy7mf3QQwNwro1fBxfosa7hG-59yJbB4k6_dJHyD4cBgn5sy6auBwYQdqJs4oaUGlFOJqHu3rkCXl8xyxs7XMMBtWyQt4LN0M1J92X_4RNsTm1d01y1AAaTNSZfpMsri_KYS2S6v5tQvNVeC9RIpLQwjHEnzOG_7P6PfXRAOs9M50IDh1v3la8eiczYiilMgjk6j25uTt7EdQ8AMT6jDhKaT6K9s8hsFWBUkoYEAtzo08jxAg.2mW-xmX1j6qCqBTif_RtqLvmWjgCMR_RpBpt2r2yYnA.QQvWjyNOBIt_n1dffyipMGRCzZEag47PYNi34Z6gNIQDFNJN5DYxCPRKVDDbGrx9gMgJReEyFzXr0AIj6aZZ7KzPpGY6snPl1Os4h5YrYfp1mNWNHM-Gom_3B5Y55y1zOZFkqeq10GTDVaOcsDxYoTERliE4UErvADD6uc72UUYQ7goRXonGGKG9OVuiQqrVehGzWRK5O6-7q1jnCRq8AaOAAnGV6HFq_IHnPxtQwSwyqZXiQyy0JZxCTFm99oglkT9PHsUMDX_YwJMGEQ-AxzUj8tvFaCaN2nHeUbVOfIzfRNyZ8EhcY75PD0ldvW10wOdwgJt2HExJwaSny7Phqsucg8hBzueubMxjNqoocQYuX0_fJkdVVJC4hH6lfy6LajubnWXBIccxXrz3xv--e2iG0qkVVwfJ2UdZag85YF4Wu8Yc2LesB2mhcZHei3v_yQdye-mjA0PhmDoLaUczyLSh_Qmf_NEj-0pVactobotoijYscyd2HRDRj7CxDX8Zjm61aGD13qA104ol59xw8s_K0LTDOIfQ31rFlecyhwU7eeSyhMG9zZp2np4Z_bc1iT0ADBuH_UB9F4xKfvwcV1AGHdi44wbjGGsKz8j8ie0cPJ6C03YzMFSOOLlibHpOZQgfrcwRik04Qi0IdE17gyF8NXq1NY9lp4_z026HR5puy7-oBssVbZSnW3pUdIv5TwZwF0S5OoCZti0tFvme-TST7FKKdJxkyyrWh5Zv.MDmBVgEsNXcUKYY0HWkUYQ"
+                        token="eyJlbmMiOiJBMjU2R0NNIiwiYWxnIjoiUlNBLU9BRVAtMjU2In0.vk9ZY-9aASMm_jutDvvaW7To54jt4pu-Br6pvyZXt_9v2cSAAXSt_z_TY_0NM4047SLqLx1_ysgTZC-KJg2Iog8SgvEVQsX2gdj8IyfNTpDZORvUDdobDZdfXnlav5ZHTCK8o92hebkmqzpiC8jmovGfGc97cuZNPnpuovtTgdeGOTaUj7B3Z37gnui7qQkuydGUwfTIZrcrpQ06ksi0Z8OMnwX6OatX1CuWrqpWvbCK7BVJmNqPToh1CvtIw5a9c766gAlYYpzHhHcDRQbSEcGhmWDYXBIv-AQx1Wrof-3aucwRoflge9zNCCduebH03G9PH2g_F-YFJ6OvLZYipw.9IPwuHhPwYBtVC8iGmV9jTld2oXGAlN_FkmPn3HtcAk.SleCbMILZd9YpBBFIxHhZMqeSEhH52fcgOaodfInLNG9egL8MI2ISKagO0AvWWDTeKb23qUr2k4TP1LFy1wZZA06H-Q1Ab-5Bf7yy80Ex3aUokQ0F3LDYF26HVOO_WC6roSqhJFjgcJe6u0K9ReLVUdU7LfWoAVHJrCNVuS_QwXg_nbMocKJz0s_BTKjUH2iUqLDzfvbNxahAyvoU-NYOlu5rhIcKAFGnLzLErYSCFeQaZW6eSdTOyOaNHLZl1WNPlcbNcwJ8chhIr3LEyxksD1Xe2NgRUmXS6rp6owypSRg-H8WOPM1BJbx2EHEGJcxrmCOcQ2GwUReZx9d3gBe99FN5iJ2kd3uEbJgci40ZQ2JuB2_7tGkmLg6rVI9EG4q1GT8wB35pgmE7_GWIGM6qrLK_NOGTtGPrz1vuswjDTrSXki7msMVBMI-P2lKNBq-5sLMDX0F1Y5odOeOhFgi12E3o2oGMcMgTVXOYNLEtaVzuuE_sFaatkP03WJuAAKqoEsXGAptu0CvnA.CP0iuuE5I4Z2P5wGBmcFPQ"
                         data-role={UserRole.EHI_Admin}
                         type="button"
                         className="btn btn-pri mb-3"

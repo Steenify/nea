@@ -10,12 +10,24 @@ class DataTable extends Component {
     this.state = {
       page: 0,
       pageSize: 10,
+      data: props.data,
     };
+  }
+
+  static getDerivedStateFromProps(props, state) {
+    if (props.data !== state.data) {
+      return {
+        page: 0,
+        data: props.data,
+      };
+    }
+    return null;
   }
 
   onChangePageSize = event => {
     this.setState({
       pageSize: event.target.value,
+      page: 0,
     });
   };
 
@@ -27,10 +39,12 @@ class DataTable extends Component {
 
   render() {
     const { page, pageSize } = this.state;
-    const { data, columns, getTrProps } = this.props;
+    const { data, columns, getTrProps, pageSizeHidden } = this.props;
     return (
       <>
-        <ShowList pageSize={pageSize} totalItems={data.length} onChangePageSize={this.onChangePageSize} />
+        {!pageSizeHidden && (
+          <ShowList pageSize={pageSize} totalItems={data.length} onChangePageSize={this.onChangePageSize} />
+        )}
         <ReactTable
           className="react__table"
           data={data}

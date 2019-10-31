@@ -20,9 +20,9 @@
 				position: relative;
 				margin-bottom: 0;
 
-				&:after{
+				&:after {
 					content: '';
-					background: url(/static/media/down-arrow.3ea845bf.svg) no-repeat;
+					background: url(../../../assets/svg/down-arrow.svg) no-repeat;
 					display: block;
 					position: absolute;
 					top: 50%;
@@ -34,18 +34,17 @@
 				}
 
 				& select {
-				    font-size: $font_size;
-				    height: 50px;
-				    border-radius: 7px;
-				    color: $text-blue;
+					font-size: $font_size;
+					height: 50px;
+					border-radius: 7px;
+					color: $text-blue;
 
-				    &:focus {
+					&:focus {
 						box-shadow: none;
 						border-color: $border-blue;
 					}
 				}
 			}
 		}
-		
 	}
 }

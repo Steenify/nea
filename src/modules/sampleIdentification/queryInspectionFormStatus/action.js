@@ -5,13 +5,10 @@ import { actionCreator, sortFunc, dateTimeFormatStrings } from 'utils';
 import Moment from 'moment';
 
 export const FORM_QUERY_STATUS_FILTER = 'FORM_QUERY_STATUS_FILTER';
-export const formQueryStatusFilter = ({
-  searchText,
-  searchType,
-  sortValue,
-  filterValue,
-  datePickerValue,
-}) => (dispatch, getState) => {
+export const formQueryStatusFilter = ({ searchText, searchType, sortValue, filterValue, datePickerValue }) => (
+  dispatch,
+  getState,
+) => {
   const {
     sampleIdentificationReducers: {
       queryInspectionFormStatus: {
@@ -25,13 +22,11 @@ export const formQueryStatusFilter = ({
       let check = true;
       if (searchType && searchText) {
         // console.log('Search', searchType, searchText);
-        check =
-          searchText === '' || item[searchType].toLowerCase().includes(searchText.toLowerCase());
+        check = searchText === '' || item[searchType].toLowerCase().includes(searchText.toLowerCase());
       }
       if (datePickerValue) {
         const { startDate, endDate } = datePickerValue;
         const dateCompare = Moment(item[datePickerValue.selectedValue], dateTimeFormatStrings);
-        console.log('date compare', dateCompare);
         if (endDate) {
           check = endDate.endOf('day').diff(dateCompare) >= 0 && check;
         }
@@ -43,10 +38,10 @@ export const formQueryStatusFilter = ({
         // console.log('Filter', filterValue);
         const { regions, statuses } = filterValue;
         if (regions && regions.length > 0) {
-          check = check && (regions.includes('All') || regions.includes(item.depositedBy));
+          check = check && regions.includes(item.depositedBy);
         }
         if (statuses && statuses.length > 0) {
-          check = check && (statuses.includes('All') || statuses.includes(item.sampleStatusCd));
+          check = check && statuses.includes(item.sampleStatusCd);
         }
       }
       return check;
@@ -71,12 +66,12 @@ export const formQueryStatusSearch = () => async dispatch => {
     if (status === 200 && data.status === 'Pass') {
       dispatch({
         type: FORM_QUERY_STATUS_SEARCH.SUCCESS,
-        payload: data.sampleIdList,
+        payload: data.inspections,
       });
       dispatch(
         formQueryStatusFilter({
           sortValue: {
-            id: 'breedingDate',
+            id: 'breedingDetectionDateTime',
             label: 'Breeding Detection',
             desc: false,
           },
@@ -85,7 +80,6 @@ export const formQueryStatusSearch = () => async dispatch => {
     } else {
       dispatch({
         type: FORM_QUERY_STATUS_SEARCH.ERROR,
-        payload: 'Status not pass',
       });
     }
   } catch (error) {

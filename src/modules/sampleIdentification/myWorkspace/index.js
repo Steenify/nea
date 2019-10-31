@@ -20,68 +20,13 @@ import './style.scss';
 class MyWorkspace extends Component {
   constructor(props) {
     super(props);
-    this.state = {
-      barcodeId: '',
-      isShowSort: false,
-      page: 0,
-      pageSize: 10,
-      sortValue: {
-        id: 'breedingDate',
-        label: 'Breeding Detection',
-        desc: false,
-      },
-      selectedRegion: 'All',
-    };
-
-    this.filterTaskList = debounce(this.filterTaskList, 500);
+    this.state = {};
   }
 
   componentDidMount() {
     const { sampleMyWorkspaceSearchAction } = this.props;
     sampleMyWorkspaceSearchAction();
   }
-
-  filterTaskList = () => {
-    const { sampleMyWorkspaceFilterAction } = this.props;
-    const { sortValue, selectedRegion } = this.state;
-    sampleMyWorkspaceFilterAction({ sortValue, selectedRegion });
-    this.setState({
-      page: 0,
-    });
-  };
-
-  onSubmitBarcode = event => {
-    event.preventDefault();
-    const { barcodeId } = this.state;
-    const { validateBarcodeAction } = this.props;
-
-    if (barcodeId) {
-      validateBarcodeAction({ barcodeId });
-    }
-  };
-
-  toggleSort = () => {
-    this.setState(preState => ({
-      isShowSort: !preState.isShowSort,
-    }));
-  };
-
-  onChangeSort = sortValue => {
-    this.setState(
-      {
-        sortValue,
-      },
-      () => {
-        this.filterTaskList();
-      },
-    );
-  };
-
-  onSelectRegion = selectedRegion => {
-    this.setState({ selectedRegion }, () => {
-      this.filterTaskList();
-    });
-  };
 
   getTrProps = (state, rowInfo, instance) => {
     if (rowInfo) {
@@ -98,27 +43,20 @@ class MyWorkspace extends Component {
   navigateToDetail = barcodeId => {
     const { history } = this.props;
     storeData('scanned_barcodeId', barcodeId);
-    history.push(`/sample-identification/detail/${barcodeId}`);
-    this.setState({
-      barcodeId: '',
-    });
+    history.push(`/sample-identification/detail?barcodeId=${barcodeId}`);
   };
 
   render() {
     const {
       ui: { isLoading },
-      data: { filteredTaskList, scannedSample },
+      data: { filteredTaskList },
       fontSize,
     } = this.props;
-
-    if (scannedSample) {
-      this.navigateToDetail(scannedSample.barcodeId);
-    }
 
     const columns = [
       {
         Header: 'Breeding Detection',
-        accessor: 'breedingDate',
+        accessor: 'breedingDectionDate',
         headerClassName: 'header-right',
       },
       {
@@ -127,12 +65,12 @@ class MyWorkspace extends Component {
       },
       {
         Header: 'RO',
-        accessor: 'regionOfficeCode',
+        accessor: 'ro',
         width: 200,
       },
       {
         Header: 'Officer Name',
-        accessor: 'inspectorName',
+        accessor: 'officerName',
       },
       {
         Header: 'Barcode ID',
@@ -145,7 +83,7 @@ class MyWorkspace extends Component {
       },
       {
         Header: 'Status',
-        accessor: 'sampleStatusCd',
+        accessor: 'sampleStatus',
       },
     ];
 

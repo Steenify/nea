@@ -1,9 +1,3 @@
-/* eslint-disable react/no-array-index-key */
-/* eslint-disable consistent-return */
-/* eslint-disable implicit-arrow-linebreak */
-/* eslint-disable react/sort-comp */
-/* eslint-disable jsx-a11y/anchor-is-valid */
-/* eslint-disable no-script-url */
 import React, { Component } from 'react';
 import { findDOMNode } from 'react-dom';
 import { debounce } from 'lodash';
@@ -30,7 +24,7 @@ class Filter extends Component {
       }
       return null;
     });
-    const selectedValues = data.map(item => []);
+    const selectedValues = data.map(() => []);
     this.state = {
       filteredDataValues,
       selectedValues,
@@ -70,9 +64,7 @@ class Filter extends Component {
   filterSearch = (index, text) => {
     const { data } = this.props;
     const { filteredDataValues } = this.state;
-    const filteredValues = data[index].values.filter(item =>
-      item.toLowerCase().includes(text.toLowerCase()),
-    );
+    const filteredValues = data[index].values.filter(item => item.toLowerCase().includes(text.toLowerCase()));
     const newDataValues = filteredDataValues;
     newDataValues[index] = filteredValues;
     this.setState({
@@ -110,7 +102,7 @@ class Filter extends Component {
     const selectedValues = [];
     const filteredDataValues = [];
 
-    data.map(item => {
+    data.forEach(item => {
       selectedValues.push([]);
       filteredDataValues.push(item.type === FilterType.SEARCH ? item.values : null);
       returnData[item.id] = [];
@@ -120,7 +112,9 @@ class Filter extends Component {
       selectedValues,
       filteredDataValues,
     });
-    //this.handleToggleState();
+
+    // this.handleToggleState();
+
     onChange(returnData);
   };
 
@@ -129,7 +123,7 @@ class Filter extends Component {
     const { selectedValues } = this.state;
     const returnData = {};
     const filteredDataValues = [];
-    data.map((item, index) => {
+    data.forEach((item, index) => {
       filteredDataValues.push(item.type === FilterType.SEARCH ? item.values : null);
       returnData[item.id] = selectedValues[index];
     });
@@ -146,12 +140,7 @@ class Filter extends Component {
     return (
       <ul className={`filter__toggle  ${className || ''}`}>
         <li className={`nav-item dropdown position-static ${open ? 'show' : ''}`}>
-          <a
-            className="nav-link dropdown-toggle"
-            href="#"
-            onClick={this.handleToggleState}
-            role="button"
-          >
+          <a className="nav-link dropdown-toggle" href="#" onClick={this.handleToggleState} role="button">
             Filter
             <div style={{ marginLeft: 8, display: 'inline-block' }}>
               {open ? <FiltersWhiteIcon /> : <FiltersIcon />}
@@ -161,9 +150,9 @@ class Filter extends Component {
             <div className="clearfix filterColsCont">
               {data.map((item, index) => (
                 <div
-                  //className={`col-md-${12 / data.length}`}
+                  // className={`col-md-${12 / data.length}`}
                   className="filterCols"
-                  key={`filter_item__${index}`}
+                  key={`filter_item__${index.toString()}`}
                 >
                   <div className="paddingBottom10 font-bold">{item.title}</div>
                   {item.type === FilterType.SEARCH && (
@@ -180,7 +169,7 @@ class Filter extends Component {
                         {filteredDataValues[index].map((value, i) => (
                           <div
                             className="custom-control custom-checkbox"
-                            key={`filter_search_value__${index}_${i}`}
+                            key={`filter_search_value__${index.toString()}_${i.toString()}`}
                           >
                             <input
                               type="checkbox"
@@ -189,10 +178,7 @@ class Filter extends Component {
                               checked={selectedValues[index].includes(value)}
                               onChange={() => this.onChangeValue(index, value)}
                             />
-                            <label
-                              className="custom-control-label"
-                              htmlFor={`custom_search_check__${index}_${i}`}
-                            >
+                            <label className="custom-control-label" htmlFor={`custom_search_check__${index}_${i}`}>
                               {value}
                             </label>
                           </div>
@@ -202,32 +188,20 @@ class Filter extends Component {
                   )}
                   {item.type === FilterType.SELECT && (
                     <>
-                      <div
-                        className="custom-control custom-checkbox"
-                        key={`filter_select_value__All`}
-                      >
+                      <div className="custom-control custom-checkbox" key="filter_select_value__All">
                         <input
                           type="checkbox"
                           className="custom-control-input"
                           id={`custom_select_check__${index}_All`}
-                          checked={
-                            selectedValues[index] &&
-                            selectedValues[index].length === item.values.length
-                          }
+                          checked={selectedValues[index] && selectedValues[index].length === item.values.length}
                           onChange={() => this.onCheckAll(index)}
                         />
-                        <label
-                          className="custom-control-label"
-                          htmlFor={`custom_select_check__${index}_All`}
-                        >
+                        <label className="custom-control-label" htmlFor={`custom_select_check__${index}_All`}>
                           All
                         </label>
                       </div>
                       {item.values.map((value, i) => (
-                        <div
-                          className="custom-control custom-checkbox"
-                          key={`filter_select_value__${i + 1}`}
-                        >
+                        <div className="custom-control custom-checkbox" key={`filter_select_value__${i + 1}`}>
                           <input
                             type="checkbox"
                             className="custom-control-input"
@@ -235,10 +209,7 @@ class Filter extends Component {
                             checked={selectedValues[index].includes(value)}
                             onChange={() => this.onChangeValue(index, value)}
                           />
-                          <label
-                            className="custom-control-label"
-                            htmlFor={`custom_select_check__${index}_${i}`}
-                          >
+                          <label className="custom-control-label" htmlFor={`custom_select_check__${index}_${i}`}>
                             {value}
                           </label>
                         </div>

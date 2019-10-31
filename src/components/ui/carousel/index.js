@@ -19,11 +19,7 @@ const CustomSlider = props => {
     <Slider {...settings}>
       {files.map((file, index) => (
         <div key={index}>
-          <img
-            src={file.url}
-            alt=""
-            style={{ width: '100%', backgroundPosition: 'center center' }}
-          />
+          <img src={file.url} alt="" style={{ width: '100%', backgroundPosition: 'center center' }} />
           <p>
             {index + 1}. {file.url}
           </p>

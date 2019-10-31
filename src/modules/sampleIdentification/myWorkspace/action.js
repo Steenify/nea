@@ -33,7 +33,7 @@ export const sampleMyWorkspaceSearch = () => async dispatch => {
     if (status === 200 && data.status === 'Pass') {
       dispatch({
         type: SAMPLE_MY_WORKSPACE_SEARCH.SUCCESS,
-        payload: data.sampleIdList,
+        payload: data.claimTaskVOs,
       });
       dispatch(sampleMyWorkspaceFilter());
     } else {

@@ -56,6 +56,14 @@ const reducer = (state = initialState, action) => {
         },
       });
     }
+    case FORM_DETAIL_CERTIFY_FINDINGS.ERROR: {
+      return update(state, {
+        ui: {
+          isLoading: { $set: false },
+          errorMessage: { $set: payload },
+        },
+      });
+    }
     case FORM_DETAIL_SUBMIT_FINDINGS.SUCCESS: {
       const data = payload;
       const {
@@ -110,7 +118,6 @@ const reducer = (state = initialState, action) => {
       });
     }
     case FORM_DETAIL_SUBMIT_FINDINGS.ERROR:
-    case FORM_DETAIL_CERTIFY_FINDINGS.ERROR:
     case GET_SAMPLE_INFO.ERROR: {
       return update(state, {
         ui: {

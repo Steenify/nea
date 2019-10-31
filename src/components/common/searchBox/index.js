@@ -15,50 +15,46 @@ class SearchBox extends Component {
   }
 
   render() {
-    const {
-      onSubmit,
-      onChangeText,
-      placeholder,
-      name,
-      searchTypes,
-      onChangeSearchType,
-      value,
-      disabled,
-    } = this.props;
-
+    const { onSubmit, onChangeText, placeholder, name, searchTypes, onChangeSearchType, value, disabled } = this.props;
+    const searchInput = (
+      <div className="searchWrapper mainSearch">
+        <input
+          type="text"
+          name={name}
+          className="searchTextfield"
+          placeholder={placeholder}
+          value={value}
+          onChange={e => onChangeText(e.target.value)}
+          ref={input => {
+            this.inputRef = input;
+          }}
+          disabled={disabled}
+        />
+        <SearchIcon className="searchIcon" />
+      </div>
+    );
     return (
       <ul className="navbar-nav searchFilter">
         <li>
-          <div>
-            <form className="searchForm" onSubmit={onSubmit}>
-              {searchTypes && searchTypes.length > 0 && (
-                <div className="form-group searchTypeList">
-                  <select className="form-control" id="sel1" onChange={onChangeSearchType}>
-                    {searchTypes.map((item, index) => (
-                      <option key={`search_type_list__${index.toString()}`} value={item.value}>
-                        {item.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              )}
-              <div className="searchWrapper mainSearch">
-                <input
-                  type="text"
-                  name={name}
-                  className="searchTextfield"
-                  placeholder={placeholder}
-                  value={value}
-                  onChange={e => onChangeText(e.target.value)}
-                  ref={input => {
-                    this.inputRef = input;
-                  }}
-                  disabled={disabled}
-                />
-
-                <SearchIcon className="searchIcon" />
+          <div className="searchForm">
+            {searchTypes && searchTypes.length > 0 && (
+              <div className="form-group searchTypeList">
+                <select className="form-control" id="sel1" onChange={onChangeSearchType}>
+                  {searchTypes.map((item, index) => (
+                    <option key={`search_type_list__${index.toString()}`} value={item.value}>
+                      {item.label}
+                    </option>
+                  ))}
+                </select>
               </div>
-            </form>
+            )}
+            {onSubmit ? (
+              <form style={{ flex: 1 }} onSubmit={onSubmit}>
+                {searchInput}
+              </form>
+            ) : (
+              searchInput
+            )}
           </div>
         </li>
       </ul>

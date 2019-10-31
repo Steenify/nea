@@ -16,7 +16,8 @@ const SAMPLE_IDENTIFICATION_API = {
 export const getListTasksClaim = (data = { roCdList: ['string'] }) =>
   request({
     url: SAMPLE_IDENTIFICATION_API.GET_LIST_TASKS_CLAIM,
-    method: 'GET',
+    method: 'POST',
+    functionName: 'ehiCommonpool',
     data,
   });
 
@@ -25,25 +26,29 @@ export const claimSampleService = (data = { barcodeId: 'string' }) =>
     url: SAMPLE_IDENTIFICATION_API.CLAIM_SAMPLE,
     method: 'POST',
     data,
+    functionName: 'claimSample',
   });
 
 export const validateScannedBarcode = (data = { barcodeId: 'string' }) =>
   request({
     url: SAMPLE_IDENTIFICATION_API.VALIDATE_SCANNED_BARCODE,
-    method: 'GET',
+    method: 'POST',
     data,
+    functionName: 'validateRecSampleBarcode',
   });
 
 export const getListTaskMyWorkspace = () =>
   request({
     url: SAMPLE_IDENTIFICATION_API.GET_LIST_TASKS_MY_WORKSPACE,
-    method: 'GET',
+    method: 'POST',
+    functionName: 'ehiWorkspace',
   });
 
 export const getQueriesStatus = () =>
   request({
     url: SAMPLE_IDENTIFICATION_API.GET_QUERIES_STATUS,
     method: 'GET',
+    functionName: 'listQuerySampleStatus',
   });
 
 export const getQueryInspectionFormStatuses = (
@@ -55,6 +60,7 @@ export const getQueryInspectionFormStatuses = (
     url: SAMPLE_IDENTIFICATION_API.GET_QUERY_INSPECTION_FORM_STATUSES,
     method: 'GET',
     data,
+    functionName: 'listQueryInspectionForm',
   });
 
 export const getSampleInfo = (
@@ -64,8 +70,9 @@ export const getSampleInfo = (
 ) =>
   request({
     url: SAMPLE_IDENTIFICATION_API.GET_SAMPLE_INFO,
-    method: 'GET',
-    params: data,
+    method: 'POST',
+    data,
+    functionName: 'querySampleInfo',
   });
 
 export const submitReceivedSample = (
@@ -84,6 +91,7 @@ export const submitReceivedSample = (
     url: SAMPLE_IDENTIFICATION_API.SUBMIT_RECEIVED_SAMPLE,
     method: 'POST',
     data,
+    functionName: 'submitReceivedSamples',
   });
 
 export const certifyFindings = (
@@ -95,6 +103,7 @@ export const certifyFindings = (
     url: SAMPLE_IDENTIFICATION_API.CERTIFY_FINDINGS,
     method: 'POST',
     data,
+    functionName: 'certifyInspectionForm',
   });
 
 export const submitFindingService = (
@@ -126,4 +135,5 @@ export const submitFindingService = (
     url: SAMPLE_IDENTIFICATION_API.SUBMIT_FINDINGS,
     method: 'POST',
     data,
+    functionName: 'submitFindings',
   });

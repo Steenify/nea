@@ -21,7 +21,7 @@
 }
 
 .btn.btn-sec {
-	padding: 10px 15px;
+	padding: 12px 15px;
 	background-color: $bg-white;
 	color: $text-blue;
 	border: solid 1px $border-blue;
@@ -90,6 +90,7 @@
 
 .downloadBtn {
 	display: inline-block;
+	width: 240px;
 
 	& a {
 		background: url(../../assets/img/download-icon.png) no-repeat $bg-light-grey 15px 15px;
@@ -100,6 +101,7 @@
 
 .uploadBtn {
 	display: inline-block;
+	width: 240px;
 
 	& a {
 		background: url(../../assets/img/upload-icon.png) no-repeat $bg-light-grey 15px 15px;

@@ -26,13 +26,13 @@ const filterData = [
     type: FilterType.SELECT,
     id: 'regions',
     title: 'RO',
-    values: ['All', 'CRO', 'ERO', 'WRO'],
+    values: ['CRO', 'ERO', 'WRO'],
   },
   {
     type: FilterType.SELECT,
     id: 'statuses',
     title: 'Status',
-    values: ['All', 'Ready to submit', 'Submitted', 'Not Submitted'],
+    values: ['Ready to submit', 'Submitted', 'Not Submitted'],
   },
 ];
 
@@ -161,7 +161,7 @@ class QueryInspectionFormStatus extends Component {
   navigateToDetail = barcodeId => {
     const { history } = this.props;
     storeData('scanned_barcodeId', barcodeId);
-    history.push(`/sample-identification/detail/${barcodeId}`);
+    history.push(`/sample-identification/detail?barcodeId=${barcodeId}`);
   };
 
   render() {
@@ -175,37 +175,37 @@ class QueryInspectionFormStatus extends Component {
     const columns = [
       {
         Header: 'Date and Time Collected',
-        accessor: 'depositedDate',
+        accessor: 'breedingDetectionDateTime',
       },
       {
         Header: 'RO',
-        accessor: 'ro',
+        accessor: 'regionOfficeCode',
         width: 100,
       },
       {
         Header: 'Officer Name',
-        accessor: 'depositedBy',
+        accessor: 'officerName',
       },
       {
         Header: 'Inspection Form ID',
-        accessor: 'form3Id',
+        accessor: 'inspectionId',
         Cell: cellInfo => (
           <a href="#" className="text-blue" onClick={() => this.navigateToDetail(cellInfo.row._original.barcodeId)}>
-            {cellInfo.row.form3Id}
+            {cellInfo.row.inspectionId}
           </a>
         ),
       },
       {
         Header: 'Lab Analyst Name',
-        accessor: 'receivedBy',
+        accessor: 'labAnalystName',
       },
       {
         Header: 'Status',
-        accessor: 'form3Status',
+        accessor: 'inspectionFormStatus',
       },
       {
         Header: 'Submitted as at',
-        accessor: 'receivedDate',
+        accessor: 'submittedDateTime',
       },
     ];
     return (

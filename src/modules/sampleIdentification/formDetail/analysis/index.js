@@ -9,20 +9,16 @@ import { getData, storeData } from 'utils';
 import Accordion from 'components/common/accordion';
 import ReadOnlyFindings from './readonlyFindings';
 import EditableFindings from './editableFindings';
-import {
-  addFindingAction,
-  submitFindingAction,
-  toggleFindingAction,
-  removeFindingAction,
-} from '../action';
+import { addFindingAction, submitFindingAction, toggleFindingAction, removeFindingAction } from '../action';
 
 // import './style.scss';
 
 class AnalysisTab extends React.Component {
   constructor(props) {
     super(props);
+    const habitatGroups = props.detail ? props.detail.habitatGroups || [] : [];
     this.state = {
-      habitatGroups: props.detail.habitatGroups,
+      habitatGroups,
       scannedBarcodeId: '',
     };
   }
@@ -87,10 +83,6 @@ class AnalysisTab extends React.Component {
       ui: { editingFindingIds },
       toggleFindingAction,
     } = this.props;
-
-    if (!detail) {
-      return null;
-    }
     return (
       <div className="inspection_form_analysis">
         {habitatGroups &&
@@ -120,9 +112,7 @@ class AnalysisTab extends React.Component {
                     densityPerDip,
                     findings,
                   } = sample;
-                  const { headerColor, statusColor } = this.getClassNameFromSampleStatus(
-                    sampleStatus,
-                  );
+                  const { headerColor, statusColor } = this.getClassNameFromSampleStatus(sampleStatus);
                   return (
                     <Accordion
                       key={`habitat_${hIndex + 1}_sample_${sIndex + 1}`}
