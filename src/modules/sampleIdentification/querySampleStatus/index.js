@@ -155,7 +155,7 @@ class QuerySampleStatus extends Component {
   navigateToDetail = barcodeId => {
     const { history } = this.props;
     storeData('scanned_barcodeId', barcodeId);
-    history.push(`/sample-identification/detail/${barcodeId}`);
+    history.push(`/sample-identification/detail?barcodeId=${barcodeId}`);
   };
 
   render() {

@@ -1,10 +1,6 @@
 /* eslint-disable no-console */
 /* eslint-disable operator-linebreak */
-import {
-  getSampleInfo,
-  certifyFindings,
-  submitFindingService,
-} from 'services/sampleIdentification';
+import { getSampleInfo, certifyFindings, submitFindingService } from 'services/sampleIdentification';
 import { actionCreator } from 'utils';
 import { toast } from 'react-toastify';
 
@@ -24,7 +20,7 @@ export const getSampleInfoWithBarcodeId = barcodeId => async dispatch => {
           payload: data,
         });
       } else {
-        throw data.errorMessageList.join(', ');
+        throw data.errorMessage.join(', ');
       }
     } else {
       throw String(`HTTP Status ${status}`);
@@ -55,7 +51,7 @@ export const certifyFindingWithEmails = emails => async dispatch => {
           payload: data,
         });
       } else {
-        throw data.errorMessageList.join(', ');
+        throw data.errorMessage.join(', ');
       }
     } else {
       throw String(`HTTP Status ${status}`);
@@ -87,7 +83,7 @@ export const submitFindingAction = params => async dispatch => {
           payload: params,
         });
       } else {
-        throw data.errorMessageList.join(', ');
+        throw data.errorMessage.join(', ');
       }
     } else {
       throw String(`HTTP Status ${status}`);

@@ -48,7 +48,7 @@ const App = () => (
         <Route exact path="/sample-identification/my-workspace" component={SampleMyWorkspace} />
         <Route exact path="/sample-identification/query-sample-status" component={QuerySampleStatus} />
         <Route exact path="/sample-identification/query-inspection-form-status" component={QueryInspectionFormStatus} />
-        <Route exact path="/sample-identification/detail/:id" component={SampleDetail} />
+        <Route exact path="/sample-identification/detail" component={SampleDetail} />
         <Route exact path="/sample-identification/receive-sample" component={ReceiveSample} />
 
         {/* Vector Inspection */}

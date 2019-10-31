@@ -96,7 +96,7 @@ class ClaimTask extends Component {
     this.setState({
       barcodeId: '',
     });
-    history.push(`/sample-identification/detail/${barcodeId}`);
+    history.push(`/sample-identification/detail?barcodeId=${barcodeId}`);
   };
 
   render() {

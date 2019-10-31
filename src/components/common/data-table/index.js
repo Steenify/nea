@@ -27,6 +27,7 @@ class DataTable extends Component {
   onChangePageSize = event => {
     this.setState({
       pageSize: event.target.value,
+      page: 0,
     });
   };
 
