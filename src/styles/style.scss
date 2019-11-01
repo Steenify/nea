@@ -292,6 +292,8 @@
 }
 
 .tblCompo .actionBtns {
+	display: -webkit-box;
+	display: -ms-flexbox;
 	display: flex;
 }
 
@@ -398,7 +400,8 @@
 .tblCompo .tbl-headings {
 	border-top: solid 1px #dbdbdb;
 	border-bottom: solid 1px #dbdbdb;
-	box-shadow: 0px 10px 8px -9px #dbdbdb, 0px -9px 8px -10px #dbdbdb;
+	-webkit-box-shadow: 0px 10px 8px -9px #dbdbdb, 0px -9px 8px -10px #dbdbdb;
+	        box-shadow: 0px 10px 8px -9px #dbdbdb, 0px -9px 8px -10px #dbdbdb;
 	background-color: #fff;
 }
 
@@ -455,3 +458,11 @@
 .popover {
 	max-width: 600px;
 }
+
+.form-inline { -webkit-box-align: start; -ms-flex-align: start; align-items: flex-start; -webkit-box-flex: 1; -ms-flex: 1 0 auto; flex: 1 0 auto; }
+.form-inline .form-control { width: 100%; }
+.form-inline label { -webkit-box-pack: start; -ms-flex-pack: start; justify-content: flex-start; }
+.form-inline .form-group__stacked { position: relative; -webkit-box-align: start; -ms-flex-align: start; align-items: flex-start; margin-right: 30px; }
+.form-inline .form-group label { margin-bottom: 10px; }
+.form-group.form-group__stacked .searchIcon { position: absolute; right: 10px; top: 40px; width: 20px; z-index: 9; cursor: pointer;}
+.input-group-prepend select.form-control { border-top-right-radius: 0; border-bottom-right-radius: 0; }
