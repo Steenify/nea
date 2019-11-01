@@ -44,7 +44,11 @@ class BlockChart extends Component {
                   <thead>
                     <tr className="tbl-headings">
                       <th align="left" valign="middle">
-                        BarcodeID
+                        <div className="background">
+                          <span class="bottom">Level</span>
+                          <span class="top">Unit</span>
+                          <div class="line"></div>
+                        </div>
                       </th>
                       <th align="center" valign="middle">
                         100
@@ -804,7 +808,7 @@ class BlockChart extends Component {
                       </li>
                     </ul>
                   </div>
-                  <div className="text-center paddingTop30 paddingBottom30">
+                  <div className="text-center paddingTop30 paddingBottom30 hidden">
                     <div className="paddingBottom10">Generate Call Letter for inaccessible units</div>
                     <div>
                       <a href="#" className="btn btn-pri">Confirm</a>
