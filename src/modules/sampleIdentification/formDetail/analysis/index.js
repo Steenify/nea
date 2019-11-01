@@ -113,6 +113,13 @@ class AnalysisTab extends React.Component {
                     findings,
                   } = sample;
                   const { headerColor, statusColor } = this.getClassNameFromSampleStatus(sampleStatus);
+                  const headerChildren = () => (
+                    <>
+                      <span className="small-grey-text">Barcode ID: </span>
+                      <span className="font-weight-bold">{barcodeId}</span>
+                      <span className={`badge ${statusColor}`}>{sampleStatus}</span>
+                    </>
+                  );
                   return (
                     <Accordion
                       key={`habitat_${hIndex + 1}_sample_${sIndex + 1}`}
@@ -120,13 +127,7 @@ class AnalysisTab extends React.Component {
                       isEdit={!update}
                       isOpen={scannedBarcodeId === barcodeId}
                       headerColor={headerColor}
-                      headerChildren={
-                        <>
-                          <span className="small-grey-text">Barcode ID: </span>
-                          <span className="font-weight-bold">{barcodeId}</span>
-                          <span className={`badge ${statusColor}`}>{sampleStatus}</span>
-                        </>
-                      }
+                      headerChildren={headerChildren}
                     >
                       <div className="row section">
                         <div className="col-xl-3 col-5 mb-2">

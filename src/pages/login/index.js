@@ -56,7 +56,7 @@ const Login = ({ history, updateUserRoleAction }) => {
                         token="eyJlbmMiOiJBMjU2R0NNIiwiYWxnIjoiUlNBLU9BRVAtMjU2In0.wQ-V3G-_OuHwkKXs9xkabg5DM_V5gbeObBdwePD3_3269DrzsMPmMB8kmxNbaeYfJelkO8PAD3mxt_sLu1dh4OMhLP53Td6ETHeS6Q50F0_px0BeN0cOLg0O4KQBtBzB41fNmlDyNLUPAhcIX1QbUMMyLMw_zgiTX4l8xEL0fD-1k1KQPrDVPKQY5OdkvCvpVINCpruflaWmCeD6bYFhQcMS78OR7bySh8MkEssKFrzfq-fR0gyRvwXK_Ct2NtUdmLuV6kM7KJ4FRAMSyVkZn1j1Jm-qisiQqPvpoXAtcs7Urff64YkBiT6r_XCUMGuXJvjebyltCYUkL2c-PeAbnw.oOdGUsumtPYn3H2cMUpJWwhpKXMK438P6GfVhCIoMUk.vbgDjMdFO8DPwT3dapqScy5sNe8_oyg-kSKqHMiNxlhESYBSBXa69DHV1tdkIr-EFd5NgzoHWHgyKYNlnHpNup4FD8DHUbkqgUXbD4Aya-zrXeoM5956o1RhI56Yfy9VN3MQup_6KaZNZYqhJ6qBXZA2tNql_NZLrsSt3Gvh3VzkHmC_tPG46UqqTGh-ANwHUtpGRiMPL4Wp7q6mNMaELgCoWWHC-EzMvxNp-MMMntpF-NGaTHMwP0n9eu3xHL9xmNaWWBoUrbwTLkJvi8oocBiUc2CWrDETe6WwmKky7QTvuBT5Ik0DSeRU9MSqUvS5PUqycJNevmUJ4Y7kKEXx57z3evlAkaC1Gt7t-l2SxIiuF-x2nLltK5NFZZGGkrQu9ny9Fkx_Er8ka6KumTKICMK2z5qK6qxJaO33LS4TXMsq9Jlw7FsopZdLocAZloqXcaUvbx8yoatRkEinnRWrDpkw1OybHi6_AWUrbf99HOrBllmlqV0yBDxolDOSaz-4a6mSEoKcH0YVouhJwSqU9BeZjyD41gM.hLRTLGNdqE4Gn38DWIaMsg"
                         data-role={UserRole.EHI_Analyst}
                         type="button"
-                        className="btn btn-pri mb-3"
+                        className="btn btn-pri mb-3 test"
                       >
                         Sign in EHI Analyst
                       </button>
