@@ -108,9 +108,9 @@ class ClaimTask extends Component {
     } = this.props;
 
     const allCount = taskList.length;
-    const centralCount = taskList.filter(item => item.ro === 'CRO').length;
-    const eastCount = taskList.filter(item => item.ro === 'ERO').length;
-    const westCount = taskList.filter(item => item.ro === 'WRO').length;
+    const centralCount = taskList.filter(item => item.regionOfficeCode === 'CRO').length;
+    const eastCount = taskList.filter(item => item.regionOfficeCode === 'ERO').length;
+    const westCount = taskList.filter(item => item.regionOfficeCode === 'WRO').length;
 
     const columns = [
       {
@@ -124,7 +124,7 @@ class ClaimTask extends Component {
       },
       {
         Header: 'RO',
-        accessor: 'ro',
+        accessor: 'regionOfficeCode',
         width: 200,
       },
       {

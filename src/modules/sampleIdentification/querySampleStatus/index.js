@@ -202,7 +202,7 @@ class QuerySampleStatus extends Component {
       },
       {
         Header: 'RO',
-        accessor: 'ro',
+        accessor: 'regionOfficeCode',
         width: 100,
       },
       {

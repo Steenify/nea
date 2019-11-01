@@ -13,7 +13,7 @@ export const sampleTaskFilter = data => (dispatch, getState) => {
   } = getState();
   const regionList = taskList.filter(item => {
     const region = data.selectedRegion;
-    return region === '' || item.ro === region;
+    return region === '' || item.regionOfficeCode === region;
   });
   const urgentList = regionList.filter(item => item.isUrgentCase).sort((a, b) => sortFunc(a, b, data.sortValue));
 

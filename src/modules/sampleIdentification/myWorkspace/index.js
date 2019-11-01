@@ -65,7 +65,7 @@ class MyWorkspace extends Component {
       },
       {
         Header: 'RO',
-        accessor: 'ro',
+        accessor: 'regionOfficeCode',
         width: 200,
       },
       {

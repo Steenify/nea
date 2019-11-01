@@ -37,7 +37,7 @@ export const sampleQueryStatusFilter = ({ searchText, searchType, sortValue, fil
         // console.log('Filter', filterValue);
         const { regions, officerNames, labAnalystNames, statuses } = filterValue;
         if (regions && regions.length > 0) {
-          check = check && regions.includes(item.ro);
+          check = check && regions.includes(item.regionOfficeCode);
         }
         if (officerNames && officerNames.length > 0) {
           check = check && officerNames.includes(item.officerName);
