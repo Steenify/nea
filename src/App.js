@@ -9,6 +9,8 @@ import TaskDetail from 'pages/taskdetail';
 import MyWorkspace from 'pages/myworkspace';
 import ClaimTask from 'pages/claimtask';
 import DetailPage from 'pages/detail';
+import NoticeOfEntry from 'modules/vectorInspection/notice-of-entry';
+import BlockSummary from 'modules/vectorInspection/blockSummary';
 
 const App = () => (
   <Router>
@@ -21,6 +23,8 @@ const App = () => (
         <Route exact path="/my-workspace" component={MyWorkspace} />
         <Route exact path="/claim-task" component={ClaimTask} />
         <Route exact path="/detail" component={DetailPage} />
+        <Route exact path="/vector-inspection/notice-of-entry" component={NoticeOfEntry} />
+        <Route exact path="/vector-inspection/block-summary" component={BlockSummary} />
         <Route component={NotFound} />
       </Switch>
     </div>
