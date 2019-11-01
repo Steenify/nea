@@ -19,7 +19,7 @@ class Detailpage extends Component {
 
     this.toggle = this.toggle.bind(this);
     this.state = {
-      activeTab: '1'
+      activeTab: '0'
     };
   }
 
@@ -44,9 +44,9 @@ class Detailpage extends Component {
                 <a href="#">Back to Inspection ID: VC-20215-11700</a>
               </div>
               <div className="tabsContainer">
-                <TabNav onToggleTab={ (tab) => { this.toggle(tab) } } activeTab={ this.state.activeTab }/>
+              <TabNav onToggleTab={ (tab) => { this.toggle(tab) } } activeTab={ this.state.activeTab } menu={['Info', 'Analysis', 'Certification']}/>
                 <TabContent activeTab={this.state.activeTab}  >
-                  <TabPane tabId="1">
+                  <TabPane tabId="0">
                     <p className="tab-pane__title text-bold">FORM 3 ID: 014989</p>
                     <div className="card bg-white">
                       <div className="card-body">
@@ -85,7 +85,7 @@ class Detailpage extends Component {
                       </div>
                     </div>
                   </TabPane>
-                  <TabPane tabId="2">
+                  <TabPane tabId="1">
                   <div className="tab-pane__group">
                       <p className="tab-pane__title">Habitat 1: Container<span className="m-1">|</span>XX cm2<span className="m-1">|</span>Kitchen</p>
                       <div className="accordion orange is-edit" >
@@ -537,7 +537,7 @@ class Detailpage extends Component {
                       </div>
                     </div>
                   </TabPane>
-                  <TabPane tabId="3">
+                  <TabPane tabId="2">
                     <div className="tab-pane__group shadow-sm">
                       <div className="card bg-white">
                         <div className="card-body">
