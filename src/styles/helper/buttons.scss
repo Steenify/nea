@@ -2,7 +2,7 @@
 -------------------------------------------------- */
 .btn { border-radius: .7rem; }
 .btn.btn-pri {
-	padding: 10px 15px;
+	padding: 12px 25px;
 	border-radius: 10px;
 	background-color: $bg-blue;
 	color: $text-white;
@@ -21,7 +21,7 @@
 }
 
 .btn.btn-sec {
-	padding: 10px 15px;
+	padding: 12px 15px;
 	background-color: $bg-white;
 	color: $text-blue;
 	border: solid 1px $border-blue;
@@ -63,4 +63,49 @@
 		background-color: $bg-light-green;
 	}
 	&.badge-light { border: 1px solid $border-black; background-color: transparent; }
+}
+
+
+.add-line-item{
+
+    .add-line--a{
+        display: inline-block;
+
+        .add-line-plus{
+            color: $text-white;
+            background: $bg-black;
+            font-size: $font_size_xxl;
+            border-radius: 50px;
+            padding: 1px 6px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .add-line-text{
+            font-size: $font_size_l;
+            font-weight: bold;
+        }
+    }
+}
+
+.downloadBtn {
+	display: inline-block;
+	width: 240px;
+
+	& a {
+		background: url(../../assets/img/download-icon.png) no-repeat $bg-light-grey 15px 15px;
+		padding: 15px 20px 15px 50px;
+		border-radius: 10px;
+	}
+}
+
+.uploadBtn {
+	display: inline-block;
+	width: 240px;
+
+	& a {
+		background: url(../../assets/img/upload-icon.png) no-repeat $bg-light-grey 15px 15px;
+		padding: 15px 20px 15px 50px;
+		border-radius: 10px;
+	}
 }

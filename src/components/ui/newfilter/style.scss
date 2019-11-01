@@ -1,7 +1,6 @@
 @import 'styles/var.scss';
 
 .filterMainWrapper {
-
 	@include max-sm {
 		& .navbar-collapse {
 			display: block !important;
@@ -50,13 +49,14 @@
 	& .nav-item.dropdown.show .dropdown-toggle::after {
 		display: block;
 		content: '';
-		/*background: url(../assets/svg/down-arrow.svg) no-repeat;*/
+		background: url(../../../assets/svg/down-arrow.svg) no-repeat;
 		height: 25px;
 		width: 30px;
 		border: none;
 		position: absolute;
-		bottom: -30px;
+		bottom: -22px;
 		left: 34px;
+		background-size: 30px 30px;
 	}
 
 	& .nav-item.dropdown.show a.nav-link {
@@ -81,7 +81,6 @@
 
 	/* Filter */
 	.filterWrapper {
-
 		@include max-sm {
 			display: inline-block;
 		}
@@ -169,13 +168,13 @@
 			}
 
 			& .sortBtnsCont {
-				margin: 0 20px;
+				margin: 0 20px 40px;
 				padding: 20px 0;
 				border-top: solid 1px $border-light-grey2;
 
 				& .sortBtns {
 					float: left;
-					margin-right: 15px;
+					margin-right: 8px;
 
 					&:last-child {
 						margin-right: 0;
@@ -185,7 +184,6 @@
 		}
 	}
 }
-
 
 // .searchWrapper {
 // 	position: relative;

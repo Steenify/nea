@@ -6,10 +6,11 @@
 		position: relative;
 
 		& .leftNavCont {
-			width: 220px;
+			width: 260px;
 			position: fixed;
-			min-height: 100vh;
+			height: 100vh;
 			background-color: $bg-blue;
+			overflow: auto;
 
 			@include max-ml {
 				display: none;
@@ -63,6 +64,17 @@
 					}
 				}
 			}
+
+			.subNav {
+				& li {
+					padding: 10px 10px;
+					font-size: $font_size_sm;
+				}
+
+				&:hover {
+					background-color: transparent !important;
+				}
+			}
 		}
 
 		.ipadNavCont {
@@ -74,19 +86,20 @@
 
 				& span {
 					display: block;
-				    width: 30px;
-				    height: 3px;
-				    margin-bottom: 4px;
-				    background-color: $bg-blue2;
-				    transition: all 0.3s;
+					width: 30px;
+					height: 3px;
+					margin-bottom: 4px;
+					background-color: $bg-blue2;
+					transition: all 0.3s;
 
-				    &:first-child {
+					&:first-child {
 						transform: rotate(45deg) translate(5px, 5px);
 					}
 
 					&:nth-child(2) {
 						background-color: transparent;
 					}
+
 					&:last-child {
 						transform: rotate(-45deg) translate(5px, -5px);
 					}
@@ -106,9 +119,9 @@
 				background-color: $bg-blue2;
 				color: $text-white;
 				padding: 10px 0;
-				-webkit-box-shadow: 0px 6px 11px 0px rgba(153,153,153,1);
-				-moz-box-shadow: 0px 6px 11px 0px rgba(153,153,153,1);
-				box-shadow: 0px 6px 11px 0px rgba(153,153,153,1);
+				-webkit-box-shadow: 0px 6px 11px 0px rgba(153, 153, 153, 1);
+				-moz-box-shadow: 0px 6px 11px 0px rgba(153, 153, 153, 1);
+				box-shadow: 0px 6px 11px 0px rgba(153, 153, 153, 1);
 
 				& .iNavTitle {
 					border-bottom: solid 1px $border-white;

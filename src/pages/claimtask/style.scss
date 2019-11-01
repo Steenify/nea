@@ -31,12 +31,13 @@
 			.rt-th {
 				padding: 15px 20px;
 				// border-right: 0;
+				text-align: left;
 			}
 		}
 
 		.rt-tbody {
 			.rt-td {
-				padding: 15px 10px;
+				padding: 15px 20px;
 				// border-right: 0;
 			}
 
@@ -53,6 +54,36 @@
 		.claimButton {
 			padding-left: 32px;
 			padding-right: 32px;
+		}
+	}
+}
+
+.tab {
+	&__main {
+		font-size: $font_size;
+		position: relative;
+
+		.tabsContainer {
+			padding: 0 30px;
+
+			& ul li {
+				display: inline-block;
+				margin-right: 20px;
+				font-size: $font_size_xl;
+
+				&.active,
+				&:hover {
+					border-bottom: solid 2px $border-blue;
+				}
+			}
+
+			& a {
+				padding: 10px 30px;
+			}
+			&.active a {
+				color: $bg-blue;
+				font-family: $fontBold;
+			}
 		}
 	}
 }

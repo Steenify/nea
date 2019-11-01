@@ -8,6 +8,7 @@ import ShowList from 'components/ui/showlist';
 import Footer from 'components/ui/footer';
 import Sort from 'components/common/sort';
 import Paging from 'components/common/pagination';
+import InPageLoading from 'components/common/inPageLoading';
 import AuditTaskFilter from 'components/common/audit-task-filter';
 import { connect } from 'react-redux';
 import ReactTable from 'react-table';
@@ -185,7 +186,7 @@ class MyWorkspace extends Component {
       <Fragment>
         <Header />
         <div className="main-content workspace__main">
-          <NavBar active="workspace" />
+          <NavBar active="My Workspace" />
           <div className="contentWrapper">
             <div className="main-title">
               <h1>My Workspace</h1>
@@ -241,46 +242,24 @@ class MyWorkspace extends Component {
               totalItems={filteredTaskList.length}
               onChangePageSize={this.onChangePageSize}
             />
-            {isLoading ? (
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'center',
-                  alignItems: 'center',
-                  height: 300,
-                }}
-              >
-                <div style={{ display: 'flex', flexDirection: 'column' }}>
-                  <div className="lds-ripple">
-                    <div />
-                    <div />
-                  </div>
-                  <span>Loading</span>
-                </div>
-              </div>
-            ) : (
-              <div
-                className="workspace__table"
-                style={{ fontSize: `${fontSize}px` }}
-              >
-                <ReactTable
-                  data={filteredTaskList}
-                  columns={columns}
-                  page={page}
-                  pageSize={pageSize}
-                  showPagination={false}
-                  sorted={[sortValue]}
-                  sortable={false}
-                  style={{ marginBottom: 16 }}
-                />
-                <Paging
-                  number={page}
-                  totalPages={filteredTaskList.length / pageSize}
-                  onClickPager={this.onChangePage}
-                />
-              </div>
-            )}
-
+            <div className="workspace__table" style={{ fontSize: `${fontSize}px` }}>
+              <ReactTable
+                data={filteredTaskList}
+                columns={columns}
+                page={page}
+                pageSize={pageSize}
+                showPagination={false}
+                sorted={[sortValue]}
+                sortable={false}
+                style={{ marginBottom: 16 }}
+              />
+              <Paging
+                number={page}
+                totalPages={filteredTaskList.length / pageSize}
+                onClickPager={this.onChangePage}
+              />
+            </div>
+            <InPageLoading isLoading={isLoading} />
             <Footer />
           </div>
         </div>

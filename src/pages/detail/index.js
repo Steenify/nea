@@ -1,6 +1,7 @@
+/* eslint-disable react/jsx-fragments */
+/* eslint-disable react/destructuring-assignment */
 import React, { Fragment, Component } from 'react';
 import { TabContent, TabPane, Nav, NavItem, NavLink, UncontrolledCollapse, Button, CardBody, Card } from 'reactstrap';
-import classnames from 'classnames';
 import { Link } from 'react-router-dom';
 
 import Header from 'components/ui/header';
@@ -25,12 +26,12 @@ class Detailpage extends Component {
   toggle(tab) {
     if (this.state.activeTab !== tab) {
       this.setState({
-        activeTab: tab
+        activeTab: tab,
       });
     }
   }
 
-  render () {
+  render() {
     return (
       <Fragment>
         <Header />

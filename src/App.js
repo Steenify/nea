@@ -11,6 +11,27 @@ import ClaimTask from 'pages/claimtask';
 import DetailPage from 'pages/detail';
 import NoticeOfEntry from 'modules/vectorInspection/notice-of-entry';
 import BlockSummary from 'modules/vectorInspection/blockSummary';
+import Login from 'pages/login';
+import Dashboard from 'pages/dashboard';
+
+// import DetailPage from 'pages/detail';
+
+// Sample Identification
+import SampleClaimTask from 'modules/sampleIdentification/claimTask';
+import SampleMyWorkspace from 'modules/sampleIdentification/myWorkspace';
+import QuerySampleStatus from 'modules/sampleIdentification/querySampleStatus';
+import QueryInspectionFormStatus from 'modules/sampleIdentification/queryInspectionFormStatus';
+import SampleDetail from 'modules/sampleIdentification/formDetail';
+import ReceiveSample from 'modules/sampleIdentification/receiveSample';
+
+// Vector Inspection
+import DepositSendSamples from 'modules/vectorInspection/deposit-send-samples';
+import OfficerWorkspace from 'modules/vectorInspection/officerWorkspace';
+import OfficerSof from 'modules/vectorInspection/officerSof';
+import InsertCallLetter from 'modules/vectorInspection/insertCallLetter';
+import LatestInspection1 from 'modules/vectorInspection/latestInspection1';
+import LatestInspection3 from 'modules/vectorInspection/latestInspection3';
+import BlockChart from 'modules/vectorInspection/blockChart';
 
 const App = () => (
   <Router>
@@ -25,6 +46,28 @@ const App = () => (
         <Route exact path="/detail" component={DetailPage} />
         <Route exact path="/vector-inspection/notice-of-entry" component={NoticeOfEntry} />
         <Route exact path="/vector-inspection/block-summary" component={BlockSummary} />
+        <Route exact path="/login" component={Login} />
+        <Route exact path="/dashboard" component={Dashboard} />
+
+        {/* Sample Identification */}
+        <Route exact path="/sample-identification/claim-task" component={SampleClaimTask} />
+        <Route exact path="/sample-identification/my-workspace" component={SampleMyWorkspace} />
+        <Route exact path="/sample-identification/query-sample-status" component={QuerySampleStatus} />
+        <Route exact path="/sample-identification/query-inspection-form-status" component={QueryInspectionFormStatus} />
+        <Route exact path="/sample-identification/detail" component={SampleDetail} />
+        <Route exact path="/sample-identification/receive-sample" component={ReceiveSample} />
+
+        {/* Vector Inspection */}
+
+        <Route exact path="/vector-inspection/deposit-send-samples" component={DepositSendSamples} />
+        <Route exact path="/vector-inspection/officer-workspace" component={OfficerWorkspace} />
+        <Route exact path="/vector-inspection/officer-sof" component={OfficerSof} />
+        <Route exact path="/vector-inspection/insert-call-letter" component={InsertCallLetter} />
+        <Route exact path="/vector-inspection/latest-inspection1" component={LatestInspection1} />
+        <Route exact path="/vector-inspection/latest-inspection3" component={LatestInspection3} />
+        <Route exact path="/vector-inspection/blockchart" component={BlockChart} />
+
+        {/* Others */}
         <Route component={NotFound} />
       </Switch>
     </div>
