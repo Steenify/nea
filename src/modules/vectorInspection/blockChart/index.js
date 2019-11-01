@@ -808,7 +808,7 @@ class BlockChart extends Component {
                       </li>
                     </ul>
                   </div>
-                  <div className="text-center paddingTop30 paddingBottom30 hidden">
+                  <div className="text-center paddingTop30 paddingBottom30">
                     <div className="paddingBottom10">Generate Call Letter for inaccessible units</div>
                     <div>
                       <a href="#" className="btn btn-pri">Confirm</a>
