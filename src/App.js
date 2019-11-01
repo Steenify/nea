@@ -29,6 +29,9 @@ import InsertCallLetter from 'modules/vectorInspection/insertCallLetter';
 import LatestInspection1 from 'modules/vectorInspection/latestInspection1';
 import LatestInspection3 from 'modules/vectorInspection/latestInspection3';
 import BlockChart from 'modules/vectorInspection/blockChart';
+import NoticeOfEntry from 'modules/vectorInspection/notice-of-entry';
+import BlockSummary from 'modules/vectorInspection/blockSummary';
+
 
 const App = () => (
   <Router>
@@ -60,6 +63,8 @@ const App = () => (
         <Route exact path="/vector-inspection/latest-inspection1" component={LatestInspection1} />
         <Route exact path="/vector-inspection/latest-inspection3" component={LatestInspection3} />
         <Route exact path="/vector-inspection/blockchart" component={BlockChart} />
+        <Route exact path="/vector-inspection/notice-of-entry" component={NoticeOfEntry} />
+        <Route exact path="/vector-inspection/block-summary" component={BlockSummary} />
 
         {/* Others */}
         <Route component={NotFound} />
