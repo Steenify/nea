@@ -4,7 +4,6 @@
 	a {
 		font-family: $fontBold;
 		position: relative;
-		padding: 15px 30px 35px 65px;
 
 		&:before {
 			content: "";
@@ -268,7 +267,7 @@
 			transition: -webkit-transform cubic-bezier(0.25,0.8,0.25,1) .5s;
 			transition: transform cubic-bezier(0.25,0.8,0.25,1) .5s;
 			transition: transform cubic-bezier(0.25,0.8,0.25,1) .5s, -webkit-transform cubic-bezier(0.25,0.8,0.25,1) .5s;
-			transition: transform cubic-bezier(0.25,0.8,0.25,1) .5s, 
+			transition: transform cubic-bezier(0.25,0.8,0.25,1) .5s,
 			-webkit-transform cubic-bezier(0.25,0.8,0.25,1) .5s;
 		}
 	}
