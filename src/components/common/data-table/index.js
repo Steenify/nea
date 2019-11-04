@@ -39,14 +39,19 @@ class DataTable extends Component {
 
   render() {
     const { page, pageSize } = this.state;
-    const { data, columns, getTrProps, pageSizeHidden } = this.props;
+    const { data, columns, getTrProps, pageSizeHidden, title, tableClassName } = this.props;
     return (
       <>
         {!pageSizeHidden && (
-          <ShowList pageSize={pageSize} totalItems={data.length} onChangePageSize={this.onChangePageSize} />
+          <ShowList
+            pageSize={pageSize}
+            totalItems={data.length}
+            onChangePageSize={this.onChangePageSize}
+            title={title}
+          />
         )}
         <ReactTable
-          className="react__table"
+          className={`react__table ${tableClassName}`}
           data={data}
           columns={columns}
           page={page}

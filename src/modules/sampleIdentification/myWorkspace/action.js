@@ -1,5 +1,5 @@
 import { getListTaskMyWorkspace } from 'services/sampleIdentification';
-import { actionCreator } from 'utils';
+import { actionCreator, actionTryCatchCreator } from 'utils';
 
 export const SAMPLE_MY_WORKSPACE_FILTER = 'SAMPLE_MY_WORKSPACE_FILTER';
 export const sampleMyWorkspaceFilter = () => (dispatch, getState) => {
@@ -24,26 +24,23 @@ export const sampleMyWorkspaceFilter = () => (dispatch, getState) => {
 
 export const SAMPLE_MY_WORKSPACE_SEARCH = actionCreator('SAMPLE_MY_WORKSPACE_SEARCH');
 export const sampleMyWorkspaceSearch = () => async dispatch => {
-  try {
+  const onPending = () => {
     dispatch({
       type: SAMPLE_MY_WORKSPACE_SEARCH.PENDING,
     });
-
-    const { status, data } = await getListTaskMyWorkspace();
-    if (status === 200 && data.status === 'Pass') {
-      dispatch({
-        type: SAMPLE_MY_WORKSPACE_SEARCH.SUCCESS,
-        payload: data.claimTaskVOs,
-      });
-      dispatch(sampleMyWorkspaceFilter());
-    } else {
-      dispatch({
-        type: SAMPLE_MY_WORKSPACE_SEARCH.ERROR,
-      });
-    }
-  } catch (error) {
+  };
+  const onSuccess = data => {
+    dispatch({
+      type: SAMPLE_MY_WORKSPACE_SEARCH.SUCCESS,
+      payload: data.claimTaskVOs,
+    });
+    dispatch(sampleMyWorkspaceFilter());
+  };
+  const onError = error => {
     dispatch({
       type: SAMPLE_MY_WORKSPACE_SEARCH.ERROR,
+      payload: error,
     });
-  }
+  };
+  await actionTryCatchCreator(getListTaskMyWorkspace(), onPending, onSuccess, onError);
 };

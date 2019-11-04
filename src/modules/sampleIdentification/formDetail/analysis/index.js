@@ -124,7 +124,7 @@ class AnalysisTab extends React.Component {
                     <Accordion
                       key={`habitat_${hIndex + 1}_sample_${sIndex + 1}`}
                       id={`habitat_${hIndex + 1}_sample_${sIndex + 1}`}
-                      isEdit={!update}
+                      isEdit={update}
                       isOpen={scannedBarcodeId === barcodeId}
                       headerColor={headerColor}
                       headerChildren={headerChildren}
@@ -198,7 +198,7 @@ class AnalysisTab extends React.Component {
                               />
                             );
                           })}
-                        {!update && (
+                        {update && (
                           <button
                             className="btn btn-outline-primary m-4 add-findings"
                             type="button"
