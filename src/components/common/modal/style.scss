@@ -8,11 +8,6 @@
 		width: min-content;
 		min-width: 420px;
 		max-width: 1000px;
-		@include max-ml {
-			margin: auto;
-			min-width: 400px;
-			max-width: 400px;
-		}
 		@include max-md {
 			margin: auto;
 			min-width: 320px;
@@ -86,6 +81,19 @@
 
 		.modal-others {
 			padding-left: 32px;
+		}
+
+		.info-modal {
+			width: 630px;
+
+			.legendValue {
+				width: 50%;
+				padding: 0 1rem;
+				display: inline-block;
+				small { font-size: 14px; }
+				&.w-30 { width: 30%; }
+			}
+			.list-group-item .remarks { margin-left: 30%; font-size: 14px; display: block;}
 		}
 	}
 }

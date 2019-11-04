@@ -228,18 +228,17 @@
 	}
 
 	.collapse {
-			background-color: $bg-white;
-			.btn {
-					&.add-findings {
-							position: absolute; bottom: -90px; left: 0;
-							@include max-ml {
-									bottom: -5.5rem;
-							}
-					}
-			}
-			&.show {
-					margin-bottom: 100px;
-			}
+		background-color: $bg-white;
+		.btn {
+				&.add-findings {
+						position: absolute; bottom: -90px; left: 0;
+						@include max-ml {
+								bottom: -5.5rem;
+						}
+				}
+		}
+		&.show {
+				margin-bottom: 100px;
 		}
 
 		&.show {
@@ -269,6 +268,8 @@
 			transition: -webkit-transform cubic-bezier(0.25,0.8,0.25,1) .5s;
 			transition: transform cubic-bezier(0.25,0.8,0.25,1) .5s;
 			transition: transform cubic-bezier(0.25,0.8,0.25,1) .5s, -webkit-transform cubic-bezier(0.25,0.8,0.25,1) .5s;
+			transition: transform cubic-bezier(0.25,0.8,0.25,1) .5s, 
+			-webkit-transform cubic-bezier(0.25,0.8,0.25,1) .5s;
 		}
 	}
 }

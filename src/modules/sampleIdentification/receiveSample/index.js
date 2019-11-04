@@ -591,6 +591,7 @@ class ReceiveSample extends Component {
             />
             <CustomModal
               isOpen={isShowConfirmModal}
+              type="system-modal"
               headerTitle={isReacceptSample ? 'Do you want to re-accept' : 'Is this an urgent case ?'}
               cancelTitle="Cancel"
               onCancel={this.toggleConfirmModal}

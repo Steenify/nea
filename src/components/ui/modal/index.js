@@ -3,6 +3,7 @@ import { Button, Modal, ModalHeader, ModalBody, ModalFooter } from 'reactstrap';
 import './style.scss';
 import SystemModal from './SystemModal';
 import ActionModal from './ActionModal';
+import InfoModal from './InfoModal';
 
 class CustomModal extends Component {
   constructor(props) {
@@ -31,7 +32,7 @@ class CustomModal extends Component {
         ) : this.props.type === 'action-modal' ? (
           <ActionModal />
         ) : (
-          <SystemModal />
+          <InfoModal />
         )}
       </Modal>
     );

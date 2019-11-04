@@ -263,7 +263,7 @@ class InsertCallLetter extends Component {
                         </div>
 
                         <div className="text-center marginTop10 marginBottom50">
-                        <a href="#" class="btn btn-pri">Submit</a>
+                        <a href="#" className="btn btn-pri">Submit</a>
                         </div>
                         <Footer />
                     </div>
