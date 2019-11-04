@@ -1,3 +1,6 @@
 {
   "prettier.eslintIntegration": false,
+  "eslint.alwaysShowStatus": true,
+  "eslint.validate": ["javascript", "javascriptreact"],
+  "javascript.validate.enable": false
 }

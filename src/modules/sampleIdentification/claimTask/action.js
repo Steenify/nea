@@ -1,5 +1,5 @@
 import { getListTasksClaim, claimSampleService } from 'services/sampleIdentification';
-import { actionCreator, sortFunc } from 'utils';
+import { actionCreator, sortFunc, actionTryCatchCreator } from 'utils';
 import { toast } from 'react-toastify';
 
 export const SAMPLE_TASK_FILTER = 'SAMPLE_TASK_FILTER';
@@ -33,69 +33,55 @@ export const sampleTaskFilter = data => (dispatch, getState) => {
 
 export const SAMPLE_TASK_SEARCH = actionCreator('SAMPLE_TASK_SEARCH');
 export const sampleTaskSearch = () => async dispatch => {
-  try {
+  const onPending = () => {
     dispatch({
       type: SAMPLE_TASK_SEARCH.PENDING,
     });
-
-    const { status, data } = await getListTasksClaim();
-
-    if (status === 200 && data.status === 'Pass') {
-      dispatch({
-        type: SAMPLE_TASK_SEARCH.SUCCESS,
-        payload: data.claimTaskVOs,
-      });
-      dispatch(
-        sampleTaskFilter({
-          sortValue: {
-            id: 'breedingDectionDate',
-            label: 'Breeding Detection',
-            desc: false,
-          },
-          selectedRegion: '',
-        }),
-      );
-    } else {
-      dispatch({
-        type: SAMPLE_TASK_SEARCH.ERROR,
-      });
-    }
-  } catch (error) {
+  };
+  const onSuccess = data => {
+    dispatch({
+      type: SAMPLE_TASK_SEARCH.SUCCESS,
+      payload: data.claimTaskVOs,
+    });
+    dispatch(
+      sampleTaskFilter({
+        sortValue: {
+          id: 'breedingDectionDate',
+          label: 'Breeding Detection',
+          desc: false,
+        },
+        selectedRegion: '',
+      }),
+    );
+  };
+  const onError = error => {
     dispatch({
       type: SAMPLE_TASK_SEARCH.ERROR,
+      payload: error,
     });
-  }
+  };
+  await actionTryCatchCreator(getListTasksClaim(), onPending, onSuccess, onError);
 };
 
 export const CLAIM_SAMPLE = actionCreator('CLAIM_SAMPLE');
 export const claimSampleAction = params => async dispatch => {
-  try {
+  const onPending = () => {
     dispatch({
       type: CLAIM_SAMPLE.PENDING,
     });
-
-    const { status, data } = await claimSampleService(params);
-
-    if (status === 200) {
-      if (data.status === 'Pass') {
-        dispatch({
-          type: CLAIM_SAMPLE.SUCCESS,
-          // payload: data.sampleVO,
-        });
-      } else {
-        throw data.errorMessage.join(', ');
-      }
-    } else {
-      throw String(`HTTP code ${status}`);
-    }
-  } catch (error) {
-    toast.error(error);
+  };
+  const onSuccess = () => {
+    dispatch({
+      type: CLAIM_SAMPLE.SUCCESS,
+    });
+  };
+  const onError = error => {
     dispatch({
       type: CLAIM_SAMPLE.ERROR,
       payload: error,
     });
-    throw error;
-  }
+  };
+  await actionTryCatchCreator(claimSampleService(params), onPending, onSuccess, onError);
 };
 
 export const RESET_CLAIM_TASK_REDUCER = 'RESET_CLAIM_TASK_REDUCER';

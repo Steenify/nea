@@ -1,15 +1,11 @@
-/* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
-/* eslint-disable jsx-a11y/click-events-have-key-events */
-/* eslint-disable no-nested-ternary */
-/* eslint-disable react/jsx-fragments */
-
-import React, { Fragment, Component } from 'react';
+import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'react-router-dom';
-import { TabContent, TabPane, Nav, NavItem, NavLink } from 'reactstrap';
+import { TabContent, TabPane } from 'reactstrap';
 import queryString from 'query-string';
 
 import Header from 'components/ui/header';
+import TabNav from 'components/ui/tabnav';
 import NavBar from 'components/layout/navbar';
 import BreadCrumb from 'components/ui/breadcrumb';
 import Footer from 'components/ui/footer';
@@ -26,7 +22,7 @@ class FormDetail extends Component {
   constructor(props) {
     super(props);
     this.state = {
-      activeTab: '1',
+      activeTab: '0',
       isDetailLoaded: false,
       scannedBarcodeId: '',
     };
@@ -90,7 +86,7 @@ class FormDetail extends Component {
       data: { formDetail },
     } = this.props;
     return (
-      <Fragment>
+      <>
         <Header />
         <div className="main-content workspace__main">
           <NavBar active="form-detail" />
@@ -104,31 +100,19 @@ class FormDetail extends Component {
                   </a>
                 </div>
                 <div className="tabsContainer">
-                  <Nav tabs>
-                    <NavItem>
-                      <NavLink className={`${activeTab === '1' ? 'active' : ''}`} onClick={() => this.toggle('1')}>
-                        Info
-                      </NavLink>
-                    </NavItem>
-                    <NavItem>
-                      <NavLink className={`${activeTab === '2' ? 'active' : ''}`} onClick={() => this.toggle('2')}>
-                        Analysis
-                      </NavLink>
-                    </NavItem>
-                    <NavItem>
-                      <NavLink className={`${activeTab === '3' ? 'active' : ''}`} onClick={() => this.toggle('3')}>
-                        Certification
-                      </NavLink>
-                    </NavItem>
-                  </Nav>
+                  <TabNav
+                    onToggleTab={this.toggle}
+                    activeTab={activeTab}
+                    menu={['Info', 'Analysis', 'Certification']}
+                  />
                   <TabContent activeTab={activeTab}>
-                    <TabPane tabId="1">
+                    <TabPane tabId="0">
                       <InfoTab detail={formDetail.info} />
                     </TabPane>
-                    <TabPane tabId="2">
+                    <TabPane tabId="1">
                       <AnalysisTab detail={formDetail.analysis} scannedBarcodeId={scannedBarcodeId} />
                     </TabPane>
-                    <TabPane tabId="3">
+                    <TabPane tabId="2">
                       <CertificationTab
                         isSubmitted={isSubmitted}
                         detail={formDetail.certification}
@@ -143,7 +127,7 @@ class FormDetail extends Component {
             <Footer />
           </div>
         </div>
-      </Fragment>
+      </>
     );
   }
 }

@@ -1,26 +1,48 @@
-import React, {Fragment,Component} from 'react';
-
-import { Link, withRouter } from 'react-router-dom';
-import { TabContent, TabPane, Nav, NavItem, NavLink } from 'reactstrap';
+import React, { Component } from 'react';
+import { connect } from 'react-redux';
+import { withRouter } from 'react-router-dom';
+import { TabContent, TabPane } from 'reactstrap';
+import queryString from 'query-string';
 
 import Header from 'components/ui/header';
+import TabNav from 'components/ui/tabnav';
 import NavBar from 'components/layout/navbar';
-import Breadcrumb from 'components/ui/breadcrumb';
+import BreadCrumb from 'components/ui/breadcrumb';
 import Footer from 'components/ui/footer';
+import InPageLoading from 'components/common/inPageLoading';
 
 import StatementOfcer from './statementOfficer';
 import AddInfo from './additionalInfo';
 
-import './style.scss';
+import { getSOFDetailAction, resetSOFDetailAction } from './action';
 
+import './style.scss';
 
 class OfficerSof extends Component {
   constructor(props) {
     super(props);
     this.state = {
-      activeTab: '1',
+      activeTab: '0',
       isDetailLoaded: false,
     };
+  }
+
+  componentDidMount() {
+    const {
+      resetSOFDetailAction,
+      getSOFDetailAction,
+      location: { search },
+    } = this.props;
+
+    const { inspectionId } = queryString.parse(search);
+    if (inspectionId) {
+      resetSOFDetailAction();
+      getSOFDetailAction(inspectionId).then(() => {
+        this.setState({
+          isDetailLoaded: true,
+        });
+      });
+    }
   }
 
   toggle = tab => {
@@ -32,55 +54,66 @@ class OfficerSof extends Component {
     }
   };
 
+  handleBack = () => {
+    const { history } = this.props;
+    history.goBack();
+  };
+
   render() {
     const { activeTab, isDetailLoaded } = this.state;
-    return(
-      <Fragment>
+    const {
+      ui: { isLoading, isSubmitted },
+      data: { inspectionId, sof },
+      fontSize,
+    } = this.props;
+    return (
+      <>
         <Header />
         <div className="main-content workspace__main">
           <NavBar active="task" />
           <div className="contentWrapper">
-            <Breadcrumb />
+            <BreadCrumb />
             <div className="go-back">
               <a href="#" onClick={this.handleBack}>
-                Back to Statement of Officer
+                Statement of Officer for Inspection ID: {inspectionId}
               </a>
             </div>
             <div className="tabsContainer">
-              <Nav tabs>
-                <NavItem>
-                  <NavLink
-                    className={`${activeTab === '1' ? 'active' : ''}`}
-                    onClick={() => this.toggle('1')}
-                  >
-                    Statement of Officer
-                  </NavLink>
-                </NavItem>
-                <NavItem>
-                  <NavLink
-                    className={`${activeTab === '2' ? 'active' : ''}`}
-                    onClick={() => this.toggle('2')}
-                  >
-                    Additional Info
-                  </NavLink>
-                </NavItem>
-              </Nav>
+              <TabNav
+                onToggleTab={this.toggle}
+                activeTab={activeTab}
+                menu={['Statement of Officer', 'Additional Info']}
+              />
               <TabContent activeTab={activeTab}>
-                <TabPane tabId="1">
-                  <StatementOfcer />
+                <TabPane tabId="0">
+                  <StatementOfcer sof={sof} fontSize={fontSize} />
                 </TabPane>
-                <TabPane tabId="2">
+                <TabPane tabId="1">
                   <AddInfo />
                 </TabPane>
               </TabContent>
             </div>
+            <InPageLoading isLoading={isLoading} />
             <Footer />
           </div>
-
         </div>
-      </Fragment>
-    )
+      </>
+    );
   }
 }
 
-export default OfficerSof
+const mapStateToProps = ({ global, vectorInspectionReducers: { officerSof } }, ownProps) => ({
+  ...ownProps,
+  ...officerSof,
+  fontSize: global.ui.fontSize,
+});
+
+const mapDispatchToProps = {
+  getSOFDetailAction,
+  resetSOFDetailAction,
+};
+
+export default connect(
+  mapStateToProps,
+  mapDispatchToProps,
+)(withRouter(OfficerSof));

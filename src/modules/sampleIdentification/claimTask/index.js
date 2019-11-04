@@ -8,6 +8,7 @@ import { withRouter } from 'react-router-dom';
 import { storeData } from 'utils';
 
 import Header from 'components/ui/header';
+import TabNav from 'components/ui/tabnav';
 import NavBar from 'components/layout/navbar';
 import Footer from 'components/ui/footer';
 import Sort from 'components/common/sort';
@@ -31,6 +32,7 @@ class ClaimTask extends Component {
         desc: false,
       },
       selectedRegion: '',
+      activeTabNav: '0',
     };
 
     this.filterTaskList = debounce(this.filterTaskList, 500);
@@ -99,8 +101,29 @@ class ClaimTask extends Component {
     history.push(`/sample-identification/detail?barcodeId=${barcodeId}`);
   };
 
+  toggleTabNav = tab => {
+    let selectedRegion = '';
+    switch (tab) {
+      case '1':
+        selectedRegion = 'CRO';
+        break;
+      case '2':
+        selectedRegion = 'ERO';
+        break;
+      case '3':
+        selectedRegion = 'WRO';
+        break;
+      default:
+        selectedRegion = '';
+        break;
+    }
+    this.setState({ selectedRegion, activeTabNav: tab }, () => {
+      this.filterTaskList();
+    });
+  };
+
   render() {
-    const { sortValue, selectedRegion, barcodeId } = this.state;
+    const { sortValue, selectedRegion, barcodeId, activeTabNav } = this.state;
     const {
       ui: { isLoading },
       data: { filteredTaskList, taskList },
@@ -111,6 +134,7 @@ class ClaimTask extends Component {
     const centralCount = taskList.filter(item => item.regionOfficeCode === 'CRO').length;
     const eastCount = taskList.filter(item => item.regionOfficeCode === 'ERO').length;
     const westCount = taskList.filter(item => item.regionOfficeCode === 'WRO').length;
+    const tabNavMenu = [`All (${allCount})`, `CRO (${centralCount})`, `ERO (${eastCount})`, `WRO (${westCount})`];
 
     const columns = [
       {
@@ -153,20 +177,7 @@ class ClaimTask extends Component {
             </div>
             <nav className="tab__main">
               <div className="tabsContainer">
-                <ul>
-                  <li className={selectedRegion === '' ? 'active' : ''} onClick={() => this.onSelectRegion('')}>
-                    <a href="#">All ({allCount})</a>
-                  </li>
-                  <li className={selectedRegion === 'CRO' ? 'active' : ''} onClick={() => this.onSelectRegion('CRO')}>
-                    <a href="#">CRO ({centralCount})</a>
-                  </li>
-                  <li className={selectedRegion === 'ERO' ? 'active' : ''} onClick={() => this.onSelectRegion('ERO')}>
-                    <a href="#">ERO ({eastCount})</a>
-                  </li>
-                  <li className={selectedRegion === 'WRO' ? 'active' : ''} onClick={() => this.onSelectRegion('WRO')}>
-                    <a href="#">WRO ({westCount})</a>
-                  </li>
-                </ul>
+                <TabNav onToggleTab={this.toggleTabNav} activeTab={activeTabNav} menu={tabNavMenu} />
               </div>
             </nav>
             <div className="navbar navbar-expand filterMainWrapper">

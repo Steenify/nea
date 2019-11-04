@@ -1,7 +1,7 @@
 /* eslint-disable no-console */
 /* eslint-disable operator-linebreak */
 import { getQueryInspectionFormStatuses } from 'services/sampleIdentification';
-import { actionCreator, sortFunc, dateTimeFormatStrings } from 'utils';
+import { actionCreator, sortFunc, dateTimeFormatStrings, actionTryCatchCreator } from 'utils';
 import Moment from 'moment';
 
 export const FORM_QUERY_STATUS_FILTER = 'FORM_QUERY_STATUS_FILTER';
@@ -56,36 +56,31 @@ export const formQueryStatusFilter = ({ searchText, searchType, sortValue, filte
 
 export const FORM_QUERY_STATUS_SEARCH = actionCreator('FORM_QUERY_STATUS_SEARCH');
 export const formQueryStatusSearch = () => async dispatch => {
-  try {
+  const onPending = () => {
     dispatch({
       type: FORM_QUERY_STATUS_SEARCH.PENDING,
     });
-
-    const { status, data } = await getQueryInspectionFormStatuses();
-
-    if (status === 200 && data.status === 'Pass') {
-      dispatch({
-        type: FORM_QUERY_STATUS_SEARCH.SUCCESS,
-        payload: data.inspections,
-      });
-      dispatch(
-        formQueryStatusFilter({
-          sortValue: {
-            id: 'breedingDetectionDateTime',
-            label: 'Breeding Detection',
-            desc: false,
-          },
-        }),
-      );
-    } else {
-      dispatch({
-        type: FORM_QUERY_STATUS_SEARCH.ERROR,
-      });
-    }
-  } catch (error) {
+  };
+  const onSuccess = data => {
+    dispatch({
+      type: FORM_QUERY_STATUS_SEARCH.SUCCESS,
+      payload: data.inspections,
+    });
+    dispatch(
+      formQueryStatusFilter({
+        sortValue: {
+          id: 'breedingDetectionDateTime',
+          label: 'Breeding Detection',
+          desc: false,
+        },
+      }),
+    );
+  };
+  const onError = error => {
     dispatch({
       type: FORM_QUERY_STATUS_SEARCH.ERROR,
       payload: error,
     });
-  }
+  };
+  await actionTryCatchCreator(getQueryInspectionFormStatuses(), onPending, onSuccess, onError);
 };

@@ -1,30 +1,26 @@
 import { searchAnalystTasks } from 'services';
-import { actionCreator } from 'utils';
+import { actionCreator, actionTryCatchCreator } from 'utils';
 
 export const ANALYST_TASK_SEARCH = actionCreator('ANALYST_TASK_SEARCH');
 export const analystTaskSearch = () => async dispatch => {
-  try {
+  const onPending = () => {
     dispatch({
       type: ANALYST_TASK_SEARCH.PENDING,
     });
-
-    const { status, data } = await searchAnalystTasks();
-
-    if (status === 200 && data.status === 'Pass') {
-      dispatch({
-        type: ANALYST_TASK_SEARCH.SUCCESS,
-        payload: data.graviTrapFindVOList,
-      });
-    } else {
-      dispatch({
-        type: ANALYST_TASK_SEARCH.ERROR,
-      });
-    }
-  } catch (error) {
+  };
+  const onSuccess = data => {
+    dispatch({
+      type: ANALYST_TASK_SEARCH.SUCCESS,
+      payload: data.graviTrapFindVOList,
+    });
+  };
+  const onError = error => {
     dispatch({
       type: ANALYST_TASK_SEARCH.ERROR,
+      payload: error,
     });
-  }
+  };
+  await actionTryCatchCreator(searchAnalystTasks(), onPending, onSuccess, onError);
 };
 
 export const ANALYST_TASK_FILTER = 'ANALYST_TASK_FILTER';
