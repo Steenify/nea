@@ -6,9 +6,8 @@ import {
   validateBarcodeDepositService,
   validateBarcodeSendService,
 } from 'services/vectorInspection';
-import { actionCreator, sortFunc, dateTimeFormatStrings } from 'utils';
+import { actionCreator, sortFunc, dateTimeFormatStrings, actionTryCatchCreator } from 'utils';
 import Moment from 'moment';
-import { toast } from 'react-toastify';
 
 const defaultFilterData = {
   datePickerValue: {
@@ -59,192 +58,138 @@ export const sampleQueryStatusFilter = (data = defaultFilterData) => (dispatch, 
 
 export const VECTOR_INSPECTION_DEPOSIT_LISTING = actionCreator('VECTOR_INSPECTION_DEPOSIT_LISTING');
 export const getDepositListingAction = () => async dispatch => {
-  try {
+  const onPending = () => {
     dispatch({
       type: VECTOR_INSPECTION_DEPOSIT_LISTING.PENDING,
     });
-
-    const { status, data } = await getDepositListingService();
-
-    if (status === 200) {
-      if (data.status === 'Pass') {
-        dispatch({
-          type: VECTOR_INSPECTION_DEPOSIT_LISTING.SUCCESS,
-          payload: data.samples,
-        });
-        dispatch(sampleQueryStatusFilter());
-        return data.samples;
-      }
-      throw data.errorMessageList.join(', ');
-    } else {
-      throw String(`HTTP code ${status}`);
-    }
-  } catch (error) {
-    toast.error(error);
+  };
+  const onSuccess = data => {
+    dispatch({
+      type: VECTOR_INSPECTION_DEPOSIT_LISTING.SUCCESS,
+      payload: data.samples,
+    });
+    dispatch(sampleQueryStatusFilter());
+  };
+  const onError = error => {
     dispatch({
       type: VECTOR_INSPECTION_DEPOSIT_LISTING.ERROR,
       payload: error,
     });
-    throw error;
-  }
+  };
+  await actionTryCatchCreator(getDepositListingService(), onPending, onSuccess, onError);
 };
 
 export const VECTOR_INSPECTION_SEND_LISTING = actionCreator('VECTOR_INSPECTION_SEND_LISTING');
 export const getSendListingAction = () => async dispatch => {
-  try {
+  const onPending = () => {
     dispatch({
       type: VECTOR_INSPECTION_SEND_LISTING.PENDING,
     });
-
-    const { status, data } = await getSendListingService();
-
-    if (status === 200) {
-      if (data.status === 'Pass') {
-        dispatch({
-          type: VECTOR_INSPECTION_SEND_LISTING.SUCCESS,
-          payload: data.samples,
-        });
-        dispatch(sampleQueryStatusFilter());
-        return data.samples;
-      }
-      throw data.errorMessageList.join(', ');
-    } else {
-      throw String(`HTTP code ${status}`);
-    }
-  } catch (error) {
-    toast.error(error);
+  };
+  const onSuccess = data => {
+    dispatch({
+      type: VECTOR_INSPECTION_SEND_LISTING.SUCCESS,
+      payload: data.samples,
+    });
+    dispatch(sampleQueryStatusFilter());
+  };
+  const onError = error => {
     dispatch({
       type: VECTOR_INSPECTION_SEND_LISTING.ERROR,
       payload: error,
     });
-    throw error;
-  }
+  };
+  await actionTryCatchCreator(getSendListingService(), onPending, onSuccess, onError);
 };
 
 export const VECTOR_INSPECTION_VALIDATE_SEND = actionCreator('VECTOR_INSPECTION_VALIDATE_SEND');
 export const validateBarcodeSendAction = barcodeId => async dispatch => {
-  try {
+  const onPending = () => {
     dispatch({
       type: VECTOR_INSPECTION_VALIDATE_SEND.PENDING,
     });
-
-    const { status, data } = await validateBarcodeSendService({ barcodeId });
-
-    if (status === 200) {
-      if (data.status === 'Pass') {
-        dispatch({
-          type: VECTOR_INSPECTION_VALIDATE_SEND.SUCCESS,
-          payload: data.sample,
-        });
-        dispatch(sampleQueryStatusFilter());
-        return data.sample;
-      }
-      throw data.errorMessageList.join(', ');
-    } else {
-      throw String(`HTTP code ${status}`);
-    }
-  } catch (error) {
-    toast.error(error);
+  };
+  const onSuccess = data => {
+    dispatch({
+      type: VECTOR_INSPECTION_VALIDATE_SEND.SUCCESS,
+      payload: data.sample,
+    });
+    dispatch(sampleQueryStatusFilter());
+  };
+  const onError = error => {
     dispatch({
       type: VECTOR_INSPECTION_VALIDATE_SEND.ERROR,
       payload: error,
     });
-    throw error;
-  }
+  };
+  await actionTryCatchCreator(validateBarcodeSendService({ barcodeId }), onPending, onSuccess, onError);
 };
 
 export const VECTOR_INSPECTION_VALIDATE_DEPOSIT = actionCreator('VECTOR_INSPECTION_VALIDATE_DEPOSIT');
 export const validateBarcodeDepositAction = barcodeId => async dispatch => {
-  try {
+  const onPending = () => {
     dispatch({
       type: VECTOR_INSPECTION_VALIDATE_DEPOSIT.PENDING,
     });
-
-    const { status, data } = await validateBarcodeDepositService({ barcodeId });
-
-    if (status === 200) {
-      if (data.status === 'Pass') {
-        dispatch({
-          type: VECTOR_INSPECTION_VALIDATE_DEPOSIT.SUCCESS,
-          payload: data.sample,
-        });
-        dispatch(sampleQueryStatusFilter());
-        return data.sample;
-      }
-      throw data.errorMessageList.join(', ');
-    } else {
-      throw String(`HTTP code ${status}`);
-    }
-  } catch (error) {
-    toast.error(error);
+  };
+  const onSuccess = data => {
+    dispatch({
+      type: VECTOR_INSPECTION_VALIDATE_DEPOSIT.SUCCESS,
+      payload: data.sample,
+    });
+    dispatch(sampleQueryStatusFilter());
+  };
+  const onError = error => {
     dispatch({
       type: VECTOR_INSPECTION_VALIDATE_DEPOSIT.ERROR,
       payload: error,
     });
-    throw error;
-  }
+  };
+  await actionTryCatchCreator(validateBarcodeDepositService({ barcodeId }), onPending, onSuccess, onError);
 };
 
 export const VECTOR_INSPECTION_SUBMIT_DEPOSIT = actionCreator('VECTOR_INSPECTION_SUBMIT_DEPOSIT');
 export const submitDepositAction = params => async dispatch => {
-  try {
+  const onPending = () => {
     dispatch({
       type: VECTOR_INSPECTION_SUBMIT_DEPOSIT.PENDING,
     });
-
-    const { status, data } = await submitDepositService(params);
-
-    if (status === 200) {
-      if (data.status === 'Pass') {
-        dispatch({
-          type: VECTOR_INSPECTION_SUBMIT_DEPOSIT.SUCCESS,
-          payload: data.samples,
-        });
-        dispatch(sampleQueryStatusFilter());
-        return data.samples;
-      }
-      throw data.errorMessageList.join(', ');
-    } else {
-      throw String(`HTTP code ${status}`);
-    }
-  } catch (error) {
-    toast.error(error);
+  };
+  const onSuccess = data => {
+    dispatch({
+      type: VECTOR_INSPECTION_SUBMIT_DEPOSIT.SUCCESS,
+      payload: data.samples,
+    });
+    dispatch(sampleQueryStatusFilter());
+  };
+  const onError = error => {
     dispatch({
       type: VECTOR_INSPECTION_SUBMIT_DEPOSIT.ERROR,
       payload: error,
     });
-    throw error;
-  }
+  };
+  await actionTryCatchCreator(submitDepositService(params), onPending, onSuccess, onError);
 };
 
 export const VECTOR_INSPECTION_SUBMIT_SEND = actionCreator('VECTOR_INSPECTION_SUBMIT_SEND');
 export const submitSendAction = params => async dispatch => {
-  try {
+  const onPending = () => {
     dispatch({
       type: VECTOR_INSPECTION_SUBMIT_SEND.PENDING,
     });
-
-    const { status, data } = await submitSendService(params);
-
-    if (status === 200) {
-      if (data.status === 'Pass') {
-        dispatch({
-          type: VECTOR_INSPECTION_SUBMIT_SEND.SUCCESS,
-          payload: data.samples,
-        });
-        dispatch(sampleQueryStatusFilter());
-        return data.samples;
-      }
-      throw data.errorMessageList.join(', ');
-    } else {
-      throw String(`HTTP code ${status}`);
-    }
-  } catch (error) {
-    toast.error(error);
+  };
+  const onSuccess = data => {
+    dispatch({
+      type: VECTOR_INSPECTION_SUBMIT_SEND.SUCCESS,
+      payload: data.samples,
+    });
+    dispatch(sampleQueryStatusFilter());
+  };
+  const onError = error => {
     dispatch({
       type: VECTOR_INSPECTION_SUBMIT_SEND.ERROR,
       payload: error,
     });
-    throw error;
-  }
+  };
+  await actionTryCatchCreator(submitSendService(params), onPending, onSuccess, onError);
 };

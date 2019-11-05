@@ -1,7 +1,6 @@
 /* eslint-disable react/button-has-type */
 import React from 'react';
 import { Formik, Field, Form, ErrorMessage, FieldArray } from 'formik';
-import { isEmpty } from 'lodash';
 
 import {
   SampleFindingStatusLOV,
@@ -14,7 +13,6 @@ import {
 import { getFindingStatusLOV } from 'services/LOV/sampleInspectionForm';
 import DropBox from 'components/common/dropbox';
 import CustomModal from 'components/common/modal';
-import { toast } from 'react-toastify';
 
 // import { submitFindingAction } from '../../action';
 

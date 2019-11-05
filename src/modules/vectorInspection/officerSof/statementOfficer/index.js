@@ -1,64 +1,11 @@
 import React from 'react';
-import DataTable from 'components/common/data-table';
 
 class StatementOfcer extends React.PureComponent {
   render() {
-    console.log('abc', this.props);
-    const { sof, fontSize } = this.props;
-    const habitatColumns = [
-      {
-        Header: 'S/No',
-        accessor: 'serialNo',
-        headerClassName: 'header-right',
-        columns: [
-          {
-            accessor: 'serialNo',
-          },
-        ],
-      },
-      {
-        Header: 'Habitat Type',
-        accessor: 'habitatType',
-        headerClassName: 'header-right',
-        columns: [
-          {
-            accessor: 'habitatType',
-          },
-        ],
-      },
-      {
-        Header: 'Habitat Size',
-        accessor: 'habitatSize',
-        headerClassName: 'header-right',
-        columns: [
-          {
-            accessor: 'habitatSize',
-          },
-        ],
-      },
-      {
-        Header: 'Location',
-        accessor: 'locationBreeding',
-        headerClassName: 'header-right',
-        columns: [
-          {
-            accessor: 'locationBreeding',
-          },
-        ],
-      },
-      {
-        Header: 'Density',
-        headerClassName: 'header-right',
-        columns: [
-          {
-            accessor: 'densityInContainer',
-          },
-          {
-            accessor: 'densityPerDip',
-          },
-        ],
-      },
-    ];
+    const { sof } = this.props;
+    const habitatInfos = sof?.habitatInfos || [];
+    const isShowAmendment = false;
+    const isEditable = false;
     return (
       <>
         <div className="marginTop20 marginBottom60">
@@ -134,91 +81,30 @@ class StatementOfcer extends React.PureComponent {
                           </tr>
                         </thead>
                         <tbody>
-                          <tr>
-                            <td align="left" valign="middle" className="text-blue">
-                              1
-                            </td>
-                            <td align="left" valign="middle">
-                              Flower Pots
-                            </td>
-                            <td align="left" valign="middle">
-                              15 cm2/m2
-                            </td>
-                            <td align="left" valign="middle">
-                              Garden
-                            </td>
-                            <td align="left" valign="middle">
-                              X in Container
-                            </td>
-                            <td align="left" valign="middle">
-                              X Per dip (80cc)
-                            </td>
-                          </tr>
-                          <tr className="bg-white">
-                            <td align="left" valign="middle" className="text-blue">
-                              2
-                            </td>
-                            <td align="left" valign="middle">
-                              Containers
-                            </td>
-                            <td align="left" valign="middle">
-                              15 cm2/m2
-                            </td>
-                            <td align="left" valign="middle">
-                              Garden
-                            </td>
-                            <td align="left" valign="middle">
-                              X in Container
-                            </td>
-                            <td align="left" valign="middle">
-                              X Per dip (80cc)
-                            </td>
-                          </tr>
-                          <tr>
-                            <td align="left" valign="middle" className="text-blue">
-                              3
-                            </td>
-                            <td align="left" valign="middle">
-                              Habitat Type 3
-                            </td>
-                            <td align="left" valign="middle">
-                              15 cm2/m2
-                            </td>
-                            <td align="left" valign="middle">
-                              Garden
-                            </td>
-                            <td align="left" valign="middle">
-                              X in Container
-                            </td>
-                            <td align="left" valign="middle">
-                              X Per dip (80cc)
-                            </td>
-                          </tr>
-                          <tr className="bg-white">
-                            <td align="left" valign="middle" className="text-blue">
-                              4
-                            </td>
-                            <td align="left" valign="middle">
-                              Habitat Type 4
-                            </td>
-                            <td align="left" valign="middle">
-                              15 cm2/m2
-                            </td>
-                            <td align="left" valign="middle">
-                              Garden
-                            </td>
-                            <td align="left" valign="middle">
-                              X in Container
-                            </td>
-                            <td align="left" valign="middle">
-                              X Per dip (80cc)
-                            </td>
-                          </tr>
+                          {habitatInfos.map((habitat, hIndex) => (
+                            <tr key={`habitat_table_row_${hIndex + 1}`}>
+                              <td align="left" valign="middle" className="text-blue">
+                                {habitat?.serialNo}
+                              </td>
+                              <td align="left" valign="middle">
+                                {habitat?.habitatType}
+                              </td>
+                              <td align="left" valign="middle">
+                                {habitat?.habitatSize}
+                              </td>
+                              <td align="left" valign="middle">
+                                {habitat?.locationBreeding}
+                              </td>
+                              <td align="left" valign="middle">
+                                {habitat?.densityInContainer}
+                              </td>
+                              <td align="left" valign="middle">
+                                {habitat?.densityPerDip}
+                              </td>
+                            </tr>
+                          ))}
                         </tbody>
                       </table>
-                      <div style={{ fontSize: `${fontSize}px` }}>
-                        <DataTable data={sof?.habitatInfos || []} columns={habitatColumns} pageSizeHidden />
-                      </div>
                     </div>
                   </div>
                 </div>
@@ -229,15 +115,23 @@ class StatementOfcer extends React.PureComponent {
             <div className="cardTitle bg-blue text-white">Remarks</div>
             <div className="cardDesc bg-white">
               <div className="row">
+                {isEditable && (
+                  <div className="col-md-9">
+                    {sof?.remarks}
+                    <br />
+                    <br />
+                  </div>
+                )}
+                {!isEditable && (
+                  <div className="col-md-12">
+                    {sof?.remarks}
+                    <br />
+                    <br />
+                  </div>
+                )}
+              </div>
+              <div className="row">
                 <div className="col-md-12">
-                  Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
-                  industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and
-                  scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap
-                  into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the
-                  release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing
-                  software like Aldus PageMaker including versions of Lorem Ipsum.
-                  <br />
-                  <br />
                   <strong>
                     The above statement is true to the best of my knowledge and belief. I understand that if the
                     statement will be tendered in evidence, I will be liable to prosecution if I have willfully stated
@@ -248,20 +142,40 @@ class StatementOfcer extends React.PureComponent {
               <div>
                 <div className="row paddingBottom30 paddingTop40">
                   <div className="col-md-2">Date of Statement</div>
-                  <div className="col-md-2">
-                    <strong>01/01/2019</strong>
+                  <div className="col-md-4">
+                    <strong>{sof?.dateOfStatement}</strong>
                   </div>
                 </div>
               </div>
-              <div className="row">
-                <div className="col-md-12 paddingTop10 paddingBottom30">
-                  <div className="downloadBtn">
-                    <a href="#">Download Statement of Officer</a>
+              {!isEditable && (
+                <div className="row">
+                  <div className="col-md-12 paddingTop10 paddingBottom30">
+                    <div className="downloadBtn">
+                      <a href="#">Download Statement of Officer</a>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+          {isShowAmendment && (
+            <div className="cardWrapper">
+              <div className="cardTitle bg-blue text-white">Reason for Amendment</div>
+              <div className="cardDesc bg-white">
+                <div className="row">
+                  <div className="col-md-12">{sof?.reasonForAmendment}</div>
+                </div>
+                <div>
+                  <div className="row paddingBottom30 paddingTop40">
+                    <div className="col-md-2">Date of Statement</div>
+                    <div className="col-md-4">
+                      <strong>{sof?.dateOfAmendment} (today's date)</strong>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
+          )}
         </div>
       </>
     );
