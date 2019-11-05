@@ -27,7 +27,7 @@
 			border-top: solid 1px #dbdbdb;
 			border-bottom: solid 1px #dbdbdb;
 			box-shadow: 0px 10px 8px -9px #dbdbdb, 0px -9px 8px -10px #dbdbdb;
-			background-color: #fff;
+			background-color: $bg-white;
 		}
 	}
 
@@ -51,7 +51,7 @@
 			// 	background-color: #fff;
 			// }
 			& {
-				background-color: #fff;
+				background-color: $bg-white;
 			}
 			&.bg-urgent {
 				background-color: #fff5f6 !important;

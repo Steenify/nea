@@ -491,7 +491,7 @@ select.form-control[value]:not([value='']) {
 }
 
 .col-form-error-label {
-	color: red;
+	color: $text-red;
 }
 
 .searchToken {

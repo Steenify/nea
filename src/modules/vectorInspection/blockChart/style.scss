@@ -17,7 +17,7 @@
 
 .blkTbl td {
 	text-align: center;
-	border: solid 1px $border-light-grey2;
+	border: solid 1px $border-grey;
 
 	&:first-child {
 		text-align: left;
@@ -35,7 +35,7 @@
 .line {
   width: 198px;
   height: 47px;
-  border-bottom: 1px solid $border-light-grey2;
+  border-bottom: 1px solid $border-grey;
   transform: translateY(-20px) translateX(0px) rotate(22deg);
   position: absolute;
 }
@@ -112,7 +112,7 @@
 	padding: 30px 0;
 
 	& .gravitrapLHS {
-		color: #ffffff;
+		color: $text-white;
 		background-color: #7988a1;
 		padding:12px 0;
 		width: 30%;
@@ -122,7 +122,7 @@
 	}
 
 	& .gravitrapRHS {
-		color: #006FA0;
+		color: $text-bondi-blue;
 		background-color: #BED73B;
 		padding:12px 0;
 		width: 70%;
@@ -139,7 +139,7 @@
 		width: 35%;
 		display: inline-block;
 		padding: 0 30px;
-		border-right: solid 1px $border-light-grey2;
+		border-right: solid 1px $border-grey;
 
 		&:last-child {
 			border-right: none;

@@ -48,19 +48,19 @@
 
 			.nav-link {
 				background-color: $bg-light-grey;
-				color: $bg-black;
+				color: $text-black;
 				border-radius: 10px;
 				height: 45px;
 
 				&:hover {
 					border-bottom: none;
-					color: $bg-black !important;
+					color: $text-black !important;
 					font-weight: normal;
 				}
 
 				&.active {
 					background-color: $bg-blue;
-					color: $bg-white !important;
+					color: $text-white !important;
 				}
 			}
 		}
