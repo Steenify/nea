@@ -127,13 +127,10 @@
 	border-bottom: none;
 	position: relative;
 	padding: 15px 30px;
+	font-size: 16px;
 
 	&.orange {
 		background-color: $bg-light-yellow;
-
-		& .badge {
-			color: $text-blue;
-		}
 	}
 
 	&.green {
@@ -143,6 +140,10 @@
 	&.grey {
 		background-color: $bg-light-grey;
 	}
+
+	&.purple {
+		background-color: rgba(74, 94, 209, 0.2);
+	}
 }
 .accordion-header:first-child {
 	border: 0;
@@ -150,7 +151,10 @@
 }
 
 .accordion {
-	margin-bottom: 30px;
+	margin-bottom: 0;
+	border-bottom-left-radius: 10px;
+	border-bottom-right-radius: 10px;
+	overflow: hidden;
 	position: relative;
 	cursor: pointer;
 	&.green {
@@ -283,6 +287,7 @@
 			-webkit-transition: -webkit-transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s;
 			transition: -webkit-transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s;
 			transition: transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s;
+			transition: transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s, -webkit-transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s;
 			transition: transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s,
 				-webkit-transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s;
 		}
@@ -556,3 +561,5 @@ select.form-control[value]:not([value='']) {
 		}
 	}
 }
+
+.stacked { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-orient: vertical; -webkit-box-direction: normal; -ms-flex-direction: column; flex-direction: column; }

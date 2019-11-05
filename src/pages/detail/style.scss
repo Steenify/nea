@@ -115,12 +115,14 @@
 	border-bottom: none;
 	position: relative;
 	padding: 15px 30px;
+	font-size: 16px;
+	background-color: #dcdcdc;
 
 	&.orange {
 		background-color: $bg-light-yellow;
 
 		& .badge {
-			color: $text-blue;
+			color: $text-black;
 		}
 	}
 
@@ -137,7 +139,10 @@
 }
 
 .accordion {
-	margin-bottom: 30px;
+	margin-bottom: 0;
+	border-bottom-left-radius: 10px;
+	border-bottom-right-radius: 10px;
+	overflow: hidden;
 	position: relative;
 	cursor: pointer;
 	&.green {
@@ -166,7 +171,7 @@
 		}
 
 		.card-header .badge {
-			color: $text-blue;
+			color: $text-black;
 		}
 
 		.collapse {
@@ -235,13 +240,6 @@
 								bottom: -5.5rem;
 						}
 				}
-		}
-		&.show {
-				margin-bottom: 100px;
-		}
-
-		&.show {
-			margin-bottom: 100px;
 		}
 	}
 

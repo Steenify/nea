@@ -22,15 +22,15 @@
 			font-family: $fontBold;
 		}
 	}
-	.tab-content {
-		.tab-pane {
-			&:first-child {
-				.tab-pane__title {
-					border-bottom: 1px solid $border-light-grey;
-				}
-			}
+	.tab-pane__group { 
+		border-collapse: collapse; overflow: hidden; border-radius: 10px; margin-bottom: 30px; border: 1px solid #DCDCDC;
+		@include max-ml {
+			margin: 0 30px 30px 30px;
 		}
-		.tab-pane__title { font-family: $fontBold; padding: 1.4rem 1.8rem; margin-bottom: 0; background-color: $bg-white;}
+	}
+	.tab-content {
+		margin-top: 30px;
+		.tab-pane__title { font-family: $fontBold; font-size: 18px; padding: 15px 30px; margin-bottom: 0; background-color: $bg-blue; color: $text-white; }
 	}
 	&.active a {
 		color: $bg-blue;

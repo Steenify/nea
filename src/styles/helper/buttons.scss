@@ -55,7 +55,7 @@
 }
 
 .badge {
-	padding: .4em 3em; margin-left: 1rem; border-radius: 12px; font-size: 100%; font-weight: normal; min-width: 202px;
+	padding: .4em 2em; margin-left: 1rem; border-radius: 12px; font-size: 100%; font-weight: normal; max-width: 230px;
 	&.badge-warning {
 		background-color: $bg-yellow;
 	}
