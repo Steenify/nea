@@ -12,7 +12,7 @@ import Footer from 'components/ui/footer';
 import InPageLoading from 'components/common/inPageLoading';
 
 import StatementOfcer from './statementOfficer';
-import AddInfo from './additionalInfo';
+import AdditionalInfo from './additionalInfo';
 
 import { getSOFDetailAction, resetSOFDetailAction } from './action';
 
@@ -73,26 +73,30 @@ class OfficerSof extends Component {
           <NavBar active="task" />
           <div className="contentWrapper">
             <BreadCrumb />
-            <div className="go-back">
-              <a href="#" onClick={this.handleBack}>
-                Statement of Officer for Inspection ID: {inspectionId}
-              </a>
-            </div>
-            <div className="tabsContainer">
-              <TabNav
-                onToggleTab={this.toggle}
-                activeTab={activeTab}
-                menu={['Statement of Officer', 'Additional Info']}
-              />
-              <TabContent activeTab={activeTab}>
-                <TabPane tabId="0">
-                  <StatementOfcer sof={sof} fontSize={fontSize} />
-                </TabPane>
-                <TabPane tabId="1">
-                  <AddInfo />
-                </TabPane>
-              </TabContent>
-            </div>
+            {isDetailLoaded && (
+              <>
+                <div className="go-back">
+                  <a href="#" onClick={this.handleBack}>
+                    Statement of Officer for Inspection ID: {inspectionId}
+                  </a>
+                </div>
+                <div className="tabsContainer">
+                  <TabNav
+                    onToggleTab={this.toggle}
+                    activeTab={activeTab}
+                    menu={['Statement of Officer', 'Additional Info']}
+                  />
+                  <TabContent activeTab={activeTab}>
+                    <TabPane tabId="0">
+                      <StatementOfcer sof={sof} fontSize={fontSize} />
+                    </TabPane>
+                    <TabPane tabId="1">
+                      <AdditionalInfo sof={sof} />
+                    </TabPane>
+                  </TabContent>
+                </div>
+              </>
+            )}
             <InPageLoading isLoading={isLoading} />
             <Footer />
           </div>

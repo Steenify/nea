@@ -20,7 +20,7 @@ export const getSOFDetailAction = inspectionId => async dispatch => {
       payload: error,
     });
   };
-  actionTryCatchCreator(getSOFDetailService({ inspectionId }), onPending, onSuccess, onError);
+  await actionTryCatchCreator(getSOFDetailService({ inspectionId }), onPending, onSuccess, onError);
 };
 
 export const VECTOR_INSPECTION_RESET_SOF_DETAIL = 'VECTOR_INSPECTION_RESET_SOF_DETAIL';
