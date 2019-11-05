@@ -16,7 +16,7 @@ const SAMPLE_IDENTIFICATION_API = {
 export const getListTasksClaim = (data = { roCdList: ['string'] }) =>
   request({
     url: SAMPLE_IDENTIFICATION_API.GET_LIST_TASKS_CLAIM,
-    method: 'POST',
+    method: 'GET',
     functionName: 'ehiCommonpool',
     data,
   });
@@ -40,7 +40,7 @@ export const validateScannedBarcode = (data = { barcodeId: 'string' }) =>
 export const getListTaskMyWorkspace = () =>
   request({
     url: SAMPLE_IDENTIFICATION_API.GET_LIST_TASKS_MY_WORKSPACE,
-    method: 'POST',
+    method: 'GET',
     functionName: 'ehiWorkspace',
   });
 
@@ -49,18 +49,6 @@ export const getQueriesStatus = () =>
     url: SAMPLE_IDENTIFICATION_API.GET_QUERIES_STATUS,
     method: 'GET',
     functionName: 'listQuerySampleStatus',
-  });
-
-export const getQueryInspectionFormStatuses = (
-  data = {
-    roCdList: ['string'],
-  },
-) =>
-  request({
-    url: SAMPLE_IDENTIFICATION_API.GET_QUERY_INSPECTION_FORM_STATUSES,
-    method: 'GET',
-    data,
-    functionName: 'listQueryInspectionForm',
   });
 
 export const getSampleInfo = (

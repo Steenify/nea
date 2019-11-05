@@ -1,10 +1,5 @@
-/* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
-/* eslint-disable jsx-a11y/click-events-have-key-events */
-/* eslint-disable no-nested-ternary */
-/* eslint-disable react/jsx-fragments */
-import React, { Fragment, Component } from 'react';
+import React, { Component } from 'react';
 import { withRouter } from 'react-router-dom';
-import { storeData } from 'utils';
 
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
@@ -17,7 +12,7 @@ import DataTable from 'components/common/data-table';
 import { debounce } from 'lodash';
 import DateRangePickerSelect from 'components/common/dateRangPickerSelect';
 import Filter, { FilterType } from 'components/common/filter';
-import { formQueryStatusSearch, formQueryStatusFilter } from './action';
+import { formQueryStatusSearch, formQueryStatusFilter, defaultFilterValue } from './action';
 
 import './style.scss';
 
@@ -39,26 +34,26 @@ const filterData = [
 const searchData = [
   {
     label: 'Inspection Form ID',
-    value: 'inspectionid',
+    value: 'inspectionId',
   },
   {
     label: 'Officer Name',
-    value: 'sendBy',
+    value: 'officerName',
   },
   {
     label: 'Lab Analyst Name',
-    value: 'receivedBy',
+    value: 'labAnalystName',
   },
 ];
 
 const dateSelectData = [
   {
     label: 'Date and Time Collected',
-    value: 'depositedDate',
+    value: 'breedingDetectionDateTime',
   },
   {
-    label: 'Received at',
-    value: 'receivedDate',
+    label: 'Submitted as at',
+    value: 'receivedDateTime',
   },
 ];
 
@@ -66,17 +61,7 @@ class QueryInspectionFormStatus extends Component {
   constructor(props) {
     super(props);
     this.state = {
-      page: 0,
-      pageSize: 10,
-      sortValue: {
-        id: 'depositedDate',
-        label: 'Date and Time Collected',
-        desc: false,
-      },
-      filterValue: null,
-      datePickerValue: null,
-      searchText: '',
-      searchType: 'form3Id',
+      ...defaultFilterValue,
     };
 
     this.filterTaskList = debounce(this.filterTaskList, 500);
@@ -97,9 +82,6 @@ class QueryInspectionFormStatus extends Component {
       datePickerValue,
       filterValue,
     });
-    this.setState({
-      page: 0,
-    });
   };
 
   onChangeSearchType = event => {
@@ -113,8 +95,7 @@ class QueryInspectionFormStatus extends Component {
     );
   };
 
-  onChangeSearchText = event => {
-    const text = event.target.value;
+  onChangeSearchText = text => {
     this.setState(
       {
         searchText: text,
@@ -158,14 +139,13 @@ class QueryInspectionFormStatus extends Component {
     );
   };
 
-  navigateToDetail = barcodeId => {
+  navigateToDetail = inspectionId => {
     const { history } = this.props;
-    storeData('scanned_barcodeId', barcodeId);
-    history.push(`/sample-identification/detail?barcodeId=${barcodeId}`);
+    history.push(`/sample-identification/detail?inspectionId=${inspectionId}`);
   };
 
   render() {
-    const { page, pageSize, sortValue, searchText } = this.state;
+    const { sortValue, searchText } = this.state;
     const {
       ui: { isLoading },
       data: { filteredTaskList },
@@ -190,7 +170,7 @@ class QueryInspectionFormStatus extends Component {
         Header: 'Inspection Form ID',
         accessor: 'inspectionId',
         Cell: cellInfo => (
-          <a href="#" className="text-blue" onClick={() => this.navigateToDetail(cellInfo.row._original.barcodeId)}>
+          <a href="#" className="text-blue" onClick={() => this.navigateToDetail(cellInfo.row.inspectionId)}>
             {cellInfo.row.inspectionId}
           </a>
         ),
@@ -205,11 +185,11 @@ class QueryInspectionFormStatus extends Component {
       },
       {
         Header: 'Submitted as at',
-        accessor: 'submittedDateTime',
+        accessor: 'receivedDateTime',
       },
     ];
     return (
-      <Fragment>
+      <>
         <Header />
         <div className="main-content workspace__main">
           <NavBar active="Query Inspection Form Status" />
@@ -249,7 +229,7 @@ class QueryInspectionFormStatus extends Component {
             <Footer />
           </div>
         </div>
-      </Fragment>
+      </>
     );
   }
 }

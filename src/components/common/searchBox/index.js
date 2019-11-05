@@ -38,7 +38,7 @@ class SearchBox extends Component {
         <li>
           <div className="searchForm">
             {searchTypes && searchTypes.length > 0 && (
-              <div className="form-group searchTypeList">
+              <div className="form-group searchTypeList showList">
                 <select className="form-control" id="sel1" onChange={onChangeSearchType}>
                   {searchTypes.map((item, index) => (
                     <option key={`search_type_list__${index.toString()}`} value={item.value}>
@@ -49,7 +49,7 @@ class SearchBox extends Component {
               </div>
             )}
             {onSubmit ? (
-              <form style={{ flex: 1 }} onSubmit={onSubmit}>
+              <form style={{ display: 'flex', flex: 1 }} onSubmit={onSubmit}>
                 {searchInput}
               </form>
             ) : (

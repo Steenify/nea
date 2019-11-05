@@ -176,13 +176,13 @@ class QuerySampleStatus extends Component {
         type: FilterType.SEARCH,
         id: 'officerNames',
         title: 'Officer Name',
-        values: Array.from(new Set(taskList.map(item => item.officerName))),
+        values: Array.from(new Set(taskList.map(item => item.officerName).sort())),
       },
       {
         type: FilterType.SEARCH,
         id: 'labAnalystNames',
         title: 'Lab Analyst Name',
-        values: Array.from(new Set(taskList.map(item => item.officerName))),
+        values: Array.from(new Set(taskList.map(item => item.analystName).sort())),
       },
       {
         type: FilterType.SELECT,

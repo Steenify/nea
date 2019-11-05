@@ -21,7 +21,9 @@
 
 	& .searchWrapper {
 		position: relative;
-		width: 100%;
+		// width: 100%;
+		display: flex;
+		flex: 1;
 
 		& .searchTextfield {
 			width: 100%;

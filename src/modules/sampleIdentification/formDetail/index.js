@@ -14,7 +14,7 @@ import InPageLoading from 'components/common/inPageLoading';
 import InfoTab from './info';
 import AnalysisTab from './analysis';
 import CertificationTab from './certification';
-import { getSampleInfoWithBarcodeId, certifyFindingWithEmails, resetFormDetailReducer } from './action';
+import { getFormDetailAction, certifyFindingWithEmails, resetFormDetailReducer } from './action';
 
 import './style.scss';
 
@@ -31,7 +31,7 @@ class FormDetail extends Component {
   componentDidMount() {
     const {
       resetFormDetailReducerAction,
-      getSampleInfoWithBarcodeIdAction,
+      getFormDetailAction,
       // match: { params },
       location: { search },
     } = this.props;
@@ -40,7 +40,7 @@ class FormDetail extends Component {
 
     if (barcodeId) {
       resetFormDetailReducerAction();
-      getSampleInfoWithBarcodeIdAction({ barcodeId }).then(() => {
+      getFormDetailAction({ barcodeId }).then(() => {
         this.setState({
           isDetailLoaded: true,
           scannedBarcodeId: barcodeId,
@@ -48,7 +48,7 @@ class FormDetail extends Component {
       });
     } else if (inspectionId) {
       resetFormDetailReducerAction();
-      getSampleInfoWithBarcodeIdAction({ inspectionId }).then(() => {
+      getFormDetailAction({ inspectionId }).then(() => {
         this.setState({
           isDetailLoaded: true,
         });
@@ -139,7 +139,7 @@ const mapStateToProps = ({ global, sampleIdentificationReducers: { formDetail } 
 });
 
 const mapDispatchToProps = {
-  getSampleInfoWithBarcodeIdAction: getSampleInfoWithBarcodeId,
+  getFormDetailAction: getFormDetailAction,
   certifyFindingWithEmailsAction: certifyFindingWithEmails,
   resetFormDetailReducerAction: resetFormDetailReducer,
 };
