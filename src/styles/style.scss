@@ -200,7 +200,7 @@
 		border-bottom: none;
 
 		.nav-link {
-			background-color: $bg-light-grey;
+			background-color: $bg-light-grey1;
 			color: $bg-black;
 			border-radius: 10px;
 			height: 45px;
@@ -426,33 +426,27 @@
 
 .paginationCont ul li {
 	display: inline-block;
-	margin: 0 7px;
-	font-size: 16px;
-}
-
-.paginationCont ul li.active {
-	background-color: #0077ff;
-	border-radius: 15px;
+	margin: 0 10px;
+	font-family: $fontBold;
 }
 
 .paginationCont ul li.active a {
-	color: #fff;
-	padding: 3px 10px;
+	color: $text-bondi-blue;
 }
 
 .paginationCont ul li:first-child {
-	padding-right: 20px;
-	color: #0077ff;
+	padding-right: 2px;
+	color: $text-bondi-blue;
 }
 
 .paginationCont ul li:last-child {
-	padding-left: 20px;
-	color: #0077ff;
+	padding-left: 2px;
+	color: $text-bondi-blue;
 }
 
 .paginationCont ul li:first-child a,
 .paginationCont ul li:last-child a {
-	color: #0077ff;
+	color: $text-bondi-blue;
 }
 
 .popover {

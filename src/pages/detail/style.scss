@@ -28,7 +28,7 @@
 	}
 
 	.card-body.section {
-		border-bottom: 1px solid $bg-light-grey;
+		border-bottom: 1px solid $border-grey;
 	}
 
 	.card-body {
@@ -131,7 +131,7 @@
 	}
 
 	&.grey {
-		background-color: $bg-light-grey;
+		background-color: $bg-light-grey2;
 	}
 }
 .accordion-header:first-child {
@@ -157,7 +157,7 @@
 
 	&.grey {
 		.card-header {
-			background-color: $bg-light-grey;
+			background-color: $bg-light-grey2;
 		}
 
 		.collapse {

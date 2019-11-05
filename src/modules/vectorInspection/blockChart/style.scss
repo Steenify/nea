@@ -2,7 +2,7 @@
 
 .blkTbl {
 	& .tbl-headings {
-		background-color: $bg-light-grey3;
+		background-color: $bg-light-grey1;
 	}
 }
 
@@ -90,7 +90,7 @@
 }
 
 .blkChartSummary {
-	background-color: $bg-light-grey3;
+	background-color: $bg-light-grey1;
 	padding: 20px;
 	@include max-ml {
 		padding-bottom: 0;
