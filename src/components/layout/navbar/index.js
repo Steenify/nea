@@ -192,7 +192,7 @@ const RO_Officer_Menu = [
       {
         name: 'Query Fogging',
         type: MenuType.nav,
-        href: '#',
+        href: '/vector-inspection/query-fogging',
       },
     ],
   },
@@ -268,7 +268,7 @@ const Team_Leader_Menu = [
       {
         name: 'Query Fogging',
         type: MenuType.nav,
-        href: '#',
+        href: '/vector-inspection/query-fogging',
       },
     ],
   },
@@ -334,12 +334,12 @@ const Manager_Menu = [
       {
         name: 'Ad Hoc Fogging Audit',
         type: MenuType.nav,
-        href: '#',
+        href: '',
       },
       {
         name: 'Query Fogging',
         type: MenuType.nav,
-        href: '#',
+        href: '/vector-inspection/query-fogging',
       },
     ],
   },

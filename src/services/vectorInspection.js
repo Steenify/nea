@@ -102,3 +102,10 @@ export const getRodentInspectionList = data =>
     url: VECTOR_INSPECTION_API.GET_PENDING_SOF_LISTING,
     method: 'GET',
   });
+
+export const getFoggingList = data =>
+  request({
+    host: 'https://virtserver.swaggerhub.com',
+    url: VECTOR_INSPECTION_API.GET_PENDING_SOF_LISTING,
+    method: 'GET',
+  });
