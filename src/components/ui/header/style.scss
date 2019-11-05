@@ -83,7 +83,7 @@
 		}
 
 		& .fontIncrease {
-			border: solid 1px $border-light-grey2;
+			border: solid 1px $border-grey;
 			border-radius: 20px;
 
 			@include max-ml {
@@ -91,7 +91,7 @@
 			}
 
 			& li {
-				border-right: solid 1px $border-light-grey2;
+				border-right: solid 1px $border-grey;
 				padding: 0;
 
 				&:last-child {

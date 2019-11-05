@@ -36,7 +36,7 @@
 	}
 
 	.section {
-		border-bottom: 1px solid $border-light-grey;
+		border-bottom: 1px solid $border-grey;
 
 		@include max-ml {
 			padding: 1rem 2rem;
@@ -161,7 +161,7 @@
 		}
 
 		.collapse {
-			border-bottom: 4px solid $border-medium-grey;
+			border-bottom: 4px solid $border-grey;
 		}
 	}
 
@@ -181,7 +181,7 @@
 
 	.section {
 		padding: 2rem;
-		border-bottom: 1px solid $border-light-grey;
+		border-bottom: 1px solid $border-grey;
 
 		@include max-ml {
 			padding: 1rem 2rem;

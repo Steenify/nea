@@ -1,8 +1,8 @@
 /* BUTTONS
 -------------------------------------------------- */
-.btn { border-radius: .7rem; }
+.btn { border-radius: .7rem; min-width: 140px; padding: 7px 20px; }
 .btn.btn-pri {
-	padding: 12px 25px;
+
 	border-radius: 10px;
 	background-color: $bg-blue;
 	color: $text-white;
@@ -21,7 +21,6 @@
 }
 
 .btn.btn-sec {
-	padding: 12px 15px;
 	background-color: $bg-white;
 	color: $text-blue;
 	border: solid 1px $border-blue;
@@ -46,7 +45,7 @@
 }
 
 .btn-group-toggle {
-	.btn { height: 36px; }
+	.btn { height: 40px; }
 	.btn-primary:not(.active) {
 		border-color: $text-light-grey2;
 		background-color: transparent;

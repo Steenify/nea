@@ -4,14 +4,19 @@
 	padding: 0 30px;
 
 	.nav-tabs {
+		border-bottom: solid 2px $border-grey;
+
 		& ul li {
 			display: inline-block;
 			margin-right: 20px;
 			font-size: $font_size_xl;
+
 		}
 
 		& a {
 			padding: 10px 40px;
+			text-transform: uppercase;
+			font-family: $fontBold;
 
 			@include max-md {
 				padding: 10px 20px;
@@ -22,8 +27,8 @@
 			font-family: $fontBold;
 		}
 	}
-	.tab-pane__group { 
-		border-collapse: collapse; overflow: hidden; border-radius: 10px; margin-bottom: 30px; border: 1px solid #DCDCDC;
+	.tab-pane__group {
+		border-collapse: collapse; overflow: hidden; border-radius: 10px; margin-bottom: 30px; border: 1px solid $border-grey;
 		@include max-ml {
 			margin: 0 30px 30px 30px;
 		}
