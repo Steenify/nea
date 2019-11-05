@@ -33,7 +33,7 @@ class Header extends React.PureComponent {
         </div>
         <div className="header">
           <div className="container">
-            <div className="row paddingTop10 paddingBottom10">
+            <div className="row paddingTop15 paddingBottom15">
               <div className="col-md-3 col-lg-2 col-6">
                 <a href="#" title="NEA">
                   <img src={common.logo} alt="NEA" className="logoImg" />
