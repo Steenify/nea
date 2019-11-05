@@ -161,7 +161,7 @@ class CertificationTab extends Component {
                   </div>
                 </div>
                 <div className="col-md-4 col-xl-3">
-                  <div className="searchToken shadow-sm show">
+                  <div className={`searchToken shadow-sm ${isEmailChecked ? 'show' : ''}`}>
                     <div className="searchWrapper">
                       <input
                         type="text"

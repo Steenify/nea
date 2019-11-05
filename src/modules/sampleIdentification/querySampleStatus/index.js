@@ -7,6 +7,7 @@ import React, { Fragment, Component } from 'react';
 import { withRouter } from 'react-router-dom';
 import { storeData } from 'utils';
 
+import BreadCrumb from 'components/ui/breadcrumb';
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
 import Footer from 'components/ui/footer';
@@ -233,6 +234,7 @@ class QuerySampleStatus extends Component {
         <div className="main-content workspace__main">
           <NavBar active="Query Sample Status" />
           <div className="contentWrapper">
+            <BreadCrumb page="Query Sample Status" parent="Sample Management" />
             <div className="main-title">
               <h1>Query Sample Status</h1>
             </div>
@@ -268,8 +270,10 @@ class QuerySampleStatus extends Component {
                 />
               </div>
             </div>
-            <div style={{ fontSize: `${fontSize}px` }}>
-              <DataTable data={filteredTaskList} columns={columns} />
+            <div className="paddingBottom50 tabsContainer">
+              <div style={{ fontSize: `${fontSize}px` }}>
+                <DataTable data={filteredTaskList} columns={columns} />
+              </div>
             </div>
             <InPageLoading isLoading={isLoading} />
             <Footer />

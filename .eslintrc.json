@@ -30,6 +30,9 @@
     "implicit-arrow-linebreak": "off",
     "max-len": "off",
     "no-shadow": "off",
-    "react/prefer-stateless-function": "off"
+    "react/prefer-stateless-function": "off",
+    "operator-linebreak": "off",
+    "react/jsx-curly-newline": "off",
+    "no-underscore-dangle": "off"
   }
 }

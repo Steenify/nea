@@ -7,6 +7,7 @@ import Footer from 'components/ui/footer';
 import Sort from 'components/common/sort';
 import SearchBox from 'components/common/searchBox';
 import InPageLoading from 'components/common/inPageLoading';
+import BreadCrumb from 'components/ui/breadcrumb';
 import { connect } from 'react-redux';
 import DataTable from 'components/common/data-table';
 import { debounce } from 'lodash';
@@ -156,6 +157,7 @@ class QueryInspectionFormStatus extends Component {
       {
         Header: 'Date and Time Collected',
         accessor: 'breedingDetectionDateTime',
+        width: 250,
       },
       {
         Header: 'RO',
@@ -165,6 +167,7 @@ class QueryInspectionFormStatus extends Component {
       {
         Header: 'Officer Name',
         accessor: 'officerName',
+        width: 250,
       },
       {
         Header: 'Inspection Form ID',
@@ -174,18 +177,22 @@ class QueryInspectionFormStatus extends Component {
             {cellInfo.row.inspectionId}
           </a>
         ),
+        width: 250,
       },
       {
         Header: 'Lab Analyst Name',
         accessor: 'labAnalystName',
+        width: 250,
       },
       {
         Header: 'Status',
         accessor: 'inspectionFormStatus',
+        width: 200,
       },
       {
         Header: 'Submitted as at',
         accessor: 'receivedDateTime',
+        width: 200,
       },
     ];
     return (
@@ -194,6 +201,7 @@ class QueryInspectionFormStatus extends Component {
         <div className="main-content workspace__main">
           <NavBar active="Query Inspection Form Status" />
           <div className="contentWrapper">
+            <BreadCrumb page="Query Inspection Form Status" parent="Sample Management" />
             <div className="main-title">
               <h1>Query Inspection Form Status</h1>
             </div>
@@ -222,8 +230,10 @@ class QueryInspectionFormStatus extends Component {
                 />
               </div>
             </div>
-            <div style={{ fontSize: `${fontSize}px` }}>
-              <DataTable data={filteredTaskList} columns={columns} getTrProps={this.getTrProps} />
+            <div className="paddingBottom50 tabsContainer">
+              <div style={{ fontSize: `${fontSize}px` }}>
+                <DataTable data={filteredTaskList} columns={columns} getTrProps={this.getTrProps} />
+              </div>
             </div>
             <InPageLoading isLoading={isLoading} />
             <Footer />

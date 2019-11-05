@@ -6,7 +6,7 @@
 		position: relative;
 
 		.showListCont {
-			padding: 12px 30px;
+			padding: 12px 0;
 
 			.showingTxt {
 				display: inline-block;
@@ -52,6 +52,7 @@
 	display: inline-block;
 	position: relative;
 	margin-bottom: 0;
+	border-radius: 10px;
 
 	&:after {
 		content: '';

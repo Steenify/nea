@@ -7,7 +7,7 @@
 		}
 	}
 
-	background-color: $bg-white;
+	// background-color: $bg-white;
 	padding: 15px 30px;
 
 	@include max-sm {
@@ -39,11 +39,12 @@
 	& .nav-item.dropdown {
 		padding: 5px 10px;
 		margin-left: 8px;
+		background-color: $bg-white;
+		border-radius: 10px;
 	}
 
 	& .nav-item.dropdown.show {
 		background-color: $bg-blue;
-		border-radius: 10px;
 	}
 
 	& .nav-item.dropdown.show .dropdown-toggle::after {

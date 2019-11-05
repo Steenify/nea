@@ -13,6 +13,7 @@ import NavBar from 'components/layout/navbar';
 import Footer from 'components/ui/footer';
 import Sort from 'components/common/sort';
 import SearchBox from 'components/common/searchBox';
+import BreadCrumb from 'components/ui/breadcrumb';
 import InPageLoading from 'components/common/inPageLoading';
 import { connect } from 'react-redux';
 import DataTable from 'components/common/data-table';
@@ -172,6 +173,7 @@ class ClaimTask extends Component {
         <div className="main-content workspace__main" style={{ fontSize: `${fontSize}px` }}>
           <NavBar active="Claim Task" />
           <div className="contentWrapper">
+            <BreadCrumb page="Claim Task" parent="Sample Management" />
             <div className="main-title">
               <h1>Claim Task</h1>
             </div>
@@ -199,8 +201,11 @@ class ClaimTask extends Component {
                 />
               </div>
             </div>
-            <div style={{ fontSize: `${fontSize}px` }}>
-              <DataTable data={filteredTaskList} columns={columns} getTrProps={this.getTrProps} />
+
+            <div className="paddingBottom50 tabsContainer">
+              <div style={{ fontSize: `${fontSize}px` }}>
+                <DataTable data={filteredTaskList} columns={columns} getTrProps={this.getTrProps} />
+              </div>
             </div>
             <InPageLoading isLoading={isLoading} />
             <Footer />

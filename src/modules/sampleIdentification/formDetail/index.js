@@ -139,7 +139,7 @@ const mapStateToProps = ({ global, sampleIdentificationReducers: { formDetail } 
 });
 
 const mapDispatchToProps = {
-  getFormDetailAction: getFormDetailAction,
+  getFormDetailAction,
   certifyFindingWithEmailsAction: certifyFindingWithEmails,
   resetFormDetailReducerAction: resetFormDetailReducer,
 };

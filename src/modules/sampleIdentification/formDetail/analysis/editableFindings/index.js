@@ -379,11 +379,11 @@ class EditableFindings extends React.Component {
             const checkStatusInvalid = values.findingStatus !== 'Pending' && values.findingStatus !== 'Identified';
             return (
               <Form>
-                <div className="row section">
-                  <div className="col-md-9 col-xl-6">
+                <div className="row section-header">
+                  <div className="col-md-9 col-xl-6 d-flex flex-column justify-content-center">
                     <div className="row nea-select-box form-group">
-                      <div className="col-md-3 col-xl-3">
-                        <label className="col-form-label">Findings {index}</label>
+                      <div className="col-md-3 col-xl-3  d-flex flex-column justify-content-center">
+                        <h3>Findings {index}</h3>
                       </div>
                       <div className="col-md-9 col-xl-9">
                         <Field
@@ -405,7 +405,7 @@ class EditableFindings extends React.Component {
                     <div className="nea-btn-group">
                       <button
                         type="button"
-                        className="btn btn-outline-danger mr-2"
+                        className="btn btn-outline-danger btn-action mr-2"
                         disabled={isSubmitting}
                         onClick={() => this.setState({ isShowRemoveModal: true })}
                       >
@@ -413,13 +413,13 @@ class EditableFindings extends React.Component {
                       </button>
                       <button
                         type="reset"
-                        className="btn btn-outline-primary mr-2"
+                        className="btn btn-outline-primary btn-action mr-2"
                         disabled={isSubmitting}
                         onClick={this.onClickClear}
                       >
                         Clear
                       </button>
-                      <button type="submit" className="btn btn-primary" disabled={isSubmitting}>
+                      <button type="submit" className="btn btn-primary btn-action" disabled={isSubmitting}>
                         Save
                       </button>
                     </div>
