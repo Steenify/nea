@@ -90,68 +90,30 @@ const columns = [
 
 const filterData = [
   {
-    type: FilterType.SELECT,
-    id: 'regions',
-    title: 'RO',
-    values: ['Central', 'Eastern', 'Western'],
-  },
-  {
     type: FilterType.SEARCH,
     id: 'division',
     title: 'Division',
     values: ['Ang Mo Kio', 'Aljunied'],
   },
   {
+    type: FilterType.SEARCH,
+    id: 'auditorNames',
+    title: 'Auditor Name',
+    values: ['Ages', 'Albert'],
+  },
+  {
     type: FilterType.SELECT,
     id: 'inspectionType',
-    title: 'Inspection Type',
-    values: ['PM', 'GR', 'TC', 'CS'],
-  },
-  {
-    type: FilterType.SELECT,
-    id: 'premiseType',
-    title: 'Premise Type',
-    values: ['Market', 'Food centre', 'Vacant', 'FLat', 'Forested area (FO)', 'Bin center'],
-  },
-  {
-    type: FilterType.SELECT,
-    id: 'landOwner',
-    title: 'Land Owner',
-    values: ['SAF', 'Landowner 1', 'Landowner 2'],
-  },
-  {
-    type: FilterType.SELECT,
-    id: 'tcInspectionType',
-    title: 'TC Inspection Type',
-    values: ['NA', 'TC', 'TC Inspection 1', 'TC Inspection 2'],
-  },
-  {
-    type: FilterType.SELECT,
-    id: 'signsOfInfestation',
-    title: 'Signs of Infestation',
+    title: 'Audit Task Status',
     values: [
-      'Dropping',
-      'Old Glueboards',
-      'Rub Marks',
-      'Gnaw Marks',
-      'Footprints',
-      'Live Rat',
-      'Dead Rat',
-      'Defect',
-      'Burrow',
+      'Not created',
+      'Created',
+      'Rejected',
+      'Completed',
+      'Expired',
+      'Expired; Pending Approval',
+      'Expired; Closed',
     ],
-  },
-  {
-    type: FilterType.SELECT,
-    id: 'breedingHabitats',
-    title: 'Breeding Habitats',
-    values: ['Side of stall', 'Behind stall', 'Above stall', 'Dish washing area'],
-  },
-  {
-    type: FilterType.SELECT,
-    id: 'preventiveMeasures',
-    title: 'Preventive Measures',
-    values: ['Burrow sealed', 'Burrow treatment', 'Burrow treated'],
   },
 ];
 
