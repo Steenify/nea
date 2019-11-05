@@ -31,6 +31,7 @@ import OfficerSof from 'modules/vectorInspection/officerSof';
 import InsertCallLetter from 'modules/vectorInspection/insertCallLetter';
 import LatestInspection1 from 'modules/vectorInspection/latestInspection1';
 import LatestInspection3 from 'modules/vectorInspection/latestInspection3';
+import QueryRodentInspection from 'modules/vectorInspection/queryRodentInspection';
 import BlockChart from 'modules/vectorInspection/blockChart';
 
 const App = () => (
@@ -65,6 +66,7 @@ const App = () => (
         <Route exact path="/vector-inspection/insert-call-letter" component={InsertCallLetter} />
         <Route exact path="/vector-inspection/latest-inspection1" component={LatestInspection1} />
         <Route exact path="/vector-inspection/latest-inspection3" component={LatestInspection3} />
+        <Route exact path="/vector-inspection/query-rodent-inspection" component={QueryRodentInspection} />
         <Route exact path="/vector-inspection/blockchart" component={BlockChart} />
 
         {/* Others */}

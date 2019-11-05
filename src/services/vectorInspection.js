@@ -95,3 +95,10 @@ export const getSOFDetailService = data =>
     method: 'POST',
     data,
   });
+
+export const getRodentInspectionList = data =>
+  request({
+    host: 'https://virtserver.swaggerhub.com',
+    url: VECTOR_INSPECTION_API.GET_PENDING_SOF_LISTING,
+    method: 'GET',
+  });

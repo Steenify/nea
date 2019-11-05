@@ -175,7 +175,7 @@ const RO_Officer_Menu = [
       {
         name: 'Query Rodent Inspection',
         type: MenuType.nav,
-        href: '',
+        href: '/vector-inspection/query-rodent-inspection',
       },
       {
         name: 'Ground Surveilliance for RCC',
