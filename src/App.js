@@ -32,6 +32,7 @@ import InsertCallLetter from 'modules/vectorInspection/insertCallLetter';
 import LatestInspection1 from 'modules/vectorInspection/latestInspection1';
 import LatestInspection3 from 'modules/vectorInspection/latestInspection3';
 import BlockChart from 'modules/vectorInspection/blockChart';
+import TrackSampleStatus from 'modules/vectorInspection/trackSampleStatus';
 
 const App = () => (
   <Router>
@@ -66,6 +67,7 @@ const App = () => (
         <Route exact path="/vector-inspection/latest-inspection1" component={LatestInspection1} />
         <Route exact path="/vector-inspection/latest-inspection3" component={LatestInspection3} />
         <Route exact path="/vector-inspection/blockchart" component={BlockChart} />
+        <Route exact path="/vector-inspection/track-sample-status" component={TrackSampleStatus} />
 
         {/* Others */}
         <Route component={NotFound} />
