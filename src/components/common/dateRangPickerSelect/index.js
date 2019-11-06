@@ -89,6 +89,7 @@ class DateRangePickerSelect extends Component {
     const { className, selectData } = this.props;
     const { startDate, endDate, selectedValue, focusedInput, open } = this.state;
     const today = Moment();
+    const dataLength = selectData?.length || 0;
     return (
       <ul className={`datepicker__toggle  ${className || ''}`}>
         <li className={`nav-item dropdown position-static ${open ? 'show' : ''}`}>
@@ -100,22 +101,19 @@ class DateRangePickerSelect extends Component {
           </a>
           <div className={`dropdown-menu ${open ? 'show' : ''}`} aria-labelledby="navbarDropdown">
             <div className="clearfix filterColsCont">
-              <div>
-                <div className="form-group showList">
-                  <select
-                    className="form-control"
-                    id="sel1"
-                    onChange={this.onChangeSelect}
-                    value={selectedValue}
-                  >
-                    {selectData.map((item, index) => (
-                      <option value={item.value} key={`date_picker_select__${index}`}>
-                        {item.label}
-                      </option>
-                    ))}
-                  </select>
+              {dataLength > 0 && (
+                <div>
+                  <div className="form-group showList">
+                    <select className="form-control" id="sel1" onChange={this.onChangeSelect} value={selectedValue}>
+                      {selectData.map((item, index) => (
+                        <option value={item.value} key={`date_picker_select__${index}`}>
+                          {item.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                 </div>
-              </div>
+              )}
               {open && (
                 <div className="datepicker-controller">
                   <DateRangePicker

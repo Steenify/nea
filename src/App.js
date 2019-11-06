@@ -35,7 +35,8 @@ import QueryRodentInspection from 'modules/vectorInspection/queryRodentInspectio
 import QueryFogging from 'modules/vectorInspection/queryFogging';
 import QueryAuditTask from 'modules/vectorInspection/queryAuditTask';
 import BlockChart from 'modules/vectorInspection/blockChart';
-import queryAuditTask from 'modules/vectorInspection/queryAuditTask';
+import QueryLateSubmission from 'modules/vectorInspection/queryLateSubmission';
+import queryLateSubmission from 'modules/vectorInspection/queryLateSubmission';
 
 const App = () => (
   <Router>
@@ -72,6 +73,7 @@ const App = () => (
         <Route exact path="/vector-inspection/query-rodent-inspection" component={QueryRodentInspection} />
         <Route exact path="/vector-inspection/query-fogging" component={QueryFogging} />
         <Route exact path="/vector-inspection/query-audit-task" component={QueryAuditTask} />
+        <Route exact path="/vector-inspection/query-late-submission" component={queryLateSubmission} />
         <Route exact path="/vector-inspection/blockchart" component={BlockChart} />
 
         {/* Others */}
