@@ -5,8 +5,8 @@
 /* eslint-disable react/jsx-fragments */
 import React, { Fragment, Component } from 'react';
 import { withRouter } from 'react-router-dom';
-import { storeData } from 'utils';
 
+import BreadCrumb from 'components/ui/breadcrumb';
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
 import Footer from 'components/ui/footer';
@@ -18,7 +18,7 @@ import { debounce } from 'lodash';
 import DateRangePickerSelect from 'components/common/dateRangPickerSelect';
 import Filter, { FilterType } from 'components/common/filter';
 import InPageLoading from 'components/common/inPageLoading';
-import { sampleQueryStatusSearch, sampleQueryStatusFilter } from './action';
+import { sampleQueryStatusSearch, sampleQueryStatusFilter, defaultFilterValue } from './action';
 
 import './style.scss';
 
@@ -52,15 +52,7 @@ class QuerySampleStatus extends Component {
   constructor(props) {
     super(props);
     this.state = {
-      sortValue: {
-        id: 'breedingDectionDate',
-        label: 'Breeding Detection',
-        desc: false,
-      },
-      filterValue: null,
-      datePickerValue: null,
-      searchText: '',
-      searchType: 'barcodeId',
+      ...defaultFilterValue,
     };
 
     this.filterTaskList = debounce(this.filterTaskList, 500);
@@ -154,7 +146,6 @@ class QuerySampleStatus extends Component {
 
   navigateToDetail = barcodeId => {
     const { history } = this.props;
-    storeData('scanned_barcodeId', barcodeId);
     history.push(`/sample-identification/detail?barcodeId=${barcodeId}`);
   };
 
@@ -176,13 +167,13 @@ class QuerySampleStatus extends Component {
         type: FilterType.SEARCH,
         id: 'officerNames',
         title: 'Officer Name',
-        values: Array.from(new Set(taskList.map(item => item.officerName))),
+        values: Array.from(new Set(taskList.map(item => item.officerName).sort())),
       },
       {
         type: FilterType.SEARCH,
         id: 'labAnalystNames',
         title: 'Lab Analyst Name',
-        values: Array.from(new Set(taskList.map(item => item.officerName))),
+        values: Array.from(new Set(taskList.map(item => item.analystName).sort())),
       },
       {
         type: FilterType.SELECT,
@@ -233,6 +224,7 @@ class QuerySampleStatus extends Component {
         <div className="main-content workspace__main">
           <NavBar active="Query Sample Status" />
           <div className="contentWrapper">
+            <BreadCrumb page="Query Sample Status" parent="Sample Management" />
             <div className="main-title">
               <h1>Query Sample Status</h1>
             </div>
@@ -268,8 +260,10 @@ class QuerySampleStatus extends Component {
                 />
               </div>
             </div>
-            <div style={{ fontSize: `${fontSize}px` }}>
-              <DataTable data={filteredTaskList} columns={columns} />
+            <div className="paddingBottom50 tabsContainer">
+              <div style={{ fontSize: `${fontSize}px` }}>
+                <DataTable data={filteredTaskList} columns={columns} />
+              </div>
             </div>
             <InPageLoading isLoading={isLoading} />
             <Footer />

@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import { ReactComponent as SearchIcon } from 'assets/svg/search.svg';
 import { toast } from 'react-toastify';
-import { getEmailGroupsLOV } from 'services/LOV/sampleInspectionForm';
+import { getEmailGroupsLOV } from 'services/sampleIdentification';
 
 // import './style.scss';
 
@@ -20,8 +20,7 @@ class CertificationTab extends Component {
 
   async componentDidMount() {
     const statusResponse = await getEmailGroupsLOV();
-    const emailGroupLOV =
-      statusResponse.status === 200 && statusResponse.data.status === 'Pass' ? statusResponse.data.list : [];
+    const emailGroupLOV = statusResponse.status === 200 ? statusResponse.data : [];
 
     this.setState({
       emailGroupLOV,
@@ -156,12 +155,12 @@ class CertificationTab extends Component {
                         checked={isEmailChecked}
                         onChange={this.toggleEmail}
                       />
-                      <span className="checkmark"></span>
+                      <span className="checkmark" />
                     </label>
                   </div>
                 </div>
                 <div className="col-md-4 col-xl-3">
-                  <div className="searchToken shadow-sm show">
+                  <div className={`searchToken shadow-sm ${isEmailChecked ? 'show' : ''}`}>
                     <div className="searchWrapper">
                       <input
                         type="text"
@@ -185,7 +184,7 @@ class CertificationTab extends Component {
                             />
                             <label className="custom-control-label" htmlFor={`email_group_check_${i}`}>
                               <p className="font-weight-bold mb-0">{group.configGroup}</p>
-                              {filteredEmailGroups[i].userNameList.split(',').map((email, k) => (
+                              {filteredEmailGroups[i].userNameList.map((email, k) => (
                                 <p className="small-grey-text mb-0" key={`email_group_${i}_${k}`}>
                                   {email}
                                 </p>
@@ -202,7 +201,7 @@ class CertificationTab extends Component {
                     selectedEmailGroup.map((item, index) => (
                       <label className="email-groups mr-2 bg-light-blue" key={`certified_emails_${index.toString()}`}>
                         {item}
-                        <span onClick={() => this.onSelectEmailGroup(item)} className="btn">
+                        <span onClick={() => this.onSelectEmailGroup(item)} className="ml-3">
                           X
                         </span>
                       </label>

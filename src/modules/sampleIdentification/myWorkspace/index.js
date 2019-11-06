@@ -4,15 +4,14 @@
 /* eslint-disable react/jsx-fragments */
 import React, { Fragment, Component } from 'react';
 import { withRouter } from 'react-router-dom';
-import { storeData } from 'utils';
 
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
 import Footer from 'components/ui/footer';
 import DataTable from 'components/common/data-table';
 import InPageLoading from 'components/common/inPageLoading';
+import BreadCrumb from 'components/ui/breadcrumb';
 import { connect } from 'react-redux';
-import { debounce } from 'lodash';
 import { sampleMyWorkspaceSearch, sampleMyWorkspaceFilter } from './action';
 
 import './style.scss';
@@ -42,7 +41,6 @@ class MyWorkspace extends Component {
 
   navigateToDetail = barcodeId => {
     const { history } = this.props;
-    storeData('scanned_barcodeId', barcodeId);
     history.push(`/sample-identification/detail?barcodeId=${barcodeId}`);
   };
 
@@ -93,11 +91,14 @@ class MyWorkspace extends Component {
         <div className="main-content workspace__main">
           <NavBar active="My Workspace" />
           <div className="contentWrapper">
+            <BreadCrumb page="My Workspace" parent="Sample Management" />
             <div className="main-title">
               <h1>My Workspace</h1>
             </div>
-            <div style={{ fontSize: `${fontSize}px` }}>
-              <DataTable data={filteredTaskList} columns={columns} getTrProps={this.getTrProps} />
+            <div className="paddingBottom50 tabsContainer">
+              <div style={{ fontSize: `${fontSize}px` }}>
+                <DataTable data={filteredTaskList} columns={columns} getTrProps={this.getTrProps} />
+              </div>
             </div>
             <InPageLoading isLoading={isLoading} />
             <Footer />

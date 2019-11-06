@@ -1,6 +1,8 @@
 import { request } from 'utils/request';
 
 const VECTOR_INSPECTION_API = {
+  GET_QUERY_INSPECTION_FORM_STATUSES: '/vcs2/app/inspmgmt/queryinspectionform/listing',
+  GET_QUERY_INSPECTION_FORM_DETAIL: '/vcs2/app/inspmgmt/queryinspectionform/detail',
   GET_DEPOSIT_LISTING: '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/sample/deposit/listing',
   GET_SEND_LISTING: '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/sample/send/listing',
   VALIDATE_BARCODE_DEPOSIT:
@@ -12,6 +14,34 @@ const VECTOR_INSPECTION_API = {
   GET_PENDING_SOF_LISTING: '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/sof/listing',
   GET_SOF_DETAIL: '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/sof/detail',
 };
+
+export const getQueryInspectionFormDetail = (
+  data = {
+    object: {
+      value: {
+        inspectionId: 'VC-20215-11700',
+      },
+    },
+  },
+) =>
+  request({
+    url: VECTOR_INSPECTION_API.GET_QUERY_INSPECTION_FORM_DETAIL,
+    method: 'POST',
+    data,
+    functionName: 'viewQueryInspectionFormDetail',
+  });
+
+export const getQueryInspectionFormStatuses = (
+  data = {
+    roCdList: ['string'],
+  },
+) =>
+  request({
+    url: VECTOR_INSPECTION_API.GET_QUERY_INSPECTION_FORM_STATUSES,
+    method: 'POST',
+    data,
+    functionName: 'listQueryInspectionForm',
+  });
 
 export const getDepositListingService = () =>
   request({

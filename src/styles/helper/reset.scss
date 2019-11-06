@@ -49,35 +49,35 @@ fieldset legend {
 
 ::-webkit-selection {
 	background: $second_color;
-	color: $white;
+	color: $text-white;
 }
 
 ::-moz-selection {
 	background: $second_color;
-	color: $white;
+	color: $text-white;
 }
 
 ::selection {
 	background: $second_color;
-	color: $white;
+	color: $text-white;
 }
 
 ::-webkit-input-placeholder {
 	-webkit-transition: text-indent .5s ease, color .5s ease;
 	transition: text-indent .5s ease, color .5s ease;
-	color: #969696
+	color: $text-medium-grey;
 }
 
 input::-moz-placeholder {
 	-webkit-transition: text-indent .5s ease, color .5s ease;
 	transition: text-indent .5s ease, color .5s ease;
-	color: #969696
+	color: $text-medium-grey;
 }
 
 input::ms-input-placeholder {
 	-webkit-transition: text-indent .5s ease, color .5s ease;
 	transition: text-indent .5s ease, color .5s ease;
-	color: #969696
+	color: $text-medium-grey;
 }
 
 [placeholder]:focus::-webkit-input-placeholder {
@@ -165,7 +165,7 @@ select {
 	height: 40px;
 	background-repeat: no-repeat;
 	background-position: center center;
-	color: $white;
+	color: $text-white;
 
 	&:hover {
 		opacity: 0.8;

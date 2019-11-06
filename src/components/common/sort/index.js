@@ -99,7 +99,7 @@ class Sort extends Component {
                   })}
                 </ul>
               </div>
-              <div className="sortBtnsCont clearfix">
+              <div className="sortBtnsCont">
                 <div className="sortBtns">
                   <a
                     href="#"
@@ -118,6 +118,7 @@ class Sort extends Component {
                     Descending
                   </a>
                 </div>
+                <div className="clearfix"></div>
               </div>
             </div>
           </div>

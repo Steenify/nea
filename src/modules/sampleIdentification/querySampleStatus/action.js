@@ -2,6 +2,18 @@ import { getQueriesStatus } from 'services/sampleIdentification';
 import { actionCreator, sortFunc, dateTimeFormatStrings, actionTryCatchCreator } from 'utils';
 import Moment from 'moment';
 
+export const defaultFilterValue = {
+  sortValue: {
+    id: 'breedingDectionDate',
+    label: 'Breeding Detection',
+    desc: false,
+  },
+  filterValue: null,
+  datePickerValue: null,
+  searchText: '',
+  searchType: 'barcodeId',
+};
+
 export const SAMPLE_QUERY_STATUS_FILTER = 'SAMPLE_QUERY_STATUS_FILTER';
 export const sampleQueryStatusFilter = ({ searchText, searchType, sortValue, filterValue, datePickerValue }) => (
   dispatch,
@@ -70,15 +82,7 @@ export const sampleQueryStatusSearch = () => async dispatch => {
       type: SAMPLE_QUERY_STATUS_SEARCH.SUCCESS,
       payload: data.sampleIdList,
     });
-    dispatch(
-      sampleQueryStatusFilter({
-        sortValue: {
-          id: 'breedingDectionDate',
-          label: 'Breeding Detection',
-          desc: false,
-        },
-      }),
-    );
+    dispatch(sampleQueryStatusFilter(defaultFilterValue));
   };
   const onError = error => {
     dispatch({

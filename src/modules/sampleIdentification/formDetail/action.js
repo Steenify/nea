@@ -1,10 +1,11 @@
 /* eslint-disable no-console */
 /* eslint-disable operator-linebreak */
 import { getSampleInfo, certifyFindings, submitFindingService } from 'services/sampleIdentification';
+import { getQueryInspectionFormDetail } from 'services/vectorInspection';
 import { actionCreator, actionTryCatchCreator } from 'utils';
 
 export const GET_SAMPLE_INFO = actionCreator('GET_SAMPLE_INFO');
-export const getSampleInfoWithBarcodeId = params => async dispatch => {
+export const getFormDetailAction = params => async dispatch => {
   const onPending = () => {
     dispatch({
       type: GET_SAMPLE_INFO.PENDING,
@@ -22,7 +23,13 @@ export const getSampleInfoWithBarcodeId = params => async dispatch => {
       payload: error,
     });
   };
-  await actionTryCatchCreator(getSampleInfo(params), onPending, onSuccess, onError);
+
+  const { barcodeId } = params;
+  if (barcodeId) {
+    await actionTryCatchCreator(getSampleInfo(params), onPending, onSuccess, onError);
+  } else {
+    await actionTryCatchCreator(getQueryInspectionFormDetail(params), onPending, onSuccess, onError);
+  }
 };
 
 export const FORM_DETAIL_CERTIFY_FINDINGS = actionCreator('FORM_DETAIL_CERTIFY_FINDINGS');
