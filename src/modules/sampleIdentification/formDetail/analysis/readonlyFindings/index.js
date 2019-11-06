@@ -146,7 +146,7 @@ class ReadOnlyFindings extends React.PureComponent {
     const checkFindingStatus = !findingStatus || findingStatus === 'Pending' || findingStatus === 'Identified';
     return (
       <div>
-        <div className="row section-header">
+        <div className="row section">
           <div className="col-6 d-flex flex-column justify-content-center">
             <div className="d-flex row">
               <div className="col-md-4 col-xl-3">
@@ -195,7 +195,7 @@ class ReadOnlyFindings extends React.PureComponent {
               )}
             </div>
             <div className="col-8">
-              <div className="row">
+              <div className="row details-info">
                 <div className="col-6">
                   <div className="label-group details-info">
                     <label className="small-grey-text mb-0">Species</label>
@@ -236,7 +236,7 @@ class ReadOnlyFindings extends React.PureComponent {
             </div>
           </div>
         )}
-        {checkFindingStatus && (
+        {!checkFindingStatus && (
           <div className="row section">
             <div className="col-md-12 col-xl-6">
               <div className="label-group details-info">

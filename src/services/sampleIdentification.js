@@ -11,6 +11,7 @@ const SAMPLE_IDENTIFICATION_API = {
   SUBMIT_RECEIVED_SAMPLE: '/vcs2/app/sampleId/recSamp/submitReceivedSamples',
   CERTIFY_FINDINGS: '/vcs2/app/sampleId/identify/certifyInspectionForm',
   SUBMIT_FINDINGS: '/vcs2/app/sampleId/identify/submitFindings',
+  GET_EMAIL_GROUPS: '/vcs2/app/sampleId/identify/getCertifyGroups',
 };
 
 export const getListTasksClaim = (data = { roCdList: ['string'] }) =>
@@ -124,4 +125,11 @@ export const submitFindingService = (
     method: 'POST',
     data,
     functionName: 'submitFindings',
+  });
+
+export const getEmailGroupsLOV = () =>
+  request({
+    url: SAMPLE_IDENTIFICATION_API.GET_EMAIL_GROUPS,
+    method: 'GET',
+    functionName: 'getCertifyGroups',
   });

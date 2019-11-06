@@ -1,6 +1,14 @@
 import { getListTasksClaim, claimSampleService } from 'services/sampleIdentification';
 import { actionCreator, sortFunc, actionTryCatchCreator } from 'utils';
-import { toast } from 'react-toastify';
+
+export const defaultFilterValue = {
+  sortValue: {
+    id: 'breedingDectionDate',
+    label: 'Breeding Detection',
+    desc: false,
+  },
+  selectedRegion: '',
+};
 
 export const SAMPLE_TASK_FILTER = 'SAMPLE_TASK_FILTER';
 export const sampleTaskFilter = data => (dispatch, getState) => {
@@ -43,16 +51,7 @@ export const sampleTaskSearch = () => async dispatch => {
       type: SAMPLE_TASK_SEARCH.SUCCESS,
       payload: data.claimTaskVOs,
     });
-    dispatch(
-      sampleTaskFilter({
-        sortValue: {
-          id: 'breedingDectionDate',
-          label: 'Breeding Detection',
-          desc: false,
-        },
-        selectedRegion: '',
-      }),
-    );
+    dispatch(sampleTaskFilter(defaultFilterValue));
   };
   const onError = error => {
     dispatch({

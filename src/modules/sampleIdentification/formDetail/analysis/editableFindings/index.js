@@ -10,7 +10,7 @@ import {
   SampleTreatmentLOV,
 } from 'constants/data-list';
 
-import { getFindingStatusLOV } from 'services/LOV/sampleInspectionForm';
+import { getFindingStatusLOV, getSpecimenLOV } from 'services/LOV/sampleInspectionForm';
 import DropBox from 'components/common/dropbox';
 import CustomModal from 'components/common/modal';
 
@@ -44,6 +44,8 @@ class EditableFindings extends React.Component {
       finding: { specimenName, speciesName },
     } = this.props;
     const statusResponse = await getFindingStatusLOV();
+
+    const specimenResponse = await getSpecimenLOV();
 
     this.setState({
       statusLOV: statusResponse.status === 200 ? statusResponse.data : [],
@@ -379,7 +381,7 @@ class EditableFindings extends React.Component {
             const checkStatusInvalid = values.findingStatus !== 'Pending' && values.findingStatus !== 'Identified';
             return (
               <Form>
-                <div className="row section-header">
+                <div className="row section">
                   <div className="col-md-9 col-xl-6 d-flex flex-column justify-content-center">
                     <div className="row nea-select-box form-group">
                       <div className="col-md-3 col-xl-3  d-flex flex-column justify-content-center">
@@ -711,6 +713,7 @@ class EditableFindings extends React.Component {
         />
         <CustomModal
           isOpen={isShowRemoveModal}
+          type="system-modal"
           headerTitle="Confirm remove finding."
           cancelTitle="Cancel"
           onCancel={() => this.setState({ isShowRemoveModal: false })}
