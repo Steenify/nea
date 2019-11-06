@@ -269,7 +269,10 @@ class QueryRodentInspection extends Component {
 
   render() {
     const { searchText, sortValue } = this.state;
-    const { fontSize } = this.props;
+    const {
+      fontSize,
+      ui: { isLoading },
+    } = this.props;
     return (
       <Fragment>
         <Header />
@@ -314,7 +317,7 @@ class QueryRodentInspection extends Component {
             <div style={{ fontSize: `${fontSize}px` }}>
               <DataTable data={[]} columns={columns} />
             </div>
-            <InPageLoading isLoading={false} />
+            <InPageLoading isLoading={isLoading} />
             <Footer />
           </div>
         </div>
@@ -323,8 +326,9 @@ class QueryRodentInspection extends Component {
   }
 }
 
-const mapStateToProps = ({ global }, ownProps) => ({
+const mapStateToProps = ({ global, vectorInspectionReducers: { queryRodentInspection } }, ownProps) => ({
   ...ownProps,
+  ...queryRodentInspection,
   fontSize: global.ui.fontSize,
 });
 

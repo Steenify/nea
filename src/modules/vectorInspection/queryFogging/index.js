@@ -215,7 +215,10 @@ class QueryFogging extends Component {
 
   render() {
     const { searchText, sortValue } = this.state;
-    const { fontSize } = this.props;
+    const {
+      fontSize,
+      ui: { isLoading },
+    } = this.props;
     return (
       <Fragment>
         <Header />
@@ -260,7 +263,7 @@ class QueryFogging extends Component {
             <div style={{ fontSize: `${fontSize}px` }}>
               <DataTable data={[]} columns={columns} />
             </div>
-            <InPageLoading isLoading={false} />
+            <InPageLoading isLoading={isLoading} />
             <Footer />
           </div>
         </div>
@@ -269,8 +272,9 @@ class QueryFogging extends Component {
   }
 }
 
-const mapStateToProps = ({ global }, ownProps) => ({
+const mapStateToProps = ({ global, vectorInspectionReducers: { queryFogging } }, ownProps) => ({
   ...ownProps,
+  ...queryFogging,
   fontSize: global.ui.fontSize,
 });
 

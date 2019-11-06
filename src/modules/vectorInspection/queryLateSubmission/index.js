@@ -209,7 +209,10 @@ class QueryLateSubmission extends Component {
 
   render() {
     const { searchText, sortValue } = this.state;
-    const { fontSize } = this.props;
+    const {
+      fontSize,
+      ui: { isLoading },
+    } = this.props;
     return (
       <Fragment>
         <Header />
@@ -254,7 +257,7 @@ class QueryLateSubmission extends Component {
             <div style={{ fontSize: `${fontSize}px` }}>
               <DataTable data={[]} columns={columns} />
             </div>
-            <InPageLoading isLoading={false} />
+            <InPageLoading isLoading={isLoading} />
             <Footer />
           </div>
         </div>
@@ -263,8 +266,9 @@ class QueryLateSubmission extends Component {
   }
 }
 
-const mapStateToProps = ({ global }, ownProps) => ({
+const mapStateToProps = ({ global, vectorInspectionReducers: { queryLateSubmission } }, ownProps) => ({
   ...ownProps,
+  ...queryLateSubmission,
   fontSize: global.ui.fontSize,
 });
 
