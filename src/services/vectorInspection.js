@@ -11,6 +11,7 @@ const VECTOR_INSPECTION_API = {
   SUBMIT_SEND: '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/sample/send/submit',
   GET_PENDING_SOF_LISTING: '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/sof/listing',
   GET_SOF_DETAIL: '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/sof/detail',
+  GET_TRACK_LISTING: '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/sample/track/listing',
 };
 
 export const getDepositListingService = () =>
@@ -92,6 +93,14 @@ export const getSOFDetailService = data =>
   request({
     host: 'https://virtserver.swaggerhub.com',
     url: VECTOR_INSPECTION_API.GET_SOF_DETAIL,
+    method: 'POST',
+    data,
+  });
+
+export const getTrackListingService = data =>
+  request({
+    host: 'https://virtserver.swaggerhub.com',
+    url: VECTOR_INSPECTION_API.GET_TRACK_LISTING,
     method: 'POST',
     data,
   });

@@ -1,4 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { connect } from 'react-redux';
+import { withRouter } from 'react-router-dom';
+import { useDebounce } from 'use-debounce';
 
 import Header from 'components/ui/header';
 import NavBar from 'components/ui/navbar';
@@ -10,6 +13,8 @@ import DataTable from 'components/common/data-table';
 import Footer from 'components/ui/footer';
 
 import './style.scss';
+
+import * as action from './action';
 
 const searchData = [
   {
@@ -33,7 +38,7 @@ const searchData = [
 const columns = [
   {
     Header: 'Breeding Detection',
-    accessor: 'breedingDectionDate',
+    accessor: 'breedingDetectionDateTime',
   },
   {
     Header: 'Inspection ID',
@@ -54,7 +59,7 @@ const columns = [
   },
   {
     Header: 'Deposited by',
-    accessor: 'depositedBy',
+    accessor: 'depositorName',
   },
   {
     Header: 'Sender Name',
@@ -62,47 +67,46 @@ const columns = [
   },
   {
     Header: 'Sent as at',
-    accessor: 'sentAsAt',
+    accessor: 'sendDateTime',
   },
   {
     Header: 'Received by EHI as at',
-    accessor: 'receivedByEHIAsAt',
+    accessor: 'receivedDateTime',
   },
   {
     Header: 'Identification Status',
-    accessor: 'identificationStatus',
+    accessor: 'sampleStatusDesc',
   },
 ];
 
-const data = [
+const filterValues = [
   {
     type: FilterType.SELECT,
-    id: 'regions',
-    title: 'RO',
-    values: ['CRO', 'ERO', 'WRO'],
-  },
-  {
-    type: FilterType.SEARCH,
-    id: 'officerNames',
-    title: 'Officer Name',
-    values: ['Sending to EHI', 'Received by EHI', 'Pending Identification', 'Identified', 'Rejected'],
-  },
-  {
-    type: FilterType.SEARCH,
-    id: 'labAnalystNames',
-    title: 'Lab Analyst Name',
-    values: ['Sending to EHI', 'Received by EHI', 'Pending Identification', 'Identified', 'Rejected'],
+    title: 'Sample Status',
+    id: 'receivedDateTime',
+    values: [
+      'Collected by Officer',
+      'Deposited by Officer',
+      'Rejected by Sender',
+      'Sent to EHI',
+      'Received by EHI',
+      'Rejected by EHI',
+    ],
   },
   {
     type: FilterType.SELECT,
-    id: 'statuses',
-    title: 'Status',
-    values: ['Sending to EHI', 'Received by EHI', 'Pending Identification', 'Identified', 'Rejected'],
+    title: 'Identification Status',
+    id: 'sampleStatusDesc',
+    values: ['ID Pending', 'ID Completed'],
   },
 ];
 
-const TrackSampleStatus = () => {
-  const [filterValue, setFilterValue] = useState();
+const TrackSampleStatus = props => {
+  const {
+    getTrackListingAction,
+    getTrackListingFilterAction,
+    data: { samples, filteredSamples },
+  } = props;
 
   const [sortValue, setSortValue] = useState({
     id: 'breedingDectionDate',
@@ -110,15 +114,44 @@ const TrackSampleStatus = () => {
     desc: false,
   });
 
-  const onChangeFilter = async data => {
-    await setFilterValue(data);
+  const [filterValue, setFilterValue] = useState();
 
-    console.log(filterValue);
+  const [searchText, setSearchText] = useState('');
+
+  const [debounceSearchText] = useDebounce(searchText, 1000);
+
+  const [searchType, setSearchType] = useState('inspectionId');
+
+  const onChangeFilter = data => {
+    setFilterValue(data);
   };
 
   const onChangeSort = value => {
     setSortValue(value);
   };
+
+  const onChangeText = text => {
+    setSearchText(text);
+  };
+
+  const onChangeSearchType = event => {
+    setSearchType(event.target.value);
+  };
+
+  const filterSample = () => {
+    getTrackListingFilterAction({ searchText, searchType, sortValue, filterValue });
+  };
+
+  useEffect(() => {
+    getTrackListingAction({
+      startDate: 'string',
+      endDate: 'string',
+    });
+  }, []);
+
+  useEffect(() => {
+    filterSample();
+  }, [debounceSearchText, searchType, sortValue, filterValue]);
 
   return (
     <>
@@ -136,8 +169,14 @@ const TrackSampleStatus = () => {
 
           <div className="navbar navbar-expand filterMainWrapper">
             <div className="collapse navbar-collapse">
-              <SearchBox placeholder="Search by keyword" searchTypes={searchData} />
-              <Filter className="navbar-nav filterWrapper" data={data} onChange={onChangeFilter} />
+              <SearchBox
+                placeholder="Search by keyword"
+                searchTypes={searchData}
+                value={searchText}
+                onChangeText={onChangeText}
+                onChangeSearchType={onChangeSearchType}
+              />
+              <Filter className="navbar-nav filterWrapper" data={filterValues} onChange={onChangeFilter} />
               <Sort
                 className="navbar-nav sortWrapper"
                 data={columns}
@@ -148,7 +187,7 @@ const TrackSampleStatus = () => {
             </div>
           </div>
           <div>
-            <DataTable data={[]} columns={columns} />
+            <DataTable data={filteredSamples} columns={columns} />
           </div>
           <Footer />
         </div>
@@ -157,4 +196,17 @@ const TrackSampleStatus = () => {
   );
 };
 
-export default TrackSampleStatus;
+const mapStateToProps = ({ global, vectorInspectionReducers: { trackStatus } }) => ({
+  ...global,
+  ...trackStatus,
+});
+
+const mapDispatchToProps = {
+  getTrackListingAction: action.getTrackListingAction,
+  getTrackListingFilterAction: action.getTrackListingFilterAction,
+};
+
+export default connect(
+  mapStateToProps,
+  mapDispatchToProps,
+)(withRouter(TrackSampleStatus));
