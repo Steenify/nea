@@ -413,7 +413,7 @@ const NavBar = props => {
                 className={`${menu.className} ${active === menu.name ? 'active' : ''}`}
               >
                 {menu.name}
-                <ul className="subNav">
+                <ul className="subNav subNavCont">
                   {menu.subMenus &&
                     menu.subMenus.map((subMenu, sIndex) => (
                       <li

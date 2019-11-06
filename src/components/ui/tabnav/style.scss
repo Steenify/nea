@@ -35,7 +35,7 @@
 	}
 	.tab-content {
 		margin-top: 30px;
-		.tab-pane__title { font-family: $fontBold; font-size: $font_size_l; padding: 15px 30px; margin-bottom: 0; background-color: $bg-blue; color: $text-white; }
+		.tab-pane__title { font-family: $fontBold; font-size: $font_size_l; padding: 17px 30px; margin-bottom: 0; background-color: $bg-blue; color: $text-white; }
 	}
 	&.active a {
 		color: $bg-blue;

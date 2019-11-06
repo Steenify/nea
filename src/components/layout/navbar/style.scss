@@ -18,18 +18,17 @@
 
 			& .leftNavTitle {
 				color: $text-white;
-				padding: 20px 20px 15px 20px;
+				padding: 20px;
 				border-bottom: solid 1px $border-white;
 				font-size: $font_size_xl;
 				line-height: 25px;
 			}
 
 			.leftNav {
-				margin-top: 10px;
+				margin-top: 30px;
 
 				& li {
 					color: $text-white;
-					padding: 12px 20px 10px 50px;
 					font-size: $font_size;
 					margin-bottom: 1px;
 
@@ -56,23 +55,28 @@
 					&.active,
 					&:hover {
 						background-color: $bg-green;
+						& a {
+							color: #006FA0;
+						}
 					}
 
 					& a {
 						display: block;
 						color: $text-white;
+						padding: 11px 30px 9px 55px;
+						font-family: $fontBold;
 					}
 				}
 			}
 
-			.subNav {
-				& li {
-					padding: 10px 10px;
-					font-size: $font_size_sm;
-				}
+			.subNavCont {
+				background-color: $bg-bondi-blue;
+			}
 
-				&:hover {
-					background-color: transparent !important;
+			.subNav {
+				& li a {
+					font-size: $font_size_sm;
+					font-family: $fontReg;
 				}
 			}
 		}

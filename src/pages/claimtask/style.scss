@@ -71,8 +71,7 @@
 				margin-right: 20px;
 				font-size: $font_size_xl;
 
-				&.active,
-				&:hover {
+				&.active {
 					border-bottom: solid 2px $border-blue;
 				}
 			}

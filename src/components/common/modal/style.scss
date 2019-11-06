@@ -1,6 +1,10 @@
 @import 'styles/var.scss';
 @import 'styles/helper/buttons.scss';
 
+.modal-backdrop.show {
+	opacity: 0.3;
+}
+
 .modal {
 	.modal-dialog {
 		width: -webkit-min-content;
@@ -19,6 +23,13 @@
 	.modal-content {
 		border: none;
 		padding: 0;
+	}
+
+	.modal-content {
+		border: 1px solid $border-grey;
+		-webkit-box-shadow: 0px 1px 10px 0px rgba(0, 0, 0, 0.14);
+		-moz-box-shadow: 0px 1px 10px 0px rgba(0, 0, 0, 0.14);
+		box-shadow: 0px 1px 10px 0px rgba(0, 0, 0, 0.14);
 	}
 
 	.modal-body {
