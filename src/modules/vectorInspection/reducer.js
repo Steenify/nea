@@ -1,5 +1,8 @@
 import { combineReducers } from 'redux';
 import groundSurveillanceListing from './groundSurveillance/reducer';
+import groundSurveillanceDetail from './groundSurveillanceDetail/reducer';
+import queryInspectionFormStatus from './queryInspectionFormStatus/reducer';
+import queryInspectionFormDetail from './queryInspectionFormDetail/reducer';
 import depositSendSamples from './deposit-send-samples/reducer';
 import officerWorkspace from './officerWorkspace/reducer';
 import officerSof from './officerSof/reducer';
@@ -11,6 +14,9 @@ import queryLateSubmission from './queryLateSubmission/reducer';
 
 export default combineReducers({
   groundSurveillanceListing,
+  groundSurveillanceDetail,
+  queryInspectionFormStatus,
+  queryInspectionFormDetail,
   depositSendSamples,
   officerWorkspace,
   officerSof,

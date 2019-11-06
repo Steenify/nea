@@ -14,8 +14,6 @@ import { getFindingStatusLOV, getSpecimenLOV } from 'services/LOV/sampleInspecti
 import DropBox from 'components/common/dropbox';
 import CustomModal from 'components/common/modal';
 
-// import { submitFindingAction } from '../../action';
-
 const LarvalInstars = ['1', '2', '3', '4'];
 
 const initialState = {

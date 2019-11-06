@@ -50,7 +50,7 @@ export const getGroundSurveillanceListingAction = () => async dispatch => {
   const onSuccess = data => {
     dispatch({
       type: GET_GROUND_SURVEILLANCE_LISTING.SUCCESS,
-      payload: data.inspections,
+      payload: data.clusters,
     });
     dispatch(groundSurveillanceListingFilterAction(defaultFilterValue));
   };

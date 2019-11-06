@@ -87,7 +87,7 @@ const Login = ({ history, updateUserRoleAction }) => {
                       <button
                         onClick={handleLogin}
                         token="eyJlbmMiOiJBMjU2R0NNIiwiYWxnIjoiUlNBLU9BRVAtMjU2In0.mpUaB8VfISauYblSNhyXn-rvU7FiVaQHQ8s9-rQu7WdVSV-4J-P25YacM33cWSpiUE4eNkG5XCUaeAfnoZfqeoZQ5Dt_9LrNTrFqV_Ss21aJiJF6GLLUr1aVx73U0k779AKuSY9YEhMnAFDJFEoJdMPMJD0qH1ddI_Ak9fgdRhL3PQQq4DAFzMeXfe0bGrHdQHBAq91aKbUp4O1zW0-NrvzXhOaLjr4Jio-aUrXg-CKGVMPs7QNnaPVKPDoYm0HElynzFb-dPaefvnxhOO_psoYnQAKpxa21_cVbB6ZSQAPqVy5eizFUTf7GopiT844k3rl1Qv--Yx55a14_wDqWwg.PUwPPUG4aZ7WX_gieP9NJcUkF-Bvx70H2CqMk7JEHI4.LrYuj7IXMeS9UJAXD5SOMYV9Zr-Zi9VDcROFbF5vgcOwP4O4O4qFpps4vcpAIIqbvMYtn-sxGdlaqknIzv1KK-WLzQWJxIfjUA6eZrkgzhdv20YugFIUUA96VwOjxUFLantdYvHCZBo3Z-F3nuKzmYgEWWWDzznQkKSU-BfB0Yqmn-9LT-wmpmTxtzVKvLuhj-Jccp36-LPDjQPTsb7l97ovDY3Cg2lGdOZd53R3sGzO5dB2T0pomNhrsPuSTL3LEPYVDYrI_XF8D_tvDcqpyvY_iI7IjfWDoRGuNfuTIup1CktNIPlfBl8IhzEQlHiAVwdWFHMWe70G27RHTWIJjo0GLptep2BalFSsOsA0tAzlNt0nGY7OFZ9FTxhrKS0SdncxDCGVWr2lnIbSeFkYWLSZAJMWfMsorGBgQ2mOS-XJrTxZa7ai1C-JqmfC87kn718buUNwBYtGkKRrvnbAfIM_kt8bDdYXwlhP2lYD1i27yhLFlenKzV9eUdTlKRA.DoQ_H8D_thprnueo9M6gZg"
-                        data-role={UserRole.Team_Leader}
+                        data-role={UserRole.RO_TL}
                         type="button"
                         className="btn btn-pri mb-3"
                       >
@@ -103,6 +103,28 @@ const Login = ({ history, updateUserRoleAction }) => {
                         className="btn btn-pri mb-3"
                       >
                         Sign in Manager
+                      </button>
+                    </div>
+                    <div className="">
+                      <button
+                        onClick={handleLogin}
+                        token=""
+                        data-role={UserRole.RCU_Officer}
+                        type="button"
+                        className="btn btn-pri mb-3"
+                      >
+                        Sign in RCU Officer
+                      </button>
+                    </div>
+                    <div className="">
+                      <button
+                        onClick={handleLogin}
+                        token=""
+                        data-role={UserRole.RCU_TL}
+                        type="button"
+                        className="btn btn-pri mb-3"
+                      >
+                        Sign in RCU TL
                       </button>
                     </div>
                   </div>

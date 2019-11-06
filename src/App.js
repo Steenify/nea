@@ -25,7 +25,10 @@ import SampleDetail from 'modules/sampleIdentification/formDetail';
 import ReceiveSample from 'modules/sampleIdentification/receiveSample';
 
 // Vector Inspection
+import GroundSurveillanceDetail from 'modules/vectorInspection/groundSurveillanceDetail';
 import GroundSurveillanceListing from 'modules/vectorInspection/groundSurveillance';
+import VectorQueryInspectionFormStatus from 'modules/vectorInspection/queryInspectionFormStatus';
+import VectorQueryInspectionFormDetail from 'modules/vectorInspection/queryInspectionFormDetail';
 import DepositSendSamples from 'modules/vectorInspection/deposit-send-samples';
 import OfficerWorkspace from 'modules/vectorInspection/officerWorkspace';
 import OfficerSof from 'modules/vectorInspection/officerSof';
@@ -66,6 +69,21 @@ const App = () => (
         {/* Vector Inspection */}
 
         <Route exact path="/vector-inspection/ground-surveillance-for-rcc" component={GroundSurveillanceListing} />
+        <Route
+          exact
+          path="/vector-inspection/ground-surveillance-for-rcc/detail"
+          component={GroundSurveillanceDetail}
+        />
+        <Route
+          exact
+          path="/vector-inspection/query-inspection-form-status"
+          component={VectorQueryInspectionFormStatus}
+        />
+        <Route
+          exact
+          path="/vector-inspection/query-inspection-form-status/detail"
+          component={VectorQueryInspectionFormDetail}
+        />
         <Route exact path="/vector-inspection/deposit-send-samples" component={DepositSendSamples} />
         <Route exact path="/vector-inspection/officer-workspace" component={OfficerWorkspace} />
         <Route exact path="/vector-inspection/officer-sof" component={OfficerSof} />

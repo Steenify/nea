@@ -129,7 +129,7 @@ class ReceiveSample extends Component {
     let className = '';
     if (rowInfo) {
       if (rowInfo.row._original.isUrgentCase) {
-        className += 'bg-urgent';
+        className += 'bg-danger';
       }
       if (scannedSample && rowInfo.row.barcodeId === scannedSample.barcodeId) {
         className += ' selected';

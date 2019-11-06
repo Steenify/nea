@@ -63,11 +63,14 @@
 			& {
 				background-color: $bg-white;
 			}
-			&.bg-urgent {
-				background-color: #fff5f6 !important;
+			&.bg-success {
+				background-color: $bg-light-green !important;
 			}
-			&.bg-late {
-				background-color: #fffac2 !important;
+			&.bg-danger {
+				background-color: $bg-light-pink !important;
+			}
+			&.bg-warning {
+				background-color: $bg-light-yellow !important;
 			}
 			&.bg-scanned {
 				background-color: rgba(242, 242, 242, 1) !important;

@@ -37,9 +37,6 @@ const reducer = (state = initialState, action) => {
         ui: {
           isLoading: { $set: false },
         },
-        data: {
-          clusters: { $set: [] },
-        },
       });
     case GROUND_SURVEILLANCE_LISTING_FILTER:
       return update(state, {
