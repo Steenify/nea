@@ -180,7 +180,7 @@ const RO_Officer_Menu = [
       {
         name: 'Ground Surveilliance for RCC',
         type: MenuType.nav,
-        href: '',
+        href: '/vector-inspection/ground-surveillance-for-rcc',
       },
     ],
   },
@@ -256,7 +256,7 @@ const Team_Leader_Menu = [
       {
         name: 'Ground Surveilliance for RCC',
         type: MenuType.nav,
-        href: '',
+        href: '/vector-inspection/ground-surveillance-for-rcc',
       },
     ],
   },

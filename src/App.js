@@ -25,6 +25,7 @@ import SampleDetail from 'modules/sampleIdentification/formDetail';
 import ReceiveSample from 'modules/sampleIdentification/receiveSample';
 
 // Vector Inspection
+import GroundSurveillanceListing from 'modules/vectorInspection/groundSurveillance';
 import DepositSendSamples from 'modules/vectorInspection/deposit-send-samples';
 import OfficerWorkspace from 'modules/vectorInspection/officerWorkspace';
 import OfficerSof from 'modules/vectorInspection/officerSof';
@@ -36,7 +37,6 @@ import QueryFogging from 'modules/vectorInspection/queryFogging';
 import QueryAuditTask from 'modules/vectorInspection/queryAuditTask';
 import BlockChart from 'modules/vectorInspection/blockChart';
 import QueryLateSubmission from 'modules/vectorInspection/queryLateSubmission';
-import queryLateSubmission from 'modules/vectorInspection/queryLateSubmission';
 
 const App = () => (
   <Router>
@@ -64,6 +64,7 @@ const App = () => (
 
         {/* Vector Inspection */}
 
+        <Route exact path="/vector-inspection/ground-surveillance-for-rcc" component={GroundSurveillanceListing} />
         <Route exact path="/vector-inspection/deposit-send-samples" component={DepositSendSamples} />
         <Route exact path="/vector-inspection/officer-workspace" component={OfficerWorkspace} />
         <Route exact path="/vector-inspection/officer-sof" component={OfficerSof} />
@@ -73,7 +74,7 @@ const App = () => (
         <Route exact path="/vector-inspection/query-rodent-inspection" component={QueryRodentInspection} />
         <Route exact path="/vector-inspection/query-fogging" component={QueryFogging} />
         <Route exact path="/vector-inspection/query-audit-task" component={QueryAuditTask} />
-        <Route exact path="/vector-inspection/query-late-submission" component={queryLateSubmission} />
+        <Route exact path="/vector-inspection/query-late-submission" component={QueryLateSubmission} />
         <Route exact path="/vector-inspection/blockchart" component={BlockChart} />
 
         {/* Others */}
