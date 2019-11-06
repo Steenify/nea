@@ -41,7 +41,7 @@ const ActionModal = props => {
                 </form>
             </div> */}
         <div className="is-reject-form">
-          <p className="mb-4 bold-text">Reason</p>
+          <p className="mb-4 bold-font title">Reason</p>
           <div className="is-preview-upload">
             <p>Damaged / Broken / defaced barcode</p>
             <p>Others: Unofficial seal</p>
