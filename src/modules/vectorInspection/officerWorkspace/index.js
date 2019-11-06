@@ -81,7 +81,7 @@ class OfficerWorkspace extends Component {
               </div>
             </div>
             <div style={{ fontSize: `${fontSize}px` }}>
-              <DataTable data={inspections} columns={columns} getTrProps={this.getTrProps} title="Pending SOF" />
+              <DataTable data={inspections} columns={columns} title="Pending SOF" />
             </div>
             <InPageLoading isLoading={isLoading} />
             <Footer />

@@ -126,8 +126,8 @@ const ActionModal = props => {
                 </form>
             </div> */}
       </div>
-      <div className="modal-footer justify-content-end">
-        <button type="button" className="btn btn-light">
+      <div className="modal-footer justify-content-center">
+        <button type="button" className="btn btn-sec">
           Cancel
         </button>
         <button type="submit" className="btn btn-pri">

@@ -49,17 +49,17 @@ fieldset legend {
 
 ::-webkit-selection {
 	background: $second_color;
-	color: $white;
+	color: $text-white;
 }
 
 ::-moz-selection {
 	background: $second_color;
-	color: $white;
+	color: $text-white;
 }
 
 ::selection {
 	background: $second_color;
-	color: $white;
+	color: $text-white;
 }
 
 ::-webkit-input-placeholder {
@@ -164,7 +164,7 @@ select {
 	height: 40px;
 	background-repeat: no-repeat;
 	background-position: center center;
-	color: $white;
+	color: $text-white;
 
 	&:hover {
 		opacity: 0.8;

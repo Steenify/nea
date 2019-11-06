@@ -493,7 +493,7 @@ class Detailpage extends Component {
                       <div className="accordion is-edit" >
                         <div id="habitat3">
                           <div className="accordion-header">
-                            <span className="">Barcode ID: </span><span className="font-weight-bold">CRO-A123459-19</span><span className="badge badge-purple">Sending to EHI</span>
+                            <span className="">Barcode ID: </span><span className="font-weight-bold">CRO-A123459-19</span><span className="badge badge-light">Sending to EHI</span>
                           </div>
                         </div>
                         <UncontrolledCollapse toggler="#habitat3">

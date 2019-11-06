@@ -9,7 +9,7 @@ class BinaryImageGallery extends Component {
     this.state = {
       isOpen: false,
       currentIndex: 0,
-      imageSrcs: fileIdList.map(() => ({ src: '' })),
+      imageSrcs: (fileIdList || []).map(() => ({ src: '' })),
     };
   }
 

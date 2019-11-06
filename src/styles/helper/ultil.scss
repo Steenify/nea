@@ -1371,7 +1371,7 @@ body {
 	padding: 0;
 	font-family: 'LATORegular';
 	font-size: 15px;
-	color: #000;
+	color: $text-black;
 	font-weight: 500;
 	overflow-x: hidden;
 }
@@ -1385,8 +1385,15 @@ ul {
 a,
 a:hover {
 	text-decoration: none;
-	color: #000;
 	display: block;
+}
+
+a {
+	color:$text-bondi-blue;
+}
+
+a:hover{
+	color: $text-black;
 }
 
 .hidden {

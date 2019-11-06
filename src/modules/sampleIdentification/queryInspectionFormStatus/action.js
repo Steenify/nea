@@ -1,8 +1,20 @@
 /* eslint-disable no-console */
 /* eslint-disable operator-linebreak */
-import { getQueryInspectionFormStatuses } from 'services/sampleIdentification';
+import { getQueryInspectionFormStatuses } from 'services/vectorInspection';
 import { actionCreator, sortFunc, dateTimeFormatStrings, actionTryCatchCreator } from 'utils';
 import Moment from 'moment';
+
+export const defaultFilterValue = {
+  sortValue: {
+    id: 'breedingDetectionDateTime',
+    label: 'Date and Time Collected',
+    desc: false,
+  },
+  filterValue: null,
+  datePickerValue: null,
+  searchText: '',
+  searchType: 'inspectionId',
+};
 
 export const FORM_QUERY_STATUS_FILTER = 'FORM_QUERY_STATUS_FILTER';
 export const formQueryStatusFilter = ({ searchText, searchType, sortValue, filterValue, datePickerValue }) => (
@@ -21,7 +33,7 @@ export const formQueryStatusFilter = ({ searchText, searchType, sortValue, filte
     .filter(item => {
       let check = true;
       if (searchType && searchText) {
-        // console.log('Search', searchType, searchText);
+        // console.log('Search', searchType, searchText, item[searchType]);
         check = searchText === '' || item[searchType].toLowerCase().includes(searchText.toLowerCase());
       }
       if (datePickerValue) {
@@ -38,10 +50,10 @@ export const formQueryStatusFilter = ({ searchText, searchType, sortValue, filte
         // console.log('Filter', filterValue);
         const { regions, statuses } = filterValue;
         if (regions && regions.length > 0) {
-          check = check && regions.includes(item.depositedBy);
+          check = check && regions.includes(item.regionOfficeCode);
         }
         if (statuses && statuses.length > 0) {
-          check = check && statuses.includes(item.sampleStatusCd);
+          check = check && statuses.includes(item.inspectionFormStatus);
         }
       }
       return check;
@@ -66,15 +78,7 @@ export const formQueryStatusSearch = () => async dispatch => {
       type: FORM_QUERY_STATUS_SEARCH.SUCCESS,
       payload: data.inspections,
     });
-    dispatch(
-      formQueryStatusFilter({
-        sortValue: {
-          id: 'breedingDetectionDateTime',
-          label: 'Breeding Detection',
-          desc: false,
-        },
-      }),
-    );
+    dispatch(formQueryStatusFilter(defaultFilterValue));
   };
   const onError = error => {
     dispatch({

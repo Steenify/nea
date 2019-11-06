@@ -1,11 +1,4 @@
-/* eslint-disable jsx-a11y/no-static-element-interactions */
-/* eslint-disable no-unused-vars */
-/* eslint-disable implicit-arrow-linebreak */
-/* eslint-disable jsx-a11y/anchor-is-valid */
-/* eslint-disable no-underscore-dangle */
-/* eslint-disable jsx-a11y/click-events-have-key-events */
-/* eslint-disable react/jsx-fragments */
-import React, { Fragment, Component } from 'react';
+import React, { Component } from 'react';
 import { withRouter } from 'react-router-dom';
 import { connect } from 'react-redux';
 import Slider from 'react-slick';
@@ -19,6 +12,7 @@ import NavBar from 'components/layout/navbar';
 import Footer from 'components/ui/footer';
 import SearchBox from 'components/common/searchBox';
 import DataTable from 'components/common/data-table';
+import BreadCrumb from 'components/ui/breadcrumb';
 import CustomModal from 'components/common/modal';
 import BinaryImage from 'components/common/binaryImage';
 import InPageLoading from 'components/common/inPageLoading';
@@ -128,14 +122,14 @@ class ReceiveSample extends Component {
     }));
   };
 
-  getTrProps = (state, rowInfo, instance) => {
+  getTrProps = (state, rowInfo) => {
     const {
       data: { scannedSample },
     } = this.props;
     let className = '';
     if (rowInfo) {
       if (rowInfo.row._original.isUrgentCase) {
-        className += 'bg-urgent';
+        className += 'bg-danger';
       }
       if (scannedSample && rowInfo.row.barcodeId === scannedSample.barcodeId) {
         className += ' selected';
@@ -515,11 +509,12 @@ class ReceiveSample extends Component {
     ];
 
     return (
-      <Fragment>
+      <>
         <Header />
         <div className="main-content workspace__main">
           <NavBar active="Receive Sample" />
           <div className="contentWrapper">
+            <BreadCrumb page="Receive Sample" parent="Sample Management" />
             <div className="main-title">
               <h1>Receive Sample</h1>
             </div>
@@ -552,20 +547,22 @@ class ReceiveSample extends Component {
                 </div>
               </div>
             </div>
-            <div style={{ fontSize: `${fontSize}px` }}>
-              <DataTable
-                data={filteredTaskList}
-                columns={isSubmitted ? columnPostSubmit : columnPreSubmit}
-                getTrProps={this.getTrProps}
-                pageSizeHidden
-              />
-              {(acceptedCount > 0 || rejectedCount > 0) && (
-                <div className="text-center mb-5">
-                  <button type="button" className="btn btn-pri" onClick={this.onSubmitReceivedSample}>
-                    {isSubmitted ? 'OK' : 'Submit'}
-                  </button>
-                </div>
-              )}
+            <div className="paddingBottom50 tabsContainer">
+              <div style={{ fontSize: `${fontSize}px` }}>
+                <DataTable
+                  data={filteredTaskList}
+                  columns={isSubmitted ? columnPostSubmit : columnPreSubmit}
+                  getTrProps={this.getTrProps}
+                  pageSizeHidden
+                />
+                {(acceptedCount > 0 || rejectedCount > 0) && (
+                  <div className="text-center mb-5">
+                    <button type="button" className="btn btn-pri" onClick={this.onSubmitReceivedSample}>
+                      {isSubmitted ? 'OK' : 'Submit'}
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
             <InPageLoading isLoading={isLoading} text={loadingText} />
             <Footer />
@@ -600,7 +597,7 @@ class ReceiveSample extends Component {
             />
           </div>
         </div>
-      </Fragment>
+      </>
     );
   }
 }
