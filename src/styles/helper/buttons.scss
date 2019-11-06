@@ -1,14 +1,10 @@
 /* BUTTONS
 -------------------------------------------------- */
-.btn {
-	border-radius: 0.7rem;
-}
+.btn { border-radius: 10px; min-width: 140px; padding: 7px 20px; font-size: $font_size_sm; font-family: $fontBold;}
 .btn.btn-pri {
-	padding: 12px 25px;
 	border-radius: 10px;
 	background-color: $bg-blue;
 	color: $text-white;
-	font-size: $font_size_sm;
 	font-family: $fontBold;
 	display: inline-block;
 
@@ -28,23 +24,13 @@
 .btn.btn-outline-primary {
 	border-color: $border-blue;
 	background-color: $bg-white;
-	color: $text-blue;
-	&:hover {
-		background-color: $bg-light-grey;
-	}
-}
-
-.btn.btn-primary {
-	background-color: $bg-blue;
-	border-color: $bg-blue;
+	&:hover { color: $text-blue; background-color: $bg-light-grey2; }
 }
 
 .btn.btn-sec {
-	padding: 12px 15px;
 	background-color: $bg-white;
 	color: $text-blue;
 	border: solid 1px $border-blue;
-	font-size: $font_size_sm;
 	font-family: $fontReg;
 	display: inline-block;
 
@@ -69,9 +55,7 @@
 }
 
 .btn-group-toggle {
-	.btn {
-		height: 36px;
-	}
+	.btn { height: 40px; }
 	.btn-primary:not(.active) {
 		border-color: $text-light-grey2;
 		background-color: transparent;
@@ -134,7 +118,7 @@
 	width: 240px;
 
 	& a {
-		background: url(../../assets/img/download-icon.png) no-repeat $bg-light-grey 15px 15px;
+		background: url(../../assets/img/download-icon.png) no-repeat $bg-light-grey1 15px 15px;
 		padding: 15px 20px 15px 50px;
 		border-radius: 10px;
 	}
@@ -145,7 +129,7 @@
 	width: 240px;
 
 	& a {
-		background: url(../../assets/img/upload-icon.png) no-repeat $bg-light-grey 15px 15px;
+		background: url(../../assets/img/upload-icon.png) no-repeat $bg-light-grey1 15px 15px;
 		padding: 15px 20px 15px 50px;
 		border-radius: 10px;
 	}

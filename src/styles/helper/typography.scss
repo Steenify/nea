@@ -33,13 +33,6 @@ h3 {
 	}
 }
 
-.bold-text {
-	font-family: $fontBold;
-	font-size: $font_size;
-}
-.small-grey-text {
-	font-family: $fontReg;
-	font-size: $font_size_sm;
-	margin-right: 5px;
-	color: #909090;
-}
+.bold-text { font-family: $fontBold; font-size: $font_size; }
+.small-grey-text { font-family: $fontReg; font-size: $font_size_sm; margin-right: 5px; }
+

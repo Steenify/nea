@@ -196,11 +196,11 @@
 .filterWrapper {
 	// background-color: $bg-white;
 
-	.nav-tabs {
+	tabsContainer {
 		border-bottom: none;
 
 		.nav-link {
-			background-color: $bg-light-grey;
+			background-color: $bg-light-grey1;
 			color: $bg-black;
 			border-radius: 10px;
 			height: 45px;
@@ -426,74 +426,37 @@
 
 .paginationCont ul li {
 	display: inline-block;
-	margin: 0 7px;
-	font-size: 16px;
-}
-
-.paginationCont ul li.active {
-	background-color: #0077ff;
-	border-radius: 15px;
+	margin: 0 10px;
+	font-family: $fontBold;
 }
 
 .paginationCont ul li.active a {
-	color: #fff;
-	padding: 3px 10px;
+	color: $text-bondi-blue;
 }
 
 .paginationCont ul li:first-child {
-	padding-right: 20px;
-	color: #0077ff;
+	padding-right: 2px;
+	color: $text-bondi-blue;
 }
 
 .paginationCont ul li:last-child {
-	padding-left: 20px;
-	color: #0077ff;
+	padding-left: 2px;
+	color: $text-bondi-blue;
 }
 
 .paginationCont ul li:first-child a,
 .paginationCont ul li:last-child a {
-	color: #0077ff;
+	color: $text-bondi-blue;
 }
 
 .popover {
 	max-width: 600px;
 }
 
-.form-inline {
-	-webkit-box-align: start;
-	-ms-flex-align: start;
-	align-items: flex-start;
-	-webkit-box-flex: 1;
-	-ms-flex: 1 0 auto;
-	flex: 1 0 auto;
-}
-.form-inline .form-control {
-	width: 100%;
-}
-.form-inline label {
-	-webkit-box-pack: start;
-	-ms-flex-pack: start;
-	justify-content: flex-start;
-}
-.form-inline .form-group__stacked {
-	position: relative;
-	-webkit-box-align: start;
-	-ms-flex-align: start;
-	align-items: flex-start;
-	margin-right: 30px;
-}
-.form-inline .form-group label {
-	margin-bottom: 10px;
-}
-.form-group.form-group__stacked .searchIcon {
-	position: absolute;
-	right: 10px;
-	top: 40px;
-	width: 20px;
-	z-index: 9;
-	cursor: pointer;
-}
-.input-group-prepend select.form-control {
-	border-top-right-radius: 0;
-	border-bottom-right-radius: 0;
-}
+.form-inline { -webkit-box-align: start; -ms-flex-align: start; align-items: flex-start; -webkit-box-flex: 1; -ms-flex: 1 0 auto; flex: 1 0 auto; }
+.form-inline .form-control { width: 100%; }
+.form-inline label { -webkit-box-pack: start; -ms-flex-pack: start; justify-content: flex-start; }
+.form-inline .form-group__stacked { position: relative; -webkit-box-align: start; -ms-flex-align: start; align-items: flex-start; margin-right: 30px; }
+.form-inline .form-group label { margin-bottom: 10px; }
+.form-group.form-group__stacked .searchIcon { position: absolute; right: 10px; top: 40px; width: 20px; z-index: 9; cursor: pointer;}
+.input-group-prepend select.form-control { border-top-right-radius: 0; border-bottom-right-radius: 0; }

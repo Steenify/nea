@@ -41,13 +41,14 @@ $font_size_xxxl: 36px;
 
 /* TEXT COLORS
 -------------------------------------------------- */
-$text-black: #354052;
-$text-white: #ffffff;
-$text-light-grey: #dcdcdc;
-$text-light-grey2: #cacaca;
-$text-grey: #666666;
-$text-medium-grey: #757575;
-$text-blue: rgba(20, 123, 179, 1);
+$text-black: #333;
+$text-white: #FFFFFF;
+$text-light-grey: #DCDCDC;
+$text-light-grey2: #F4F4F4;
+$text-grey: #757575;
+$text-medium-grey: #909090;
+$text-blue: #0077FF;
+$text-bondi-blue: #1C8EC6;
 $text-dark-blue: #344152;
 $text-green: #7ac046;
 $text-orange: #ffa60e;
@@ -57,45 +58,44 @@ $text-magenta: #f7149f;
 
 /* BACKGROUND COLORS
 -------------------------------------------------- */
-$bg-black: #354052;
-$bg-white: #ffffff;
-$bg-offWhite: #f2f2f2;
-$bg-light-grey: rgba(200, 200, 200, 0.2);
-$bg-blue2: #007bff;
-$bg-skyBlue: #f0f5fb;
-$bg-skyBlue2: #e5f3fe;
-$bg-light-green2: #ddeece;
-$bg-green2: #bed73b;
-$bg-light-grey2: #c2c5ca;
-$bg-light-grey3: #f3f4f5;
-$bg-medium-grey: #7988a1;
-$bg-light-orange: #ffd71e;
-$bg-orange: #ffa60e;
+$bg-black: #333333;
+$bg-white: #FFFFFF;
+$bg-green: #74B74A;
+$bg-green2: #BED73B;
+$bg-blue: #0077FF;
+$bg-blue2: #4A5ED1;
+$bg-bondi-blue: #006FA0;
+$bg-yellow: #FFEF36;
+$bg-medium-grey: #757575;
+$bg-light-grey1: #DCDCDC;
+$bg-light-grey2: #F4F4F4;
 
-$bg-blue: rgba(20, 123, 179, 1);
-$bg-light-blue: rgba(20, 123, 179, 0.2);
-$bg-yellow: rgba(255, 239, 54, 1);
-$bg-light-yellow: rgba(255, 239, 54, 0.2);
-$bg-green: rgba(115, 183, 74, 1);
-$bg-light-green: rgba(115, 183, 74, 0.2);
-$bg-pink: rgba(214, 0, 78, 1);
-$bg-light-pink: rgba(214, 0, 78, 0.2);
-$bg-purple: rgba(74, 94, 209, 1);
-$bg-light-purple: rgba(74, 94, 209, 0.2);
+$bg-skyBlue: #F0f5FB;
+$bg-skyBlue2: #E5F3FE;
+$bg-light-green: #8EC962;
+$bg-light-green2: #DDEECE;
+$bg-light-grey3: #F3F4F5;
+$bg-light-orange: #FFD71E;
+$bg-orange: #FFA60E;
+$bg-light-yellow: #FFFAC2;
+$bg-pink: #FFF5F6;
+
 
 /* BORDER COLORS
 -------------------------------------------------- */
-$border-black: #354052;
-$border-white: #ffffff;
-$border-light-grey: #dcdcdc;
-$border-light-grey2: #c2c5ca;
-$border-grey: #666666;
+$border-black: #333333;
+$border-white: #FFFFFF;
+$border-light-grey: #F5F5F5;
+$border-light-grey2: #C2C5CA;
+$border-grey: #DCDCDC;
 $border-medium-grey: #757575;
-$border-blue: rgba(20, 123, 179, 1);
-$border-green: #7ac046;
-$border-orange: #ffa60e;
-$border-rose: #d6004e;
-$border-magenta: #f7149f;
+$border-blue: #0077FF;
+$border-bondi-blue: #1C8EC6;
+$border-green: #7AC046;
+$border-orange: #FFA60E;
+$border-rose: #D6004E;
+$border-magenta: #F7149F;
+
 
 /* SCREEN SIZES
 -------------------------------------------------- */

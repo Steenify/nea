@@ -28,7 +28,7 @@
 	}
 
 	.card-body.section {
-		border-bottom: 1px solid $bg-light-grey;
+		border-bottom: 1px solid $border-grey;
 	}
 
 	.card-body {
@@ -36,7 +36,7 @@
 	}
 
 	.section {
-		border-bottom: 1px solid $border-light-grey;
+		border-bottom: 1px solid $border-grey;
 
 		@include max-ml {
 			padding: 1rem 2rem;
@@ -131,7 +131,7 @@
 	}
 
 	&.grey {
-		background-color: $bg-light-grey;
+		background-color: $bg-light-grey2;
 	}
 }
 .accordion-header:first-child {
@@ -144,43 +144,43 @@
 	overflow: hidden;
 	position: relative;
 	cursor: pointer;
-	// &.green {
-	// 	.card-header {
-	// 		background-color: $bg-light-green2;
-	// 	}
+	&.green {
+		.card-header {
+			background-color: $bg-light-green2;
+		}
 
-	// 	.collapse {
-	// 		border-bottom: 4px solid $border-green;
-	// 	}
-	// }
+		.collapse {
+			border-bottom: 4px solid $border-green;
+		}
+	}
 
-	// &.grey {
-	// 	.card-header {
-	// 		background-color: $bg-light-grey;
-	// 	}
+	&.grey {
+		.card-header {
+			background-color: $bg-light-grey2;
+		}
 
-	// 	.collapse {
-	// 		border-bottom: 4px solid $border-medium-grey;
-	// 	}
-	// }
+		.collapse {
+			border-bottom: 4px solid $border-grey;
+		}
+	}
 
-	// &.orange {
-	// 	.card-header {
-	// 		background-color: $bg-light-yellow;
-	// 	}
+	&.orange {
+		.card-header {
+			background-color: $bg-light-yellow;
+		}
 
-	// 	.card-header .badge {
-	// 		color: $text-black;
-	// 	}
+		.card-header .badge {
+			color: $text-black;
+		}
 
-	// 	.collapse {
-	// 		border-bottom: 4px solid $border-orange;
-	// 	}
-	// }
+		.collapse {
+			border-bottom: 4px solid $border-orange;
+		}
+	}
 
 	.section {
 		padding: 2rem;
-		border-bottom: 1px solid $border-light-grey;
+		border-bottom: 1px solid $border-grey;
 
 		@include max-ml {
 			padding: 1rem 2rem;

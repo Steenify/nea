@@ -13,7 +13,7 @@
 	& .searchTextfield {
 		width: 100%;
 		border-radius: 5px;
-		border: solid 1px $border-light-grey2;
+		border: solid 1px $border-grey;
 		padding: 10px;
 		font-size: $font_size;
 
@@ -47,20 +47,20 @@
 			float: left;
 
 			.nav-link {
-				background-color: $bg-light-grey;
-				color: $bg-black;
+				background-color: $bg-light-grey2;
+				color: $text-black;
 				border-radius: 10px;
 				height: 45px;
 
 				&:hover {
 					border-bottom: none;
-					color: $bg-black !important;
+					color: $text-black !important;
 					font-weight: normal;
 				}
 
 				&.active {
 					background-color: $bg-blue;
-					color: $bg-white !important;
+					color: $text-white !important;
 				}
 			}
 		}
