@@ -25,8 +25,8 @@ class CustomModal extends Component {
             {content && content}
           </div>
         </div>
-        <div className="modal-footer justify-content-end">
-          <button type="button" className="btn btn-light" onClick={onCancel}>
+        <div className="modal-footer justify-content-center">
+          <button type="button" className="btn btn-sec" onClick={onCancel}>
             {cancelTitle}
           </button>
           <button type="submit" className="btn btn-pri" onClick={onConfirm}>

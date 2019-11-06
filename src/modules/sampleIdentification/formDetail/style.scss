@@ -449,7 +449,7 @@ select.form-control[value]:not([value='']) {
 
 		input[type='checkbox'] + .checkmark {
 			background-color: transparent;
-			border: 0.5px solid #a3a3a3;
+			border: 1px solid $border-grey;
 			border-radius: 0.25rem;
 			position: absolute;
 			top: 0;
@@ -460,7 +460,7 @@ select.form-control[value]:not([value='']) {
 
 		input[type='checkbox'] + .checkmark.disabled {
 			background-color: #e9ecef;
-			border: 0.5px solid #a3a3a3;
+			border: 1px solid $border-grey;
 			border-radius: 0.25rem;
 			position: absolute;
 			top: 0;

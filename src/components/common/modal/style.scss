@@ -52,9 +52,7 @@
 		.action-modal {
 			.modal-body {
 				padding: 1.5rem;
-				form {
-					margin-bottom: 30px;
-				}
+
 				.is-reject-form,
 				.is-preview-upload {
 					width: 420px;
@@ -80,18 +78,16 @@
 			}
 			.modal-footer {
 				padding: 2rem;
+				border-top: 1px solid $border-grey;
 			}
 		}
 
 		.modal-reason {
-			border: none;
-			border-bottom: 1px solid $border-grey;
-			border-radius: 0;
-			padding-left: 0;
-		}
-
-		.modal-others {
-			padding-left: 32px;
+			border: 1px solid $border-grey;
+			border-radius: 10px;
+			resize:none;
+			padding: 10px;
+			background-color: $bg-white;
 		}
 
 		.info-modal {
@@ -104,7 +100,13 @@
 				small { font-size: 14px; }
 				&.w-30 { width: 30%; }
 			}
-			.list-group-item .remarks { margin-left: 30%; font-size: 14px; display: block;}
+
+			.list-group-item {
+				border: solid 1px $border-grey;
+				padding: 15px 20px;
+
+				& .remarks { margin-left: 30%; font-size: 14px; display: block; }
+			}
 		}
 	}
 }
