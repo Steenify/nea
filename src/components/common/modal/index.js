@@ -16,10 +16,7 @@ class CustomModal extends Component {
       <div className="action-modal shadow-sm">
         <div className="modal-header">
           <button type="button" className="close" aria-label="Close">
-            <CloseIcon
-              style={{ height: '40px', width: '40px', display: 'block' }}
-              onClick={onCancel}
-            />
+            <CloseIcon style={{ height: '40px', width: '40px', display: 'block' }} onClick={onCancel} />
           </button>
         </div>
         <div className="modal-body">
@@ -46,10 +43,7 @@ class CustomModal extends Component {
       <div className="system-modal shadow-sm">
         <div className="modal-header">
           <button type="button" className="close" aria-label="Close">
-            <CloseIcon
-              style={{ height: '40px', width: '40px', display: 'block' }}
-              onClick={onCancel}
-            />
+            <CloseIcon style={{ height: '40px', width: '40px', display: 'block' }} onClick={onCancel} />
           </button>
         </div>
         <div className="modal-body">
@@ -74,10 +68,7 @@ class CustomModal extends Component {
       <div className="info-modal shadow-sm">
         <div className="modal-header">
           <button type="button" className="close" aria-label="Close">
-            <CloseIcon
-              style={{ height: '40px', width: '40px', display: 'block' }}
-              onClick={onCancel}
-            />
+            <CloseIcon style={{ height: '40px', width: '40px', display: 'block' }} onClick={onCancel} />
           </button>
         </div>
         <div className="modal-body">
@@ -86,27 +77,19 @@ class CustomModal extends Component {
               <div className="col-md-6">
                 <ul class="list-group">
                   <li class="list-group-item">
-                    <div class="legendValue text-blue">
-                      AC 
-                    </div>
+                    <div class="legendValue text-blue">AC</div>
                     <span class="text-black bold-font">Accessible</span>
                   </li>
                   <li class="list-group-item">
-                    <div class="legendValue text-dark-red">
-                      IR 
-                    </div>
+                    <div class="legendValue text-dark-red">IR</div>
                     <span class="text-black bold-font">Refused Entry</span>
                   </li>
                   <li class="list-group-item">
-                    <div class="legendValue text-green">
-                      IL
-                    </div>
+                    <div class="legendValue text-green">IL</div>
                     <span class="text-black bold-font">Locked</span>
                   </li>
                   <li class="list-group-item">
-                    <div class="legendValue text-orange">
-                      VC
-                    </div>
+                    <div class="legendValue text-orange">VC</div>
                     <span class="text-black bold-font">Vacant</span>
                   </li>
                 </ul>
@@ -124,7 +107,9 @@ class CustomModal extends Component {
                       <small>T</small>
                     </div>
                     <span class="text-black bold-font">Treated</span>
-                    <small class="remarks">(with at least ie preventive measure such as ULV Spraying, Mozzie, Zap, etc)</small>
+                    <small class="remarks">
+                      (with at least ie preventive measure such as ULV Spraying, Mozzie, Zap, etc)
+                    </small>
                   </li>
                   <li class="list-group-item">
                     <div class="legendValue w-30 text-red">
@@ -160,15 +145,19 @@ class CustomModal extends Component {
           </div>
         </div>
       </div>
-    )
-  }
+    );
+  };
 
   render() {
     const { className, type, isOpen, onCancel } = this.props;
-    const modalClass = type !== 'action-modal' ? className + ' modal-dialog-centered' : className;
+    const modalClass = type !== 'action-modal' ? `${className} modal-dialog-centered` : className;
     return (
       <Modal isOpen={isOpen} toggle={onCancel} className={modalClass}>
-        {type === 'action-modal' ? this.renderActionModal() : type === 'system-modal' ? this.renderSystemModal() :  this.renderInfoModal() }
+        {type === 'action-modal'
+          ? this.renderActionModal()
+          : type === 'system-modal'
+          ? this.renderSystemModal()
+          : this.renderInfoModal()}
       </Modal>
     );
   }

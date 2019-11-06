@@ -5,7 +5,6 @@
 /* eslint-disable react/jsx-fragments */
 import React, { Fragment, Component } from 'react';
 import { withRouter } from 'react-router-dom';
-import { storeData } from 'utils';
 
 import BreadCrumb from 'components/ui/breadcrumb';
 import Header from 'components/ui/header';
@@ -19,7 +18,7 @@ import { debounce } from 'lodash';
 import DateRangePickerSelect from 'components/common/dateRangPickerSelect';
 import Filter, { FilterType } from 'components/common/filter';
 import InPageLoading from 'components/common/inPageLoading';
-import { sampleQueryStatusSearch, sampleQueryStatusFilter } from './action';
+import { sampleQueryStatusSearch, sampleQueryStatusFilter, defaultFilterValue } from './action';
 
 import './style.scss';
 
@@ -53,15 +52,7 @@ class QuerySampleStatus extends Component {
   constructor(props) {
     super(props);
     this.state = {
-      sortValue: {
-        id: 'breedingDectionDate',
-        label: 'Breeding Detection',
-        desc: false,
-      },
-      filterValue: null,
-      datePickerValue: null,
-      searchText: '',
-      searchType: 'barcodeId',
+      ...defaultFilterValue,
     };
 
     this.filterTaskList = debounce(this.filterTaskList, 500);
@@ -155,7 +146,6 @@ class QuerySampleStatus extends Component {
 
   navigateToDetail = barcodeId => {
     const { history } = this.props;
-    storeData('scanned_barcodeId', barcodeId);
     history.push(`/sample-identification/detail?barcodeId=${barcodeId}`);
   };
 

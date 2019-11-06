@@ -1,6 +1,12 @@
 /* BUTTONS
 -------------------------------------------------- */
-.btn { border-radius: 10px; min-width: 140px; padding: 7px 20px; font-size: $font_size_sm; font-family: $fontBold;}
+.btn {
+	border-radius: 10px;
+	min-width: 140px;
+	padding: 7px 20px;
+	font-size: $font_size_sm;
+	font-family: $fontBold;
+}
 .btn.btn-pri {
 	border-radius: 10px;
 	background-color: $bg-blue;
@@ -24,7 +30,10 @@
 .btn.btn-outline-primary {
 	border-color: $border-blue;
 	background-color: $bg-white;
-	&:hover { color: $text-blue; background-color: $bg-light-grey2; }
+	&:hover {
+		color: $text-blue;
+		background-color: $bg-light-grey2;
+	}
 }
 
 .btn.btn-sec {
@@ -55,7 +64,9 @@
 }
 
 .btn-group-toggle {
-	.btn { height: 40px; }
+	.btn {
+		height: 40px;
+	}
 	.btn-primary:not(.active) {
 		border-color: $text-light-grey2;
 		background-color: transparent;
@@ -83,12 +94,12 @@
 		background-color: transparent;
 	}
 	&.badge-purple {
-		color: $bg-white;
-		background-color: $bg-purple;
+		border: 1px solid $border-black;
+		background-color: transparent;
 	}
 	&.badge-pink {
-		color: $bg-white;
-		background-color: $bg-pink;
+		border: 1px solid $border-black;
+		background-color: transparent;
 	}
 }
 
