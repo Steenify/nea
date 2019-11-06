@@ -160,7 +160,7 @@ const RO_Officer_Menu = [
       {
         name: 'Block Summary',
         type: MenuType.nav,
-        href: '',
+        href: '/vector-inspection/block-summary',
       },
       {
         name: 'Latest Inspection',
@@ -236,7 +236,7 @@ const Team_Leader_Menu = [
       {
         name: 'Block Summary',
         type: MenuType.nav,
-        href: '',
+        href: '/vector-inspection/block-summary',
       },
       {
         name: 'Latest Inspection',
@@ -251,7 +251,7 @@ const Team_Leader_Menu = [
       {
         name: 'Query Rodent Inspection',
         type: MenuType.nav,
-        href: '',
+        href: '/vector-inspection/query-rodent-inspection',
       },
       {
         name: 'Ground Surveilliance for RCC',
@@ -312,7 +312,7 @@ const Manager_Menu = [
       {
         name: 'Block Summary',
         type: MenuType.nav,
-        href: '',
+        href: '/vector-inspection/block-summary',
       },
       {
         name: 'Latest Inspection',

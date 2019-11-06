@@ -50,7 +50,6 @@ const App = () => (
         <Route exact path="/claim-task" component={ClaimTask} />
         <Route exact path="/detail" component={DetailPage} />
         <Route exact path="/vector-inspection/notice-of-entry" component={NoticeOfEntry} />
-        <Route exact path="/vector-inspection/block-summary" component={BlockSummary} />
         <Route exact path="/login" component={Login} />
         <Route exact path="/dashboard" component={Dashboard} />
 
@@ -74,6 +73,7 @@ const App = () => (
         <Route exact path="/vector-inspection/query-fogging" component={QueryFogging} />
         <Route exact path="/vector-inspection/query-audit-task" component={QueryAuditTask} />
         <Route exact path="/vector-inspection/query-late-submission" component={queryLateSubmission} />
+        <Route exact path="/vector-inspection/block-summary" component={BlockSummary} />
         <Route exact path="/vector-inspection/blockchart" component={BlockChart} />
 
         {/* Others */}
