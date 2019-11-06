@@ -21,7 +21,7 @@ class CustomModal extends Component {
         </div>
         <div className="modal-body">
           <div className="is-reject-form">
-            <p className="mb-4 bold-text">{headerTitle}</p>
+            <p className="mb-4 bold-font title">{headerTitle}</p>
             {content && content}
           </div>
         </div>
@@ -47,7 +47,7 @@ class CustomModal extends Component {
           </button>
         </div>
         <div className="modal-body">
-          <p className="modal-title bold-text text-center">{headerTitle}</p>
+          <p className="modal-title bold-font title text-center">{headerTitle}</p>
           <p className="text-center">{content}</p>
         </div>
         <div className="modal-footer justify-content-center mb-4">
