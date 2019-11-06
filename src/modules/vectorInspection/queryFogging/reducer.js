@@ -42,7 +42,7 @@ const reducer = (state = initialState, action) => {
           filteredList: { $set: [] },
         },
       });
-    case GET_QUERY_FOGGING:
+    case FILTER_QUERY_FOGGING:
       return update(state, {
         data: {
           filteredList: { $set: payload },

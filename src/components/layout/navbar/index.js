@@ -280,7 +280,7 @@ const Team_Leader_Menu = [
       {
         name: 'Query Audit Task',
         type: MenuType.nav,
-        href: '#',
+        href: '/vector-inspection/query-audit-task',
       },
       {
         name: 'Query Late Submission',
@@ -356,7 +356,7 @@ const Manager_Menu = [
       {
         name: 'Query Audit Task',
         type: MenuType.nav,
-        href: '#',
+        href: '/vector-inspection/query-audit-task',
       },
       {
         name: 'Query Late Submission',

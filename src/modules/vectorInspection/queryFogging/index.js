@@ -103,7 +103,7 @@ const filterData = [
   },
   {
     type: FilterType.SELECT,
-    id: 'inspectionType',
+    id: 'auditStatus',
     title: 'Audit Task Status',
     values: [
       'Not created',

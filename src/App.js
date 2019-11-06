@@ -33,7 +33,9 @@ import LatestInspection1 from 'modules/vectorInspection/latestInspection1';
 import LatestInspection3 from 'modules/vectorInspection/latestInspection3';
 import QueryRodentInspection from 'modules/vectorInspection/queryRodentInspection';
 import QueryFogging from 'modules/vectorInspection/queryFogging';
+import QueryAuditTask from 'modules/vectorInspection/queryAuditTask';
 import BlockChart from 'modules/vectorInspection/blockChart';
+import queryAuditTask from 'modules/vectorInspection/queryAuditTask';
 
 const App = () => (
   <Router>
@@ -69,6 +71,7 @@ const App = () => (
         <Route exact path="/vector-inspection/latest-inspection3" component={LatestInspection3} />
         <Route exact path="/vector-inspection/query-rodent-inspection" component={QueryRodentInspection} />
         <Route exact path="/vector-inspection/query-fogging" component={QueryFogging} />
+        <Route exact path="/vector-inspection/query-audit-task" component={QueryAuditTask} />
         <Route exact path="/vector-inspection/blockchart" component={BlockChart} />
 
         {/* Others */}

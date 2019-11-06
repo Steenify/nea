@@ -4,6 +4,7 @@ import officerWorkspace from './officerWorkspace/reducer';
 import officerSof from './officerSof/reducer';
 import queryRodentInspection from './queryRodentInspection/reducer';
 import queryFogging from './queryFogging/reducer';
+import queryAuditTask from './queryAuditTask/reducer';
 
 export default combineReducers({
   depositSendSamples,
@@ -11,4 +12,5 @@ export default combineReducers({
   officerSof,
   queryRodentInspection,
   queryFogging,
+  queryAuditTask,
 });
