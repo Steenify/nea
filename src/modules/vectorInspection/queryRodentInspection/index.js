@@ -314,7 +314,7 @@ class QueryRodentInspection extends Component {
                 />
               </div>
             </div>
-            <div style={{ fontSize: `${fontSize}px` }}>
+            <div className="tabsContainer" style={{ fontSize: `${fontSize}px` }}>
               <DataTable data={[]} columns={columns} />
             </div>
             <InPageLoading isLoading={isLoading} />
