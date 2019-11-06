@@ -11,12 +11,13 @@ const SAMPLE_IDENTIFICATION_API = {
   SUBMIT_RECEIVED_SAMPLE: '/vcs2/app/sampleId/recSamp/submitReceivedSamples',
   CERTIFY_FINDINGS: '/vcs2/app/sampleId/identify/certifyInspectionForm',
   SUBMIT_FINDINGS: '/vcs2/app/sampleId/identify/submitFindings',
+  GET_EMAIL_GROUPS: '/vcs2/app/sampleId/identify/getCertifyGroups',
 };
 
 export const getListTasksClaim = (data = { roCdList: ['string'] }) =>
   request({
     url: SAMPLE_IDENTIFICATION_API.GET_LIST_TASKS_CLAIM,
-    method: 'POST',
+    method: 'GET',
     functionName: 'ehiCommonpool',
     data,
   });
@@ -40,7 +41,7 @@ export const validateScannedBarcode = (data = { barcodeId: 'string' }) =>
 export const getListTaskMyWorkspace = () =>
   request({
     url: SAMPLE_IDENTIFICATION_API.GET_LIST_TASKS_MY_WORKSPACE,
-    method: 'POST',
+    method: 'GET',
     functionName: 'ehiWorkspace',
   });
 
@@ -49,18 +50,6 @@ export const getQueriesStatus = () =>
     url: SAMPLE_IDENTIFICATION_API.GET_QUERIES_STATUS,
     method: 'GET',
     functionName: 'listQuerySampleStatus',
-  });
-
-export const getQueryInspectionFormStatuses = (
-  data = {
-    roCdList: ['string'],
-  },
-) =>
-  request({
-    url: SAMPLE_IDENTIFICATION_API.GET_QUERY_INSPECTION_FORM_STATUSES,
-    method: 'GET',
-    data,
-    functionName: 'listQueryInspectionForm',
   });
 
 export const getSampleInfo = (
@@ -136,4 +125,11 @@ export const submitFindingService = (
     method: 'POST',
     data,
     functionName: 'submitFindings',
+  });
+
+export const getEmailGroupsLOV = () =>
+  request({
+    url: SAMPLE_IDENTIFICATION_API.GET_EMAIL_GROUPS,
+    method: 'GET',
+    functionName: 'getCertifyGroups',
   });

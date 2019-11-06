@@ -36,7 +36,7 @@
 	}
 
 	.card-body.section {
-		border-bottom: 1px solid $bg-light-grey;
+		border-bottom: 1px solid $border-grey;
 	}
 
 	.card-body {
@@ -44,7 +44,7 @@
 	}
 
 	.section {
-		border-bottom: 1px solid $border-light-grey;
+		border-bottom: 1px solid $border-grey;
 
 		@include max-ml {
 			padding: 1rem 2rem;
@@ -126,23 +126,27 @@
 .accordion-header {
 	border-bottom: none;
 	position: relative;
-	padding: 15px 30px;
+	padding: 16px 30px;
 	font-size: 16px;
 
-	&.orange {
+	&.yellow {
 		background-color: $bg-light-yellow;
 	}
 
 	&.green {
-		background-color: $bg-light-green2;
+		background-color: $bg-light-green;
 	}
 
 	&.grey {
-		background-color: $bg-light-grey;
+		background-color: $bg-light-grey2;
 	}
 
 	&.purple {
-		background-color: rgba(74, 94, 209, 0.2);
+		background-color: $bg-light-grey2;
+	}
+
+	&.pink {
+		background-color: $bg-light-grey2;
 	}
 }
 .accordion-header:first-child {
@@ -152,8 +156,6 @@
 
 .accordion {
 	margin-bottom: 0;
-	border-bottom-left-radius: 10px;
-	border-bottom-right-radius: 10px;
 	overflow: hidden;
 	position: relative;
 	cursor: pointer;
@@ -169,11 +171,11 @@
 
 	&.grey {
 		.card-header {
-			background-color: $bg-light-grey;
+			background-color: $bg-light-grey2;
 		}
 
 		.collapse {
-			border-bottom: 4px solid $border-medium-grey;
+			border-bottom: 4px solid $border-grey;
 		}
 	}
 
@@ -186,14 +188,14 @@
 			color: $text-blue;
 		}
 
-		.collapse {
-			border-bottom: 4px solid $border-orange;
+		@include max-ml {
+			padding: 1rem 2rem;
 		}
 	}
 
 	.section {
 		padding: 2rem;
-		border-bottom: 1px solid $border-light-grey;
+		border-bottom: 1px solid $border-grey;
 
 		@include max-ml {
 			padding: 1rem 2rem;
@@ -256,12 +258,12 @@
 			}
 		}
 		&.show.is-edit {
-			margin-bottom: 100px;
+			// margin-bottom: 100px;
 		}
 	}
 
 	&.show {
-		margin-bottom: 100px;
+		// margin-bottom: 100px;
 	}
 
 	.collapsing {
@@ -287,7 +289,8 @@
 			-webkit-transition: -webkit-transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s;
 			transition: -webkit-transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s;
 			transition: transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s;
-			transition: transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s, -webkit-transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s;
+			transition: transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s,
+				-webkit-transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s;
 			transition: transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s,
 				-webkit-transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s;
 		}
@@ -325,12 +328,13 @@ textarea.form-control {
 	}
 
 	padding: 10px 20px;
-	border-radius: 5px;
+	border-radius: 10px;
 }
 
 select.form-control {
 	padding: 0 20px;
-	border-radius: 5px;
+	border-radius: 10px;
+	height: 40px;
 }
 
 select.form-control[value]:not([value='']) {
@@ -445,7 +449,7 @@ select.form-control[value]:not([value='']) {
 
 		input[type='checkbox'] + .checkmark {
 			background-color: transparent;
-			border: 0.5px solid #a3a3a3;
+			border: 1px solid $border-grey;
 			border-radius: 0.25rem;
 			position: absolute;
 			top: 0;
@@ -456,7 +460,7 @@ select.form-control[value]:not([value='']) {
 
 		input[type='checkbox'] + .checkmark.disabled {
 			background-color: #e9ecef;
-			border: 0.5px solid #a3a3a3;
+			border: 1px solid $border-grey;
 			border-radius: 0.25rem;
 			position: absolute;
 			top: 0;
@@ -491,7 +495,7 @@ select.form-control[value]:not([value='']) {
 }
 
 .col-form-error-label {
-	color: red;
+	color: $text-red;
 }
 
 .searchToken {
@@ -562,4 +566,12 @@ select.form-control[value]:not([value='']) {
 	}
 }
 
-.stacked { display: -webkit-box; display: -ms-flexbox; display: flex; -webkit-box-orient: vertical; -webkit-box-direction: normal; -ms-flex-direction: column; flex-direction: column; }
+.stacked {
+	display: -webkit-box;
+	display: -ms-flexbox;
+	display: flex;
+	-webkit-box-orient: vertical;
+	-webkit-box-direction: normal;
+	-ms-flex-direction: column;
+	flex-direction: column;
+}

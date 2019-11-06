@@ -200,20 +200,22 @@ class Filter extends Component {
                           All
                         </label>
                       </div>
-                      {item.values.map((value, i) => (
-                        <div className="custom-control custom-checkbox" key={`filter_select_value__${i + 1}`}>
-                          <input
-                            type="checkbox"
-                            className="custom-control-input"
-                            id={`custom_select_check__${index}_${i}`}
-                            checked={selectedValues[index].includes(value)}
-                            onChange={() => this.onChangeValue(index, value)}
-                          />
-                          <label className="custom-control-label" htmlFor={`custom_select_check__${index}_${i}`}>
-                            {value}
-                          </label>
-                        </div>
-                      ))}
+                      <div style={{ overflowY: 'scroll', marginTop: '10px', height: 182 }}>
+                        {item.values.map((value, i) => (
+                          <div className="custom-control custom-checkbox" key={`filter_select_value__${i + 1}`}>
+                            <input
+                              type="checkbox"
+                              className="custom-control-input"
+                              id={`custom_select_check__${index}_${i}`}
+                              checked={selectedValues[index].includes(value)}
+                              onChange={() => this.onChangeValue(index, value)}
+                            />
+                            <label className="custom-control-label" htmlFor={`custom_select_check__${index}_${i}`}>
+                              {value}
+                            </label>
+                          </div>
+                        ))}
+                      </div>
                     </>
                   )}
                 </div>

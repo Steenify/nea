@@ -175,12 +175,12 @@ const RO_Officer_Menu = [
       {
         name: 'Query Rodent Inspection',
         type: MenuType.nav,
-        href: '',
+        href: '/vector-inspection/query-rodent-inspection',
       },
       {
         name: 'Ground Surveilliance for RCC',
         type: MenuType.nav,
-        href: '',
+        href: '/vector-inspection/ground-surveillance-for-rcc',
       },
     ],
   },
@@ -192,7 +192,7 @@ const RO_Officer_Menu = [
       {
         name: 'Query Fogging',
         type: MenuType.nav,
-        href: '#',
+        href: '/vector-inspection/query-fogging',
       },
     ],
   },
@@ -256,7 +256,7 @@ const Team_Leader_Menu = [
       {
         name: 'Ground Surveilliance for RCC',
         type: MenuType.nav,
-        href: '',
+        href: '/vector-inspection/ground-surveillance-for-rcc',
       },
     ],
   },
@@ -268,7 +268,7 @@ const Team_Leader_Menu = [
       {
         name: 'Query Fogging',
         type: MenuType.nav,
-        href: '#',
+        href: '/vector-inspection/query-fogging',
       },
     ],
   },
@@ -280,12 +280,12 @@ const Team_Leader_Menu = [
       {
         name: 'Query Audit Task',
         type: MenuType.nav,
-        href: '#',
+        href: '/vector-inspection/query-audit-task',
       },
       {
         name: 'Query Late Submission',
         type: MenuType.nav,
-        href: '#',
+        href: '/vector-inspection/query-late-submission',
       },
     ],
   },
@@ -334,12 +334,12 @@ const Manager_Menu = [
       {
         name: 'Ad Hoc Fogging Audit',
         type: MenuType.nav,
-        href: '#',
+        href: '',
       },
       {
         name: 'Query Fogging',
         type: MenuType.nav,
-        href: '#',
+        href: '/vector-inspection/query-fogging',
       },
     ],
   },
@@ -356,12 +356,12 @@ const Manager_Menu = [
       {
         name: 'Query Audit Task',
         type: MenuType.nav,
-        href: '#',
+        href: '/vector-inspection/query-audit-task',
       },
       {
         name: 'Query Late Submission',
         type: MenuType.nav,
-        href: '#',
+        href: '/vector-inspection/query-late-submission',
       },
     ],
   },
@@ -412,8 +412,9 @@ const NavBar = props => {
                 key={`navbar_menu_${mIndex + 1}`}
                 className={`${menu.className} ${active === menu.name ? 'active' : ''}`}
               >
-                {menu.name}
-                <ul className="subNav">
+                <a href="javascript:void(0)">{menu.name}</a>
+
+                <ul className="subNav subNavCont">
                   {menu.subMenus &&
                     menu.subMenus.map((subMenu, sIndex) => (
                       <li

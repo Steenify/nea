@@ -1,11 +1,5 @@
-/* eslint-disable no-shadow */
-/* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
-/* eslint-disable jsx-a11y/click-events-have-key-events */
-/* eslint-disable no-nested-ternary */
-/* eslint-disable react/jsx-fragments */
-import React, { Fragment, Component } from 'react';
+import React, { Component } from 'react';
 import { withRouter } from 'react-router-dom';
-import { storeData } from 'utils';
 
 import Header from 'components/ui/header';
 import TabNav from 'components/ui/tabnav';
@@ -13,11 +7,18 @@ import NavBar from 'components/layout/navbar';
 import Footer from 'components/ui/footer';
 import Sort from 'components/common/sort';
 import SearchBox from 'components/common/searchBox';
+import BreadCrumb from 'components/ui/breadcrumb';
 import InPageLoading from 'components/common/inPageLoading';
 import { connect } from 'react-redux';
 import DataTable from 'components/common/data-table';
 import { debounce } from 'lodash';
-import { sampleTaskSearch, sampleTaskFilter, claimSampleAction, resetClaimTaskReducer } from './action';
+import {
+  sampleTaskSearch,
+  sampleTaskFilter,
+  claimSampleAction,
+  resetClaimTaskReducer,
+  defaultFilterValue,
+} from './action';
 
 import './style.scss';
 
@@ -25,13 +26,8 @@ class ClaimTask extends Component {
   constructor(props) {
     super(props);
     this.state = {
+      ...defaultFilterValue,
       barcodeId: '',
-      sortValue: {
-        id: 'breedingDectionDate',
-        label: 'Breeding Detection',
-        desc: false,
-      },
-      selectedRegion: '',
       activeTabNav: '0',
     };
 
@@ -79,7 +75,7 @@ class ClaimTask extends Component {
     });
   };
 
-  getTrProps = (state, rowInfo, instance) => {
+  getTrProps = (state, rowInfo) => {
     if (rowInfo) {
       if (rowInfo.row._original.isUrgentCase) {
         return { className: 'bg-urgent' };
@@ -93,7 +89,6 @@ class ClaimTask extends Component {
 
   navigateToDetail = barcodeId => {
     const { resetClaimTaskReducerAction, history } = this.props;
-    storeData('scanned_barcodeId', barcodeId);
     resetClaimTaskReducerAction();
     this.setState({
       barcodeId: '',
@@ -123,7 +118,7 @@ class ClaimTask extends Component {
   };
 
   render() {
-    const { sortValue, selectedRegion, barcodeId, activeTabNav } = this.state;
+    const { sortValue, barcodeId, activeTabNav } = this.state;
     const {
       ui: { isLoading },
       data: { filteredTaskList, taskList },
@@ -167,11 +162,12 @@ class ClaimTask extends Component {
     ];
 
     return (
-      <Fragment>
+      <>
         <Header />
         <div className="main-content workspace__main" style={{ fontSize: `${fontSize}px` }}>
           <NavBar active="Claim Task" />
           <div className="contentWrapper">
+            <BreadCrumb page="Claim Task" parent="Sample Management" />
             <div className="main-title">
               <h1>Claim Task</h1>
             </div>
@@ -199,14 +195,17 @@ class ClaimTask extends Component {
                 />
               </div>
             </div>
-            <div style={{ fontSize: `${fontSize}px` }}>
-              <DataTable data={filteredTaskList} columns={columns} getTrProps={this.getTrProps} />
+
+            <div className="paddingBottom50 tabsContainer">
+              <div style={{ fontSize: `${fontSize}px` }}>
+                <DataTable data={filteredTaskList} columns={columns} getTrProps={this.getTrProps} />
+              </div>
             </div>
             <InPageLoading isLoading={isLoading} />
             <Footer />
           </div>
         </div>
-      </Fragment>
+      </>
     );
   }
 }

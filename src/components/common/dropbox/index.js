@@ -5,13 +5,7 @@ import { ReactComponent as PlusIcon } from 'assets/svg/plus_circle.svg';
 
 import InPageLoading from 'components/common/inPageLoading';
 
-import {
-  getSysConfigurations,
-  uploadFile,
-  deleteFile,
-  downloadFile,
-} from 'services/fileOperations';
-import { downloadSuccess } from 'constants/api-fake-data/fake-file-operatation';
+import { getSysConfigurations, uploadFile, deleteFile, downloadFile } from 'services/fileOperations';
 
 import './style.scss';
 
