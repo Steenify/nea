@@ -131,7 +131,7 @@ const filterData = [
   },
 ];
 
-class QueryRodentInspection extends Component {
+class QueryAuditTask extends Component {
   constructor(props) {
     super(props);
     this.state = {
@@ -296,4 +296,4 @@ const mapDispatchToProps = {
 export default connect(
   mapStateToProps,
   mapDispatchToProps,
-)(withRouter(QueryRodentInspection));
+)(withRouter(QueryAuditTask));

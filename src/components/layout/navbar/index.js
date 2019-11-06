@@ -285,7 +285,7 @@ const Team_Leader_Menu = [
       {
         name: 'Query Late Submission',
         type: MenuType.nav,
-        href: '#',
+        href: '/vector-inspection/query-late-submission',
       },
     ],
   },
@@ -361,7 +361,7 @@ const Manager_Menu = [
       {
         name: 'Query Late Submission',
         type: MenuType.nav,
-        href: '#',
+        href: '/vector-inspection/query-late-submission',
       },
     ],
   },

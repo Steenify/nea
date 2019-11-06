@@ -117,7 +117,7 @@ const filterData = [
   },
 ];
 
-class QueryRodentInspection extends Component {
+class QueryFogging extends Component {
   constructor(props) {
     super(props);
     this.state = {
@@ -126,8 +126,8 @@ class QueryRodentInspection extends Component {
       datePickerValue: null,
       filterValue: null,
       sortValue: {
-        id: 'inspectionDate',
-        label: 'Inspection Date',
+        id: 'foggingDate',
+        label: 'Fogging Date',
         desc: false,
       },
     };
@@ -238,7 +238,7 @@ class QueryRodentInspection extends Component {
                 <DateRangePickerSelect
                   className="navbar-nav filterWrapper ml-auto"
                   onChange={this.onChangeDatePicker}
-                  selectData={dateSelectData}
+                  // selectData={[]}
                 />
                 <Filter
                   ref={ref => {
@@ -282,4 +282,4 @@ const mapDispatchToProps = {
 export default connect(
   mapStateToProps,
   mapDispatchToProps,
-)(withRouter(QueryRodentInspection));
+)(withRouter(QueryFogging));
