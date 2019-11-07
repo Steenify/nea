@@ -15,7 +15,7 @@ const SystemModal = () => {
         </button>
       </div>
       <div className="modal-body">
-        <p className="modal-title bold-text text-center">Leave this Page?</p>
+        <p className="modal-title bold-font title text-center">Leave this Page?</p>
         <p className="text-center">Changes that you made may not be saved</p>
       </div>
       <div className="modal-footer justify-content-center mb-4">
