@@ -207,13 +207,18 @@ const foggingAuditRecommendationForEnforcement = [
   },
 ];
 
-const MyWorkspace = props => {
-  const {
-    ui: { isLoading },
-    data: { requests, forms, rodentTasks, rodentShowCause, foggingTasks, foggingRecommendations },
-    fontSize,
-  } = props;
-  const tabNavMenu = ['Inspection Managerment', 'Rodent Audit', 'Fogging Audit'];
+const MyWorkspace = ({
+  ui: { isLoading },
+  data: { requests, forms, rodentTasks, rodentShowCause, foggingTasks, foggingRecommendations },
+  fontSize,
+  getInspectionRequestListAction,
+  getInspectionForm3ListAction,
+  getRodentExpiredTaskListAction,
+  getRodentShowCauseListAction,
+  getFoggingExpiredTaskListAction,
+  getFoggingRecommendationListAction,
+}) => {
+  const tabNavMenu = ['Inspection Management', 'Rodent Audit', 'Fogging Audit'];
 
   const [activeTabNav, toggleTabNav] = useState('0');
 
@@ -221,14 +226,6 @@ const MyWorkspace = props => {
     console.log('====================================');
     console.log('something');
     console.log('====================================');
-    const {
-      getInspectionRequestListAction,
-      getInspectionForm3ListAction,
-      getRodentExpiredTaskListAction,
-      getRodentShowCauseListAction,
-      getFoggingExpiredTaskListAction,
-      getFoggingRecommendationListAction,
-    } = props;
     getInspectionRequestListAction();
     getInspectionForm3ListAction();
     getRodentExpiredTaskListAction();
