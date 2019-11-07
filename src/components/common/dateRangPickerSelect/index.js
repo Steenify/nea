@@ -130,6 +130,9 @@ class DateRangePickerSelect extends Component {
                     initialVisibleMonth={() => today.subtract(1, 'months')}
                     showDefaultInputIcon
                     inputIconPosition="after"
+                    customInputIcon={
+                      <div>Days selected: {endDate && startDate && endDate.diff(startDate, 'days')}</div>
+                    }
                     displayFormat="DD/MM/YYYY"
                     firstDayOfWeek={1}
                     onDatesChange={this.onDatesChange}
@@ -139,8 +142,6 @@ class DateRangePickerSelect extends Component {
                   />
                 </div>
               )}
-
-              <div>Days selected: {endDate && startDate && endDate.diff(startDate, 'days')}</div>
             </div>
             <div className="filterBtnsCont clearfix">
               <div className="filterBtns">
