@@ -143,6 +143,22 @@ class DateRangePickerSelect extends Component {
                 </div>
               )}
             </div>
+
+            <div className="row paddingTop20 paddingBottom20">
+              <div className="col-md-3">
+                <div className="custom-radio">
+                  <input className="form-input" type="radio" id="test1" name="radio-group" checked />
+                  <label className="form-label" for="test1">Sent Date</label>
+                </div>
+              </div>
+              <div className="col-md-4">
+                <div className="custom-radio">
+                  <input className="form-input" type="radio" id="test3" name="radio-group" />
+                  <label className="form-label" for="test3">Received Date</label>
+                </div>
+              </div>
+            </div>
+
             <div className="filterBtnsCont clearfix">
               <div className="filterBtns">
                 <a href="#" className="btn btn-pri" onClick={this.onApply}>
