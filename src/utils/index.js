@@ -39,7 +39,8 @@ export const actionTryCatchCreator = async (service, onPending, onSucess, onErro
     const { status, data } = await service;
     if (status === 200) {
       const errorArray = data.errorMessage || data.errorMessageList || [];
-      if (data.status === 'Pass') {
+      // TODO: remove !data.status
+      if (!data.status || data.status === 'Pass') {
         if (onSucess) onSucess(data);
         if (errorArray.length > 0) {
           toast.error(errorArray.join(', '));

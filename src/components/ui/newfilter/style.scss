@@ -99,7 +99,7 @@
 				border-bottom: solid 1px $border-grey;
 
 				& .filterCols {
-					width: 300px;
+					min-width: 300px;
 					height: 210px;
 					padding: 0 35px;
 					margin-bottom: 35px;
@@ -123,7 +123,7 @@
 			}
 
 			& .chkboxCont {
-				overflow-y: scroll;
+				overflow-y: auto;
 				margin-top: 10px;
 				height: 120px;
 			}

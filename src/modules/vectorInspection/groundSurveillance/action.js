@@ -4,6 +4,7 @@ import { actionCreator, sortFunc, actionTryCatchCreator } from 'utils';
 export const defaultFilterValue = {
   sortValue: {
     id: 'rccId',
+    label: 'RCC ID',
     desc: false,
   },
   searchText: '',
@@ -50,7 +51,8 @@ export const getGroundSurveillanceListingAction = () => async dispatch => {
   const onSuccess = data => {
     dispatch({
       type: GET_GROUND_SURVEILLANCE_LISTING.SUCCESS,
-      payload: data.clusters,
+      //payload: data.clusters,
+      payload: data.InspectionSampleRodentResponseVO.listOfResponseVO,
     });
     dispatch(groundSurveillanceListingFilterAction(defaultFilterValue));
   };
