@@ -6,7 +6,7 @@ import NotFound from 'pages/404';
 import FlashScreen from 'pages/flashscreen';
 import Ui from 'pages/ui';
 import TaskDetail from 'pages/taskdetail';
-import MyWorkspace from 'pages/myworkspace';
+import MyWorkspace from 'pages/myWorkspace';
 import ClaimTask from 'pages/claimtask';
 import DetailPage from 'pages/detail';
 import NoticeOfEntry from 'modules/vectorInspection/notice-of-entry';
@@ -18,7 +18,6 @@ import Dashboard from 'pages/dashboard';
 
 // Sample Identification
 import SampleClaimTask from 'modules/sampleIdentification/claimTask';
-import SampleMyWorkspace from 'modules/sampleIdentification/myWorkspace';
 import QuerySampleStatus from 'modules/sampleIdentification/querySampleStatus';
 import QueryInspectionFormStatus from 'modules/sampleIdentification/queryInspectionFormStatus';
 import SampleDetail from 'modules/sampleIdentification/formDetail';
@@ -30,7 +29,6 @@ import GroundSurveillanceListing from 'modules/vectorInspection/groundSurveillan
 import VectorQueryInspectionFormStatus from 'modules/vectorInspection/queryInspectionFormStatus';
 import VectorQueryInspectionFormDetail from 'modules/vectorInspection/queryInspectionFormDetail';
 import DepositSendSamples from 'modules/vectorInspection/deposit-send-samples';
-import OfficerWorkspace from 'modules/vectorInspection/officerWorkspace';
 import OfficerSof from 'modules/vectorInspection/officerSof';
 import InsertCallLetter from 'modules/vectorInspection/insertCallLetter';
 import LatestInspection1 from 'modules/vectorInspection/latestInspection1';
@@ -60,7 +58,6 @@ const App = () => (
 
         {/* Sample Identification */}
         <Route exact path="/sample-identification/claim-task" component={SampleClaimTask} />
-        <Route exact path="/sample-identification/my-workspace" component={SampleMyWorkspace} />
         <Route exact path="/sample-identification/query-sample-status" component={QuerySampleStatus} />
         <Route exact path="/sample-identification/query-inspection-form-status" component={QueryInspectionFormStatus} />
         <Route exact path="/sample-identification/detail" component={SampleDetail} />
@@ -85,7 +82,6 @@ const App = () => (
           component={VectorQueryInspectionFormDetail}
         />
         <Route exact path="/vector-inspection/deposit-send-samples" component={DepositSendSamples} />
-        <Route exact path="/vector-inspection/officer-workspace" component={OfficerWorkspace} />
         <Route exact path="/vector-inspection/officer-sof" component={OfficerSof} />
         <Route exact path="/vector-inspection/insert-call-letter" component={InsertCallLetter} />
         <Route exact path="/vector-inspection/latest-inspection1" component={LatestInspection1} />

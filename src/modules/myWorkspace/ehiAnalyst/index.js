@@ -1,8 +1,4 @@
-/* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
-/* eslint-disable jsx-a11y/click-events-have-key-events */
-/* eslint-disable no-nested-ternary */
-/* eslint-disable react/jsx-fragments */
-import React, { Fragment, Component } from 'react';
+import React, { Component } from 'react';
 import { withRouter } from 'react-router-dom';
 
 import Header from 'components/ui/header';
@@ -10,11 +6,8 @@ import NavBar from 'components/layout/navbar';
 import Footer from 'components/ui/footer';
 import DataTable from 'components/common/data-table';
 import InPageLoading from 'components/common/inPageLoading';
-import BreadCrumb from 'components/ui/breadcrumb';
 import { connect } from 'react-redux';
 import { sampleMyWorkspaceSearch, sampleMyWorkspaceFilter } from './action';
-
-import './style.scss';
 
 class MyWorkspace extends Component {
   constructor(props) {
@@ -27,7 +20,7 @@ class MyWorkspace extends Component {
     sampleMyWorkspaceSearchAction();
   }
 
-  getTrProps = (state, rowInfo, instance) => {
+  getTrProps = (state, rowInfo) => {
     if (rowInfo) {
       if (rowInfo.row._original.isUrgentCase) {
         return { className: 'bg-danger' };
@@ -86,12 +79,11 @@ class MyWorkspace extends Component {
     ];
 
     return (
-      <Fragment>
+      <>
         <Header />
         <div className="main-content workspace__main">
           <NavBar active="My Workspace" />
           <div className="contentWrapper">
-            <BreadCrumb page="My Workspace" parent="Sample Management" />
             <div className="main-title">
               <h1>My Workspace</h1>
             </div>
@@ -104,14 +96,14 @@ class MyWorkspace extends Component {
             <Footer />
           </div>
         </div>
-      </Fragment>
+      </>
     );
   }
 }
 
-const mapStateToProps = ({ global, sampleIdentificationReducers: { myWorkspace } }, ownProps) => ({
+const mapStateToProps = ({ global, myWorkspaceReducers: { ehiAnalyst } }, ownProps) => ({
   ...ownProps,
-  ...myWorkspace,
+  ...ehiAnalyst,
   fontSize: global.ui.fontSize,
 });
 

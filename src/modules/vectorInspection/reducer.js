@@ -4,7 +4,6 @@ import groundSurveillanceDetail from './groundSurveillanceDetail/reducer';
 import queryInspectionFormStatus from './queryInspectionFormStatus/reducer';
 import queryInspectionFormDetail from './queryInspectionFormDetail/reducer';
 import depositSendSamples from './deposit-send-samples/reducer';
-import officerWorkspace from './officerWorkspace/reducer';
 import officerSof from './officerSof/reducer';
 import trackStatus from './trackSampleStatus/reducer';
 import queryRodentInspection from './queryRodentInspection/reducer';
@@ -18,7 +17,6 @@ export default combineReducers({
   queryInspectionFormStatus,
   queryInspectionFormDetail,
   depositSendSamples,
-  officerWorkspace,
   officerSof,
   trackStatus,
   queryRodentInspection,

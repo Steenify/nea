@@ -30,7 +30,7 @@ const Admin_Menu = [
   {
     name: 'My Workspace',
     type: MenuType.nav,
-    href: '/sample-identification/my-workspace',
+    href: '/my-workspace',
     className: 'workspace',
   },
   {
@@ -94,7 +94,7 @@ const EHI_Analyst_Menu = [
   {
     name: 'My Workspace',
     type: MenuType.nav,
-    href: '/sample-identification/my-workspace',
+    href: '/my-workspace',
     className: 'workspace',
   },
   {
@@ -137,7 +137,7 @@ const RO_Officer_Menu = [
   {
     name: 'My Workspace',
     type: MenuType.nav,
-    href: '/vector-inspection/officer-workspace',
+    href: '/my-workspace',
     className: 'workspace',
   },
   {
@@ -430,7 +430,7 @@ const NavBar = props => {
                 key={`navbar_menu_${mIndex + 1}`}
                 className={`${menu.className} ${active === menu.name ? 'active' : ''}`}
               >
-                <a href="javascript:void(0)">{menu.name}</a>
+                <a href="#">{menu.name}</a>
 
                 <ul className="subNav subNavCont">
                   {menu.subMenus &&
