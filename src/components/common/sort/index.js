@@ -99,7 +99,18 @@ class Sort extends Component {
                   })}
                 </ul>
               </div>
+
               <div className="sortBtnsCont">
+
+                <div className="custom-radio paddingBottom5">
+                  <input className="form-input" type="radio" id="test1" name="radio-group" checked />
+                  <label className="form-label" for="test1">Ascending</label>
+                </div>
+                <div className="custom-radio">
+                  <input className="form-input" type="radio" id="test3" name="radio-group" />
+                  <label className="form-label" for="test3">Descending</label>
+                </div>
+
                 <div className="sortBtns">
                   <a
                     href="#"
