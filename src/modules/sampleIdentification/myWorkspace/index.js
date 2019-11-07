@@ -30,10 +30,10 @@ class MyWorkspace extends Component {
   getTrProps = (state, rowInfo, instance) => {
     if (rowInfo) {
       if (rowInfo.row._original.isUrgentCase) {
-        return { className: 'bg-urgent' };
+        return { className: 'bg-danger' };
       }
       if (rowInfo.row._original.isPrioritized) {
-        return { className: 'bg-late' };
+        return { className: 'bg-warning' };
       }
     }
     return {};

@@ -160,12 +160,17 @@ const RO_Officer_Menu = [
       {
         name: 'Block Summary',
         type: MenuType.nav,
-        href: '',
+        href: '/vector-inspection/block-summary',
       },
       {
         name: 'Latest Inspection',
         type: MenuType.nav,
         href: '',
+      },
+      {
+        name: 'Query Inspection Form Status',
+        type: MenuType.nav,
+        href: '/vector-inspection/query-inspection-form-status',
       },
       {
         name: 'Query Form 3 Status',
@@ -198,7 +203,7 @@ const RO_Officer_Menu = [
   },
 ];
 
-const Team_Leader_Menu = [
+const RO_TL_Menu = [
   {
     name: 'Dashboard',
     type: MenuType.nav,
@@ -236,12 +241,17 @@ const Team_Leader_Menu = [
       {
         name: 'Block Summary',
         type: MenuType.nav,
-        href: '',
+        href: '/vector-inspection/block-summary',
       },
       {
         name: 'Latest Inspection',
         type: MenuType.nav,
         href: '',
+      },
+      {
+        name: 'Query Inspection Form Status',
+        type: MenuType.nav,
+        href: '/vector-inspection/query-inspection-form-status',
       },
       {
         name: 'Query Form 3 Status',
@@ -251,7 +261,7 @@ const Team_Leader_Menu = [
       {
         name: 'Query Rodent Inspection',
         type: MenuType.nav,
-        href: '',
+        href: '/vector-inspection/query-rodent-inspection',
       },
       {
         name: 'Ground Surveilliance for RCC',
@@ -312,7 +322,7 @@ const Manager_Menu = [
       {
         name: 'Block Summary',
         type: MenuType.nav,
-        href: '',
+        href: '/vector-inspection/block-summary',
       },
       {
         name: 'Latest Inspection',
@@ -367,6 +377,10 @@ const Manager_Menu = [
   },
 ];
 
+const RCU_Officer_Menu = [];
+
+const RCU_TL_Menu = [];
+
 const NavBar = props => {
   const { className, showMenu, active, userRole } = props;
   console.log('TCL: userRole', userRole);
@@ -381,10 +395,14 @@ const NavBar = props => {
         return EHI_Analyst_Menu;
       case UserRole.RO_Officer:
         return RO_Officer_Menu;
-      case UserRole.Team_Leader:
-        return Team_Leader_Menu;
+      case UserRole.RO_TL:
+        return RO_TL_Menu;
       case UserRole.Manager:
         return Manager_Menu;
+      case UserRole.RCU_Officer:
+        return RCU_Officer_Menu;
+      case UserRole.RCU_TL:
+        return RCU_TL_Menu;
       default:
         return [];
     }
@@ -402,7 +420,7 @@ const NavBar = props => {
                   key={`navbar_menu_${mIndex + 1}`}
                   className={`${menu.className} ${active === menu.name ? 'active' : ''}`}
                 >
-                  <Link to={menu.href}>{menu.name}</Link>
+                  <Link className="upArrow" to={menu.href}>{menu.name}</Link>
                 </li>
               );
             }
@@ -412,7 +430,7 @@ const NavBar = props => {
                 key={`navbar_menu_${mIndex + 1}`}
                 className={`${menu.className} ${active === menu.name ? 'active' : ''}`}
               >
-                <a href="javascript:void(0)">{menu.name}</a>
+                <a className="downArrow" href="javascript:void(0)">{menu.name}</a>
 
                 <ul className="subNav subNavCont">
                   {menu.subMenus &&

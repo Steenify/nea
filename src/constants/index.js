@@ -25,8 +25,10 @@ const UserRole = {
   EHI_Analyst: 'EHI_Analyst',
   EHI_Admin: 'EHI_Admin',
   RO_Officer: 'RO_Officer',
-  Team_Leader: 'Team_Leader',
+  RO_TL: 'RO_TL',
   Manager: 'Manager',
+  RCU_Officer: 'RCU_Officer',
+  RCU_TL: 'RCU_TL',
 };
 
 export { HostAPI, grantType, defautToken, hostConfigs, UserRole };

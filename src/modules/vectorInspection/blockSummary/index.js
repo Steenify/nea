@@ -1,125 +1,297 @@
-import React, {Fragment,Component} from 'react';
-
-import { Link, withRouter } from 'react-router-dom';
-import { TabContent, TabPane, Nav, NavItem, NavLink } from 'reactstrap';
+import React, { Fragment, Component } from 'react';
+import { withRouter } from 'react-router-dom';
+import { storeData } from 'utils';
 
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
-import Breadcrumb from 'components/ui/breadcrumb';
 import Footer from 'components/ui/footer';
+import Sort from 'components/common/sort';
+import SearchBox from 'components/common/searchBox';
+import DataTable from 'components/common/data-table';
+import { connect } from 'react-redux';
+import { debounce } from 'lodash';
+import DateRangePickerSelect from 'components/common/dateRangPickerSelect';
+import Filter, { FilterType } from 'components/common/filter';
+import InPageLoading from 'components/common/inPageLoading';
+import { filterBlockSummaryAction, getBlockSummaryListAction } from './action';
+const searchData = [
+  {
+    label: 'All',
+    value: 'all',
+  },
+  {
+    label: 'Road Name',
+    value: 'roadName',
+  },
+  {
+    label: 'Postal Code',
+    value: 'postalCode',
+  },
+];
 
-import './style.scss';
+const dateSelectData = [
+  {
+    label: 'Inspection Date From',
+    value: 'inspectionDateFrom',
+  },
+  {
+    label: 'Inspection Date To',
+    value: 'inspectionDateTo',
+  },
+];
 
-import { ReactComponent as SearchIcon } from 'assets/svg/search.svg';
+const columns = [
+  {
+    Header: 'Inspection Date From',
+    accessor: 'inspectionDateFrom',
+  },
+  {
+    Header: 'Inspection Date To',
+    accessor: 'inspectionDateTo',
+  },
+  {
+    Header: 'Road name',
+    accessor: 'roadName',
+  },
+  {
+    Header: 'Block',
+    accessor: 'block',
+  },
+  {
+    Header: 'Postal Code',
+    accessor: 'postalCode',
+  },
+  {
+    Header: 'Premise Type',
+    accessor: 'premiseType',
+  },
+  {
+    Header: 'RO',
+    accessor: 'ro',
+    width: 100,
+  },
 
-class BlockSummary extends Component {
-    render() {
-        return(
-            <Fragment>
-                <Header />
-                <div className="main-content">
-                    <NavBar active="task" />
-                    <div className="contentWrapper">
-                        <Breadcrumb />
-                        <div className="main-title">
-                            <h1>Block Summary</h1>
-                        </div>
-                        <div className="block-summary filterMainWrapper" style={{ padding: '30px' }}>
-                            <form>
-                                <div className="input-group">
-                                    <div className="input-group-prepend">
-                                        <div className="nea-select-box navtab-select form-group" style={{ width: '254px' }}>
-                                            <select className="form-control text-blue" placeholder="Please select">
-                                                <option>Search by</option>
-                                                <option>Option</option>
-                                                <option>Option</option>
-                                            </select>
-                                        </div>      
-                                    </div>
-                                    <input type="text" className="form-control" aria-label="Text input with dropdown button" placeholder='Search by keywords'/>
-                                    <div className="input-group-append">
-                                        <button className="btn btn-outline-secondary" type="button">Add from date</button>
-                                        <button className="btn btn-outline-secondary" type="button">Add to date</button>
-                                    </div>      
-                                </div>
+  {
+    Header: 'Division',
+    accessor: 'division',
+  },
+  {
+    Header: 'Officer Name',
+    accessor: 'officerName',
+  },
+];
 
-                                <div className="form-inline justify-content-between">
-                                    <div className="nea-select-box form-group form-group__stacked">
-                                        <label>Premise Type</label>
-                                        <select className="form-control text-blue" placeholder="Please select">
-                                            <option>Search by</option>
-                                            <option>Option</option>
-                                            <option>Option</option>
-                                        </select>
-                                    </div>
-                                    <div className="nea-select-box form-group form-group__stacked">
-                                        <label>RO</label>
-                                        <select className="form-control text-blue" placeholder="Please select">
-                                            <option>Search by</option>
-                                            <option>Option</option>
-                                            <option>Option</option>
-                                        </select>
-                                    </div>
-                                    <div className="form-group form-group__stacked">
-                                        <div className="searchToken show">
-                                            <div className="searchWrapper">
-                                                <label>Division</label>
-                                                <input type="text" className="searchTextfield" placeholder="Division" />
-                                            </div>
-                                            <div className="chkboxCont shadow-sm" style={{ maxHeight: '120px' }}>
-                                                <div className="custom-control custom-checkbox marginBottom15">
-                                                    <input type="checkbox" className="custom-control-input" id="customCheck1" />
-                                                    <label className="custom-control-label" htmlFor="customCheck1">
-                                                        <p className="mb-0">A</p>
-                                                    </label>
-                                                </div>
-                                                <div className="custom-control custom-checkbox marginBottom15">
-                                                    <input type="checkbox" className="custom-control-input" id="customCheck2" />
-                                                    <label className="custom-control-label" htmlFor="customCheck2">
-                                                        <p className="mb-0">B</p>
-                                                    </label>
-                                                </div>
-                                                <div className="custom-control custom-checkbox marginBottom15">
-                                                    <input type="checkbox" className="custom-control-input" id="customCheck3" />
-                                                    <label className="custom-control-label" htmlFor="customCheck3">
-                                                        <p className="mb-0">C</p>
-                                                    </label>
-                                                </div>
-                                                <div className="custom-control custom-checkbox marginBottom15">
-                                                    <input type="checkbox" className="custom-control-input" id="customCheck4" />
-                                                    <label className="custom-control-label" htmlFor="customCheck4">
-                                                        <p className="mb-0">D</p>
-                                                    </label>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div className="form-group form-group__stacked">
-                                        <label>Officer Name</label>
-                                        <input type="text" className="form-control"/>
-                                        <SearchIcon className="searchIcon" />
-                                    </div>
+const filterData = [
+  {
+    type: FilterType.SELECT,
+    id: 'regions',
+    title: 'RO',
+    values: ['Central', 'Eastern', 'Western'],
+  },
+  {
+    type: FilterType.SEARCH,
+    id: 'officerName',
+    title: 'Officer Name',
+    values: ['Agnes', 'Albert'],
+  },
+];
 
-                                    <div className="button-group text-right">
-                                        <button type="submit" className="btn btn-primary marginTop30">Search</button>
-                                    </div>
-                                </div>
-                                <div className="row">
-                                    <div className="col-md-12 text-right">
-                                        <button type="submit" className="btn btn-outline text-blue" style={{ textDecoration: 'underline'}}>Show less option</button>
-                                    </div>
-                                </div>
+const fakeData = Array(100)
+  .fill('temp')
+  .map((_, index) => {
+    const v = `Temp value: ${index}`;
+    return {
+      inspectionDateFrom: v,
+      inspectionDateTo: v,
+      roadName: v,
+      block: v,
+      postalCode: v,
+      premiseType: v,
+      ro: v,
+      division: v,
+      officerName: v,
+    };
+  });
 
-                            
-                            </form>
-                            
-                        </div>
-                        <Footer />
-                    </div>
-                </div>
-            </Fragment>
-        )
-    }
+class QueryFogging extends Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      searchText: '',
+      searchType: 'all',
+      datePickerValue: null,
+      filterValue: null,
+      sortValue: {
+        id: 'foggingDate',
+        label: 'Fogging Date',
+        desc: false,
+      },
+    };
+
+    this.filterTaskList = debounce(this.filterTaskList, 500);
+  }
+
+  componentDidMount() {
+    const { getBlockSummaryListAction } = this.props;
+    getBlockSummaryListAction().then(() => {
+      if (this.filterRef) this.filterRef.onClear();
+    });
+  }
+
+  filterTaskList = () => {
+    const { filterBlockSummaryAction } = this.props;
+    const { sortValue, searchType, searchText, datePickerValue, filterValue } = this.state;
+    filterBlockSummaryAction({
+      sortValue,
+      searchType,
+      searchText,
+      datePickerValue,
+      filterValue,
+    });
+  };
+
+  onChangeSearchType = event => {
+    this.setState(
+      {
+        searchType: event.target.value,
+      },
+      () => {
+        this.filterTaskList();
+      },
+    );
+  };
+
+  onChangeSearchText = text => {
+    this.setState(
+      {
+        searchText: text,
+      },
+      () => {
+        this.filterTaskList();
+      },
+    );
+  };
+
+  onChangeDatePicker = datePickerValue => {
+    console.log('TCL: QueryRodentInspection -> datePickerValue', datePickerValue);
+
+    this.setState(
+      {
+        datePickerValue,
+      },
+      () => {
+        this.filterTaskList();
+      },
+    );
+  };
+
+  onChangeSort = sortValue => {
+    console.log('TCL: QueryRodentInspection -> sortValue', sortValue);
+    this.setState(
+      {
+        sortValue,
+      },
+      () => {
+        this.filterTaskList();
+      },
+    );
+  };
+
+  onChangeFilter = data => {
+    console.log('TCL: QueryRodentInspection -> data', data);
+    this.setState(
+      {
+        filterValue: data,
+      },
+      () => {
+        this.filterTaskList();
+      },
+    );
+  };
+
+  getTrProps = (state, rowInfo, instance) => {
+    return {
+      onClick: debounce(() => this.onRowClick(rowInfo), 500),
+    };
+  };
+
+  onRowClick = rowInfo => {
+    console.log('TCL: QueryFogging -> onRowClick -> rowInfo', rowInfo);
+    const path = '/vector-inspection/blockchart';
+    this.props.history.push(path);
+  };
+
+  render() {
+    const { searchText, sortValue } = this.state;
+    const {
+      fontSize,
+      ui: { isLoading },
+    } = this.props;
+    return (
+      <Fragment>
+        <Header />
+        <div className="main-content workspace__main">
+          <NavBar active={'Block Summary'} />
+          <div className="contentWrapper">
+            <div className="main-title">
+              <h1>Block Summary</h1>
+            </div>
+            <div className="navbar navbar-expand filterMainWrapper">
+              <div className="collapse navbar-collapse" id="navbarSupportedContent">
+                <SearchBox
+                  name="barcode" // TODO: change it
+                  placeholder="Search by keyword"
+                  onChangeText={this.onChangeSearchText}
+                  searchTypes={searchData}
+                  value={searchText}
+                  onChangeSearchType={this.onChangeSearchType}
+                />
+                <DateRangePickerSelect
+                  className="navbar-nav filterWrapper ml-auto"
+                  onChange={this.onChangeDatePicker}
+                  selectData={dateSelectData}
+                />
+                <Filter
+                  ref={ref => {
+                    this.filterRef = ref;
+                  }}
+                  className="navbar-nav filterWrapper"
+                  onChange={this.onChangeFilter}
+                  data={filterData}
+                />
+                <Sort
+                  className="navbar-nav sortWrapper"
+                  data={columns}
+                  value={sortValue}
+                  desc={sortValue.desc}
+                  onChange={this.onChangeSort}
+                />
+              </div>
+            </div>
+            <div className="tabsContainer" style={{ fontSize: `${fontSize}px` }}>
+              <DataTable data={fakeData} columns={columns} getTrProps={this.getTrProps} />
+            </div>
+            <InPageLoading isLoading={isLoading} />
+            <Footer />
+          </div>
+        </div>
+      </Fragment>
+    );
+  }
 }
 
-export default BlockSummary;
+const mapStateToProps = ({ global, vectorInspectionReducers: { blockSummary } }, ownProps) => ({
+  ...ownProps,
+  ...blockSummary,
+  fontSize: global.ui.fontSize,
+});
+
+const mapDispatchToProps = {
+  getBlockSummaryListAction,
+  filterBlockSummaryAction,
+};
+
+export default connect(
+  mapStateToProps,
+  mapDispatchToProps,
+)(withRouter(QueryFogging));

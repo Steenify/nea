@@ -2,8 +2,8 @@ import React from 'react';
 import { connect } from 'react-redux';
 
 import Accordion from 'components/common/accordion';
-import ReadOnlyFindings from './readonlyFindings';
-import EditableFindings from './editableFindings';
+import ReadOnlyFindings from 'components/pages/inspectionForm/readonlySampleFindings';
+import EditableFindings from 'components/pages/inspectionForm/editableSampleFindings';
 import { addFindingAction, submitFindingAction, toggleFindingAction, removeFindingAction } from '../action';
 
 // import './style.scss';
