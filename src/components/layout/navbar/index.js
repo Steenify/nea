@@ -148,7 +148,7 @@ const RO_Officer_Menu = [
       {
         name: 'Track Sample Status',
         type: MenuType.nav,
-        href: '#',
+        href: '/vector-inspection/track-sample-status',
       },
     ],
   },

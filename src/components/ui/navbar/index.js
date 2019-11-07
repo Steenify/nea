@@ -35,10 +35,7 @@ const NavBar = props => {
           </div>
         </div>
       </div>
-      <div
-        className="leftNavCont bg-blue cbp-spmenu cbp-spmenu-vertical cbp-spmenu-left"
-        id="cbp-spmenu-s1"
-      >
+      <div className="leftNavCont bg-blue cbp-spmenu cbp-spmenu-vertical cbp-spmenu-left" id="cbp-spmenu-s1">
         <div>
           <div className="leftNavTitle">Vector Control System 2</div>
           <ul className="leftNav">
