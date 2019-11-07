@@ -85,6 +85,10 @@ class DateRangePickerSelect extends Component {
     onChange({ startDate, endDate, selectedValue });
   };
 
+  renderDate = data => {
+    return <span>{data.date()}</span>;
+  };
+
   render() {
     const { className, selectData } = this.props;
     const { startDate, endDate, selectedValue, focusedInput, open } = this.state;
@@ -106,7 +110,7 @@ class DateRangePickerSelect extends Component {
                   <div className="form-group showList">
                     <select className="form-control" id="sel1" onChange={this.onChangeSelect} value={selectedValue}>
                       {selectData.map((item, index) => (
-                        <option value={item.value} key={`date_picker_select__${index}`}>
+                        <option value={item.value} key={`date_picker_select__${index.toString()}`}>
                           {item.label}
                         </option>
                       ))}
@@ -131,6 +135,7 @@ class DateRangePickerSelect extends Component {
                     onDatesChange={this.onDatesChange}
                     focusedInput={focusedInput}
                     onFocusChange={focusedInput => focusedInput && this.setState({ focusedInput })}
+                    renderDayContents={this.renderDate}
                   />
                 </div>
               )}
