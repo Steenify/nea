@@ -1,13 +1,15 @@
 import update from 'react-addons-update';
-import { ANALYST_TASK_SEARCH, ANALYST_TASK_FILTER } from './action';
+
+import { QUERY_INSPECTION_FORM_DETAIL } from './action';
 
 const initialState = {
   ui: {
     isLoading: false,
+    errorMessage: null,
+    isSubmitted: false,
   },
   data: {
-    taskList: [],
-    filteredTaskList: [],
+    formDetail: null,
   },
 };
 
@@ -15,37 +17,32 @@ const reducer = (state = initialState, action) => {
   const { type, payload } = action;
 
   switch (type) {
-    case ANALYST_TASK_SEARCH.PENDING:
+    case QUERY_INSPECTION_FORM_DETAIL.PENDING: {
       return update(state, {
         ui: {
           isLoading: { $set: true },
         },
       });
-    case ANALYST_TASK_SEARCH.SUCCESS:
+    }
+    case QUERY_INSPECTION_FORM_DETAIL.SUCCESS: {
       return update(state, {
         ui: {
           isLoading: { $set: false },
+          errorMessage: { $set: null },
         },
         data: {
-          taskList: { $set: payload },
-          filteredTaskList: { $set: payload },
+          formDetail: { $set: payload },
         },
       });
-    case ANALYST_TASK_SEARCH.ERROR:
+    }
+    case QUERY_INSPECTION_FORM_DETAIL.ERROR: {
       return update(state, {
         ui: {
           isLoading: { $set: false },
-        },
-        data: {
-          taskList: { $set: [] },
+          errorMessage: { $set: payload },
         },
       });
-    case ANALYST_TASK_FILTER:
-      return update(state, {
-        data: {
-          filteredTaskList: { $set: payload },
-        },
-      });
+    }
     default:
       return state;
   }

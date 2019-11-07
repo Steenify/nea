@@ -1,15 +1,11 @@
-/* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
-/* eslint-disable jsx-a11y/click-events-have-key-events */
-/* eslint-disable no-nested-ternary */
-/* eslint-disable react/jsx-fragments */
-
-import React, { Fragment, Component } from 'react';
+import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'react-router-dom';
-import { TabContent, TabPane, Nav, NavItem, NavLink } from 'reactstrap';
+import { TabContent, TabPane } from 'reactstrap';
 import queryString from 'query-string';
 
 import Header from 'components/ui/header';
+import TabNav from 'components/ui/tabnav';
 import NavBar from 'components/layout/navbar';
 import BreadCrumb from 'components/ui/breadcrumb';
 import Footer from 'components/ui/footer';
@@ -18,7 +14,7 @@ import InPageLoading from 'components/common/inPageLoading';
 import InfoTab from './info';
 import AnalysisTab from './analysis';
 import CertificationTab from './certification';
-import { getSampleInfoWithBarcodeId, certifyFindingWithEmails, resetFormDetailReducer } from './action';
+import { getFormDetailAction, certifyFindingWithEmails, resetFormDetailReducer } from './action';
 
 import './style.scss';
 
@@ -26,15 +22,16 @@ class FormDetail extends Component {
   constructor(props) {
     super(props);
     this.state = {
-      activeTab: '1',
+      activeTab: '0',
       isDetailLoaded: false,
+      scannedBarcodeId: '',
     };
   }
 
   componentDidMount() {
     const {
       resetFormDetailReducerAction,
-      getSampleInfoWithBarcodeIdAction,
+      getFormDetailAction,
       // match: { params },
       location: { search },
     } = this.props;
@@ -43,14 +40,15 @@ class FormDetail extends Component {
 
     if (barcodeId) {
       resetFormDetailReducerAction();
-      getSampleInfoWithBarcodeIdAction({ barcodeId }).then(() => {
+      getFormDetailAction({ barcodeId }).then(() => {
         this.setState({
           isDetailLoaded: true,
+          scannedBarcodeId: barcodeId,
         });
       });
     } else if (inspectionId) {
       resetFormDetailReducerAction();
-      getSampleInfoWithBarcodeIdAction({ inspectionId }).then(() => {
+      getFormDetailAction({ inspectionId }).then(() => {
         this.setState({
           isDetailLoaded: true,
         });
@@ -82,13 +80,13 @@ class FormDetail extends Component {
   };
 
   render() {
-    const { activeTab, isDetailLoaded } = this.state;
+    const { activeTab, isDetailLoaded, scannedBarcodeId } = this.state;
     const {
       ui: { isLoading, isSubmitted },
       data: { formDetail },
     } = this.props;
     return (
-      <Fragment>
+      <>
         <Header />
         <div className="main-content workspace__main">
           <NavBar active="form-detail" />
@@ -102,31 +100,19 @@ class FormDetail extends Component {
                   </a>
                 </div>
                 <div className="tabsContainer">
-                  <Nav tabs>
-                    <NavItem>
-                      <NavLink className={`${activeTab === '1' ? 'active' : ''}`} onClick={() => this.toggle('1')}>
-                        Info
-                      </NavLink>
-                    </NavItem>
-                    <NavItem>
-                      <NavLink className={`${activeTab === '2' ? 'active' : ''}`} onClick={() => this.toggle('2')}>
-                        Analysis
-                      </NavLink>
-                    </NavItem>
-                    <NavItem>
-                      <NavLink className={`${activeTab === '3' ? 'active' : ''}`} onClick={() => this.toggle('3')}>
-                        Certification
-                      </NavLink>
-                    </NavItem>
-                  </Nav>
+                  <TabNav
+                    onToggleTab={this.toggle}
+                    activeTab={activeTab}
+                    menu={['Info', 'Analysis', 'Certification']}
+                  />
                   <TabContent activeTab={activeTab}>
-                    <TabPane tabId="1">
+                    <TabPane tabId="0">
                       <InfoTab detail={formDetail.info} />
                     </TabPane>
-                    <TabPane tabId="2">
-                      <AnalysisTab detail={formDetail.analysis} />
+                    <TabPane tabId="1">
+                      <AnalysisTab detail={formDetail.analysis} scannedBarcodeId={scannedBarcodeId} />
                     </TabPane>
-                    <TabPane tabId="3">
+                    <TabPane tabId="2">
                       <CertificationTab
                         isSubmitted={isSubmitted}
                         detail={formDetail.certification}
@@ -141,7 +127,7 @@ class FormDetail extends Component {
             <Footer />
           </div>
         </div>
-      </Fragment>
+      </>
     );
   }
 }
@@ -153,7 +139,7 @@ const mapStateToProps = ({ global, sampleIdentificationReducers: { formDetail } 
 });
 
 const mapDispatchToProps = {
-  getSampleInfoWithBarcodeIdAction: getSampleInfoWithBarcodeId,
+  getFormDetailAction,
   certifyFindingWithEmailsAction: certifyFindingWithEmails,
   resetFormDetailReducerAction: resetFormDetailReducer,
 };

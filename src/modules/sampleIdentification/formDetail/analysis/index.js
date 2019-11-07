@@ -1,14 +1,9 @@
-/* eslint-disable no-shadow */
-/* eslint-disable space-before-function-paren */
-/* eslint-disable func-names */
-/* eslint-disable react/jsx-one-expression-per-line */
 import React from 'react';
 import { connect } from 'react-redux';
-import { getData, storeData } from 'utils';
 
 import Accordion from 'components/common/accordion';
-import ReadOnlyFindings from './readonlyFindings';
-import EditableFindings from './editableFindings';
+import ReadOnlyFindings from 'components/pages/inspectionForm/readonlySampleFindings';
+import EditableFindings from 'components/pages/inspectionForm/editableSampleFindings';
 import { addFindingAction, submitFindingAction, toggleFindingAction, removeFindingAction } from '../action';
 
 // import './style.scss';
@@ -19,16 +14,7 @@ class AnalysisTab extends React.Component {
     const habitatGroups = props.detail ? props.detail.habitatGroups || [] : [];
     this.state = {
       habitatGroups,
-      scannedBarcodeId: '',
     };
-  }
-
-  async componentDidMount() {
-    const scannedBarcodeId = await getData('scanned_barcodeId');
-    storeData('scanned_barcodeId', '');
-    this.setState({
-      scannedBarcodeId,
-    });
   }
 
   onAddFindingForSample = sampleId => {
@@ -38,31 +24,43 @@ class AnalysisTab extends React.Component {
 
   getClassNameFromSampleStatus = status => {
     let headerColor = '';
-    let statusColor = '';
+    let badgeClass = '';
     let isSampleEdittable = false;
 
     switch (status) {
       case 'Identified': {
-        headerColor = 'green';
-        statusColor = 'badge-success';
+        headerColor = 'grey';
+        badgeClass = 'badge-success';
         isSampleEdittable = false;
         break;
       }
       case 'Pending Identification': {
-        headerColor = 'orange';
-        statusColor = 'badge-warning';
+        headerColor = 'grey';
+        badgeClass = 'badge-warning';
+        isSampleEdittable = true;
+        break;
+      }
+      case 'Sending to EHI': {
+        headerColor = 'grey';
+        badgeClass = 'badge-purple';
+        isSampleEdittable = true;
+        break;
+      }
+      case 'Rejected': {
+        headerColor = 'grey';
+        badgeClass = 'badge-danger';
         isSampleEdittable = true;
         break;
       }
       default: {
         headerColor = 'grey';
-        statusColor = 'badge-light';
+        badgeClass = 'badge-light';
         isSampleEdittable = false;
         break;
       }
     }
 
-    return { headerColor, statusColor, isSampleEdittable };
+    return { headerColor, badgeClass, isSampleEdittable };
   };
 
   onSubmitFindings = params => {
@@ -77,11 +75,11 @@ class AnalysisTab extends React.Component {
   };
 
   render() {
-    const { habitatGroups, scannedBarcodeId } = this.state;
+    const { habitatGroups } = this.state;
     const {
-      detail,
       ui: { editingFindingIds },
       toggleFindingAction,
+      scannedBarcodeId,
     } = this.props;
     return (
       <div className="inspection_form_analysis">
@@ -112,7 +110,14 @@ class AnalysisTab extends React.Component {
                     densityPerDip,
                     findings,
                   } = sample;
-                  const { headerColor, statusColor } = this.getClassNameFromSampleStatus(sampleStatus);
+                  const { headerColor, badgeClass } = this.getClassNameFromSampleStatus(sampleStatus);
+                  const headerChildren = (
+                    <>
+                      <h3 className="mr-2">Barcode ID: </h3>
+                      <h3 className="font-weight-bold">{barcodeId}</h3>
+                      <span className={`badge ${badgeClass}`}>{sampleStatus}</span>
+                    </>
+                  );
                   return (
                     <Accordion
                       key={`habitat_${hIndex + 1}_sample_${sIndex + 1}`}
@@ -120,18 +125,12 @@ class AnalysisTab extends React.Component {
                       isEdit={update}
                       isOpen={scannedBarcodeId === barcodeId}
                       headerColor={headerColor}
-                      headerChildren={
-                        <>
-                          <span className="small-grey-text">Barcode ID: </span>
-                          <span className="font-weight-bold">{barcodeId}</span>
-                          <span className={`badge ${statusColor}`}>{sampleStatus}</span>
-                        </>
-                      }
+                      headerChildren={headerChildren}
                     >
                       <div className="row section">
                         <div className="col-xl-3 col-5 mb-2">
-                          <span className="small-grey-text">Sample ID: </span>
-                          <span className="font-weight-bold">{sampleId}</span>
+                          <p className="small-grey-text mb-0">Sample ID:</p>
+                          <p className="mb-0">{sampleId}</p>
                         </div>
                         <div className="col-xl-9 col-7">
                           <div className="row">
@@ -174,10 +173,11 @@ class AnalysisTab extends React.Component {
                       <div>
                         {findings &&
                           findings.map((finding, fIndex) => {
-                            if (!finding.findingsId || editingFindingIds.has(finding.findingsId)) {
+                            if (editingFindingIds.has(finding.findingsId)) {
                               return (
                                 <EditableFindings
                                   key={`editable_findings_${finding.findingsId}`}
+                                  barcodeId={barcodeId}
                                   sampleId={sampleId}
                                   finding={finding}
                                   index={fIndex + 1}
@@ -197,13 +197,15 @@ class AnalysisTab extends React.Component {
                             );
                           })}
                         {update && (
-                          <button
-                            className="btn btn-outline-primary m-4 add-findings"
-                            type="button"
-                            onClick={() => this.onAddFindingForSample(sampleId)}
-                          >
-                            Add Findings
-                          </button>
+                          <div className="d-flex justify-content-center">
+                            <button
+                              className="btn btn-outline-primary m-5 btn-action"
+                              type="button"
+                              onClick={() => this.onAddFindingForSample(sampleId)}
+                            >
+                              Add Findings
+                            </button>
+                          </div>
                         )}
                       </div>
                     </Accordion>

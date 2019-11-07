@@ -1,7 +1,18 @@
 import { getQueriesStatus } from 'services/sampleIdentification';
-import { actionCreator, sortFunc, dateTimeFormatStrings } from 'utils';
+import { actionCreator, sortFunc, dateTimeFormatStrings, actionTryCatchCreator } from 'utils';
 import Moment from 'moment';
-import { toast } from 'react-toastify';
+
+export const defaultFilterValue = {
+  sortValue: {
+    id: 'breedingDectionDate',
+    label: 'Breeding Detection',
+    desc: false,
+  },
+  filterValue: null,
+  datePickerValue: null,
+  searchText: '',
+  searchType: 'barcodeId',
+};
 
 export const SAMPLE_QUERY_STATUS_FILTER = 'SAMPLE_QUERY_STATUS_FILTER';
 export const sampleQueryStatusFilter = ({ searchText, searchType, sortValue, filterValue, datePickerValue }) => (
@@ -37,7 +48,7 @@ export const sampleQueryStatusFilter = ({ searchText, searchType, sortValue, fil
         // console.log('Filter', filterValue);
         const { regions, officerNames, labAnalystNames, statuses } = filterValue;
         if (regions && regions.length > 0) {
-          check = check && regions.includes(item.ro);
+          check = check && regions.includes(item.regionOfficeCode);
         }
         if (officerNames && officerNames.length > 0) {
           check = check && officerNames.includes(item.officerName);
@@ -61,40 +72,23 @@ export const sampleQueryStatusFilter = ({ searchText, searchType, sortValue, fil
 
 export const SAMPLE_QUERY_STATUS_SEARCH = actionCreator('SAMPLE_QUERY_STATUS_SEARCH');
 export const sampleQueryStatusSearch = () => async dispatch => {
-  try {
+  const onPending = () => {
     dispatch({
       type: SAMPLE_QUERY_STATUS_SEARCH.PENDING,
     });
-
-    const { status, data } = await getQueriesStatus();
-
-    if (status === 200) {
-      if (data.status === 'Pass') {
-        dispatch({
-          type: SAMPLE_QUERY_STATUS_SEARCH.SUCCESS,
-          payload: data.sampleIdList,
-        });
-        dispatch(
-          sampleQueryStatusFilter({
-            sortValue: {
-              id: 'breedingDectionDate',
-              label: 'Breeding Detection',
-              desc: false,
-            },
-          }),
-        );
-        return data.sampleIdList;
-      }
-      throw data.errorMessageList.join(', ');
-    } else {
-      throw String(`HTTP code ${status}`);
-    }
-  } catch (error) {
-    toast.error(error);
+  };
+  const onSuccess = data => {
+    dispatch({
+      type: SAMPLE_QUERY_STATUS_SEARCH.SUCCESS,
+      payload: data.sampleIdList,
+    });
+    dispatch(sampleQueryStatusFilter(defaultFilterValue));
+  };
+  const onError = error => {
     dispatch({
       type: SAMPLE_QUERY_STATUS_SEARCH.ERROR,
       payload: error,
     });
-    throw error;
-  }
+  };
+  await actionTryCatchCreator(getQueriesStatus(), onPending, onSuccess, onError);
 };

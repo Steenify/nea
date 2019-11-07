@@ -4,10 +4,9 @@
 	a {
 		font-family: $fontBold;
 		position: relative;
-		padding: 15px 30px 35px 65px;
 
 		&:before {
-			content: "";
+			content: '';
 			background: url(../../assets/svg/left-arrow.svg) no-repeat;
 			height: 20px;
 			width: 20px;
@@ -29,7 +28,7 @@
 	}
 
 	.card-body.section {
-		border-bottom: 1px solid $bg-light-grey;
+		border-bottom: 1px solid $border-grey;
 	}
 
 	.card-body {
@@ -37,7 +36,7 @@
 	}
 
 	.section {
-		border-bottom: 1px solid $border-light-grey;
+		border-bottom: 1px solid $border-grey;
 
 		@include max-ml {
 			padding: 1rem 2rem;
@@ -116,12 +115,14 @@
 	border-bottom: none;
 	position: relative;
 	padding: 15px 30px;
+	font-size: 16px;
+	background-color: $bg-light-grey2;
 
 	&.orange {
 		background-color: $bg-light-yellow;
 
 		& .badge {
-			color: $text-blue;
+			color: $text-black;
 		}
 	}
 
@@ -130,15 +131,17 @@
 	}
 
 	&.grey {
-		background-color: $bg-light-grey;
+		background-color: $bg-light-grey2;
 	}
 }
 .accordion-header:first-child {
-	border: 0; border-radius: 0;
+	border: 0;
+	border-radius: 0;
 }
 
 .accordion {
-	margin-bottom: 30px;
+	margin-bottom: 0;
+	overflow: hidden;
 	position: relative;
 	cursor: pointer;
 	&.green {
@@ -153,11 +156,11 @@
 
 	&.grey {
 		.card-header {
-			background-color: $bg-light-grey;
+			background-color: $bg-light-grey2;
 		}
 
 		.collapse {
-			border-bottom: 4px solid $border-medium-grey;
+			border-bottom: 4px solid $border-grey;
 		}
 	}
 
@@ -167,7 +170,7 @@
 		}
 
 		.card-header .badge {
-			color: $text-blue;
+			color: $text-black;
 		}
 
 		.collapse {
@@ -177,7 +180,7 @@
 
 	.section {
 		padding: 2rem;
-		border-bottom: 1px solid $border-light-grey;
+		border-bottom: 1px solid $border-grey;
 
 		@include max-ml {
 			padding: 1rem 2rem;
@@ -228,29 +231,25 @@
 	}
 
 	.collapse {
-			background-color: $bg-white;
-			.btn {
-					&.add-findings {
-							position: absolute; bottom: -90px; left: 0;
-							@include max-ml {
-									bottom: -5.5rem;
-							}
-					}
+		background-color: $bg-white;
+		.btn {
+			&.add-findings {
+				position: absolute;
+				bottom: -90px;
+				left: 0;
+				@include max-ml {
+					bottom: -5.5rem;
+				}
 			}
-			&.show {
-					margin-bottom: 100px;
-			}
-		}
-
-		&.show {
-			margin-bottom: 100px;
 		}
 	}
 
 	.collapsing {
 		background-color: $bg-white;
 	}
-	.collapsing { background-color: $bg-white; }
+	.collapsing {
+		background-color: $bg-white;
+	}
 	.toggleArrow {
 		&:after {
 			content: '';
@@ -265,10 +264,13 @@
 			-webkit-transform: translateY(-50%);
 			transform: translateY(-50%);
 			transform: translateY(-50%);
-			-webkit-transition: -webkit-transform cubic-bezier(0.25,0.8,0.25,1) .5s;
-			transition: -webkit-transform cubic-bezier(0.25,0.8,0.25,1) .5s;
-			transition: transform cubic-bezier(0.25,0.8,0.25,1) .5s;
-			transition: transform cubic-bezier(0.25,0.8,0.25,1) .5s, -webkit-transform cubic-bezier(0.25,0.8,0.25,1) .5s;
+			-webkit-transition: -webkit-transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s;
+			transition: -webkit-transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s;
+			transition: transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s;
+			transition: transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s,
+				-webkit-transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s;
+			transition: transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s,
+				-webkit-transform cubic-bezier(0.25, 0.8, 0.25, 1) 0.5s;
 		}
 	}
 }
@@ -281,16 +283,15 @@ select {
 
 select::-ms-expand {
 	display: none;
-
 }
 
 // select { color: $text-blue; font-style: italic; }
 // select option { color: $text-black; font-style: normal; }
 .form-control {
-	border-radius: .7rem;
+	border-radius: 0.7rem;
 	padding: 20px 0;
 
-	&[value]:not([value=""]) {
+	&[value]:not([value='']) {
 		border-color: $border-grey;
 		color: $text-blue;
 	}
@@ -313,15 +314,13 @@ select.form-control {
 	border-radius: 5px;
 }
 
-select.form-control[value]:not([value=""]) {
+select.form-control[value]:not([value='']) {
 	color: $text-blue;
 
 	option {
 		color: $text-black;
 	}
 }
-
-;
 
 .nea-select-box.form-group {
 	position: relative;
@@ -417,7 +416,7 @@ select.form-control[value]:not([value=""]) {
 		user-select: none;
 		padding-left: 32px;
 
-		input[type=checkbox] {
+		input[type='checkbox'] {
 			position: absolute;
 			top: 0;
 			left: 0;
@@ -425,9 +424,9 @@ select.form-control[value]:not([value=""]) {
 			cursor: pointer;
 		}
 
-		input[type=checkbox]+.checkmark {
+		input[type='checkbox'] + .checkmark {
 			background-color: transparent;
-			border: 0.5px solid #a3a3a3;
+			border: 1px solid $border-grey;
 			border-radius: 0.25rem;
 			background-color: transparent;
 			position: absolute;
@@ -437,13 +436,13 @@ select.form-control[value]:not([value=""]) {
 			width: 1.4rem;
 		}
 
-		input[type=checkbox]+.checkmark {
+		input[type='checkbox'] + .checkmark {
 			&:after {
 				display: none;
 			}
 		}
 
-		input[type=checkbox].checked+.checkmark {
+		input[type='checkbox'].checked + .checkmark {
 			background-color: $bg-blue;
 
 			&:after {
@@ -456,15 +455,11 @@ select.form-control[value]:not([value=""]) {
 			}
 		}
 	}
-
 }
 
 .col-form-label {
 	padding: 0;
 }
-
-
-
 
 .searchToken {
 	position: relative;
@@ -502,7 +497,6 @@ select.form-control[value]:not([value=""]) {
 		}
 	}
 }
-
 
 .SampleSelWrapper {
 	padding: 30px 30px 30px 30px;

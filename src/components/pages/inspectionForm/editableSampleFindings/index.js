@@ -1,7 +1,6 @@
 /* eslint-disable react/button-has-type */
 import React from 'react';
 import { Formik, Field, Form, ErrorMessage, FieldArray } from 'formik';
-import { isEmpty } from 'lodash';
 
 import {
   SampleFindingStatusLOV,
@@ -11,12 +10,9 @@ import {
   SampleTreatmentLOV,
 } from 'constants/data-list';
 
-import { getFindingStatusLOV } from 'services/LOV/sampleInspectionForm';
+import { getFindingStatusLOV, getSpecimenLOV } from 'services/LOV/sampleInspectionForm';
 import DropBox from 'components/common/dropbox';
 import CustomModal from 'components/common/modal';
-import { toast } from 'react-toastify';
-
-// import { submitFindingAction } from '../../action';
 
 const LarvalInstars = ['1', '2', '3', '4'];
 
@@ -46,6 +42,8 @@ class EditableFindings extends React.Component {
       finding: { specimenName, speciesName },
     } = this.props;
     const statusResponse = await getFindingStatusLOV();
+
+    const specimenResponse = await getSpecimenLOV();
 
     this.setState({
       statusLOV: statusResponse.status === 200 ? statusResponse.data : [],
@@ -175,10 +173,7 @@ class EditableFindings extends React.Component {
             key={`specimen_stage_field_array_${stage}`}
             name="specimenStage"
             render={arrayHelpers => (
-              <li
-                className="form-nea__block form-group"
-                key={`specimen_stage_${stage}_${index.toString()}`}
-              >
+              <li className="form-nea__block form-group" key={`specimen_stage_${stage}_${index.toString()}`}>
                 <div className="nea-chkbx form-group mb-0">
                   <label className="custom-chckbbox">
                     Adult
@@ -205,12 +200,7 @@ class EditableFindings extends React.Component {
                       <div className="form-group">
                         <label className="custom-textbox">
                           Male(s)
-                          <Field
-                            className="form-control textField"
-                            type="text"
-                            name="maleCount"
-                            placeholder="00"
-                          />
+                          <Field className="form-control textField" type="text" name="maleCount" placeholder="00" />
                         </label>
                       </div>
                     </li>
@@ -218,12 +208,7 @@ class EditableFindings extends React.Component {
                       <div className="form-group hasError">
                         <label className="custom-textbox">
                           Female(s)
-                          <Field
-                            className="form-control textField"
-                            type="text"
-                            name="femaleCount"
-                            placeholder="00"
-                          />
+                          <Field className="form-control textField" type="text" name="femaleCount" placeholder="00" />
                         </label>
                       </div>
                     </li>
@@ -299,7 +284,7 @@ class EditableFindings extends React.Component {
   };
 
   render() {
-    const { finding, index, onSave } = this.props;
+    const { finding, index, onSave, sampleId, barcodeId } = this.props;
     const {
       // findingsId,
       // findingStatus,
@@ -339,8 +324,7 @@ class EditableFindings extends React.Component {
           }}
           validate={values => {
             const errors = {};
-            const checkStatusInvalid =
-              values.findingStatus !== 'Pending' && values.findingStatus !== 'Identified';
+            const checkStatusInvalid = values.findingStatus !== 'Pending' && values.findingStatus !== 'Identified';
             if (checkStatusInvalid) {
               if (values.findingStatus === 'Others' && !values.remarks) {
                 errors.remarks = 'Remark must be entered if Findings is ‘Others’';
@@ -358,31 +342,48 @@ class EditableFindings extends React.Component {
           }}
           onSubmit={(values, actions) => {
             if (onSave) {
-              const checkStatusInvalid =
-                values.findingStatus !== 'Pending' && values.findingStatus !== 'Identified';
-              const fileIdList = checkStatusInvalid
-                ? this.dropBoxRef.getFileList().map(file => file.fileId)
-                : [];
-              onSave({
-                ...values,
-                vectorOfDisease: vectorOfDiseaseLOV,
-                fileIdList,
-              });
+              const checkStatusInvalid = values.findingStatus !== 'Pending' && values.findingStatus !== 'Identified';
+              const fileIdList = checkStatusInvalid ? this.dropBoxRef.getFileList().map(file => file.fileId) : [];
+              const submitData = {
+                barcodeId,
+                sampleId,
+                sampleFindingsVO: {
+                  findingsId: '',
+                  specimenCode: values.specimenName,
+                  speciesCode: values.speciesName,
+                  remarks: values.remarks,
+                  specimenTypeCode: values.specimenType,
+                  sampleTreatmentCode: values.sampleTreatment,
+                  researchPurpose: values.purpose,
+                  researchBy: values.researcherName,
+                  specimenStages: values.specimenStage,
+                  maleCount: values.maleCount,
+                  femaleCount: values.femaleCount,
+                  unidentifiedCount: values.unidentifiedCount,
+                  status: values.findingStatus,
+                  vectorOfDisease: vectorOfDiseaseLOV,
+                },
+                SampleRejectionVO: {
+                  remarks: values.remarks,
+                  fileIdList,
+                },
+              };
+
+              onSave(submitData);
             }
             actions.setSubmitting(false);
             actions.setErrors({});
           }}
           render={({ values, errors, isSubmitting, setFieldValue }) => {
             const checkSpecimen = values.specimenName;
-            const checkStatusInvalid =
-              values.findingStatus !== 'Pending' && values.findingStatus !== 'Identified';
+            const checkStatusInvalid = values.findingStatus !== 'Pending' && values.findingStatus !== 'Identified';
             return (
               <Form>
                 <div className="row section">
-                  <div className="col-md-9 col-xl-6">
+                  <div className="col-md-9 col-xl-6 d-flex flex-column justify-content-center">
                     <div className="row nea-select-box form-group">
-                      <div className="col-md-3 col-xl-3">
-                        <label className="col-form-label">Findings {index}</label>
+                      <div className="col-md-3 col-xl-3  d-flex flex-column justify-content-center">
+                        <h3>Findings {index}</h3>
                       </div>
                       <div className="col-md-9 col-xl-9">
                         <Field
@@ -404,7 +405,7 @@ class EditableFindings extends React.Component {
                     <div className="nea-btn-group">
                       <button
                         type="button"
-                        className="btn btn-outline-danger mr-2"
+                        className="btn btn-outline-danger btn-action mr-2"
                         disabled={isSubmitting}
                         onClick={() => this.setState({ isShowRemoveModal: true })}
                       >
@@ -412,13 +413,13 @@ class EditableFindings extends React.Component {
                       </button>
                       <button
                         type="reset"
-                        className="btn btn-outline-primary mr-2"
+                        className="btn btn-outline-primary btn-action mr-2"
                         disabled={isSubmitting}
                         onClick={this.onClickClear}
                       >
                         Clear
                       </button>
-                      <button type="submit" className="btn btn-primary" disabled={isSubmitting}>
+                      <button type="submit" className="btn btn-primary btn-action" disabled={isSubmitting}>
                         Save
                       </button>
                     </div>
@@ -431,11 +432,7 @@ class EditableFindings extends React.Component {
                         <div className="nea-select-box form-group row">
                           <div className="col-md-3 col-xl-3">
                             <label className="col-form-label">Specimen</label>
-                            <ErrorMessage
-                              className="col-form-error-label"
-                              name="specimenName"
-                              component="div"
-                            />
+                            <ErrorMessage className="col-form-error-label" name="specimenName" component="div" />
                           </div>
                           <div className="col-md-9 col-xl-9">
                             <Field
@@ -452,9 +449,7 @@ class EditableFindings extends React.Component {
                               {specimenLOV.map((specimen, index) => (
                                 <option
                                   key={`specimen_type_${index + 1}`}
-                                  value={
-                                    specimen.value !== undefined ? specimen.value : specimen.name
-                                  }
+                                  value={specimen.value !== undefined ? specimen.value : specimen.name}
                                 >
                                   {specimen.name}
                                 </option>
@@ -479,10 +474,7 @@ class EditableFindings extends React.Component {
                                     placeholder="Please select"
                                   >
                                     {specimenTypeLOV.map((specimen, rIndex) => (
-                                      <option
-                                        key={`rodent_specimen_type_${rIndex.toString()}`}
-                                        value={specimen}
-                                      >
+                                      <option key={`rodent_specimen_type_${rIndex.toString()}`} value={specimen}>
                                         {specimen}
                                       </option>
                                     ))}
@@ -506,11 +498,7 @@ class EditableFindings extends React.Component {
                               <div className="row">
                                 <div className="col-3">
                                   <label className="col-form-label">Remarks</label>
-                                  <ErrorMessage
-                                    className="col-form-error-label"
-                                    name="remarks"
-                                    component="div"
-                                  />
+                                  <ErrorMessage className="col-form-error-label" name="remarks" component="div" />
                                 </div>
                                 <div className="col-9">
                                   <Field
@@ -532,11 +520,7 @@ class EditableFindings extends React.Component {
                         <div className="nea-select-box form-group row">
                           <div className="col-md-3 col-xl-3">
                             <label className="col-form-label">Species</label>
-                            <ErrorMessage
-                              className="col-form-error-label"
-                              name="speciesName"
-                              component="div"
-                            />
+                            <ErrorMessage className="col-form-error-label" name="speciesName" component="div" />
                           </div>
                           <div className="col-md-9 col-xl-9">
                             <Field
@@ -589,19 +573,13 @@ class EditableFindings extends React.Component {
                           <div className="row">
                             <div className="col-3">
                               <label className="col-form-label">Sample Treatment</label>
-                              <ErrorMessage
-                                className="col-form-error-label"
-                                name="sampleTreatment"
-                                component="div"
-                              />
+                              <ErrorMessage className="col-form-error-label" name="sampleTreatment" component="div" />
                             </div>
                             <div className="col-9 btn-group btn-group-toggle" data-toggle="buttons">
                               {sampleTreatmentLOV.map((treatment, tIndex) => (
                                 <label
                                   key={`sample_treatment_${tIndex + 1}`}
-                                  className={`btn btn-primary ${
-                                    values.sampleTreatment === treatment ? 'active' : ''
-                                  }`}
+                                  className={`btn btn-primary ${values.sampleTreatment === treatment ? 'active' : ''}`}
                                 >
                                   <Field type="radio" name="sampleTreatment" value={treatment} />
                                   {treatment}
@@ -618,11 +596,7 @@ class EditableFindings extends React.Component {
                               <div className="row">
                                 <div className="col-md-3 col-xl-5">
                                   <label className="col-form-label">Purpose</label>
-                                  <ErrorMessage
-                                    className="col-form-error-label"
-                                    name="purpose"
-                                    component="div"
-                                  />
+                                  <ErrorMessage className="col-form-error-label" name="purpose" component="div" />
                                 </div>
                                 <div className="col-md-9 col-xl-7">
                                   <Field
@@ -672,11 +646,7 @@ class EditableFindings extends React.Component {
                       <div className="nea-text-box form-group row">
                         <div className="col-3">
                           <label className="col-form-label">Remarks</label>
-                          <ErrorMessage
-                            className="col-form-error-label"
-                            name="remarks"
-                            component="div"
-                          />
+                          <ErrorMessage className="col-form-error-label" name="remarks" component="div" />
                         </div>
                         <div className="col-9">
                           <Field
@@ -741,6 +711,7 @@ class EditableFindings extends React.Component {
         />
         <CustomModal
           isOpen={isShowRemoveModal}
+          type="system-modal"
           headerTitle="Confirm remove finding."
           cancelTitle="Cancel"
           onCancel={() => this.setState({ isShowRemoveModal: false })}

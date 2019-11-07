@@ -1,38 +1,20 @@
 /* eslint-disable implicit-arrow-linebreak */
 /* eslint-disable import/prefer-default-export */
 import { request } from 'utils/request';
-import {
-  SampleFindingStatusLOV,
-  SpecimensLOV,
-  RodentSpecimenTypeLOV,
-  PurposeLOV,
-  SampleTreatmentLOV,
-} from 'constants/data-list';
+import { SampleFindingStatusLOV } from 'constants/data-list';
 
 const SPECIMEN_ADMINISTRATION_API = {
-  GET_SPECIMENS: '/starhub-nea-vcs2/api-documentation/Administration/mastercd/searchByMasterCode',
-  GET_SPECIES_FOR_SPECIMEN:
-    '/starhub-nea-vcs2/api-documentation/Administration/specimen/getSpeciesForSpecimen',
-  GET_SPECIMEN_STAGE:
-    '/starhub-nea-vcs2/api-documentation/Administration/specimen/getSpecimenStage',
-  GET_SURVEY_PURPOSE:
-    '/starhub-nea-vcs2/api-documentation/Administration/mastercd/searchByMasterCode',
-  GET_SAMPLE_TREATMENT:
-    '/starhub-nea-vcs2/api-documentation/Administration/mastercd/searchByMasterCode',
-  GET_EMAIL_GROUPS:
-    '/starhub-nea-vcs2/api-documentation/EHI-SampleIdentification/sampleId/identify/getCertifyGroups',
+  GET_SPECIMENS: '/vcs2/app/specimen/lov',
+  GET_SPECIES_FOR_SPECIMEN: '/vcs2/app/specimen/getInfoForSpecimen',
+  GET_SPECIMEN_TYPE: '/vcs2/app/mastercd/lov',
+  GET_SURVEY_PURPOSE: '/vcs2/app/mastercd/lov',
+  GET_SAMPLE_TREATMENT: '/vcs2/app/mastercd/lov',
 };
 
-export const getSpecimenLOV = (
-  data = {
-    mastCode: 'VCS_SPM_CD',
-  },
-) =>
+export const getSpecimenLOV = () =>
   request({
-    host: 'https://virtserver.swaggerhub.com',
     url: SPECIMEN_ADMINISTRATION_API.GET_SPECIMENS,
     method: 'GET',
-    params: data,
   });
 
 export const getSpeciesForSpecimenLOV = (
@@ -42,18 +24,18 @@ export const getSpeciesForSpecimenLOV = (
 ) =>
   request({
     url: SPECIMEN_ADMINISTRATION_API.GET_SPECIES_FOR_SPECIMEN,
-    method: 'GET',
+    method: 'POST',
     params: data,
   });
 
-export const getSpecimenStageLOV = (
+export const getSpecimenTypeLOV = (
   data = {
     specimenName: 'string',
   },
 ) =>
   request({
-    url: SPECIMEN_ADMINISTRATION_API.GET_SPECIMEN_STAGE,
-    method: 'GET',
+    url: SPECIMEN_ADMINISTRATION_API.GET_SPECIMEN_TYPE,
+    method: 'POST',
     params: data,
   });
 
@@ -64,7 +46,7 @@ export const getSurveyPurposeLOV = (
 ) =>
   request({
     url: SPECIMEN_ADMINISTRATION_API.GET_SURVEY_PURPOSE,
-    method: 'GET',
+    method: 'POST',
     params: data,
   });
 
@@ -75,7 +57,7 @@ export const getSampleTreatmentLOV = (
 ) =>
   request({
     url: SPECIMEN_ADMINISTRATION_API.GET_SAMPLE_TREATMENT,
-    method: 'GET',
+    method: 'POST',
     params: data,
   });
 
@@ -84,10 +66,3 @@ export const getFindingStatusLOV = (
     mastCode: 'VCS_SMP_TT',
   },
 ) => ({ status: 200, data: SampleFindingStatusLOV });
-
-export const getEmailGroupsLOV = () =>
-  request({
-    host: 'https://virtserver.swaggerhub.com',
-    url: SPECIMEN_ADMINISTRATION_API.GET_EMAIL_GROUPS,
-    method: 'GET',
-  });

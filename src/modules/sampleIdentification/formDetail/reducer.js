@@ -74,6 +74,7 @@ const reducer = (state = initialState, action) => {
           },
         },
       } = state;
+      const { findingsId } = data.sampleFindingsVO;
       let habitatIndex = -1;
       let sampleIndex = -1;
       let findingIndex = -1;
@@ -82,7 +83,7 @@ const reducer = (state = initialState, action) => {
           habitat.samples.forEach((sample, sIndex) => {
             if (sample.findings) {
               sample.findings.forEach((finding, fIndex) => {
-                if (finding.findingsId === data.findingsId) {
+                if (finding.findingsId === findingsId) {
                   habitatIndex = hIndex;
                   sampleIndex = sIndex;
                   findingIndex = fIndex;
@@ -100,7 +101,7 @@ const reducer = (state = initialState, action) => {
           },
         });
       }
-      if (editingFindingIds.has(data.findingsId)) editingFindingIds.delete(data.findingsId);
+      if (editingFindingIds.has(findingsId)) editingFindingIds.delete(findingsId);
       habitatGroups[habitatIndex].samples[sampleIndex].findings[findingIndex] = data;
       return update(state, {
         ui: {
@@ -123,9 +124,6 @@ const reducer = (state = initialState, action) => {
         ui: {
           isLoading: { $set: false },
           errorMessage: { $set: payload },
-        },
-        data: {
-          formDetail: { $set: null },
         },
       });
     }

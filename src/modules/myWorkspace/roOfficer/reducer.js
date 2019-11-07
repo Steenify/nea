@@ -1,8 +1,5 @@
 import update from 'react-addons-update';
-import {
-  SAMPLE_MY_WORKSPACE_SEARCH,
-  SAMPLE_MY_WORKSPACE_FILTER,
-} from './action';
+import { VECTOR_INSPECTION_GET_PENDING_SOF } from './action';
 
 const initialState = {
   ui: {
@@ -10,9 +7,7 @@ const initialState = {
     errorMessage: null,
   },
   data: {
-    taskList: [],
-    filteredTaskList: [],
-    scannedSample: null,
+    inspections: [],
   },
 };
 
@@ -20,35 +15,25 @@ const reducer = (state = initialState, action) => {
   const { type, payload } = action;
 
   switch (type) {
-    case SAMPLE_MY_WORKSPACE_SEARCH.PENDING:
+    case VECTOR_INSPECTION_GET_PENDING_SOF.PENDING:
       return update(state, {
         ui: {
           isLoading: { $set: true },
         },
       });
-    case SAMPLE_MY_WORKSPACE_SEARCH.SUCCESS:
+    case VECTOR_INSPECTION_GET_PENDING_SOF.SUCCESS:
       return update(state, {
         ui: {
           isLoading: { $set: false },
         },
         data: {
-          taskList: { $set: payload },
-          filteredTaskList: { $set: payload },
+          inspections: { $set: payload },
         },
       });
-    case SAMPLE_MY_WORKSPACE_SEARCH.ERROR:
+    case VECTOR_INSPECTION_GET_PENDING_SOF.ERROR:
       return update(state, {
         ui: {
           isLoading: { $set: false },
-        },
-        data: {
-          taskList: { $set: [] },
-        },
-      });
-    case SAMPLE_MY_WORKSPACE_FILTER:
-      return update(state, {
-        data: {
-          filteredTaskList: { $set: payload },
         },
       });
     default:

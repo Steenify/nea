@@ -8,6 +8,7 @@
     }
   },
   "plugins": ["react", "jsx-a11y", "import"],
+  "parser": "babel-eslint",
   "rules": {
     "react/jsx-filename-extension": [
       1,
@@ -28,6 +29,10 @@
     "jsx-a11y/click-events-have-key-events": "off",
     "implicit-arrow-linebreak": "off",
     "max-len": "off",
-    "no-shadow": "off"
+    "no-shadow": "off",
+    "react/prefer-stateless-function": "off",
+    "operator-linebreak": "off",
+    "react/jsx-curly-newline": "off",
+    "no-underscore-dangle": "off"
   }
 }

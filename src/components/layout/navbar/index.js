@@ -30,7 +30,7 @@ const Admin_Menu = [
   {
     name: 'My Workspace',
     type: MenuType.nav,
-    href: '/sample-identification/my-workspace',
+    href: '/my-workspace',
     className: 'workspace',
   },
   {
@@ -94,7 +94,7 @@ const EHI_Analyst_Menu = [
   {
     name: 'My Workspace',
     type: MenuType.nav,
-    href: '/sample-identification/my-workspace',
+    href: '/my-workspace',
     className: 'workspace',
   },
   {
@@ -137,7 +137,7 @@ const RO_Officer_Menu = [
   {
     name: 'My Workspace',
     type: MenuType.nav,
-    href: '/vector-inspection/officer-workspace',
+    href: '/my-workspace',
     className: 'workspace',
   },
   {
@@ -160,12 +160,17 @@ const RO_Officer_Menu = [
       {
         name: 'Block Summary',
         type: MenuType.nav,
-        href: '',
+        href: '/vector-inspection/block-summary',
       },
       {
         name: 'Latest Inspection',
         type: MenuType.nav,
         href: '',
+      },
+      {
+        name: 'Query Inspection Form Status',
+        type: MenuType.nav,
+        href: '/vector-inspection/query-inspection-form-status',
       },
       {
         name: 'Query Form 3 Status',
@@ -175,12 +180,12 @@ const RO_Officer_Menu = [
       {
         name: 'Query Rodent Inspection',
         type: MenuType.nav,
-        href: '',
+        href: '/vector-inspection/query-rodent-inspection',
       },
       {
         name: 'Ground Surveilliance for RCC',
         type: MenuType.nav,
-        href: '',
+        href: '/vector-inspection/ground-surveillance-for-rcc',
       },
     ],
   },
@@ -192,13 +197,13 @@ const RO_Officer_Menu = [
       {
         name: 'Query Fogging',
         type: MenuType.nav,
-        href: '#',
+        href: '/vector-inspection/query-fogging',
       },
     ],
   },
 ];
 
-const Team_Leader_Menu = [
+const RO_TL_Menu = [
   {
     name: 'Dashboard',
     type: MenuType.nav,
@@ -236,12 +241,17 @@ const Team_Leader_Menu = [
       {
         name: 'Block Summary',
         type: MenuType.nav,
-        href: '',
+        href: '/vector-inspection/block-summary',
       },
       {
         name: 'Latest Inspection',
         type: MenuType.nav,
         href: '',
+      },
+      {
+        name: 'Query Inspection Form Status',
+        type: MenuType.nav,
+        href: '/vector-inspection/query-inspection-form-status',
       },
       {
         name: 'Query Form 3 Status',
@@ -251,12 +261,12 @@ const Team_Leader_Menu = [
       {
         name: 'Query Rodent Inspection',
         type: MenuType.nav,
-        href: '',
+        href: '/vector-inspection/query-rodent-inspection',
       },
       {
         name: 'Ground Surveilliance for RCC',
         type: MenuType.nav,
-        href: '',
+        href: '/vector-inspection/ground-surveillance-for-rcc',
       },
     ],
   },
@@ -268,7 +278,7 @@ const Team_Leader_Menu = [
       {
         name: 'Query Fogging',
         type: MenuType.nav,
-        href: '#',
+        href: '/vector-inspection/query-fogging',
       },
     ],
   },
@@ -280,12 +290,12 @@ const Team_Leader_Menu = [
       {
         name: 'Query Audit Task',
         type: MenuType.nav,
-        href: '#',
+        href: '/vector-inspection/query-audit-task',
       },
       {
         name: 'Query Late Submission',
         type: MenuType.nav,
-        href: '#',
+        href: '/vector-inspection/query-late-submission',
       },
     ],
   },
@@ -312,7 +322,7 @@ const Manager_Menu = [
       {
         name: 'Block Summary',
         type: MenuType.nav,
-        href: '',
+        href: '/vector-inspection/block-summary',
       },
       {
         name: 'Latest Inspection',
@@ -334,12 +344,12 @@ const Manager_Menu = [
       {
         name: 'Ad Hoc Fogging Audit',
         type: MenuType.nav,
-        href: '#',
+        href: '',
       },
       {
         name: 'Query Fogging',
         type: MenuType.nav,
-        href: '#',
+        href: '/vector-inspection/query-fogging',
       },
     ],
   },
@@ -356,16 +366,20 @@ const Manager_Menu = [
       {
         name: 'Query Audit Task',
         type: MenuType.nav,
-        href: '#',
+        href: '/vector-inspection/query-audit-task',
       },
       {
         name: 'Query Late Submission',
         type: MenuType.nav,
-        href: '#',
+        href: '/vector-inspection/query-late-submission',
       },
     ],
   },
 ];
+
+const RCU_Officer_Menu = [];
+
+const RCU_TL_Menu = [];
 
 const NavBar = props => {
   const { className, showMenu, active, userRole } = props;
@@ -381,10 +395,14 @@ const NavBar = props => {
         return EHI_Analyst_Menu;
       case UserRole.RO_Officer:
         return RO_Officer_Menu;
-      case UserRole.Team_Leader:
-        return Team_Leader_Menu;
+      case UserRole.RO_TL:
+        return RO_TL_Menu;
       case UserRole.Manager:
         return Manager_Menu;
+      case UserRole.RCU_Officer:
+        return RCU_Officer_Menu;
+      case UserRole.RCU_TL:
+        return RCU_TL_Menu;
       default:
         return [];
     }
@@ -402,6 +420,7 @@ const NavBar = props => {
                   key={`navbar_menu_${mIndex + 1}`}
                   className={`${menu.className} ${active === menu.name ? 'active' : ''}`}
                 >
+                  {/* <Link className="downArrow" to={menu.href}>{menu.name}</Link> */}
                   <Link to={menu.href}>{menu.name}</Link>
                 </li>
               );
@@ -412,8 +431,11 @@ const NavBar = props => {
                 key={`navbar_menu_${mIndex + 1}`}
                 className={`${menu.className} ${active === menu.name ? 'active' : ''}`}
               >
-                {menu.name}
-                <ul className="subNav">
+                <a className="upArrow" href="javascript:void(0)">
+                  {menu.name}
+                </a>
+
+                <ul className="subNav subNavCont">
                   {menu.subMenus &&
                     menu.subMenus.map((subMenu, sIndex) => (
                       <li

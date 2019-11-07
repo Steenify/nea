@@ -1,22 +1,24 @@
-/* eslint-disable no-shadow */
-/* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
-/* eslint-disable jsx-a11y/click-events-have-key-events */
-/* eslint-disable no-nested-ternary */
-/* eslint-disable react/jsx-fragments */
-import React, { Fragment, Component } from 'react';
+import React, { Component } from 'react';
 import { withRouter } from 'react-router-dom';
-import { storeData } from 'utils';
 
 import Header from 'components/ui/header';
+import TabNav from 'components/ui/tabnav';
 import NavBar from 'components/layout/navbar';
 import Footer from 'components/ui/footer';
 import Sort from 'components/common/sort';
 import SearchBox from 'components/common/searchBox';
+import BreadCrumb from 'components/ui/breadcrumb';
 import InPageLoading from 'components/common/inPageLoading';
 import { connect } from 'react-redux';
 import DataTable from 'components/common/data-table';
 import { debounce } from 'lodash';
-import { sampleTaskSearch, sampleTaskFilter, claimSampleAction, resetClaimTaskReducer } from './action';
+import {
+  sampleTaskSearch,
+  sampleTaskFilter,
+  claimSampleAction,
+  resetClaimTaskReducer,
+  defaultFilterValue,
+} from './action';
 
 import './style.scss';
 
@@ -24,13 +26,9 @@ class ClaimTask extends Component {
   constructor(props) {
     super(props);
     this.state = {
+      ...defaultFilterValue,
       barcodeId: '',
-      sortValue: {
-        id: 'breedingDectionDate',
-        label: 'Breeding Detection',
-        desc: false,
-      },
-      selectedRegion: '',
+      activeTabNav: '0',
     };
 
     this.filterTaskList = debounce(this.filterTaskList, 500);
@@ -77,13 +75,13 @@ class ClaimTask extends Component {
     });
   };
 
-  getTrProps = (state, rowInfo, instance) => {
+  getTrProps = (state, rowInfo) => {
     if (rowInfo) {
       if (rowInfo.row._original.isUrgentCase) {
-        return { className: 'bg-urgent' };
+        return { className: 'bg-danger' };
       }
       if (rowInfo.row._original.isPrioritized) {
-        return { className: 'bg-late' };
+        return { className: 'bg-warning' };
       }
     }
     return {};
@@ -91,7 +89,6 @@ class ClaimTask extends Component {
 
   navigateToDetail = barcodeId => {
     const { resetClaimTaskReducerAction, history } = this.props;
-    storeData('scanned_barcodeId', barcodeId);
     resetClaimTaskReducerAction();
     this.setState({
       barcodeId: '',
@@ -99,8 +96,29 @@ class ClaimTask extends Component {
     history.push(`/sample-identification/detail?barcodeId=${barcodeId}`);
   };
 
+  toggleTabNav = tab => {
+    let selectedRegion = '';
+    switch (tab) {
+      case '1':
+        selectedRegion = 'CRO';
+        break;
+      case '2':
+        selectedRegion = 'ERO';
+        break;
+      case '3':
+        selectedRegion = 'WRO';
+        break;
+      default:
+        selectedRegion = '';
+        break;
+    }
+    this.setState({ selectedRegion, activeTabNav: tab }, () => {
+      this.filterTaskList();
+    });
+  };
+
   render() {
-    const { sortValue, selectedRegion, barcodeId } = this.state;
+    const { sortValue, barcodeId, activeTabNav } = this.state;
     const {
       ui: { isLoading },
       data: { filteredTaskList, taskList },
@@ -108,9 +126,10 @@ class ClaimTask extends Component {
     } = this.props;
 
     const allCount = taskList.length;
-    const centralCount = taskList.filter(item => item.ro === 'CRO').length;
-    const eastCount = taskList.filter(item => item.ro === 'ERO').length;
-    const westCount = taskList.filter(item => item.ro === 'WRO').length;
+    const centralCount = taskList.filter(item => item.regionOfficeCode === 'CRO').length;
+    const eastCount = taskList.filter(item => item.regionOfficeCode === 'ERO').length;
+    const westCount = taskList.filter(item => item.regionOfficeCode === 'WRO').length;
+    const tabNavMenu = [`All (${allCount})`, `CRO (${centralCount})`, `ERO (${eastCount})`, `WRO (${westCount})`];
 
     const columns = [
       {
@@ -124,7 +143,7 @@ class ClaimTask extends Component {
       },
       {
         Header: 'RO',
-        accessor: 'ro',
+        accessor: 'regionOfficeCode',
         width: 200,
       },
       {
@@ -143,30 +162,18 @@ class ClaimTask extends Component {
     ];
 
     return (
-      <Fragment>
+      <>
         <Header />
         <div className="main-content workspace__main" style={{ fontSize: `${fontSize}px` }}>
           <NavBar active="Claim Task" />
           <div className="contentWrapper">
+            <BreadCrumb page="Claim Task" parent="Sample Management" />
             <div className="main-title">
               <h1>Claim Task</h1>
             </div>
             <nav className="tab__main">
               <div className="tabsContainer">
-                <ul>
-                  <li className={selectedRegion === '' ? 'active' : ''} onClick={() => this.onSelectRegion('')}>
-                    <a href="#">All ({allCount})</a>
-                  </li>
-                  <li className={selectedRegion === 'CRO' ? 'active' : ''} onClick={() => this.onSelectRegion('CRO')}>
-                    <a href="#">CRO ({centralCount})</a>
-                  </li>
-                  <li className={selectedRegion === 'ERO' ? 'active' : ''} onClick={() => this.onSelectRegion('ERO')}>
-                    <a href="#">ERO ({eastCount})</a>
-                  </li>
-                  <li className={selectedRegion === 'WRO' ? 'active' : ''} onClick={() => this.onSelectRegion('WRO')}>
-                    <a href="#">WRO ({westCount})</a>
-                  </li>
-                </ul>
+                <TabNav onToggleTab={this.toggleTabNav} activeTab={activeTabNav} menu={tabNavMenu} />
               </div>
             </nav>
             <div className="navbar navbar-expand filterMainWrapper">
@@ -188,14 +195,17 @@ class ClaimTask extends Component {
                 />
               </div>
             </div>
-            <div style={{ fontSize: `${fontSize}px` }}>
-              <DataTable data={filteredTaskList} columns={columns} getTrProps={this.getTrProps} />
+
+            <div className="paddingBottom50 tabsContainer">
+              <div style={{ fontSize: `${fontSize}px` }}>
+                <DataTable data={filteredTaskList} columns={columns} getTrProps={this.getTrProps} />
+              </div>
             </div>
             <InPageLoading isLoading={isLoading} />
             <Footer />
           </div>
         </div>
-      </Fragment>
+      </>
     );
   }
 }

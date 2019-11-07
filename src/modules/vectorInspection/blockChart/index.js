@@ -9,8 +9,22 @@ import Breadcrumb from 'components/ui/breadcrumb';
 import Footer from 'components/ui/footer';
 
 import './style.scss';
+import CustomModal from 'components/common/modal';
 
 class BlockChart extends Component {
+  constructor() {
+    super();
+    this.state = {
+      isShowConfirmModal: true
+    }
+  }
+
+  toggleConfirmModal = () => {
+    this.setState({
+      isShowConfirmModal: !this.state.isShowConfirmModal
+    })
+  }
+
   render(){
     return(
       <Fragment>
@@ -34,7 +48,7 @@ class BlockChart extends Component {
               </div>
               <div className="row">
                 <div className="col-md-12 offset-md-10 paddingTop30">
-                  <a href="#" className="text-blue">View Legend</a>
+                  <a href="#" className="text-blue" onClick={ this.toggleConfirmModal }>View Legend</a>
                 </div>
               </div>
             </div>
@@ -44,7 +58,11 @@ class BlockChart extends Component {
                   <thead>
                     <tr className="tbl-headings">
                       <th align="left" valign="middle">
-                        BarcodeID
+                        <div className="background">
+                          <span className="bottom">Level</span>
+                          <span className="top">Unit</span>
+                          <div className="line"></div>
+                        </div>
                       </th>
                       <th align="center" valign="middle">
                         100
@@ -814,6 +832,11 @@ class BlockChart extends Component {
               </div>
             </div>
             <Footer />
+            <CustomModal 
+              isOpen={this.state.isShowConfirmModal} 
+              onCancel={this.toggleConfirmModal} 
+              type="info-modal"
+            />
           </div>
         </div>
       </Fragment>

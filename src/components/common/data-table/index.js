@@ -9,8 +9,8 @@ class DataTable extends Component {
     super(props);
     this.state = {
       page: 0,
-      pageSize: 10,
-      data: props.data,
+      pageSize: props.pageSize || 10,
+      data: props.data || [],
     };
   }
 
@@ -18,7 +18,7 @@ class DataTable extends Component {
     if (props.data !== state.data) {
       return {
         page: 0,
-        data: props.data,
+        data: props.data || [],
       };
     }
     return null;
@@ -38,15 +38,19 @@ class DataTable extends Component {
   };
 
   render() {
-    const { page, pageSize } = this.state;
-    const { data, columns, getTrProps, pageSizeHidden } = this.props;
+    const { page, pageSize, data } = this.state;
+    const { columns, getTrProps, pageSizeHidden, title, tableClassName } = this.props;
     return (
       <>
-        {!pageSizeHidden && (
-          <ShowList pageSize={pageSize} totalItems={data.length} onChangePageSize={this.onChangePageSize} />
-        )}
+        <ShowList
+          pageSize={pageSize}
+          totalItems={data.length}
+          onChangePageSize={this.onChangePageSize}
+          pageSizeHidden={pageSizeHidden}
+          title={title}
+        />
         <ReactTable
-          className="react__table"
+          className={`react__table ${tableClassName}`}
           data={data}
           columns={columns}
           page={page}

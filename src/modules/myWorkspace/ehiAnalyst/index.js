@@ -1,10 +1,5 @@
-/* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
-/* eslint-disable jsx-a11y/click-events-have-key-events */
-/* eslint-disable no-nested-ternary */
-/* eslint-disable react/jsx-fragments */
-import React, { Fragment, Component } from 'react';
+import React, { Component } from 'react';
 import { withRouter } from 'react-router-dom';
-import { storeData } from 'utils';
 
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
@@ -12,10 +7,7 @@ import Footer from 'components/ui/footer';
 import DataTable from 'components/common/data-table';
 import InPageLoading from 'components/common/inPageLoading';
 import { connect } from 'react-redux';
-import { debounce } from 'lodash';
 import { sampleMyWorkspaceSearch, sampleMyWorkspaceFilter } from './action';
-
-import './style.scss';
 
 class MyWorkspace extends Component {
   constructor(props) {
@@ -28,13 +20,13 @@ class MyWorkspace extends Component {
     sampleMyWorkspaceSearchAction();
   }
 
-  getTrProps = (state, rowInfo, instance) => {
+  getTrProps = (state, rowInfo) => {
     if (rowInfo) {
       if (rowInfo.row._original.isUrgentCase) {
-        return { className: 'bg-urgent' };
+        return { className: 'bg-danger' };
       }
       if (rowInfo.row._original.isPrioritized) {
-        return { className: 'bg-late' };
+        return { className: 'bg-warning' };
       }
     }
     return {};
@@ -42,7 +34,6 @@ class MyWorkspace extends Component {
 
   navigateToDetail = barcodeId => {
     const { history } = this.props;
-    storeData('scanned_barcodeId', barcodeId);
     history.push(`/sample-identification/detail?barcodeId=${barcodeId}`);
   };
 
@@ -65,7 +56,7 @@ class MyWorkspace extends Component {
       },
       {
         Header: 'RO',
-        accessor: 'ro',
+        accessor: 'regionOfficeCode',
         width: 200,
       },
       {
@@ -88,7 +79,7 @@ class MyWorkspace extends Component {
     ];
 
     return (
-      <Fragment>
+      <>
         <Header />
         <div className="main-content workspace__main">
           <NavBar active="My Workspace" />
@@ -96,21 +87,23 @@ class MyWorkspace extends Component {
             <div className="main-title">
               <h1>My Workspace</h1>
             </div>
-            <div style={{ fontSize: `${fontSize}px` }}>
-              <DataTable data={filteredTaskList} columns={columns} getTrProps={this.getTrProps} />
+            <div className="paddingBottom50 tabsContainer">
+              <div style={{ fontSize: `${fontSize}px` }}>
+                <DataTable data={filteredTaskList} columns={columns} getTrProps={this.getTrProps} />
+              </div>
             </div>
             <InPageLoading isLoading={isLoading} />
             <Footer />
           </div>
         </div>
-      </Fragment>
+      </>
     );
   }
 }
 
-const mapStateToProps = ({ global, sampleIdentificationReducers: { myWorkspace } }, ownProps) => ({
+const mapStateToProps = ({ global, myWorkspaceReducers: { ehiAnalyst } }, ownProps) => ({
   ...ownProps,
-  ...myWorkspace,
+  ...ehiAnalyst,
   fontSize: global.ui.fontSize,
 });
 

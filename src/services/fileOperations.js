@@ -18,6 +18,7 @@ export const uploadFile = (
   },
 ) =>
   request({
+    host: 'https://virtserver.swaggerhub.com',
     url: FILE_OPERATION_API.UPLOAD,
     method: 'POST',
     data,
@@ -29,6 +30,7 @@ export const downloadFile = (
   },
 ) =>
   request({
+    host: 'https://virtserver.swaggerhub.com',
     url: `${FILE_OPERATION_API.DOWNLOAD}?query=${data.fileId}`,
     method: 'GET',
   });
@@ -39,6 +41,7 @@ export const deleteFile = (
   },
 ) =>
   request({
+    host: 'https://virtserver.swaggerhub.com',
     url: `${FILE_OPERATION_API.DELETE}?fileId=${data.fileId}`,
     method: 'DELETE',
   });
@@ -50,6 +53,7 @@ export const getSysConfigurations = (
   },
 ) =>
   request({
+    host: 'https://virtserver.swaggerhub.com',
     url: `${FILE_OPERATION_API.GET_CONFIGS}?submissionType=${data.submissionType}&submissionId=${data.submissionId}`,
     method: 'GET',
   });
