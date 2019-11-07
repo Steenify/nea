@@ -186,7 +186,7 @@ const TrackSampleStatus = props => {
               />
             </div>
           </div>
-          <div>
+          <div className="tabsContainer">
             <DataTable data={filteredSamples} columns={columns} />
           </div>
           <Footer />

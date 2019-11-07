@@ -148,7 +148,7 @@ const RO_Officer_Menu = [
       {
         name: 'Track Sample Status',
         type: MenuType.nav,
-        href: '#',
+        href: '/vector-inspection/track-sample-status',
       },
     ],
   },
@@ -420,7 +420,7 @@ const NavBar = props => {
                   key={`navbar_menu_${mIndex + 1}`}
                   className={`${menu.className} ${active === menu.name ? 'active' : ''}`}
                 >
-                  <Link to={menu.href}>{menu.name}</Link>
+                  <Link className="upArrow" to={menu.href}>{menu.name}</Link>
                 </li>
               );
             }
@@ -430,7 +430,7 @@ const NavBar = props => {
                 key={`navbar_menu_${mIndex + 1}`}
                 className={`${menu.className} ${active === menu.name ? 'active' : ''}`}
               >
-                <a href="javascript:void(0)">{menu.name}</a>
+                <a className="downArrow" href="javascript:void(0)">{menu.name}</a>
 
                 <ul className="subNav subNavCont">
                   {menu.subMenus &&
