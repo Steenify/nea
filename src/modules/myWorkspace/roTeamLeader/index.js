@@ -8,6 +8,14 @@ import TabNav from 'components/ui/tabnav';
 import Footer from 'components/ui/footer';
 import DataTable from 'components/common/data-table';
 import InPageLoading from 'components/common/inPageLoading';
+import {
+  getInspectionRequestListAction,
+  getInspectionForm3ListAction,
+  getRodentExpiredTaskListAction,
+  getRodentShowCauseListAction,
+  getFoggingExpiredTaskListAction,
+  getFoggingRecommendationListAction,
+} from './action';
 
 const sectionRequestColumn = [
   {
@@ -71,9 +79,138 @@ const form3PendingColumn = [
   },
 ];
 
+const rodentAuditExpiredTaskColumns = [
+  {
+    Header: 'Task Type',
+    accessor: 'taskType',
+  },
+  {
+    Header: 'Task ID',
+    accessor: 'taskId',
+  },
+  {
+    Header: 'Proposed Audit Date',
+    accessor: 'proposedDate',
+  },
+  {
+    Header: 'Division',
+    accessor: 'division',
+  },
+  {
+    Header: 'Location',
+    accessor: 'location',
+  },
+  {
+    Header: 'Postal Code',
+    accessor: 'postalCode',
+  },
+];
+
+const rodentAuditRecommendShowCause = [
+  {
+    Header: 'Task Type',
+    accessor: 'taskType',
+  },
+  {
+    Header: 'Task ID',
+    accessor: 'taskId',
+  },
+  {
+    Header: 'Location',
+    accessor: 'location',
+  },
+  {
+    Header: 'Postal Code',
+    accessor: 'postalCode',
+  },
+  {
+    Header: 'Type of Lapse',
+    accessor: 'lapseType',
+  },
+];
+
+const foggingAuditExpiredTaskColumns = [
+  {
+    Header: 'Company Name',
+    accessor: 'companyName',
+  },
+  {
+    Header: 'Fogging Date',
+    accessor: 'foggingDate',
+  },
+  {
+    Header: 'Fogging Period',
+    accessor: 'foggingPeriod',
+  },
+  {
+    Header: 'Address',
+    accessor: 'address',
+  },
+  {
+    Header: 'Land Use Type',
+    accessor: 'landType',
+  },
+  {
+    Header: 'Purpose of Fogging',
+    accessor: 'foggingPurpose',
+  },
+  {
+    Header: 'Assign to',
+    accessor: 'assignTo',
+  },
+  {
+    Header: 'Audit Task Status',
+    accessor: 'auditTaskStatus',
+  },
+];
+
+const foggingAuditRecommendationForEnforcement = [
+  {
+    Header: 'Inspection ID',
+    accessor: 'inspectionId',
+  },
+  {
+    Header: 'RO',
+    accessor: 'ro',
+  },
+  {
+    Header: 'Division',
+    accessor: 'division',
+  },
+  {
+    Header: 'Address',
+    accessor: 'address',
+  },
+  {
+    Header: 'Fogging Date',
+    accessor: 'foggingDate',
+  },
+  {
+    Header: 'Fogging Period',
+    accessor: 'foggingPeriod',
+  },
+  {
+    Header: 'Audit Date',
+    accessor: 'auditDate',
+  },
+  {
+    Header: 'Audit Time',
+    accessor: 'auditTime',
+  },
+  {
+    Header: 'Auditor Name',
+    accessor: 'auditorName',
+  },
+  {
+    Header: 'Non-compliant',
+    accessor: 'nonCompliant',
+  },
+];
+
 const MyWorkspace = props => {
   const {
-    // ui: { isLoading },
+    ui: { isLoading },
+    data: { requests, forms, rodentTasks, rodentShowCause, foggingTasks, foggingRecommendations },
     fontSize,
   } = props;
   const tabNavMenu = ['Inspection Managerment', 'Rodent Audit', 'Fogging Audit'];
@@ -81,8 +218,88 @@ const MyWorkspace = props => {
   const [activeTabNav, toggleTabNav] = useState('0');
 
   useEffect(() => {
+    console.log('====================================');
     console.log('something');
-  });
+    console.log('====================================');
+    const {
+      getInspectionRequestListAction,
+      getInspectionForm3ListAction,
+      getRodentExpiredTaskListAction,
+      getRodentShowCauseListAction,
+      getFoggingExpiredTaskListAction,
+      getFoggingRecommendationListAction,
+    } = props;
+    getInspectionRequestListAction();
+    getInspectionForm3ListAction();
+    getRodentExpiredTaskListAction();
+    getRodentShowCauseListAction();
+    getFoggingExpiredTaskListAction();
+    getFoggingRecommendationListAction();
+  }, []);
+
+  const renderMainContent = () => {
+    switch (activeTabNav) {
+      case '0':
+        return (
+          <>
+            <DataTable
+              data={requests}
+              columns={sectionRequestColumn}
+              title="Request for S35/S35R/S36"
+              pageSizeHidden
+              pageSize={3}
+            />
+            <DataTable
+              data={forms}
+              columns={form3PendingColumn}
+              title="Form 3 pending actions"
+              pageSizeHidden
+              pageSize={3}
+            />
+          </>
+        );
+      case '1':
+        return (
+          <>
+            <DataTable
+              data={rodentTasks}
+              columns={rodentAuditExpiredTaskColumns}
+              title="Expired Tasks - Pending Explanation"
+              pageSizeHidden
+              pageSize={3}
+            />
+            <DataTable
+              data={rodentShowCause}
+              columns={rodentAuditRecommendShowCause}
+              title="Recommend Show Cause"
+              pageSizeHidden
+              pageSize={3}
+            />
+          </>
+        );
+      case '2':
+        return (
+          <>
+            <DataTable
+              data={foggingTasks}
+              columns={foggingAuditExpiredTaskColumns}
+              title="Expired Tasks - Pending Explanation"
+              pageSizeHidden
+              pageSize={3}
+            />
+            <DataTable
+              data={foggingRecommendations}
+              columns={foggingAuditRecommendationForEnforcement}
+              title="Recommendation for Enforcement"
+              pageSizeHidden
+              pageSize={3}
+            />
+          </>
+        );
+      default:
+        break;
+    }
+  };
 
   return (
     <>
@@ -99,28 +316,9 @@ const MyWorkspace = props => {
             </div>
           </nav>
           <div className="paddingBottom50 tabsContainer">
-            <div style={{ fontSize: `${fontSize}px` }}>
-              {activeTabNav === '0' && (
-                <>
-                  <DataTable
-                    data={[]}
-                    columns={sectionRequestColumn}
-                    title="Request for S35/S35R/S36"
-                    pageSizeHidden
-                    pageSize={3}
-                  />
-                  <DataTable
-                    data={[]}
-                    columns={form3PendingColumn}
-                    title="Form 3 pending actions"
-                    pageSizeHidden
-                    pageSize={3}
-                  />
-                </>
-              )}
-            </div>
+            <div style={{ fontSize: `${fontSize}px` }}>{renderMainContent()}</div>
           </div>
-          {/* <InPageLoading isLoading={isLoading} /> */}
+          <InPageLoading isLoading={isLoading} />
           <Footer />
         </div>
       </div>
@@ -128,17 +326,24 @@ const MyWorkspace = props => {
   );
 };
 
-export default MyWorkspace;
+// export default MyWorkspace;
 
-// const mapStateToProps = ({ global, myWorkspaceReducers: { roTeamLeader } }, ownProps) => ({
-//   ...ownProps,
-//   ...roTeamLeader,
-//   fontSize: global.ui.fontSize,
-// });
+const mapStateToProps = ({ global, myWorkspaceReducers: { roTeamLeader } }, ownProps) => ({
+  ...ownProps,
+  ...roTeamLeader,
+  fontSize: global.ui.fontSize,
+});
 
-// const mapDispatchToProps = {};
+const mapDispatchToProps = {
+  getInspectionRequestListAction,
+  getInspectionForm3ListAction,
+  getRodentExpiredTaskListAction,
+  getRodentShowCauseListAction,
+  getFoggingExpiredTaskListAction,
+  getFoggingRecommendationListAction,
+};
 
-// export default connect(
-//   mapStateToProps,
-//   mapDispatchToProps,
-// )(withRouter(MyWorkspace));
+export default connect(
+  mapStateToProps,
+  mapDispatchToProps,
+)(MyWorkspace);
