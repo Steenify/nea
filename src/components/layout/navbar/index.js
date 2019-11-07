@@ -229,7 +229,7 @@ const RO_TL_Menu = [
       {
         name: 'Track Sample Status',
         type: MenuType.nav,
-        href: '#',
+        href: '/vector-inspection/track-sample-status',
       },
       {
         name: 'List of Samples ID-ed',
@@ -425,7 +425,6 @@ const NavBar = props => {
                   key={`navbar_menu_${mIndex + 1}`}
                   className={`${menu.className} ${active === menu.name ? 'active' : ''}`}
                 >
-                  {/* <Link className="downArrow" to={menu.href}>{menu.name}</Link> */}
                   <Link to={menu.href}>{menu.name}</Link>
                 </li>
               );

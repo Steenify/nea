@@ -2,6 +2,18 @@ import { getRodentInspectionList } from 'services/vectorInspection';
 import { actionCreator, sortFunc, dateTimeFormatStrings, actionTryCatchCreator } from 'utils';
 import Moment from 'moment';
 
+export const defaultFilterValue = {
+  searchText: '',
+  searchType: 'addressOfPremise',
+  datePickerValue: null,
+  filterValue: null,
+  sortValue: {
+    id: 'inspectionDate',
+    label: 'Inspection Date',
+    desc: false,
+  },
+};
+
 export const FILTER_QUERY_RODENT_INSPECTION = 'FILTER_QUERY_RODENT_INSPECTION';
 export const filterQueryRodentInspectionAction = ({
   searchText,
@@ -71,17 +83,9 @@ export const getRodentInspectionListAction = () => async dispatch => {
   const onSuccess = data => {
     dispatch({
       type: GET_QUERY_RODENT_INSPECTION.SUCCESS,
-      payload: data.sampleIdList,
+      payload: data.InspectionRodentQueryResponseVO.queryRodentList,
     });
-    dispatch(
-      filterQueryRodentInspectionAction({
-        sortValue: {
-          id: 'breedingDectionDate',
-          label: 'Breeding Detection',
-          desc: false,
-        },
-      }),
-    );
+    dispatch(filterQueryRodentInspectionAction(defaultFilterValue));
   };
   const onError = error => {
     dispatch({

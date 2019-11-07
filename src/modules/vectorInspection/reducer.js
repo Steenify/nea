@@ -8,6 +8,7 @@ import officerSof from './officerSof/reducer';
 import trackStatus from './trackSampleStatus/reducer';
 import listOfSamplesIDed from './listOfSamplesIDed/reducer';
 import queryRodentInspection from './queryRodentInspection/reducer';
+import queryRodentInspectionDetail from './queryRodentInspectionDetail/reducer';
 import queryFogging from './queryFogging/reducer';
 import queryAuditTask from './queryAuditTask/reducer';
 import queryLateSubmission from './queryLateSubmission/reducer';
@@ -23,6 +24,7 @@ export default combineReducers({
   trackStatus,
   listOfSamplesIDed,
   queryRodentInspection,
+  queryRodentInspectionDetail,
   queryFogging,
   queryAuditTask,
   queryLateSubmission,

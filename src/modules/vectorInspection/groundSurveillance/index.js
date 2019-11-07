@@ -33,14 +33,12 @@ class GroundSurveillanceListing extends Component {
   }
 
   filterCluster = () => {
-    const { formQueryStatusFilterAction } = this.props;
-    const { sortValue, searchType, searchText, datePickerValue, filterValue } = this.state;
-    formQueryStatusFilterAction({
+    const { groundSurveillanceListingFilterAction } = this.props;
+    const { sortValue, searchType, searchText } = this.state;
+    groundSurveillanceListingFilterAction({
       sortValue,
       searchType,
       searchText,
-      datePickerValue,
-      filterValue,
     });
   };
 
@@ -68,7 +66,7 @@ class GroundSurveillanceListing extends Component {
 
   navigateToDetail = rccId => {
     const { history } = this.props;
-    history.push(`/vector-inspection/detail?rccId=${rccId}`);
+    history.push(`/vector-inspection/ground-surveillance-for-rcc/detail?rccId=${rccId}`);
   };
 
   getTrProps = (state, rowInfo) => {
@@ -90,30 +88,111 @@ class GroundSurveillanceListing extends Component {
       fontSize,
     } = this.props;
 
-    const columns = [
+    const sortData = [
       {
         Header: 'RCC ID',
         accessor: 'rccId',
       },
       {
         Header: 'Verification by RCU',
-        accessor: 'something',
+        accessor: 'dateOfInspection',
+      },
+    ];
+
+    const columns = [
+      {
+        Header: 'RCC ID',
+        accessor: 'rccId',
+        width: 150,
+      },
+      {
+        Header: 'Verification by RCU',
+        width: 250,
+        Cell: cellInfo => {
+          const { dateOfInspection, noOfBurrows } = cellInfo.row._original;
+          return (
+            <div>
+              <p>{dateOfInspection}</p>
+              <p className="mb-0">No. of Burrows:</p>
+              <p>Actual - {noOfBurrows}</p>
+            </div>
+          );
+        },
       },
       {
         Header: '1st mth from date of verification',
-        accessor: 'something',
+        width: 300,
+        Cell: cellInfo => {
+          const {
+            firstMonthDate,
+            firstMonthTargetNo,
+            firstMonthActualNo,
+            targetFirstFlag,
+            // multipleRecordFirstFlag,
+            firstExistFlag,
+          } = cellInfo.row._original;
+          if (!firstExistFlag) return <></>;
+          return (
+            <div>
+              <p>{firstMonthDate}</p>
+              <p className="mb-0">No. of Burrows:</p>
+              <p className="mb-0">Target - {firstMonthTargetNo}</p>
+              <strong>
+                Actual - <span className={targetFirstFlag ? 'text-green' : 'text-red'}>{firstMonthActualNo}</span>
+              </strong>
+            </div>
+          );
+        },
       },
       {
         Header: '2nd mth from date of verification',
-        Cell: cellInfo => (
-          <a href="#" className="text-blue" onClick={() => this.navigateToDetail(cellInfo.row.rccId)}>
-            {cellInfo.row.rccId}
-          </a>
-        ),
+        width: 300,
+        Cell: cellInfo => {
+          const {
+            secondMonthDate,
+            secondMonthTargetNo,
+            secondMonthActualNo,
+            targetSecondFlag,
+            // multipleRecordSecondFlag,
+            secondExistFlag,
+          } = cellInfo.row._original;
+          if (!secondExistFlag) return <></>;
+          return (
+            <div>
+              <p>{secondMonthDate}</p>
+              <p className="mb-0">No. of Burrows:</p>
+              <p className="mb-0">Target - {secondMonthTargetNo}</p>
+              <strong>
+                Actual - <span className={targetSecondFlag ? 'text-green' : 'text-red'}>{secondMonthActualNo}</span>
+              </strong>
+            </div>
+          );
+        },
       },
       {
         Header: '3rd mth from date of verification',
-        accessor: 'something',
+        width: 300,
+        Cell: cellInfo => {
+          const {
+            thirdMonthDate,
+            thirdMonthTargetNo,
+            thirdMonthActualNo,
+            targetThirdFlag,
+            // multipleRecordThirdFlag,
+            thirdExistFlag,
+          } = cellInfo.row._original;
+          if (!thirdExistFlag) return <></>;
+          return (
+            <div>
+              <p>{thirdMonthDate}</p>
+              <p className="mb-0">No. of Burrows:</p>
+              <p className="mb-0">Target - {thirdMonthTargetNo}</p>
+              <strong>
+                Actual - <span className={targetThirdFlag ? 'text-green' : 'text-red'}>{thirdMonthActualNo}</span>
+              </strong>
+            </div>
+          );
+        },
       },
     ];
     return (
@@ -136,7 +215,7 @@ class GroundSurveillanceListing extends Component {
                 />
                 <Sort
                   className="navbar-nav sortWrapper"
-                  data={columns}
+                  data={sortData}
                   value={sortValue}
                   desc={sortValue.desc}
                   onChange={this.onChangeSort}

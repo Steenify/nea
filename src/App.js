@@ -34,6 +34,7 @@ import InsertCallLetter from 'modules/vectorInspection/insertCallLetter';
 import LatestInspection1 from 'modules/vectorInspection/latestInspection1';
 import LatestInspection3 from 'modules/vectorInspection/latestInspection3';
 import QueryRodentInspection from 'modules/vectorInspection/queryRodentInspection';
+import QueryRodentInspectionDetail from 'modules/vectorInspection/queryRodentInspectionDetail';
 import QueryFogging from 'modules/vectorInspection/queryFogging';
 import QueryAuditTask from 'modules/vectorInspection/queryAuditTask';
 import TrackSampleStatus from 'modules/vectorInspection/trackSampleStatus';
@@ -87,6 +88,7 @@ const App = () => (
         <Route exact path="/vector-inspection/latest-inspection1" component={LatestInspection1} />
         <Route exact path="/vector-inspection/latest-inspection3" component={LatestInspection3} />
         <Route exact path="/vector-inspection/query-rodent-inspection" component={QueryRodentInspection} />
+        <Route exact path="/vector-inspection/query-rodent-inspection/detail" component={QueryRodentInspectionDetail} />
         <Route exact path="/vector-inspection/query-fogging" component={QueryFogging} />
         <Route exact path="/vector-inspection/query-audit-task" component={QueryAuditTask} />
         <Route exact path="/vector-inspection/query-late-submission" component={QueryLateSubmission} />

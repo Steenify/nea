@@ -200,7 +200,7 @@ class Filter extends Component {
                           All
                         </label>
                       </div>
-                      <div style={{ overflowY: 'scroll', height: 153 }}>
+                      <div style={{ overflowY: 'auto', height: 152 }}>
                         {item.values.map((value, i) => (
                           <div className="custom-control custom-checkbox" key={`filter_select_value__${i + 1}`}>
                             <input
