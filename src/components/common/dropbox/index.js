@@ -130,7 +130,7 @@ class DropBox extends Component {
     } else {
       this.setState({
         networkDisabled: true,
-        networkErrors: data.errorMessageList || String(`HTTP code ${status}`),
+        networkErrors: data.errorMessage || [String(`HTTP code ${status}`)],
       });
     }
   };

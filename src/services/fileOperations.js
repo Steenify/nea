@@ -3,10 +3,10 @@
 import { request } from 'utils/request';
 
 const FILE_OPERATION_API = {
-  UPLOAD: '/starhub-nea-vcs2/api-documentation/CommonAPI/fileoperation/upload',
+  UPLOAD: '/vcs2/app/fileoperation/upload',
   DOWNLOAD: '/starhub-nea-vcs2/api-documentation/CommonAPI/fileoperation/download',
   DELETE: '/starhub-nea-vcs2/api-documentation/CommonAPI/fileoperation/delete',
-  GET_CONFIGS: '/starhub-nea-vcs2/api-documentation/CommonAPI/fileoperation/getSysConfigurations',
+  GET_CONFIGS: '/vcs2/app/fileoperation/configurations',
 };
 
 export const uploadFile = (
@@ -18,10 +18,10 @@ export const uploadFile = (
   },
 ) =>
   request({
-    host: 'https://virtserver.swaggerhub.com',
     url: FILE_OPERATION_API.UPLOAD,
     method: 'POST',
     data,
+    functionName: 'uploadFile',
   });
 
 export const downloadFile = (
@@ -53,7 +53,8 @@ export const getSysConfigurations = (
   },
 ) =>
   request({
-    host: 'https://virtserver.swaggerhub.com',
-    url: `${FILE_OPERATION_API.GET_CONFIGS}?submissionType=${data.submissionType}&submissionId=${data.submissionId}`,
-    method: 'GET',
+    url: FILE_OPERATION_API.GET_CONFIGS,
+    method: 'POST',
+    data,
+    functionName: 'getSysConfigurations',
   });
