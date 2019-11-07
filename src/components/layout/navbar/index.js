@@ -420,7 +420,7 @@ const NavBar = props => {
                   key={`navbar_menu_${mIndex + 1}`}
                   className={`${menu.className} ${active === menu.name ? 'active' : ''}`}
                 >
-                  <Link className="upArrow" to={menu.href}>{menu.name}</Link>
+                  <Link className="downArrow" to={menu.href}>{menu.name}</Link>
                 </li>
               );
             }
@@ -430,7 +430,7 @@ const NavBar = props => {
                 key={`navbar_menu_${mIndex + 1}`}
                 className={`${menu.className} ${active === menu.name ? 'active' : ''}`}
               >
-                <a className="downArrow" href="javascript:void(0)">{menu.name}</a>
+                <a className="upArrow" href="javascript:void(0)">{menu.name}</a>
 
                 <ul className="subNav subNavCont">
                   {menu.subMenus &&
