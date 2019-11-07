@@ -5,7 +5,7 @@ export const defaultFilterValue = {
   sortValue: {
     id: 'rccId',
     label: 'RCC ID',
-    desc: false,
+    desc: true,
   },
   searchText: '',
   searchType: 'rccId',

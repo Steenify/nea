@@ -1,6 +1,7 @@
 import { request } from 'utils/request';
 
 const VECTOR_INSPECTION_API = {
+  GET_RODENT_INSPECTION_LISTING: '/inspmgmt/query/rodentinspections',
   GET_GROUND_SURVEILLANCE_LISTING: '/inspmgmt/ground/surveillanceforredcluster',
   GET_GROUND_SURVEILLANCE_DETAIL: '/inspmgmt/ground/surveillanceforredcluster/details',
   GET_QUERY_INSPECTION_FORM_STATUSES: '/vcs2/app/inspmgmt/queryinspectionform/listing',
@@ -155,8 +156,8 @@ export const getSOFDetailService = data =>
 
 export const getRodentInspectionList = () =>
   request({
-    host: 'https://virtserver.swaggerhub.com',
-    url: VECTOR_INSPECTION_API.GET_PENDING_SOF_LISTING,
+    host: 'https://virtserver.swaggerhub.com/starhub-nea-vcs2/api-documentation/InspectionManagement',
+    url: VECTOR_INSPECTION_API.GET_RODENT_INSPECTION_LISTING,
     method: 'GET',
   });
 
