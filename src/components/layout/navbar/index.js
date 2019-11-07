@@ -150,6 +150,11 @@ const RO_Officer_Menu = [
         type: MenuType.nav,
         href: '/vector-inspection/track-sample-status',
       },
+      {
+        name: 'List of Samples ID-ed',
+        type: MenuType.nav,
+        href: '/vector-inspection/list-of-samples-id-ed',
+      },
     ],
   },
   {

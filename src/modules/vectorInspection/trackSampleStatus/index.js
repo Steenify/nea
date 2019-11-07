@@ -4,12 +4,13 @@ import { withRouter } from 'react-router-dom';
 import { useDebounce } from 'use-debounce';
 
 import Header from 'components/ui/header';
-import NavBar from 'components/ui/navbar';
+import NavBar from 'components/layout/navbar';
 import Breadcrumb from 'components/ui/breadcrumb';
 import SearchBox from 'components/common/searchBox';
 import Sort from 'components/common/sort';
 import Filter, { FilterType } from 'components/common/filter';
 import DataTable from 'components/common/data-table';
+import InPageLoading from 'components/common/inPageLoading';
 import Footer from 'components/ui/footer';
 
 import './style.scss';
@@ -105,7 +106,13 @@ const TrackSampleStatus = props => {
   const {
     getTrackListingAction,
     getTrackListingFilterAction,
-    data: { samples, filteredSamples },
+    global: {
+      ui: { fontSize },
+    },
+    trackStatus: {
+      ui: { isLoading },
+      data: { filteredSamples },
+    },
   } = props;
 
   const [sortValue, setSortValue] = useState({
@@ -186,9 +193,10 @@ const TrackSampleStatus = props => {
               />
             </div>
           </div>
-          <div className="tabsContainer">
+          <div className="tabsContainer" style={{ fontSize: `${fontSize}px` }}>
             <DataTable data={filteredSamples} columns={columns} />
           </div>
+          <InPageLoading isLoading={isLoading} />
           <Footer />
         </div>
       </div>
@@ -197,8 +205,8 @@ const TrackSampleStatus = props => {
 };
 
 const mapStateToProps = ({ global, vectorInspectionReducers: { trackStatus } }) => ({
-  ...global,
-  ...trackStatus,
+  global,
+  trackStatus,
 });
 
 const mapDispatchToProps = {
