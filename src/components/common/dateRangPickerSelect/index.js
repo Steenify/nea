@@ -85,6 +85,10 @@ class DateRangePickerSelect extends Component {
     onChange({ startDate, endDate, selectedValue });
   };
 
+  renderDate = data => {
+    return <span>{data.date()}</span>;
+  };
+
   render() {
     const { className, selectData } = this.props;
     const { startDate, endDate, selectedValue, focusedInput, open } = this.state;
@@ -106,7 +110,7 @@ class DateRangePickerSelect extends Component {
                   <div className="form-group showList">
                     <select className="form-control" id="sel1" onChange={this.onChangeSelect} value={selectedValue}>
                       {selectData.map((item, index) => (
-                        <option value={item.value} key={`date_picker_select__${index}`}>
+                        <option value={item.value} key={`date_picker_select__${index.toString()}`}>
                           {item.label}
                         </option>
                       ))}
@@ -126,16 +130,18 @@ class DateRangePickerSelect extends Component {
                     initialVisibleMonth={() => today.subtract(1, 'months')}
                     showDefaultInputIcon
                     inputIconPosition="after"
+                    customInputIcon={
+                      <div>Days selected: {endDate && startDate && endDate.diff(startDate, 'days')}</div>
+                    }
                     displayFormat="DD/MM/YYYY"
                     firstDayOfWeek={1}
                     onDatesChange={this.onDatesChange}
                     focusedInput={focusedInput}
                     onFocusChange={focusedInput => focusedInput && this.setState({ focusedInput })}
+                    renderDayContents={this.renderDate}
                   />
                 </div>
               )}
-
-              <div>Days selected: {endDate && startDate && endDate.diff(startDate, 'days')}</div>
             </div>
             <div className="filterBtnsCont clearfix">
               <div className="filterBtns">
