@@ -63,8 +63,17 @@
 					& a {
 						display: block;
 						color: $text-white;
-						padding: 11px 30px 9px 55px;
+						padding: 11px 45px 9px 55px;
 						font-family: $fontBold;
+
+						&.downArrow {
+							background: url(../../../assets/svg/navArrow-down.svg) no-repeat;
+							background-position: right 15px top 16px;
+						}
+						&.upArrow {
+							background: url(../../../assets/svg/navArrow-up.svg) no-repeat;
+							background-position: right 15px top 16px;
+						}
 					}
 				}
 			}

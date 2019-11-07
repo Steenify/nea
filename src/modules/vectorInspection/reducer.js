@@ -10,6 +10,7 @@ import queryRodentInspection from './queryRodentInspection/reducer';
 import queryFogging from './queryFogging/reducer';
 import queryAuditTask from './queryAuditTask/reducer';
 import queryLateSubmission from './queryLateSubmission/reducer';
+import blockSummary from './blockSummary/reducer';
 
 export default combineReducers({
   groundSurveillanceListing,
@@ -23,4 +24,5 @@ export default combineReducers({
   queryFogging,
   queryAuditTask,
   queryLateSubmission,
+  blockSummary,
 });

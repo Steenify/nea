@@ -160,7 +160,7 @@ const RO_Officer_Menu = [
       {
         name: 'Block Summary',
         type: MenuType.nav,
-        href: '',
+        href: '/vector-inspection/block-summary',
       },
       {
         name: 'Latest Inspection',
@@ -241,7 +241,7 @@ const RO_TL_Menu = [
       {
         name: 'Block Summary',
         type: MenuType.nav,
-        href: '',
+        href: '/vector-inspection/block-summary',
       },
       {
         name: 'Latest Inspection',
@@ -261,7 +261,7 @@ const RO_TL_Menu = [
       {
         name: 'Query Rodent Inspection',
         type: MenuType.nav,
-        href: '',
+        href: '/vector-inspection/query-rodent-inspection',
       },
       {
         name: 'Ground Surveilliance for RCC',
@@ -322,7 +322,7 @@ const Manager_Menu = [
       {
         name: 'Block Summary',
         type: MenuType.nav,
-        href: '',
+        href: '/vector-inspection/block-summary',
       },
       {
         name: 'Latest Inspection',
@@ -420,7 +420,7 @@ const NavBar = props => {
                   key={`navbar_menu_${mIndex + 1}`}
                   className={`${menu.className} ${active === menu.name ? 'active' : ''}`}
                 >
-                  <Link to={menu.href}>{menu.name}</Link>
+                  <Link className="downArrow" to={menu.href}>{menu.name}</Link>
                 </li>
               );
             }
@@ -430,7 +430,7 @@ const NavBar = props => {
                 key={`navbar_menu_${mIndex + 1}`}
                 className={`${menu.className} ${active === menu.name ? 'active' : ''}`}
               >
-                <a href="#">{menu.name}</a>
+                <a className="upArrow" href="javascript:void(0)">{menu.name}</a>
 
                 <ul className="subNav subNavCont">
                   {menu.subMenus &&
