@@ -377,7 +377,70 @@ const Manager_Menu = [
   },
 ];
 
-const RCU_Officer_Menu = [];
+const RCU_Officer_Menu = [
+  {
+    name: 'Dashboard',
+    type: MenuType.nav,
+    href: '/dashboard',
+    className: 'dashboard',
+  },
+  {
+    name: 'Deposit/Send Sample',
+    type: MenuType.nav,
+    href: '/vector-inspection/deposit-send-samples',
+    className: 'cPool',
+  },
+  {
+    name: 'My Workspace',
+    type: MenuType.nav,
+    href: '/my-workspace',
+    className: 'workspace',
+  },
+  {
+    name: 'Sample Management',
+    type: MenuType.subNav,
+    className: 'subNav qrySample',
+    subMenus: [
+      {
+        name: 'Track Sample Status',
+        type: MenuType.nav,
+        href: '#',
+      },
+    ],
+  },
+  {
+    name: 'Inspection Management',
+    type: MenuType.subNav,
+    className: 'subNav qrySample',
+    subMenus: [
+      {
+        name: 'Block Summary',
+        type: MenuType.nav,
+        href: '/vector-inspection/block-summary',
+      },
+      {
+        name: 'Latest Inspection',
+        type: MenuType.nav,
+        href: '',
+      },
+      {
+        name: 'Query Form 3 Status',
+        type: MenuType.nav,
+        href: '',
+      },
+      {
+        name: 'Query Rodent Inspection',
+        type: MenuType.nav,
+        href: '/vector-inspection/query-rodent-inspection',
+      },
+      {
+        name: 'Ground Surveilliance for RCC',
+        type: MenuType.nav,
+        href: '/vector-inspection/ground-surveillance-for-rcc',
+      },
+    ],
+  },
+];
 
 const RCU_TL_Menu = [];
 

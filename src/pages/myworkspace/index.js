@@ -13,6 +13,7 @@ const MyWorkspace = props => {
     case UserRole.EHI_Analyst: {
       return <EHIAnalystWorkspace />;
     }
+    case UserRole.RCU_Officer:
     case UserRole.RO_Officer: {
       return <ROOfficerWorkspace />;
     }
