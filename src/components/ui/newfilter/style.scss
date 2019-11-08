@@ -101,9 +101,9 @@
 
 				& .filterCols {
 					width: 300px;
-					height: 210px;
+					height: 205px;
 					padding: 0 35px;
-					margin-bottom: 35px;
+					margin-bottom: 10px;
 					float: left;
 					border-right: solid 1px $border-grey;
 
@@ -124,7 +124,7 @@
 			}
 
 			& .chkboxCont {
-				overflow-y: scroll;
+				overflow-y: auto;
 				margin-top: 10px;
 				height: 120px;
 			}

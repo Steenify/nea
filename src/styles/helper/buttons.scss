@@ -197,3 +197,14 @@
     -webkit-transform: scale(1);
     transform: scale(1);
 }
+
+
+
+.custom-checkbox .custom-control-label {
+	padding-left: 7px;
+}
+
+.custom-checkbox .custom-control-label::before,
+.custom-control-label::after {
+	margin-left: 5px;
+}

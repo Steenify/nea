@@ -147,14 +147,14 @@ class Filter extends Component {
             </div>
           </a>
           <div className={`dropdown-menu ${open ? 'show' : ''}`} aria-labelledby="navbarDropdown">
-            <div className="clearfix filterColsCont">
+            <div className="filterColsCont">
               {data.map((item, index) => (
                 <div
                   // className={`col-md-${12 / data.length}`}
                   className="filterCols"
                   key={`filter_item__${index.toString()}`}
                 >
-                  <div className="paddingBottom10 font-bold">{item.title}</div>
+                  <div className="paddingBottom10 title bold-font">{item.title}</div>
                   {item.type === FilterType.SEARCH && (
                     <div>
                       <div className="searchWrapper">
@@ -168,7 +168,7 @@ class Filter extends Component {
                       <div className="chkboxCont">
                         {filteredDataValues[index].map((value, i) => (
                           <div
-                            className="custom-control custom-checkbox"
+                            className="custom-control custom-checkbox paddingBottom5"
                             key={`filter_search_value__${index.toString()}_${i.toString()}`}
                           >
                             <input
@@ -188,7 +188,7 @@ class Filter extends Component {
                   )}
                   {item.type === FilterType.SELECT && (
                     <>
-                      <div className="custom-control custom-checkbox" key="filter_select_value__All">
+                      <div className="custom-control custom-checkbox paddingBottom5" key="filter_select_value__All">
                         <input
                           type="checkbox"
                           className="custom-control-input"
@@ -200,9 +200,9 @@ class Filter extends Component {
                           All
                         </label>
                       </div>
-                      <div style={{ overflowY: 'scroll', height: 153 }}>
+                      <div style={{ overflowY: 'auto', height: 153 }}>
                         {item.values.map((value, i) => (
-                          <div className="custom-control custom-checkbox" key={`filter_select_value__${i + 1}`}>
+                          <div className="custom-control custom-checkbox paddingBottom5" key={`filter_select_value__${i + 1}`}>
                             <input
                               type="checkbox"
                               className="custom-control-input"
@@ -220,8 +220,10 @@ class Filter extends Component {
                   )}
                 </div>
               ))}
+              <div className="clearfix"></div>
             </div>
-            <div className="filterBtnsCont clearfix">
+
+            <div className="filterBtnsCont">
               <div className="filterBtns">
                 <a href="#" className="btn btn-pri" onClick={this.onApply}>
                   Apply
@@ -232,6 +234,7 @@ class Filter extends Component {
                   Reset
                 </a>
               </div>
+              <div className="clearfix"></div>
             </div>
           </div>
         </li>
