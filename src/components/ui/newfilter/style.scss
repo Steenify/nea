@@ -107,7 +107,7 @@
 					display: inline-block;
 					border-right: solid 1px $border-grey;
 
-					&:last-child {
+					&.filterColsLastItem {
 						border-right: none;
 					}
 
