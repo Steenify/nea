@@ -113,7 +113,7 @@ class AnalysisTab extends React.Component {
                   const { headerColor, badgeClass } = this.getClassNameFromSampleStatus(sampleStatus);
                   const headerChildren = (
                     <>
-                      <h3 className="mr-2">Barcode ID: </h3>
+                      <h3 className="mr-2 font-weight-bold">Barcode ID: </h3>
                       <h3 className="font-weight-bold">{barcodeId}</h3>
                       <span className={`badge ${badgeClass}`}>{sampleStatus}</span>
                     </>
@@ -130,37 +130,37 @@ class AnalysisTab extends React.Component {
                       <div className="row section">
                         <div className="col-xl-3 col-5 mb-2">
                           <p className="small-grey-text mb-0">Sample ID:</p>
-                          <p className="mb-0">{sampleId}</p>
+                          <p className="mb-0 font-weight-bold">{sampleId}</p>
                         </div>
                         <div className="col-xl-9 col-7">
                           <div className="row">
                             <div className="col-6 col-xl-4 details-info">
                               <p className="small-grey-text mb-0">Date and Time Collected</p>
-                              <p className="mb-0">{collectedDateTime}</p>
+                              <p className="mb-0 font-weight-bold">{collectedDateTime}</p>
                             </div>
                             <div className="col-6 col-xl-4 details-info">
                               <p className="small-grey-text mb-0">Received as at</p>
-                              <p className="mb-0">{receivedDateTime}</p>
+                              <p className="mb-0 font-weight-bold">{receivedDateTime}</p>
                             </div>
                             <div className="col-6 col-xl-4 details-info">
                               <p className="small-grey-text mb-0">Received by</p>
-                              <p className="mb-0">{receivedBy}</p>
+                              <p className="mb-0 font-weight-bold">{receivedBy}</p>
                             </div>
                             <div className="col-6 col-xl-4 details-info">
                               <p className="small-grey-text mb-0">Sent as at</p>
-                              <p className="mb-0">{sentDateTime}</p>
+                              <p className="mb-0 font-weight-bold">{sentDateTime}</p>
                             </div>
                             <div className="col-6 col-xl-4 details-info">
                               <p className="small-grey-text mb-0">First examined at</p>
-                              <p className="mb-0">{firstExaminedDateTime}</p>
+                              <p className="mb-0 font-weight-bold">{firstExaminedDateTime}</p>
                             </div>
                             <div className="col-6 col-xl-4 details-info">
                               <p className="small-grey-text mb-0">Identified by</p>
-                              <p className="mb-0">{identifiedBy}</p>
+                              <p className="mb-0 font-weight-bold">{identifiedBy}</p>
                             </div>
                             <div className="col-6 col-xl-4 details-info">
                               <p className="small-grey-text mb-0">Density</p>
-                              <p className="mb-0">
+                              <p className="mb-0 font-weight-bold">
                                 {densityInContainer}
                                 {', '}
                                 {densityPerDip}

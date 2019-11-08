@@ -6,7 +6,7 @@ import { SampleFindingStatusLOV } from 'constants/data-list';
 const SPECIMEN_ADMINISTRATION_API = {
   GET_SPECIMENS: '/vcs2/app/specimen/lov',
   GET_SPECIES_FOR_SPECIMEN: '/vcs2/app/specimen/getInfoForSpecimen',
-  GET_SPECIMEN_TYPE: '/vcs2/app/mastercd/lov',
+  GET_RODENT_SPECIMEN_TYPE: '/vcs2/app/mastercd/lov',
   GET_SURVEY_PURPOSE: '/vcs2/app/mastercd/lov',
   GET_SAMPLE_TREATMENT: '/vcs2/app/mastercd/lov',
 };
@@ -15,50 +15,55 @@ export const getSpecimenLOV = () =>
   request({
     url: SPECIMEN_ADMINISTRATION_API.GET_SPECIMENS,
     method: 'GET',
+    functionName: 'getSpecimenLov',
   });
 
 export const getSpeciesForSpecimenLOV = (
   data = {
-    specimenName: 'string',
+    specimenTypeCode: 'string',
   },
 ) =>
   request({
     url: SPECIMEN_ADMINISTRATION_API.GET_SPECIES_FOR_SPECIMEN,
     method: 'POST',
-    params: data,
+    data,
+    functionName: 'getInfoForSpecimen',
   });
 
-export const getSpecimenTypeLOV = (
+export const getRodentSpecimenTypeLOV = (
   data = {
-    specimenName: 'string',
+    mastCode: 'VCS_SPM_TP',
   },
 ) =>
   request({
-    url: SPECIMEN_ADMINISTRATION_API.GET_SPECIMEN_TYPE,
+    url: SPECIMEN_ADMINISTRATION_API.GET_RODENT_SPECIMEN_TYPE,
     method: 'POST',
-    params: data,
+    data,
+    functionName: 'getMasterCdLov',
   });
 
 export const getSurveyPurposeLOV = (
   data = {
-    mastCode: 'VCS_RSH_PP',
+    mastCode: 'VCS_SMP_TP',
   },
 ) =>
   request({
     url: SPECIMEN_ADMINISTRATION_API.GET_SURVEY_PURPOSE,
     method: 'POST',
-    params: data,
+    data,
+    functionName: 'getMasterCdLov',
   });
 
 export const getSampleTreatmentLOV = (
   data = {
-    mastCode: 'VCS_SMP_TT',
+    mastCode: 'VCS_SMP_TM',
   },
 ) =>
   request({
     url: SPECIMEN_ADMINISTRATION_API.GET_SAMPLE_TREATMENT,
     method: 'POST',
-    params: data,
+    data,
+    functionName: 'getMasterCdLov',
   });
 
 export const getFindingStatusLOV = (

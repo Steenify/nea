@@ -80,7 +80,7 @@ class OfficerWorkspace extends Component {
                 </div>
               </div>
             </div>
-            <div style={{ fontSize: `${fontSize}px` }}>
+            <div className="tabsContainer" style={{ fontSize: `${fontSize}px` }}>
               <DataTable data={inspections} columns={columns} title="Pending SOF" />
             </div>
             <InPageLoading isLoading={isLoading} />
@@ -92,9 +92,9 @@ class OfficerWorkspace extends Component {
   }
 }
 
-const mapStateToProps = ({ global, vectorInspectionReducers: { officerWorkspace } }, ownProps) => ({
+const mapStateToProps = ({ global, myWorkspaceReducers: { roOfficer } }, ownProps) => ({
   ...ownProps,
-  ...officerWorkspace,
+  ...roOfficer,
   fontSize: global.ui.fontSize,
 });
 

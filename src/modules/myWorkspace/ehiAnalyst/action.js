@@ -1,11 +1,11 @@
-import { getListTaskMyWorkspace } from 'services/sampleIdentification';
+import { getSampleIdentificationMyWorkspace } from 'services/sampleIdentification';
 import { actionCreator, actionTryCatchCreator } from 'utils';
 
-export const SAMPLE_MY_WORKSPACE_FILTER = 'SAMPLE_MY_WORKSPACE_FILTER';
+export const SAMPLE_IDENTIFICATION_MY_WORKSPACE_FILTER = 'SAMPLE_IDENTIFICATION_MY_WORKSPACE_FILTER';
 export const sampleMyWorkspaceFilter = () => (dispatch, getState) => {
   const {
-    sampleIdentificationReducers: {
-      myWorkspace: {
+    myWorkspaceReducers: {
+      ehiAnalyst: {
         data: { taskList },
       },
     },
@@ -17,30 +17,30 @@ export const sampleMyWorkspaceFilter = () => (dispatch, getState) => {
   const normalList = taskList.filter(item => !item.isUrgentCase && !item.isPrioritized);
 
   dispatch({
-    type: SAMPLE_MY_WORKSPACE_FILTER,
+    type: SAMPLE_IDENTIFICATION_MY_WORKSPACE_FILTER,
     payload: [...urgentList, ...lateList, ...normalList],
   });
 };
 
-export const SAMPLE_MY_WORKSPACE_SEARCH = actionCreator('SAMPLE_MY_WORKSPACE_SEARCH');
+export const SAMPLE_IDENTIFICATION_MY_WORKSPACE = actionCreator('SAMPLE_IDENTIFICATION_MY_WORKSPACE');
 export const sampleMyWorkspaceSearch = () => async dispatch => {
   const onPending = () => {
     dispatch({
-      type: SAMPLE_MY_WORKSPACE_SEARCH.PENDING,
+      type: SAMPLE_IDENTIFICATION_MY_WORKSPACE.PENDING,
     });
   };
   const onSuccess = data => {
     dispatch({
-      type: SAMPLE_MY_WORKSPACE_SEARCH.SUCCESS,
+      type: SAMPLE_IDENTIFICATION_MY_WORKSPACE.SUCCESS,
       payload: data.claimTaskVOs,
     });
     dispatch(sampleMyWorkspaceFilter());
   };
   const onError = error => {
     dispatch({
-      type: SAMPLE_MY_WORKSPACE_SEARCH.ERROR,
+      type: SAMPLE_IDENTIFICATION_MY_WORKSPACE.ERROR,
       payload: error,
     });
   };
-  await actionTryCatchCreator(getListTaskMyWorkspace(), onPending, onSuccess, onError);
+  await actionTryCatchCreator(getSampleIdentificationMyWorkspace(), onPending, onSuccess, onError);
 };

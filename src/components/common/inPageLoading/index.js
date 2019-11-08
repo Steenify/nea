@@ -5,7 +5,7 @@ import './style.scss';
 const InPageLoading = props => {
   const { isLoading, text } = props;
   return (
-    <Modal isOpen={isLoading} className="loading-modal modal-dialog-centered">
+    <Modal isOpen={isLoading} className="loading-modal modal-dialog-centered modal-no-border">
       <div
         style={{
           display: 'flex',

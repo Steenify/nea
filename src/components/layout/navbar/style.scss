@@ -68,11 +68,11 @@
 
 						&.downArrow {
 							background: url(../../../assets/svg/navArrow-down.svg) no-repeat;
-							background-position: right 20px top 13px;
+							background-position: right 15px top 16px;
 						}
 						&.upArrow {
 							background: url(../../../assets/svg/navArrow-up.svg) no-repeat;
-							background-position: right 20px top 13px;
+							background-position: right 15px top 16px;
 						}
 					}
 				}
@@ -86,6 +86,7 @@
 				& li a {
 					font-size: $font_size_sm;
 					font-family: $fontReg;
+					color: $text-white;
 				}
 			}
 		}

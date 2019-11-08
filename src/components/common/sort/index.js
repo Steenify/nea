@@ -62,17 +62,7 @@ class Sort extends Component {
           >
             Sort: {value.label}
             <div style={{ marginLeft: 8, display: 'inline' }}>
-              {desc ? (
-                open ? (
-                  <SortDescWhite />
-                ) : (
-                  <SortDescBlue />
-                )
-              ) : open ? (
-                <SortAscWhite />
-              ) : (
-                <SortAscBlue />
-              )}
+              {desc ? open ? <SortDescWhite /> : <SortDescBlue /> : open ? <SortAscWhite /> : <SortAscBlue />}
             </div>
           </a>
           <div className={`dropdown-menu ${open ? 'show' : ''}`} aria-labelledby="navbarDropdown">
@@ -99,24 +89,33 @@ class Sort extends Component {
                   })}
                 </ul>
               </div>
+
               <div className="sortBtnsCont">
-                <div className="sortBtns">
-                  <a
-                    href="#"
-                    className={`btn ${desc ? 'btn-sec-small' : 'btn-pri-small'}`}
-                    onClick={() => onChange({ ...value, desc: false })}
-                  >
+                <div className="custom-radio paddingBottom5">
+                  <input
+                    className="form-input"
+                    type="radio"
+                    id="ascending"
+                    name="radio-group"
+                    checked={!desc}
+                    onChange={() => onChange({ ...value, desc: false })}
+                  />
+                  <label className="form-label" htmlFor="ascending">
                     Ascending
-                  </a>
+                  </label>
                 </div>
-                <div className="sortBtns">
-                  <a
-                    href="#"
-                    className={`btn ${desc ? 'btn-pri-small' : 'btn-sec-small'}`}
-                    onClick={() => onChange({ ...value, desc: true })}
-                  >
+                <div className="custom-radio">
+                  <input
+                    className="form-input"
+                    type="radio"
+                    id="descending"
+                    name="radio-group"
+                    checked={desc}
+                    onChange={() => onChange({ ...value, desc: true })}
+                  />
+                  <label className="form-label" htmlFor="descending">
                     Descending
-                  </a>
+                  </label>
                 </div>
                 <div className="clearfix"></div>
               </div>

@@ -107,15 +107,15 @@ class FormDetail extends Component {
                   />
                   <TabContent activeTab={activeTab}>
                     <TabPane tabId="0">
-                      <InfoTab detail={formDetail.info} />
+                      <InfoTab detail={formDetail?.info} />
                     </TabPane>
                     <TabPane tabId="1">
-                      <AnalysisTab detail={formDetail.analysis} scannedBarcodeId={scannedBarcodeId} />
+                      <AnalysisTab detail={formDetail?.analysis} scannedBarcodeId={scannedBarcodeId} />
                     </TabPane>
                     <TabPane tabId="2">
                       <CertificationTab
                         isSubmitted={isSubmitted}
-                        detail={formDetail.certification}
+                        detail={formDetail?.certification}
                         onSubmit={this.onCeritfyFindings}
                       />
                     </TabPane>

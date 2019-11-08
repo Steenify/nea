@@ -146,11 +146,11 @@ class ReadOnlyFindings extends React.PureComponent {
     const checkFindingStatus = !findingStatus || findingStatus === 'Pending' || findingStatus === 'Identified';
     return (
       <div>
-        <div className="row section">
+        <div className="row section finding-header">
           <div className="col-6 d-flex flex-column justify-content-center">
             <div className="d-flex row">
               <div className="col-md-4 col-xl-3">
-                <h3>Findings {index}</h3>
+                <h3 className="font-weight-bold">Findings {index}</h3>
               </div>
               <div className="col-md-8 col-xl-9">
                 <h3>{findingStatus}</h3>
