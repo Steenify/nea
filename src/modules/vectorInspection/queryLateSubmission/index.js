@@ -13,21 +13,7 @@ import { debounce } from 'lodash';
 import DateRangePickerSelect from 'components/common/dateRangPickerSelect';
 import Filter, { FilterType } from 'components/common/filter';
 import InPageLoading from 'components/common/inPageLoading';
-import { filterLateSubmissionAction, getLateSubmissionListAction } from './action';
-const searchData = [
-  {
-    label: 'All',
-    value: 'all',
-  },
-  {
-    label: 'Task ID',
-    value: 'taskId',
-  },
-  {
-    label: 'Location',
-    value: 'location',
-  },
-];
+import { filterLateSubmissionAction, getLateSubmissionListAction, defaultFilterValue } from './action';
 
 const dateSelectData = [
   {
@@ -43,50 +29,58 @@ const dateSelectData = [
 const columns = [
   {
     Header: 'RO',
-    accessor: 'ro',
+    accessor: 'regionOfficeCode',
     width: 100,
   },
   {
     Header: 'GRC',
     accessor: 'grc',
+    width: 200,
   },
   {
     Header: 'Division',
     accessor: 'division',
+    width: 150,
   },
   {
     Header: 'Report Type',
     accessor: 'reportType',
+    width: 150,
   },
   {
     Header: 'Report File Name',
     accessor: 'reportFileName',
+    width: 300,
   },
   {
     Header: 'Expected Date',
     accessor: 'expectedDate',
+    width: 150,
   },
   {
     Header: 'Actual Date',
     accessor: 'actualDate',
+    width: 150,
   },
 
   {
     Header: 'No. of days of delay',
-    accessor: 'location',
+    accessor: 'something',
+    width: 150,
   },
   {
     Header: 'Show Cause Status',
     accessor: 'causeStatus',
+    width: 200,
   },
 ];
 
 const filterData = [
   {
     type: FilterType.SELECT,
-    id: 'regions',
+    id: 'ro',
     title: 'RO',
-    values: ['Central', 'Eastern', 'Western'],
+    values: ['CRO', 'ERO', 'WRO'],
   },
   {
     type: FilterType.SELECT,
@@ -96,7 +90,7 @@ const filterData = [
   },
   {
     type: FilterType.SELECT,
-    id: 'showCauseStatus',
+    id: 'causeStatus',
     title: 'Show Cause Status',
     values: [
       'No lapses',
@@ -115,15 +109,7 @@ class QueryLateSubmission extends Component {
   constructor(props) {
     super(props);
     this.state = {
-      searchText: '',
-      searchType: 'all',
-      datePickerValue: null,
-      filterValue: null,
-      sortValue: {
-        id: 'ro',
-        label: 'RO',
-        desc: false,
-      },
+      ...defaultFilterValue,
     };
 
     this.filterTaskList = debounce(this.filterTaskList, 500);

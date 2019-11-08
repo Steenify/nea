@@ -152,7 +152,7 @@ const RO_Officer_Menu = [
         href: '/vector-inspection/query-rodent-inspection',
       },
       {
-        name: 'Ground Surveilliance for RCC',
+        name: 'Ground Surveillance for RCC',
         href: '/vector-inspection/ground-surveillance-for-rcc',
       },
     ],
@@ -219,7 +219,7 @@ const RO_TL_Menu = [
         href: '/vector-inspection/query-rodent-inspection',
       },
       {
-        name: 'Ground Surveilliance for RCC',
+        name: 'Ground Surveillance for RCC',
         href: '/vector-inspection/ground-surveillance-for-rcc',
       },
     ],
@@ -360,7 +360,7 @@ const RCU_Officer_Menu = [
         href: '/vector-inspection/query-rodent-inspection',
       },
       {
-        name: 'Ground Surveilliance for RCC',
+        name: 'Ground Surveillance for RCC',
         href: '/vector-inspection/ground-surveillance-for-rcc',
       },
     ],
@@ -413,7 +413,7 @@ const RCU_TL_Menu = [
         href: '/vector-inspection/query-rodent-inspection',
       },
       {
-        name: 'Ground Surveilliance for RCC',
+        name: 'Ground Surveillance for RCC',
         href: '/vector-inspection/ground-surveillance-for-rcc',
       },
     ],

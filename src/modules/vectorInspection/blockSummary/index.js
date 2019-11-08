@@ -67,7 +67,7 @@ const columns = [
   },
   {
     Header: 'RO',
-    accessor: 'ro',
+    accessor: 'regionOfficeCode',
     width: 100,
   },
 
@@ -84,9 +84,9 @@ const columns = [
 const filterData = [
   {
     type: FilterType.SELECT,
-    id: 'regions',
+    id: 'regionOfficeCode',
     title: 'RO',
-    values: ['Central', 'Eastern', 'Western'],
+    values: ['CRO', 'ERO', 'WRO'],
   },
   {
     type: FilterType.SEARCH,

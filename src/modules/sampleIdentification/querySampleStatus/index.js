@@ -159,25 +159,25 @@ class QuerySampleStatus extends Component {
     const filterData = [
       {
         type: FilterType.SELECT,
-        id: 'regions',
+        id: 'regionOfficeCode',
         title: 'RO',
         values: ['CRO', 'ERO', 'WRO'],
       },
       {
         type: FilterType.SEARCH,
-        id: 'officerNames',
+        id: 'officerName',
         title: 'Officer Name',
         values: Array.from(new Set(taskList.map(item => item.officerName).sort())),
       },
       {
         type: FilterType.SEARCH,
-        id: 'labAnalystNames',
+        id: 'analystName',
         title: 'Lab Analyst Name',
         values: Array.from(new Set(taskList.map(item => item.analystName).sort())),
       },
       {
         type: FilterType.SELECT,
-        id: 'statuses',
+        id: 'sampleStatus',
         title: 'Status',
         values: ['Sending to EHI', 'Received by EHI', 'Pending Identification', 'Identified', 'Rejected'],
       },

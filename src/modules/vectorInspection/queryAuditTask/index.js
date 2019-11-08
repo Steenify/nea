@@ -92,7 +92,7 @@ const columns = [
   },
   {
     Header: 'Show Cause Status',
-    accessor: 'causeStatus',
+    accessor: 'showCauseStatus',
   },
 ];
 

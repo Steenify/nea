@@ -76,6 +76,37 @@ export const timeFormatString = 'hh:mm A';
 export const dateStringFromDate = date => moment(date).format(dateFormatString);
 export const timeStringFromDate = date => moment(date).format(timeFormatString);
 
+export const filterFunc = (item, filterData) => {
+  const { searchText, searchType, filterValue, datePickerValue } = filterData;
+  let check = true;
+  if (searchType && searchText) {
+    // console.log('Search', searchType, searchText);
+    check =
+      searchText === '' || (item[searchType] && item[searchType].toLowerCase().includes(searchText.toLowerCase()));
+  }
+  if (datePickerValue) {
+    const { startDate, endDate } = datePickerValue;
+    const dateCompare = moment(item[datePickerValue.selectedValue], dateTimeFormatStrings);
+    if (endDate) {
+      check = endDate.endOf('day').diff(dateCompare) >= 0 && check;
+    }
+    if (startDate) {
+      check = dateCompare.diff(startDate.startOf('day')) >= 0 && check;
+    }
+  }
+  if (filterValue) {
+    // console.log('Filter', filterValue, Object.keys(filterValue));
+    const keys = Object.keys(filterValue);
+    keys.forEach(key => {
+      // console.log(filterValue[key], item[key]);
+      if (filterValue[key]?.length > 0 && item[key]) {
+        check = check && filterValue[key].includes(item[key]);
+      }
+    });
+  }
+  return check;
+};
+
 export const sortFunc = (a, b, sortValue) => {
   const { id, desc } = sortValue;
   const first = a[id];

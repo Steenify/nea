@@ -1,5 +1,5 @@
 import { getGroundSurveillanceListingService } from 'services/vectorInspection';
-import { actionCreator, sortFunc, actionTryCatchCreator } from 'utils';
+import { actionCreator, sortFunc, filterFunc, actionTryCatchCreator } from 'utils';
 
 export const defaultFilterValue = {
   sortValue: {
@@ -12,10 +12,7 @@ export const defaultFilterValue = {
 };
 
 export const GROUND_SURVEILLANCE_LISTING_FILTER = 'GROUND_SURVEILLANCE_LISTING_FILTER';
-export const groundSurveillanceListingFilterAction = ({ searchText, searchType, sortValue }) => (
-  dispatch,
-  getState,
-) => {
+export const groundSurveillanceListingFilterAction = filterData => (dispatch, getState) => {
   const {
     vectorInspectionReducers: {
       groundSurveillanceListing: {
@@ -23,17 +20,8 @@ export const groundSurveillanceListingFilterAction = ({ searchText, searchType, 
       },
     },
   } = getState();
-
-  const filteredList = clusters
-    .filter(item => {
-      let check = true;
-      if (searchType && searchText) {
-        // console.log('Search', searchType, searchText, item[searchType]);
-        check = searchText === '' || item[searchType].toLowerCase().includes(searchText.toLowerCase());
-      }
-      return check;
-    })
-    .sort((a, b) => sortFunc(a, b, sortValue));
+  const { sortValue } = filterData;
+  const filteredList = clusters.filter(item => filterFunc(item, filterData)).sort((a, b) => sortFunc(a, b, sortValue));
 
   dispatch({
     type: GROUND_SURVEILLANCE_LISTING_FILTER,

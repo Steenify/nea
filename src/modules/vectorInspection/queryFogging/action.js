@@ -1,12 +1,8 @@
 import { getFoggingList } from 'services/vectorInspection';
-import { actionCreator, sortFunc, dateTimeFormatStrings, actionTryCatchCreator } from 'utils';
-import Moment from 'moment';
+import { actionCreator, sortFunc, filterFunc, actionTryCatchCreator } from 'utils';
 
 export const FILTER_QUERY_FOGGING = 'FILTER_QUERY_FOGGING';
-export const filterQueryFoggingAction = ({ searchText, searchType, sortValue, filterValue, datePickerValue }) => (
-  dispatch,
-  getState,
-) => {
+export const filterQueryFoggingAction = filterData => (dispatch, getState) => {
   const {
     vectorInspectionReducers: {
       queryFogging: {
@@ -14,45 +10,8 @@ export const filterQueryFoggingAction = ({ searchText, searchType, sortValue, fi
       },
     },
   } = getState();
-  console.log('TCL: searchType', searchType);
-
-  const filteredList = list;
-  // .filter(item => {
-  //   let check = true;
-  //   if (searchType && searchText) {
-  //     // console.log('Search', searchType, searchText);
-  //     check =
-  //       searchText === '' || (item[searchType] && item[searchType].toLowerCase().includes(searchText.toLowerCase()));
-  //   }
-  //   if (datePickerValue) {
-  //     const { startDate, endDate } = datePickerValue;
-  //     const dateCompare = Moment(item[datePickerValue.selectedValue], dateTimeFormatStrings);
-  //     if (endDate) {
-  //       check = endDate.endOf('day').diff(dateCompare) >= 0 && check;
-  //     }
-  //     if (startDate) {
-  //       check = dateCompare.diff(startDate.startOf('day')) >= 0 && check;
-  //     }
-  //   }
-  //   if (filterValue) {
-  //     // console.log('Filter', filterValue);
-  //     const { regions, officerNames, labAnalystNames, statuses } = filterValue;
-  //     if (regions && regions.length > 0) {
-  //       check = check && regions.includes(item.regionOfficeCode);
-  //     }
-  //     if (officerNames && officerNames.length > 0) {
-  //       check = check && officerNames.includes(item.officerName);
-  //     }
-  //     if (labAnalystNames && labAnalystNames.length > 0) {
-  //       check = check && labAnalystNames.includes(item.analystName);
-  //     }
-  //     if (statuses && statuses.length > 0) {
-  //       check = check && statuses.includes(item.sampleStatus);
-  //     }
-  //   }
-  //   return check;
-  // })
-  // .sort((a, b) => sortFunc(a, b, sortValue));
+  const { sortValue } = filterData;
+  const filteredList = list.filter(item => filterFunc(item, filterData)).sort((a, b) => sortFunc(a, b, sortValue));
 
   dispatch({
     type: FILTER_QUERY_FOGGING,
