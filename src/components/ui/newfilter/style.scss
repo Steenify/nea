@@ -100,11 +100,11 @@
 				padding-bottom: 10px;
 
 				& .filterCols {
-					width: 250px;
+					width: 25%;
 					height: 205px;
 					padding: 0 25px;
 					margin-bottom: 10px;
-					float: left;
+					display: inline-block;
 					border-right: solid 1px $border-grey;
 
 					&:last-child {
