@@ -2,13 +2,9 @@
 import React from 'react';
 import { Formik, Field, Form, ErrorMessage, FieldArray } from 'formik';
 
-import {
-  SampleFindingStatusLOV,
-  SpecimensLOV,
-  RodentSpecimenTypeLOV,
-  PurposeLOV,
-  SampleTreatmentLOV,
-} from 'constants/data-list';
+import { SampleFindingStatusLOV, SpecimensLOV } from 'constants/data-list';
+
+import { actionTryCatchCreator } from 'utils';
 
 import {
   getFindingStatusLOV,
@@ -26,10 +22,12 @@ const LarvalInstars = ['1', '2', '3', '4'];
 const initialState = {
   statusLOV: SampleFindingStatusLOV,
   specimenLOV: [],
+  isSelectingRodentSpecimen: false,
   rodentSpecimenTypeLOV: [],
-  specimenStageLOV: SpecimensLOV[0].species[0].specimenStage,
-  speciesLOV: SpecimensLOV[0].species,
-  vectorOfDiseaseLOV: SpecimensLOV[0].species[0].vectorOfDisease,
+  specimenStageLOV: [],
+  speciesLOV: [],
+  isVector: false,
+  vectorOfDiseaseLOV: null,
   purposeLOV: [],
   sampleTreatmentLOV: [],
   selectedSpeciesIndex: 0,
@@ -70,39 +68,36 @@ class EditableFindings extends React.Component {
     });
   }
 
-  onSelectSpecimen = async (specimenTypeCd, callback) => {
+  onSelectSpecimen = async (specimenTypeCode, callback) => {
     const { specimenLOV } = this.state;
+    const isSelectingRodentSpecimen =
+      specimenLOV.find(item => item.specimenTypeCd === specimenTypeCode).specimenName === 'Rodent';
 
-    const { status: speciesStatus, data: speciesData } = await getSpeciesForSpecimenLOV({ specimenTypeCd });
+    const onSuccess = data => {
+      const { speciesCodeVoList, stageValueList } = data;
+      const speciesLOV = speciesCodeVoList || [];
+      speciesLOV.unshift({ speciesCode: '', speciesName: '-- Select --' });
+      this.setState(
+        {
+          specimenStageLOV: stageValueList || [],
+          speciesLOV,
+          vectorOfDiseaseLOV: '',
+          // isSelectingRodentSpecimen: !stageValueList,
+          isSelectingRodentSpecimen,
+        },
+        callback,
+      );
+    };
 
-    // const index = specimenLOV.findIndex(item => item.specimenTypeCd === specimenTypeCd);
-    // if (index === -1) {
-    //   this.setState({
-    //     specimenStageLOV: [],
-    //     speciesLOV: [],
-    //     vectorOfDiseaseLOV: '',
-    //   });
-    // } else {
-    //   this.setState(
-    //     {
-    //       selectedSpecimenIndex: index,
-    //       specimenStageLOV: specimenLOV[index].species[0].specimenStage,
-    //       speciesLOV: specimenLOV[index].species,
-    //       vectorOfDiseaseLOV: specimenLOV[index].species[0].vectorOfDisease,
-    //     },
-    //     () => {
-    //       if (callback) callback();
-    //     },
-    //   );
-    // }
+    await actionTryCatchCreator(getSpeciesForSpecimenLOV({ specimenTypeCode }), null, onSuccess, null);
   };
 
-  onSelectSpecies = selectedSpecies => {
-    const { speciesLOV, selectedSpecimenIndex } = this.state;
-    const kIndex = speciesLOV.findIndex(item => item.name === selectedSpecies);
+  onSelectSpecies = speciesCode => {
+    const { speciesLOV } = this.state;
+    const kIndex = speciesLOV.findIndex(item => item.speciesCode === speciesCode);
     this.setState({
-      specimenStageLOV: SpecimensLOV[selectedSpecimenIndex].species[kIndex].specimenStage,
-      vectorOfDiseaseLOV: SpecimensLOV[selectedSpecimenIndex].species[kIndex].vectorOfDisease,
+      isVector: speciesLOV[kIndex].isVector,
+      vectorOfDiseaseLOV: speciesLOV[kIndex].diseases,
     });
   };
 
@@ -323,8 +318,10 @@ class EditableFindings extends React.Component {
       statusLOV,
       specimenLOV,
       rodentSpecimenTypeLOV,
+      isSelectingRodentSpecimen,
       // specimenStageLOV,
       speciesLOV,
+      isVector,
       vectorOfDiseaseLOV,
       purposeLOV,
       sampleTreatmentLOV,
@@ -362,32 +359,38 @@ class EditableFindings extends React.Component {
             if (onSave) {
               const checkStatusInvalid = values.findingStatus !== 'Pending' && values.findingStatus !== 'Identified';
               const fileIdList = checkStatusInvalid ? this.dropBoxRef.getFileList().map(file => file.fileId) : [];
-              const submitData = {
-                barcodeId,
-                sampleId,
-                sampleFindingsVO: {
-                  findingsId: '',
-                  specimenCode: values.specimenName,
-                  speciesCode: values.speciesName,
-                  remarks: values.remarks,
-                  specimenTypeCode: values.specimenType,
-                  sampleTreatmentCode: values.sampleTreatment,
-                  researchPurpose: values.purpose,
-                  researchBy: values.researcherName,
-                  specimenStages: values.specimenStage,
-                  maleCount: values.maleCount,
-                  femaleCount: values.femaleCount,
-                  unidentifiedCount: values.unidentifiedCount,
-                  status: values.findingStatus,
-                  vectorOfDisease: vectorOfDiseaseLOV,
-                },
-                SampleRejectionVO: {
-                  remarks: values.remarks,
-                  fileIdList,
-                },
-              };
 
-              onSave(submitData);
+              if (checkStatusInvalid) {
+                onSave({
+                  barcodeId,
+                  sampleId,
+                  SampleRejectionVO: {
+                    remarks: values.remarks,
+                    fileIdList,
+                  },
+                });
+              } else {
+                onSave({
+                  barcodeId,
+                  sampleId,
+                  sampleFindingsVO: {
+                    findingsId: '',
+                    specimenCode: values.specimenName,
+                    speciesCode: values.speciesName,
+                    remarks: values.remarks,
+                    specimenTypeCode: values.specimenType,
+                    sampleTreatmentCode: values.sampleTreatment,
+                    researchPurpose: values.purpose,
+                    researchBy: values.researcherName,
+                    specimenStages: values.specimenStage,
+                    maleCount: values.maleCount,
+                    femaleCount: values.femaleCount,
+                    unidentifiedCount: values.unidentifiedCount,
+                    status: values.findingStatus,
+                    vectorOfDisease: vectorOfDiseaseLOV,
+                  },
+                });
+              }
             }
             actions.setSubmitting(false);
             actions.setErrors({});
@@ -474,7 +477,7 @@ class EditableFindings extends React.Component {
                         </div>
                         <ErrorMessage className="col-form-error-label" name="specimenName" component="div" />
                       </div>
-                      {values.specimenName === 'Rodent' && (
+                      {isSelectingRodentSpecimen && (
                         <div className="label-group details-info">
                           <label className="small-grey-text">Specimen Type</label>
                           <div className="form-group">
@@ -496,7 +499,7 @@ class EditableFindings extends React.Component {
                           <ErrorMessage className="col-form-error-label" name="specimenType" component="div" />
                         </div>
                       )}
-                      {values.specimenName !== 'Rodent' && checkSpecimen && (
+                      {!isSelectingRodentSpecimen && checkSpecimen && (
                         <div className="label-group details-info">
                           <label className="small-grey-text">Specimen Stage</label>
                           {this.renderSpecimenStage(values, setFieldValue)}
@@ -540,11 +543,8 @@ class EditableFindings extends React.Component {
                                 >
                                   {checkSpecimen &&
                                     speciesLOV.map((item, index) => (
-                                      <option
-                                        value={item.value !== undefined ? item.value : item.name}
-                                        key={`species_type_${index + 1}`}
-                                      >
-                                        {item.name}
+                                      <option value={item.speciesCode} key={`species_type_${index + 1}`}>
+                                        {item.speciesName}
                                       </option>
                                     ))}
                                 </Field>
@@ -573,7 +573,7 @@ class EditableFindings extends React.Component {
                           <div className="label-group details-info">
                             <label className="small-grey-text">Sample Treatment</label>
                             <div className="form-group">
-                              <div className="btn-group btn-group-toggle" data-toggle="buttons">
+                              <div className="btn-group btn-group-toggle col-12" data-toggle="buttons">
                                 {sampleTreatmentLOV.map(treatment => (
                                   <label
                                     key={`sample_treatment_${treatment.code}`}
@@ -670,7 +670,7 @@ class EditableFindings extends React.Component {
                       <div className="form-nea__checkgroup-toggle show">
                         <div className="form-group marginBottom15">
                           <div className="row">
-                            <div className="label-group details-info">
+                            <div className="label-group details-info col-12">
                               <label className="small-grey-text">Images</label>
                               <DropBox
                                 submissionType="SAMPLEID"
@@ -681,10 +681,6 @@ class EditableFindings extends React.Component {
                                 }}
                               />
                             </div>
-                            <div className="col-md-3 col-xl-3">
-                              <label className="col-form-label">Images</label>
-                            </div>
-                            <div className="col-md-9 col-xl-9"></div>
                           </div>
                         </div>
                       </div>

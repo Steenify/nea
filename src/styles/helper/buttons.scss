@@ -68,7 +68,7 @@
 		height: 40px;
 	}
 	.btn-primary:not(.active) {
-		border-color: $text-light-grey2;
+		border-color: $text-light-grey;
 		background-color: transparent;
 		color: $text-grey;
 	}
@@ -101,7 +101,11 @@
 		border: 1px solid $border-black;
 		background-color: transparent;
 	}
-	&.badge-light { border: 1px solid $border-grey; background-color: $bg-light-grey2; color: $text-black}
+	&.badge-light {
+		border: 1px solid $border-grey;
+		background-color: $bg-light-grey2;
+		color: $text-black;
+	}
 }
 
 .add-line-item {

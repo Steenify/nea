@@ -20,7 +20,7 @@ export const getSpecimenLOV = () =>
 
 export const getSpeciesForSpecimenLOV = (
   data = {
-    specimenName: 'string',
+    specimenTypeCode: 'string',
   },
 ) =>
   request({
