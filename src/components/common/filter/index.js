@@ -151,7 +151,7 @@ class Filter extends Component {
               {data.map((item, index) => (
                 <div
                   // className={`col-md-${12 / data.length}`}
-                  className="filterCols"
+                  className={`filterCols ${index === data.length - 1 ? 'filterColsLastItem' : ''}`}
                   key={`filter_item__${index.toString()}`}
                 >
                   <div className="paddingBottom10 title bold-font">{item.title}</div>
@@ -202,7 +202,10 @@ class Filter extends Component {
                       </div>
                       <div style={{ overflowY: 'auto', height: 153 }}>
                         {item.values.map((value, i) => (
-                          <div className="custom-control custom-checkbox paddingBottom5" key={`filter_select_value__${i + 1}`}>
+                          <div
+                            className="custom-control custom-checkbox paddingBottom5"
+                            key={`filter_select_value__${i + 1}`}
+                          >
                             <input
                               type="checkbox"
                               className="custom-control-input"
