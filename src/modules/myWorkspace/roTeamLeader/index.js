@@ -17,7 +17,7 @@ import {
   getFoggingRecommendationListAction,
 } from './action';
 
-const sectionRequestColumn = [
+const entryRequestColumn = [
   {
     Header: 'Submitted as at',
     accessor: 'submittedDateTime',
@@ -210,6 +210,7 @@ const foggingAuditRecommendationForEnforcement = [
 const MyWorkspace = ({
   ui: { isLoading },
   data: { requests, forms, rodentTasks, rodentShowCause, foggingTasks, foggingRecommendations },
+  history,
   fontSize,
   getInspectionRequestListAction,
   getInspectionForm3ListAction,
@@ -223,9 +224,6 @@ const MyWorkspace = ({
   const [activeTabNav, toggleTabNav] = useState('0');
 
   useEffect(() => {
-    console.log('====================================');
-    console.log('something');
-    console.log('====================================');
     getInspectionRequestListAction();
     getInspectionForm3ListAction();
     getRodentExpiredTaskListAction();
@@ -234,17 +232,71 @@ const MyWorkspace = ({
     getFoggingRecommendationListAction();
   }, []);
 
+  const entryRequestTrProps = (state, rowInfo) => {
+    return {
+      onClick: () => {
+        history.push(`/vector-inspection/notice-of-entry`);
+      },
+    };
+  };
+
+  const form3TrProps = (state, rowInfo) => {
+    if (rowInfo && rowInfo.row) {
+      return {
+        onClick: () => {
+          history.push(`/vector-inspection/query-form-3-status/detail?form3Id=${rowInfo.row._original.form3Id}`);
+        },
+      };
+    }
+    return {};
+  };
+
+  const queryAuditTrProps = (state, rowInfo) => {
+    if (rowInfo && rowInfo.row) {
+      return {
+        onClick: () => {
+          history.push(`/rodent-audit/query-audit-task/detail?taskId=${rowInfo.row._original.taskId}`);
+        },
+      };
+    }
+    return {};
+  };
+
+  const activeFoggingAuditTrProps = (state, rowInfo) => {
+    if (rowInfo && rowInfo.row) {
+      return {
+        onClick: () => {
+          history.push(`/fogging-audit/active-audit-task/detail?taskId=${rowInfo.row._original.taskId}`);
+        },
+      };
+    }
+    return {};
+  };
+
+  const enforcementFoggingAuditTrProps = (state, rowInfo) => {
+    if (rowInfo && rowInfo.row) {
+      return {
+        onClick: () => {
+          history.push(`/fogging-audit/propose-enforcement/detail?inspectionId=${rowInfo.row._original.inspectionId}`);
+        },
+      };
+    }
+    return {};
+  };
+
   const renderMainContent = () => {
     switch (activeTabNav) {
       case '0':
         return (
           <>
             <DataTable
-              data={requests}
-              columns={sectionRequestColumn}
+              // data={requests}
+              data={[{ section: 'Click here' }]}
+              columns={entryRequestColumn}
               title="Request for S35/S35R/S36"
               pageSizeHidden
               pageSize={3}
+              getTrProps={entryRequestTrProps}
             />
             <DataTable
               data={forms}
@@ -252,6 +304,7 @@ const MyWorkspace = ({
               title="Form 3 pending actions"
               pageSizeHidden
               pageSize={3}
+              getTrProps={form3TrProps}
             />
           </>
         );
@@ -264,6 +317,7 @@ const MyWorkspace = ({
               title="Expired Tasks - Pending Explanation"
               pageSizeHidden
               pageSize={3}
+              getTrProps={queryAuditTrProps}
             />
             <DataTable
               data={rodentShowCause}
@@ -271,6 +325,7 @@ const MyWorkspace = ({
               title="Recommend Show Cause"
               pageSizeHidden
               pageSize={3}
+              getTrProps={queryAuditTrProps}
             />
           </>
         );
@@ -283,6 +338,7 @@ const MyWorkspace = ({
               title="Expired Tasks - Pending Explanation"
               pageSizeHidden
               pageSize={3}
+              getTrProps={activeFoggingAuditTrProps}
             />
             <DataTable
               data={foggingRecommendations}
@@ -290,11 +346,12 @@ const MyWorkspace = ({
               title="Recommendation for Enforcement"
               pageSizeHidden
               pageSize={3}
+              getTrProps={enforcementFoggingAuditTrProps}
             />
           </>
         );
       default:
-        break;
+        return <></>;
     }
   };
 
@@ -343,4 +400,4 @@ const mapDispatchToProps = {
 export default connect(
   mapStateToProps,
   mapDispatchToProps,
-)(MyWorkspace);
+)(withRouter(MyWorkspace));

@@ -122,7 +122,6 @@ const RO_Officer_Menu = [
       },
       {
         name: 'List of Samples ID-ed',
-        // type: MenuType.nav,
         href: '/vector-inspection/list-of-samples-id-ed',
       },
     ],
@@ -137,7 +136,7 @@ const RO_Officer_Menu = [
       },
       {
         name: 'Latest Inspection',
-        href: '',
+        href: '/vector-inspection/latest-inspection',
       },
       {
         name: 'Query Inspection Form Status',
@@ -145,7 +144,7 @@ const RO_Officer_Menu = [
       },
       {
         name: 'Query Form 3 Status',
-        href: '',
+        href: '/vector-inspection/query-form-3-status',
       },
       {
         name: 'Query Rodent Inspection',
@@ -163,7 +162,7 @@ const RO_Officer_Menu = [
     subMenus: [
       {
         name: 'Query Fogging',
-        href: '/vector-inspection/query-fogging',
+        href: '/fogging-audit/query-fogging',
       },
     ],
   },
@@ -190,7 +189,7 @@ const RO_TL_Menu = [
       },
       {
         name: 'List of Samples ID-ed',
-        href: '#',
+        href: '/vector-inspection/list-of-samples-id-ed',
       },
     ],
   },
@@ -204,7 +203,7 @@ const RO_TL_Menu = [
       },
       {
         name: 'Latest Inspection',
-        href: '',
+        href: '/vector-inspection/latest-inspection',
       },
       {
         name: 'Query Inspection Form Status',
@@ -212,7 +211,7 @@ const RO_TL_Menu = [
       },
       {
         name: 'Query Form 3 Status',
-        href: '',
+        href: '/vector-inspection/query-form-3-status',
       },
       {
         name: 'Query Rodent Inspection',
@@ -230,7 +229,7 @@ const RO_TL_Menu = [
     subMenus: [
       {
         name: 'Query Fogging',
-        href: '/vector-inspection/query-fogging',
+        href: '/fogging-audit/query-fogging',
       },
     ],
   },
@@ -240,11 +239,11 @@ const RO_TL_Menu = [
     subMenus: [
       {
         name: 'Query Audit Task',
-        href: '/vector-inspection/query-audit-task',
+        href: '/rodent-audit/query-audit-task',
       },
       {
         name: 'Query Late Submission',
-        href: '/vector-inspection/query-late-submission',
+        href: '/rodent-audit/query-late-submission',
       },
     ],
   },
@@ -271,11 +270,11 @@ const Manager_Menu = [
       },
       {
         name: 'Latest Inspection',
-        href: '',
+        href: '/vector-inspection/latest-inspection',
       },
       {
         name: 'Query Form 3 Status',
-        href: '',
+        href: '/vector-inspection/query-form-3-status',
       },
     ],
   },
@@ -289,7 +288,7 @@ const Manager_Menu = [
       },
       {
         name: 'Query Fogging',
-        href: '/vector-inspection/query-fogging',
+        href: '/fogging-audit/query-fogging',
       },
     ],
   },
@@ -303,11 +302,11 @@ const Manager_Menu = [
       },
       {
         name: 'Query Audit Task',
-        href: '/vector-inspection/query-audit-task',
+        href: '/rodent-audit/query-audit-task',
       },
       {
         name: 'Query Late Submission',
-        href: '/vector-inspection/query-late-submission',
+        href: '/rodent-audit/query-late-submission',
       },
     ],
   },
@@ -349,11 +348,11 @@ const RCU_Officer_Menu = [
       },
       {
         name: 'Latest Inspection',
-        href: '',
+        href: '/vector-inspection/latest-inspection',
       },
       {
         name: 'Query Form 3 Status',
-        href: '',
+        href: '/vector-inspection/query-form-3-status',
       },
       {
         name: 'Query Rodent Inspection',
@@ -388,7 +387,7 @@ const RCU_TL_Menu = [
       },
       {
         name: 'List of Samples ID-ed',
-        href: '#',
+        href: '/vector-inspection/list-of-samples-id-ed',
       },
     ],
   },
@@ -402,11 +401,11 @@ const RCU_TL_Menu = [
       },
       {
         name: 'Latest Inspection',
-        href: '',
+        href: '/vector-inspection/latest-inspection',
       },
       {
         name: 'Query Form 3 Status',
-        href: '',
+        href: '/vector-inspection/query-form-3-status',
       },
       {
         name: 'Query Rodent Inspection',

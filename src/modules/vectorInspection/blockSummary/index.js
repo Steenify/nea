@@ -89,10 +89,22 @@ const filterData = [
     values: ['CRO', 'ERO', 'WRO'],
   },
   {
+    type: FilterType.SELECT,
+    id: 'premiseType',
+    title: 'Premise Type',
+    values: ['HDB / Condo / Aptm', 'Landed / Construction Site'],
+  },
+  {
     type: FilterType.SEARCH,
     id: 'officerName',
     title: 'Officer Name',
     values: ['Agnes', 'Albert'],
+  },
+  {
+    type: FilterType.SEARCH,
+    id: 'division',
+    title: 'Division',
+    values: ['Ang Mo Kio', 'Albert'],
   },
 ];
 

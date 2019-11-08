@@ -1,6 +1,8 @@
 import { request } from 'utils/request';
 
 const VECTOR_INSPECTION_API = {
+  QUERY_FORM3_STATUS: '',
+  GET_LATEST_INSPECTION_LISTING: '',
   GET_RODENT_INSPECTION_LISTING: '/inspmgmt/query/rodentinspections',
   GET_GROUND_SURVEILLANCE_LISTING: '/inspmgmt/ground/surveillanceforredcluster',
   GET_GROUND_SURVEILLANCE_DETAIL: '/inspmgmt/ground/surveillanceforredcluster/details',
@@ -18,6 +20,26 @@ const VECTOR_INSPECTION_API = {
   GET_SOF_DETAIL: '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/sof/detail',
   GET_TRACK_LISTING: '/inspmgmt/sample/track/listing',
 };
+
+export const getQueryForm3StatusService = (data = {}) =>
+  request({
+    host:
+      'https://virtserver.swaggerhub.com/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/ground/surveillanceforredcluster',
+    // url: VECTOR_INSPECTION_API.GET_GROUND_SURVEILLANCE_LISTING,
+    method: 'GET',
+    data,
+    functionName: 'something',
+  });
+
+export const getLatestInspectionListingService = (data = {}) =>
+  request({
+    host:
+      'https://virtserver.swaggerhub.com/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/ground/surveillanceforredcluster',
+    // url: VECTOR_INSPECTION_API.GET_GROUND_SURVEILLANCE_LISTING,
+    method: 'GET',
+    data,
+    functionName: 'something',
+  });
 
 export const getGroundSurveillanceDetailService = (
   data = {
