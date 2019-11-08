@@ -202,6 +202,11 @@
 		}
 	}
 
+	.section.finding-header {
+		background-color: $bg-light-grey2;
+		padding: 1rem 2rem;
+	}
+
 	.section .details-info {
 		margin-bottom: 2em;
 	}
@@ -527,7 +532,7 @@ select.form-control[value]:not([value='']) {
 		background-color: $bg-white;
 		width: 100%;
 		max-height: 210px;
-		overflow-y: scroll;
+		overflow-y: auto;
 
 		@include max-ml {
 			height: 175px;

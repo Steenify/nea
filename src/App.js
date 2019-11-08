@@ -39,6 +39,7 @@ import QueryFogging from 'modules/vectorInspection/queryFogging';
 import QueryAuditTask from 'modules/vectorInspection/queryAuditTask';
 import TrackSampleStatus from 'modules/vectorInspection/trackSampleStatus';
 import ListSamplesIDed from 'modules/vectorInspection/listOfSamplesIDed';
+import CreateForm3 from 'modules/vectorInspection/listOfSamplesIDed/createForm3';
 import BlockChart from 'modules/vectorInspection/blockChart';
 import QueryLateSubmission from 'modules/vectorInspection/queryLateSubmission';
 
@@ -96,6 +97,7 @@ const App = () => (
         <Route exact path="/vector-inspection/blockchart" component={BlockChart} />
         <Route exact path="/vector-inspection/track-sample-status" component={TrackSampleStatus} />
         <Route exact path="/vector-inspection/list-of-samples-id-ed" component={ListSamplesIDed} />
+        <Route exact path="/vector-inspection/list-of-samples-id-ed/create-form3" component={CreateForm3} />
 
         {/* Others */}
         <Route component={NotFound} />

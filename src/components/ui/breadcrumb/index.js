@@ -5,11 +5,39 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'react-router-dom';
+import { isArray, isString } from 'lodash';
 
 import './style.scss';
 
 const BreadCrumb = props => {
   const { className, page, parent } = props;
+
+  const renderPage = () => {
+    if (isArray(page)) {
+      return page.map(p => (
+        <>
+          /
+          <li>
+            <a href="#">{p}</a>
+          </li>
+        </>
+      ));
+    }
+
+    if (isString(page)) {
+      return (
+        <React.Fragment>
+          /
+          <li>
+            <a href="#">{page}</a>
+          </li>
+        </React.Fragment>
+      );
+    }
+
+    return null;
+  };
+
   return (
     <nav className={`breadcrumb__main ${className || ''}`}>
       <div className="breadcrumbWrapper">
@@ -31,16 +59,7 @@ const BreadCrumb = props => {
           ) : (
             ''
           )}
-          {page ? (
-            <React.Fragment>
-              /
-              <li>
-                <a href="#">{page}</a>
-              </li>
-            </React.Fragment>
-          ) : (
-            ''
-          )}
+          {page && renderPage()}
         </ul>
       </div>
     </nav>

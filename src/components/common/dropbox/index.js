@@ -16,8 +16,8 @@ class DropBox extends Component {
     this.state = {
       dragging: false,
       accept: '',
-      maxSingleFileSize: '',
-      maxGroupFileSize: '',
+      maxSingleFileSize: 0,
+      maxGroupFileSize: 0,
       networkDisabled: false,
       networkErrors: [],
       fileList: fileList || [],
@@ -124,13 +124,13 @@ class DropBox extends Component {
       });
       this.setState({
         accept,
-        maxSingleFileSize: data.maxSingleFileSize,
-        maxGroupFileSize: data.maxGroupFileSize,
+        maxSingleFileSize: parseFloat(data.maxSingleFileSize),
+        maxGroupFileSize: parseFloat(data.maxGroupFileSize),
       });
     } else {
       this.setState({
         networkDisabled: true,
-        networkErrors: data.errorMessageList || String(`HTTP code ${status}`),
+        networkErrors: data.errorMessage || [String(`HTTP code ${status}`)],
       });
     }
   };
@@ -143,24 +143,40 @@ class DropBox extends Component {
   onUploadFiles = async files => {
     const { fileList, maxSingleFileSize, maxGroupFileSize } = this.state;
     const { submissionType, submissionId } = this.props;
-    const temp = fileList;
     const selectedFile = files[0];
+
     if (selectedFile.size > maxSingleFileSize) {
-      toast.error(`Selected file exceed max single file size allowed ${maxSingleFileSize}`);
+      toast.error(
+        `Selected file exceed max Single file size allowed: ${maxSingleFileSize} bytes (~ ${maxSingleFileSize /
+          1048576} MB)`,
+      );
       return;
     }
-    // TODO: check maxGroupFileSize
+
+    if (fileList.length > 0) {
+      const currentTotalFileSize =
+        fileList.map(item => item.file.size).reduce((total, current) => total + current) + selectedFile.size;
+      if (currentTotalFileSize > maxGroupFileSize) {
+        toast.error(
+          `Selected file exceed max Group file size allowed: ${maxGroupFileSize} bytes (~ ${maxGroupFileSize /
+            1048576} MB)`,
+        );
+        return;
+      }
+    }
 
     this.setState({
       isLoading: true,
     });
 
-    const { status, data } = await uploadFile({
-      file: {},
-      fileStatus: '',
-      submissionType,
-      submissionId,
-    });
+    const file = new Blob([selectedFile]);
+    const formData = new FormData();
+    formData.append('file', file, selectedFile.name);
+    formData.append('fileStatus', '');
+    formData.append('submissionType', submissionType);
+    formData.append('submissionId', submissionId);
+
+    const { status, data } = await uploadFile(formData);
 
     this.setState({
       isLoading: false,
@@ -168,16 +184,16 @@ class DropBox extends Component {
 
     if (status === 200) {
       if (data.status === 'Pass') {
-        temp.push({
+        fileList.push({
           fileId: data.fileId,
           fileName: selectedFile.name,
           file: selectedFile,
         });
         this.setState({
-          fileList: temp,
+          fileList,
         });
       } else {
-        toast.error(data.errorMessageList.join(', '));
+        toast.error(data.errorMessage.join(', '));
       }
     } else {
       toast.error(`HTTP code ${status}`);

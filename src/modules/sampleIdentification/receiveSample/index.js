@@ -149,7 +149,7 @@ class ReceiveSample extends Component {
         toast.error('Please select at least one reason');
       }
     } else {
-      const rejFileList = this.dropBoxRef.getFileList();
+      const rejFileList = this.dropBoxRef.getFileList().map(file => file.fileId);
       this.onRejectSample({
         ...workingSample,
         rejReasonCdList,
@@ -230,12 +230,10 @@ class ReceiveSample extends Component {
 
   renderReasonModalStep2 = () => {
     const { rejFileList, workingSample } = this.state;
-    const submissionType = FileSubmissionRule.sampleIdentification.rejectReceiveSample.type;
-    const submissionId = FileSubmissionRule.sampleIdentification.rejectReceiveSample.prefix + workingSample.sampleId;
     return (
       <DropBox
-        submissionType={submissionType}
-        submissionId={submissionId}
+        submissionType="SAMPLEID"
+        submissionId={workingSample.sampleId}
         fileList={rejFileList}
         ref={ref => {
           this.dropBoxRef = ref;
