@@ -54,9 +54,9 @@ class DateRangePickerSelect extends Component {
     }));
   };
 
-  onChangeSelect = event => {
+  onChangeSelect = value => {
     this.setState({
-      selectedValue: event.target.value,
+      selectedValue: value,
     });
   };
 
@@ -104,20 +104,30 @@ class DateRangePickerSelect extends Component {
             </div>
           </a>
           <div className={`dropdown-menu ${open ? 'show' : ''}`} aria-labelledby="navbarDropdown">
-            <div className="clearfix filterColsCont">
-              {dataLength > 0 && (
-                <div>
-                  <div className="form-group showList">
-                    <select className="form-control" id="sel1" onChange={this.onChangeSelect} value={selectedValue}>
-                      {selectData.map((item, index) => (
-                        <option value={item.value} key={`date_picker_select__${index.toString()}`}>
+            <div className="row paddingTop20">
+              {dataLength > 0 &&
+                selectData.map((item, index) => {
+                  const key = `date_picker_select__${index.toString()}`;
+                  return (
+                    <div className="paddingLeft15 paddingRight10" key={key}>
+                      <div className="custom-radio">
+                        <input
+                          className="form-input"
+                          type="radio"
+                          id={key}
+                          name="date-range-picker-radio-group"
+                          checked={selectedValue === item.value}
+                          onChange={() => this.onChangeSelect(item.value)}
+                        />
+                        <label className="form-label" htmlFor={key}>
                           {item.label}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-              )}
+                        </label>
+                      </div>
+                    </div>
+                  );
+                })}
+            </div>
+            <div className="clearfix filterColsCont">
               {open && (
                 <div className="datepicker-controller">
                   <DateRangePicker
@@ -142,21 +152,6 @@ class DateRangePickerSelect extends Component {
                   />
                 </div>
               )}
-            </div>
-
-            <div className="row paddingTop20 paddingBottom20">
-              <div className="col-md-3">
-                <div className="custom-radio">
-                  <input className="form-input" type="radio" id="test1" name="radio-group" checked />
-                  <label className="form-label" for="test1">Sent Date</label>
-                </div>
-              </div>
-              <div className="col-md-4">
-                <div className="custom-radio">
-                  <input className="form-input" type="radio" id="test3" name="radio-group" />
-                  <label className="form-label" for="test3">Received Date</label>
-                </div>
-              </div>
             </div>
 
             <div className="filterBtnsCont clearfix">

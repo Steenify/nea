@@ -1389,10 +1389,10 @@ a:hover {
 }
 
 a {
-	color:$text-bondi-blue;
+	color: $text-bondi-blue;
 }
 
-a:hover{
+a:hover {
 	color: $text-black;
 }
 
@@ -1592,7 +1592,6 @@ h3 {
 .bg-green2 {
 	background-color: $bg-green2;
 }
-
 
 .bg-light-orange {
 	background-color: #ffd71e;
@@ -1827,13 +1826,12 @@ h3 {
 	margin-right: 0.5rem;
 }
 
-
 /* CALENDAR
 -------------------------------------------------- */
 
 .datepicker__toggle .datepicker-controller {
-	margin-top: 20px !important;
-	height: 355px !important;
+	margin-top: 20px;
+	height: 355px;
 }
 
 .DayPickerKeyboardShortcuts_buttonReset,
@@ -1852,7 +1850,7 @@ h3 {
 }
 .CalendarDay__default:hover {
 	background-color: $bg-light-grey2;
-	border:none;
+	border: none;
 }
 .DayPicker__withBorder,
 .DateRangePickerInput__withBorder {
@@ -1909,10 +1907,10 @@ h3 {
 }
 
 .CalendarDay__selected_start {
-	background: linear-gradient(90deg,transparent 50%,$bg-bondi-blue2 0);
+	background: linear-gradient(90deg, transparent 50%, $bg-bondi-blue2 0);
 }
 .CalendarDay__selected_end {
-	background: linear-gradient(270deg,transparent 50%,$bg-bondi-blue2 0);
+	background: linear-gradient(270deg, transparent 50%, $bg-bondi-blue2 0);
 }
 
 .CalendarDay__selected span,

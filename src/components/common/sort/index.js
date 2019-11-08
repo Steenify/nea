@@ -62,17 +62,7 @@ class Sort extends Component {
           >
             Sort: {value.label}
             <div style={{ marginLeft: 8, display: 'inline' }}>
-              {desc ? (
-                open ? (
-                  <SortDescWhite />
-                ) : (
-                  <SortDescBlue />
-                )
-              ) : open ? (
-                <SortAscWhite />
-              ) : (
-                <SortAscBlue />
-              )}
+              {desc ? open ? <SortDescWhite /> : <SortDescBlue /> : open ? <SortAscWhite /> : <SortAscBlue />}
             </div>
           </a>
           <div className={`dropdown-menu ${open ? 'show' : ''}`} aria-labelledby="navbarDropdown">
@@ -101,33 +91,31 @@ class Sort extends Component {
               </div>
 
               <div className="sortBtnsCont">
-
                 <div className="custom-radio paddingBottom5">
-                  <input className="form-input" type="radio" id="test1" name="radio-group" checked />
-                  <label className="form-label" for="test1">Ascending</label>
+                  <input
+                    className="form-input"
+                    type="radio"
+                    id="ascending"
+                    name="radio-group"
+                    checked={!desc}
+                    onChange={() => onChange({ ...value, desc: false })}
+                  />
+                  <label className="form-label" htmlFor="ascending">
+                    Ascending
+                  </label>
                 </div>
                 <div className="custom-radio">
-                  <input className="form-input" type="radio" id="test3" name="radio-group" />
-                  <label className="form-label" for="test3">Descending</label>
-                </div>
-
-                <div className="sortBtns">
-                  <a
-                    href="#"
-                    className={`btn ${desc ? 'btn-sec-small' : 'btn-pri-small'}`}
-                    onClick={() => onChange({ ...value, desc: false })}
-                  >
-                    Ascending
-                  </a>
-                </div>
-                <div className="sortBtns">
-                  <a
-                    href="#"
-                    className={`btn ${desc ? 'btn-pri-small' : 'btn-sec-small'}`}
-                    onClick={() => onChange({ ...value, desc: true })}
-                  >
+                  <input
+                    className="form-input"
+                    type="radio"
+                    id="descending"
+                    name="radio-group"
+                    checked={desc}
+                    onChange={() => onChange({ ...value, desc: true })}
+                  />
+                  <label className="form-label" htmlFor="descending">
                     Descending
-                  </a>
+                  </label>
                 </div>
                 <div className="clearfix"></div>
               </div>
