@@ -1,5 +1,3 @@
-/* eslint-disable jsx-a11y/click-events-have-key-events */
-/* eslint-disable jsx-a11y/no-static-element-interactions */
 import React from 'react';
 import { Collapse, CardBody, Card } from 'reactstrap';
 import { ReactComponent as ArrowDownIcon } from 'assets/svg/dropdown-arrow-down.svg';
