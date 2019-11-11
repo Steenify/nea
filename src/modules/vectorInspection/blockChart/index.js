@@ -92,7 +92,7 @@ const BlockChart = () => {
                 </div>
               </div>
               <div className="col-md-3 offset-md-2 marginTop30 text-right">
-                <a href="#" className="btn btn-sec">
+                <a href="/vector-inspection/breedingSummary" className="btn btn-sec">
                   Breeding Summary
                 </a>
               </div>
