@@ -1,6 +1,6 @@
 import React, { Fragment, Component } from 'react';
 import { withRouter } from 'react-router-dom';
-import { storeData } from 'utils';
+import { storeData, getFilterArrayOfListForKey } from 'utils';
 
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
@@ -13,7 +13,7 @@ import { debounce } from 'lodash';
 import DateRangePickerSelect from 'components/common/dateRangPickerSelect';
 import Filter, { FilterType } from 'components/common/filter';
 import InPageLoading from 'components/common/inPageLoading';
-import { filterBlockSummaryAction, getBlockSummaryListAction } from './action';
+import { filterBlockSummaryAction, getBlockSummaryListAction, selectBlockSummaryAction } from './action';
 const searchData = [
   {
     label: 'All',
@@ -44,86 +44,48 @@ const columns = [
   {
     Header: 'Inspection Date From',
     accessor: 'inspectionDateFrom',
+    width: 150,
   },
   {
     Header: 'Inspection Date To',
     accessor: 'inspectionDateTo',
+    width: 150,
   },
   {
     Header: 'Road name',
     accessor: 'roadName',
+    width: 150,
   },
   {
     Header: 'Block',
-    accessor: 'block',
+    accessor: 'blockHouseNo',
+    width: 100,
   },
   {
     Header: 'Postal Code',
     accessor: 'postalCode',
+    width: 150,
   },
   {
     Header: 'Premise Type',
-    accessor: 'premiseType',
+    accessor: 'premisesType',
   },
   {
     Header: 'RO',
-    accessor: 'regionOfficeCode',
+    accessor: 'regionOffice',
     width: 100,
   },
 
   {
     Header: 'Division',
     accessor: 'division',
+    width: 200,
   },
   {
     Header: 'Officer Name',
-    accessor: 'officerName',
+    accessor: 'inspector',
   },
 ];
-
-const filterData = [
-  {
-    type: FilterType.SELECT,
-    id: 'regionOfficeCode',
-    title: 'RO',
-    values: ['CRO', 'ERO', 'WRO'],
-  },
-  {
-    type: FilterType.SELECT,
-    id: 'premiseType',
-    title: 'Premise Type',
-    values: ['HDB / Condo / Aptm', 'Landed / Construction Site'],
-  },
-  {
-    type: FilterType.SEARCH,
-    id: 'officerName',
-    title: 'Officer Name',
-    values: ['Agnes', 'Albert'],
-  },
-  {
-    type: FilterType.SEARCH,
-    id: 'division',
-    title: 'Division',
-    values: ['Ang Mo Kio', 'Albert'],
-  },
-];
-
-const fakeData = Array(100)
-  .fill('temp')
-  .map((_, index) => {
-    const v = `Temp value: ${index}`;
-    return {
-      inspectionDateFrom: v,
-      inspectionDateTo: v,
-      roadName: v,
-      block: v,
-      postalCode: v,
-      premiseType: v,
-      ro: v,
-      division: v,
-      officerName: v,
-    };
-  });
 
 class QueryFogging extends Component {
   constructor(props) {
@@ -185,8 +147,6 @@ class QueryFogging extends Component {
   };
 
   onChangeDatePicker = datePickerValue => {
-    console.log('TCL: QueryRodentInspection -> datePickerValue', datePickerValue);
-
     this.setState(
       {
         datePickerValue,
@@ -228,7 +188,9 @@ class QueryFogging extends Component {
   };
 
   onRowClick = rowInfo => {
-    console.log('TCL: QueryFogging -> onRowClick -> rowInfo', rowInfo);
+    const block = rowInfo?.original;
+    if (!block) return;
+    this.props.selectBlockSummaryAction(block);
     const path = '/vector-inspection/blockchart';
     this.props.history.push(path);
   };
@@ -238,7 +200,36 @@ class QueryFogging extends Component {
     const {
       fontSize,
       ui: { isLoading },
+      data: { filteredList, list },
     } = this.props;
+
+    const filterData = [
+      {
+        type: FilterType.SELECT,
+        id: 'regionOffice',
+        title: 'RO',
+        values: getFilterArrayOfListForKey(list, 'regionOffice'),
+      },
+      {
+        type: FilterType.SELECT,
+        id: 'premisesType',
+        title: 'Premise Type',
+        values: getFilterArrayOfListForKey(list, 'premisesType'),
+      },
+      {
+        type: FilterType.SEARCH,
+        id: 'officerName',
+        title: 'inspector',
+        values: getFilterArrayOfListForKey(list, 'inspector'),
+      },
+      {
+        type: FilterType.SEARCH,
+        id: 'division',
+        title: 'Division',
+        values: getFilterArrayOfListForKey(list, 'division'),
+      },
+    ];
+
     return (
       <Fragment>
         <Header />
@@ -281,7 +272,7 @@ class QueryFogging extends Component {
               </div>
             </div>
             <div className="tabsContainer" style={{ fontSize: `${fontSize}px` }}>
-              <DataTable data={fakeData} columns={columns} getTrProps={this.getTrProps} />
+              <DataTable data={filteredList} columns={columns} getTrProps={this.getTrProps} />
             </div>
             <InPageLoading isLoading={isLoading} />
             <Footer />
@@ -301,6 +292,7 @@ const mapStateToProps = ({ global, vectorInspectionReducers: { blockSummary } },
 const mapDispatchToProps = {
   getBlockSummaryListAction,
   filterBlockSummaryAction,
+  selectBlockSummaryAction,
 };
 
 export default connect(

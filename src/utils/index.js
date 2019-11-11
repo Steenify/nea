@@ -125,4 +125,7 @@ export const sortFunc = (a, b, sortValue) => {
   return first >= second ? 1 : -1;
 };
 
+export const getFilterArrayOfListForKey = (list, key) => {
+  return Array.from(new Set(list.map(item => item[key]).sort()));
+};
 // export { getData, storeData, actionCreator, actionTryCatchCreator, sortFunc };
