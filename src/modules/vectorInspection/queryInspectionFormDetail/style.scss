@@ -32,7 +32,7 @@
 	background-color: transparent;
 
 	&.bg-white {
-		padding: 2rem 1.8rem;
+		padding: 30px;
 	}
 
 	.card-body.section {
@@ -56,7 +56,7 @@
 	}
 
 	.section .details-info {
-		margin-bottom: 2em;
+		margin-bottom: 30px;
 	}
 
 	.section .details-info:last-child {
@@ -95,7 +95,7 @@
 
 	// form button[type=submit] { position: absolute; bottom: 0; left: 0; }
 	.label-group {
-		margin-bottom: 1rem;
+		margin-bottom: 30px !important;
 	}
 
 	.collapse {
@@ -194,7 +194,7 @@
 	}
 
 	.section {
-		padding: 2rem;
+		padding: 30px;
 		border-bottom: 1px solid $border-grey;
 
 		@include max-ml {
@@ -203,7 +203,7 @@
 	}
 
 	.section .details-info {
-		margin-bottom: 2em;
+		margin-bottom: 30px;
 	}
 
 	.section .details-info:last-child {
@@ -242,7 +242,7 @@
 
 	// form button[type=submit] { position: absolute; bottom: 0; left: 0; }
 	.label-group {
-		margin-bottom: 1rem;
+		margin-bottom: 30px !important;
 	}
 
 	.collapse {
