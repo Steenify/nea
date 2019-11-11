@@ -98,6 +98,7 @@ const QueryRodentInspectionDetail = props => {
   const { rccId } = queryString.parse(search);
 
   useEffect(() => {
+    document.title = 'NEA | Query Rodent Inspection Detail';
     if (rccId) {
       getRodentInspectionDetailAction({ rccId });
     }

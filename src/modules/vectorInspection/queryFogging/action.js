@@ -1,6 +1,18 @@
 import { getFoggingList } from 'services/vectorInspection';
 import { actionCreator, sortFunc, filterFunc, actionTryCatchCreator } from 'utils';
 
+export const defaultFilterValue = {
+  searchText: '',
+  searchType: 'all',
+  datePickerValue: null,
+  filterValue: null,
+  sortValue: {
+    id: 'foggingDate',
+    label: 'Fogging Date',
+    desc: false,
+  },
+};
+
 export const FILTER_QUERY_FOGGING = 'FILTER_QUERY_FOGGING';
 export const filterQueryFoggingAction = filterData => (dispatch, getState) => {
   const {
@@ -31,15 +43,7 @@ export const getFoggingListAction = () => async dispatch => {
       type: GET_QUERY_FOGGING.SUCCESS,
       payload: data.sampleIdList,
     });
-    dispatch(
-      filterQueryFoggingAction({
-        sortValue: {
-          id: 'breedingDectionDate',
-          label: 'Breeding Detection',
-          desc: false,
-        },
-      }),
-    );
+    dispatch(filterQueryFoggingAction(defaultFilterValue));
   };
   const onError = error => {
     dispatch({

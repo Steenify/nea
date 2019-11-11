@@ -28,6 +28,7 @@ class GroundSurveillanceListing extends Component {
   }
 
   componentDidMount() {
+    document.title = 'NEA | Ground Surveillance for RCC';
     const { getGroundSurveillanceListingAction } = this.props;
     getGroundSurveillanceListingAction();
   }

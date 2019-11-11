@@ -134,6 +134,7 @@ const QueryRodentInspection = props => {
   const [debounceSearchText] = useDebounce(searchText, 1000);
 
   useEffect(() => {
+    document.title = 'NEA | Query Rodent Inspection';
     getRodentInspectionListAction().then(() => {
       if (filterRef) filterRef.current.onClear();
     });

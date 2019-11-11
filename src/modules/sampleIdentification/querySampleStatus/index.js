@@ -59,6 +59,7 @@ class QuerySampleStatus extends Component {
   }
 
   componentDidMount() {
+    document.title = 'NEA | Query Sample Status';
     const { sampleQueryStatusSearchAction } = this.props;
     sampleQueryStatusSearchAction().then(() => {
       if (this.filterRef) this.filterRef.onClear();

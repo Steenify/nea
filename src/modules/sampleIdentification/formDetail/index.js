@@ -29,6 +29,7 @@ class FormDetail extends Component {
   }
 
   componentDidMount() {
+    document.title = 'NEA | Inspection Form Detail';
     const {
       resetFormDetailReducerAction,
       getFormDetailAction,

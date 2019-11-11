@@ -14,6 +14,7 @@ import './style.scss';
 
 class OfficerWorkspace extends Component {
   componentDidMount() {
+    document.title = 'NEA | My Workspace';
     const { getPendingSOFListingAction } = this.props;
     getPendingSOFListingAction();
   }

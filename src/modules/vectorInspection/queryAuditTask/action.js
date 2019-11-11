@@ -1,6 +1,18 @@
 import { getAuditTaskList } from 'services/vectorInspection';
 import { actionCreator, sortFunc, filterFunc, actionTryCatchCreator } from 'utils';
 
+export const defaultFilterValue = {
+  searchText: '',
+  searchType: 'all',
+  datePickerValue: null,
+  filterValue: null,
+  sortValue: {
+    id: 'inspectionDate',
+    label: 'Inspection Date',
+    desc: false,
+  },
+};
+
 export const FILTER_AUDIT_TASK = 'FILTER_AUDIT_TASK';
 export const filterAuditTaskAction = filterData => (dispatch, getState) => {
   const {
@@ -31,15 +43,7 @@ export const getAuditTaskListAction = () => async dispatch => {
       type: GET_AUDIT_TASK_LIST.SUCCESS,
       payload: data.sampleIdList,
     });
-    dispatch(
-      filterAuditTaskAction({
-        sortValue: {
-          id: 'breedingDectionDate',
-          label: 'Breeding Detection',
-          desc: false,
-        },
-      }),
-    );
+    dispatch(filterAuditTaskAction(defaultFilterValue));
   };
   const onError = error => {
     dispatch({

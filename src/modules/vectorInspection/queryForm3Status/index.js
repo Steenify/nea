@@ -95,6 +95,7 @@ const QueryForm3Status = props => {
   const [debounceSearchText] = useDebounce(searchText, 1000);
 
   useEffect(() => {
+    document.title = 'NEA | Query Form 3 Status';
     getQueryForm3StatusAction().then(() => {
       if (filterRef) filterRef.current.onClear();
     });

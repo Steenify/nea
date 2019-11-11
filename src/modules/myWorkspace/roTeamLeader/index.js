@@ -224,6 +224,7 @@ const MyWorkspace = ({
   const [activeTabNav, toggleTabNav] = useState('0');
 
   useEffect(() => {
+    document.title = 'NEA | My Workspace';
     getInspectionRequestListAction();
     getInspectionForm3ListAction();
     getRodentExpiredTaskListAction();

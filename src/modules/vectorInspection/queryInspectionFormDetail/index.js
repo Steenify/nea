@@ -29,6 +29,8 @@ class FormDetail extends Component {
   }
 
   componentDidMount() {
+    document.title = 'NEA | Query Inspection Form Detail';
+
     const {
       getQueryInspectionFormDetailAction,
       location: { search },
