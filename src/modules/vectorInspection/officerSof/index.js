@@ -3,6 +3,7 @@ import { connect } from 'react-redux';
 import { withRouter } from 'react-router-dom';
 import { TabContent, TabPane } from 'reactstrap';
 import queryString from 'query-string';
+import { Formik, Field, Form, ErrorMessage, FieldArray } from 'formik';
 
 import Header from 'components/ui/header';
 import TabNav from 'components/ui/tabnav';
@@ -50,33 +51,54 @@ const OfficerSof = props => {
         <div className="contentWrapper">
           <BreadCrumb />
           {isDetailLoaded && (
-            <>
-              <div className="go-back">
-                <a
-                  href="#"
-                  onClick={() => {
-                    history.goBack();
-                  }}
-                >
-                  Statement of Officer for Inspection ID: {inspectionId}
-                </a>
-              </div>
-              <div className="tabsContainer">
-                <TabNav
-                  onToggleTab={setActiveTab}
-                  activeTab={activeTab}
-                  menu={['Statement of Officer', 'Additional Info']}
-                />
-                <TabContent activeTab={activeTab}>
-                  <TabPane tabId="0">
-                    <StatementOfcer sof={sof} fontSize={fontSize} />
-                  </TabPane>
-                  <TabPane tabId="1">
-                    <AdditionalInfo sof={sof} />
-                  </TabPane>
-                </TabContent>
-              </div>
-            </>
+            <Formik
+              initialValues={sof}
+              validate={values => {
+                const errors = {};
+                return errors;
+              }}
+              onSubmit={(values, actions) => {
+                actions.setSubmitting(false);
+                actions.setErrors({});
+              }}
+              render={({ values, errors, isSubmitting, setFieldValue }) => {
+                return (
+                  <>
+                    <div className="go-back">
+                      <a
+                        onClick={() => {
+                          history.goBack();
+                        }}
+                      >
+                        Statement of Officer for Inspection ID: {inspectionId}
+                      </a>
+
+                      <button type="button" className="btn btn-outline-primary float-right">
+                        Submit
+                      </button>
+                      <button type="button" className="btn btn-outline-primary mr-3 float-right">
+                        Save as draft
+                      </button>
+                    </div>
+                    <div className="tabsContainer">
+                      <TabNav
+                        onToggleTab={setActiveTab}
+                        activeTab={activeTab}
+                        menu={['Statement of Officer', 'Additional Info']}
+                      />
+                      <TabContent activeTab={activeTab}>
+                        <TabPane tabId="0">
+                          <StatementOfcer sof={sof} fontSize={fontSize} values={values} />
+                        </TabPane>
+                        <TabPane tabId="1">
+                          <AdditionalInfo sof={sof} values={values} setFieldValue={setFieldValue} />
+                        </TabPane>
+                      </TabContent>
+                    </div>
+                  </>
+                );
+              }}
+            />
           )}
           <InPageLoading isLoading={isLoading} />
           <Footer />

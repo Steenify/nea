@@ -5,11 +5,11 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import { findDOMNode } from 'react-dom';
+import { DateRangePicker } from 'react-dates';
+import Moment from 'moment';
 
 import { ReactComponent as CalendarIcon } from 'assets/svg/calendar.svg';
 import { ReactComponent as CalendarWhiteIcon } from 'assets/svg/calendar-white.svg';
-import { DateRangePicker } from 'react-dates';
-import Moment from 'moment';
 
 import './style.scss';
 

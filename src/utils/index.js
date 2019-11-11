@@ -75,6 +75,7 @@ export const timeFormatString = 'hh:mm A';
 
 export const dateStringFromDate = date => moment(date).format(dateFormatString);
 export const timeStringFromDate = date => moment(date).format(timeFormatString);
+export const dateFromString = string => moment(string, dateTimeFormatStrings);
 
 export const filterFunc = (item, filterData) => {
   const { searchText, searchType, filterValue, datePickerValue } = filterData;
@@ -124,6 +125,14 @@ export const sortFunc = (a, b, sortValue) => {
   }
   return first >= second ? 1 : -1;
 };
+
+export const randomString = () =>
+  Math.random()
+    .toString(36)
+    .substring(2, 15) +
+  Math.random()
+    .toString(36)
+    .substring(2, 15);
 
 export const getFilterArrayOfListForKey = (list, key) => {
   return Array.from(new Set(list.map(item => item[key]).sort()));
