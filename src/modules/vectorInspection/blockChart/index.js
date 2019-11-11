@@ -12,7 +12,7 @@ import './style.scss';
 import CustomModal from 'components/common/modal';
 
 const BlockChart = () => {
-  const [isShowConfirmModal, setShowConfirmModal] = useState(true);
+  const [isShowConfirmModal, setShowConfirmModal] = useState(false);
   const toggleConfirmModal = () => setShowConfirmModal(!isShowConfirmModal);
   return (
     <Fragment>
