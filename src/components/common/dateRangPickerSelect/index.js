@@ -104,7 +104,7 @@ class DateRangePickerSelect extends Component {
             </div>
           </a>
           <div className={`dropdown-menu ${open ? 'show' : ''}`} aria-labelledby="navbarDropdown">
-            <div className="row paddingTop20">
+            <div className="row">
               {dataLength > 0 &&
                 selectData.map((item, index) => {
                   const key = `date_picker_select__${index.toString()}`;

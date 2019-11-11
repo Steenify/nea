@@ -60,7 +60,7 @@
 	}
 
 	.section .details-info:last-child {
-		margin-bottom: 0;
+		margin-bottom: 0 !important;
 	}
 
 	.btn-link {
@@ -159,23 +159,16 @@
 	overflow: hidden;
 	position: relative;
 	cursor: pointer;
+	border-bottom: solid 1px $border-grey;
 	&.green {
 		.card-header {
 			background-color: $bg-light-green2;
-		}
-
-		.collapse {
-			border-bottom: 4px solid $border-green;
 		}
 	}
 
 	&.grey {
 		.card-header {
 			background-color: $bg-light-grey2;
-		}
-
-		.collapse {
-			border-bottom: 4px solid $border-grey;
 		}
 	}
 
@@ -195,7 +188,7 @@
 
 	.section {
 		padding: 30px;
-		border-bottom: 1px solid $border-grey;
+		border-bottom: none;
 
 		@include max-ml {
 			padding: 1rem 2rem;
@@ -204,7 +197,7 @@
 
 	.section.finding-header {
 		background-color: $bg-light-grey2;
-		padding: 7px 30px;
+		padding: 15px 30px;
 	}
 
 	.section .details-info {
@@ -212,7 +205,7 @@
 	}
 
 	.section .details-info:last-child {
-		margin-bottom: 0;
+		margin-bottom: 0 !important;
 	}
 
 	.btn-link {
@@ -403,10 +396,10 @@ select.form-control[value]:not([value='']) {
 	display: inline-block;
 
 	&:first-child {
-		margin-left: 3rem;
+		margin-left: 30px;
 
 		@include max-ml {
-			margin-left: 1rem;
+			margin-left: 15px;
 		}
 	}
 
@@ -500,7 +493,7 @@ select.form-control[value]:not([value='']) {
 }
 
 .col-form-error-label {
-	color: $text-red;
+	color: $text-dark-red;
 }
 
 .searchToken {

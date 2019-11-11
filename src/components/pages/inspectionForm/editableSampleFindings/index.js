@@ -404,7 +404,7 @@ class EditableFindings extends React.Component {
                   <div className="col-md-9 col-xl-6 d-flex flex-column justify-content-center">
                     <div className="row nea-select-box form-group">
                       <div className="col-md-3 col-xl-3  d-flex flex-column justify-content-center">
-                        <h3 className="font-weight-bold">Findings {index}</h3>
+                        <h3 className="bold-font">Findings {index}</h3>
                       </div>
                       <div className="col-md-9 col-xl-9">
                         <Field
@@ -426,7 +426,7 @@ class EditableFindings extends React.Component {
                     <div className="nea-btn-group">
                       <button
                         type="button"
-                        className="btn btn-outline-danger btn-action mr-2"
+                        className="btn btn-sec mr-2"
                         disabled={isSubmitting}
                         onClick={() => this.setState({ isShowRemoveModal: true })}
                       >
@@ -434,13 +434,13 @@ class EditableFindings extends React.Component {
                       </button>
                       <button
                         type="reset"
-                        className="btn btn-outline-primary btn-action mr-2"
+                        className="btn btn-sec mr-2"
                         disabled={isSubmitting}
                         onClick={this.onClickClear}
                       >
                         Clear
                       </button>
-                      <button type="submit" className="btn btn-primary btn-action" disabled={isSubmitting}>
+                      <button type="submit" className="btn btn-pri" disabled={isSubmitting}>
                         Save
                       </button>
                     </div>

@@ -430,6 +430,10 @@
 	font-family: $fontBold;
 }
 
+.paginationCont ul li a {
+	color: $text-medium-grey;
+}
+
 .paginationCont ul li.active a {
 	color: $text-bondi-blue;
 }

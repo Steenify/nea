@@ -113,8 +113,8 @@ class AnalysisTab extends React.Component {
                   const { headerColor, badgeClass } = this.getClassNameFromSampleStatus(sampleStatus);
                   const headerChildren = (
                     <>
-                      <h3 className="mr-2 font-weight-bold">Barcode ID: </h3>
-                      <h3 className="font-weight-bold">{barcodeId}</h3>
+                      <h3 className="mr-2 bold-font">Barcode ID: </h3>
+                      <h3 className="bold-font">{barcodeId}</h3>
                       <span className={`badge ${badgeClass}`}>{sampleStatus}</span>
                     </>
                   );
@@ -199,7 +199,7 @@ class AnalysisTab extends React.Component {
                         {update && (
                           <div className="d-flex justify-content-center">
                             <button
-                              className="btn btn-outline-primary m-5 btn-action"
+                              className="btn btn-sec marginBottom40"
                               type="button"
                               onClick={() => this.onAddFindingForSample(sampleId)}
                             >

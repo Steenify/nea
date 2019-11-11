@@ -36,6 +36,18 @@
 	}
 }
 
+.btn-outline-danger {
+	color: $text-dark-red;
+	border-color: $border-dark-red;
+
+	&:hover,
+	&:not(:disabled):not(.disabled):active {
+		background: none;
+		color: $text-dark-red;
+		border-color: $border-dark-red;
+	}
+}
+
 .btn.btn-sec {
 	background-color: $bg-white;
 	color: $text-blue;
@@ -75,12 +87,14 @@
 }
 
 .badge {
-	padding: 0.4em 2em;
-	margin-left: 1rem;
+	padding: 7px 20px;
+	margin-left: 20px;
 	border-radius: 12px;
-	font-size: 16px;
+	font-size: $font_size_sm;
 	max-width: max-content;
-	font-weight: bold;
+	font-family: $fontBold;
+	min-width: 180px;
+
 	&.badge-warning {
 		background-color: $bg-yellow;
 		color: $bg-blue;

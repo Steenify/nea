@@ -549,7 +549,7 @@ class Detailpage extends Component {
                         <div className="card-body">
                           <div className="row">
                             <div className="col-12">
-                              <div className="label-group mb-4">
+                              <div className="label-group paddingBottom30">
                                 <p className="col-form-label">I certify that I have examined the speciment(s) and the result of my findings are indicated above</p>
                               </div>
                             </div>
@@ -565,7 +565,7 @@ class Detailpage extends Component {
                               </div>
                             </div>
                             <div className="col-md-4 col-xl-3">
-                              <div className="searchToken shadow-sm show">
+                              <div className="searchToken show">
                                 <div className="searchWrapper">
                                   <input type="text" className="searchTextfield" placeholder="Enter" />
                                   <Search className="searchIcon" />
@@ -599,10 +599,12 @@ class Detailpage extends Component {
                               </div>
                             </div>
                           </div>
-                          <div className="row justify-content-end mt-5">
-                            <div className="label-group">
-                              <p className="mb-0">Ben Wong (Auto-populated)</p>
-                              <p className="small-grey-text mb-0">Name  Designation of Analyst Appointed</p>
+                          <div className="row mt-5">
+                            <div className="col-md-12 justify-content-end">
+                              <div className="label-group">
+                                <p className="mb-0">Ben Wong (Auto-populated)</p>
+                                <p className="small-grey-text mb-0">Name  Designation of Analyst Appointed</p>
+                              </div>
                             </div>
                           </div>
                         </div>

@@ -236,7 +236,7 @@ class DropBox extends Component {
               ))}
             </div>
           ) : (
-            <div className="d-flex justify-content-center">
+            <div className="d-flex drag-drop-text justify-content-center">
               <span className="d-desktop-only">Drag & Drop or</span>
               <PlusIcon className="plus-icon d-ipad-only d-mobile-only" />
               <div className="form-group">

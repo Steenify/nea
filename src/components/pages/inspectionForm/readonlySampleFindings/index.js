@@ -165,7 +165,7 @@ class ReadOnlyFindings extends React.PureComponent {
                 </small>
                 <button
                   type="button"
-                  className="btn btn-outline-primary btn-action"
+                  className="btn btn-sec"
                   onClick={onPressEdit && onPressEdit}
                 >
                   Edit

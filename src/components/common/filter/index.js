@@ -154,7 +154,7 @@ class Filter extends Component {
                   className={`filterCols ${index === data.length - 1 ? 'filterColsLastItem' : ''}`}
                   key={`filter_item__${index.toString()}`}
                 >
-                  <div className="paddingBottom10 title bold-font">{item.title}</div>
+                  <div className="paddingBottom10 bold-font">{item.title}</div>
                   {item.type === FilterType.SEARCH && (
                     <div>
                       <div className="searchWrapper">

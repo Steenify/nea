@@ -144,23 +144,16 @@
 	overflow: hidden;
 	position: relative;
 	cursor: pointer;
+	border-bottom: solid 1px $border-grey;
 	&.green {
 		.card-header {
 			background-color: $bg-light-green2;
-		}
-
-		.collapse {
-			border-bottom: 4px solid $border-green;
 		}
 	}
 
 	&.grey {
 		.card-header {
 			background-color: $bg-light-grey2;
-		}
-
-		.collapse {
-			border-bottom: 4px solid $border-grey;
 		}
 	}
 
@@ -172,15 +165,11 @@
 		.card-header .badge {
 			color: $text-black;
 		}
-
-		.collapse {
-			border-bottom: 4px solid $border-orange;
-		}
 	}
 
 	.section {
 		padding: 30px;
-		border-bottom: 1px solid $border-grey;
+		border-bottom: none;
 
 		@include max-ml {
 			padding: 1rem 2rem;
@@ -375,10 +364,10 @@ select.form-control[value]:not([value='']) {
 	display: inline-block;
 
 	&:first-child {
-		margin-left: 3rem;
+		margin-left: 30px;
 
 		@include max-ml {
-			margin-left: 1rem;
+			margin-left: 15px;
 		}
 	}
 
@@ -392,7 +381,7 @@ select.form-control[value]:not([value='']) {
 	}
 
 	.custom-chckbbox {
-		margin-right: 3rem;
+		margin-right: 30px;
 	}
 
 	.custom-textbox {

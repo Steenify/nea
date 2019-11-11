@@ -91,7 +91,7 @@ class AnalysisTab extends React.Component {
                   const headerChildren = (
                     <>
                       <h3 className="mr-2">Barcode ID: </h3>
-                      <h3 className="font-weight-bold">{barcodeId}</h3>
+                      <h3 className="bold-font">{barcodeId}</h3>
                       <span className={`badge ${badgeClass}`}>{sampleStatus}</span>
                     </>
                   );
