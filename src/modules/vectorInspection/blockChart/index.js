@@ -112,7 +112,7 @@ const BlockChart = () => {
                     <li>
                       <div className="paddingBottom10">Total number of S35 served for this block : 5</div>
                       <div>
-                        <a href="#" className="btn btn-pri">
+                        <a href="/vector-inspection/notice-of-entry" className="btn btn-pri">
                           View S35
                         </a>
                       </div>
