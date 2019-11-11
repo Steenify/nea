@@ -4,8 +4,7 @@ import { combineReducers } from 'redux';
 import { getData } from 'utils';
 
 import uiReducer from 'pages/ui/reducer';
-import myWorkspaceReducer from 'pages/myworkspace/reducer';
-import claimTaskReducer from 'pages/claimtask/reducer';
+import myWorkspaceReducers from 'modules/myWorkspace/reducer';
 import sampleIdentificationReducers from 'modules/sampleIdentification/reducer';
 import vectorInspectionReducers from 'modules/vectorInspection/reducer';
 import { GLOBAL_ACTIONS } from './actions';
@@ -51,8 +50,7 @@ const global = (state = initialState, action) => {
 export default combineReducers({
   global,
   uiReducer,
-  myWorkspaceReducer,
-  claimTaskReducer,
+  myWorkspaceReducers,
   sampleIdentificationReducers,
   vectorInspectionReducers,
 });

@@ -143,7 +143,7 @@ const QueryRodentInspection = props => {
     filterQueryRodentInspectionAction({
       sortValue,
       searchType,
-      debounceSearchText,
+      searchText,
       datePickerValue,
       filterValue,
     });
@@ -152,7 +152,7 @@ const QueryRodentInspection = props => {
   const filterData = [
     {
       type: FilterType.SELECT,
-      id: 'regions',
+      id: 'regionOfficeCode',
       title: 'RO',
       values: ['CRO', 'ERO', 'WRO'],
     },

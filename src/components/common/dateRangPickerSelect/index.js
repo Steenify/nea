@@ -54,9 +54,9 @@ class DateRangePickerSelect extends Component {
     }));
   };
 
-  onChangeSelect = event => {
+  onChangeSelect = value => {
     this.setState({
-      selectedValue: event.target.value,
+      selectedValue: value,
     });
   };
 
@@ -85,6 +85,10 @@ class DateRangePickerSelect extends Component {
     onChange({ startDate, endDate, selectedValue });
   };
 
+  renderDate = data => {
+    return <span>{data.date()}</span>;
+  };
+
   render() {
     const { className, selectData } = this.props;
     const { startDate, endDate, selectedValue, focusedInput, open } = this.state;
@@ -100,20 +104,30 @@ class DateRangePickerSelect extends Component {
             </div>
           </a>
           <div className={`dropdown-menu ${open ? 'show' : ''}`} aria-labelledby="navbarDropdown">
-            <div className="clearfix filterColsCont">
-              {dataLength > 0 && (
-                <div>
-                  <div className="form-group showList">
-                    <select className="form-control" id="sel1" onChange={this.onChangeSelect} value={selectedValue}>
-                      {selectData.map((item, index) => (
-                        <option value={item.value} key={`date_picker_select__${index}`}>
+            <div className="row paddingTop20">
+              {dataLength > 0 &&
+                selectData.map((item, index) => {
+                  const key = `date_picker_select__${index.toString()}`;
+                  return (
+                    <div className="paddingLeft15 paddingRight10" key={key}>
+                      <div className="custom-radio">
+                        <input
+                          className="form-input"
+                          type="radio"
+                          id={key}
+                          name="date-range-picker-radio-group"
+                          checked={selectedValue === item.value}
+                          onChange={() => this.onChangeSelect(item.value)}
+                        />
+                        <label className="form-label" htmlFor={key}>
                           {item.label}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-              )}
+                        </label>
+                      </div>
+                    </div>
+                  );
+                })}
+            </div>
+            <div className="clearfix filterColsCont">
               {open && (
                 <div className="datepicker-controller">
                   <DateRangePicker
@@ -126,17 +140,20 @@ class DateRangePickerSelect extends Component {
                     initialVisibleMonth={() => today.subtract(1, 'months')}
                     showDefaultInputIcon
                     inputIconPosition="after"
+                    customInputIcon={
+                      <div>Days selected: {endDate && startDate && endDate.diff(startDate, 'days')}</div>
+                    }
                     displayFormat="DD/MM/YYYY"
                     firstDayOfWeek={1}
                     onDatesChange={this.onDatesChange}
                     focusedInput={focusedInput}
                     onFocusChange={focusedInput => focusedInput && this.setState({ focusedInput })}
+                    renderDayContents={this.renderDate}
                   />
                 </div>
               )}
-
-              <div>Days selected: {endDate && startDate && endDate.diff(startDate, 'days')}</div>
             </div>
+
             <div className="filterBtnsCont clearfix">
               <div className="filterBtns">
                 <a href="#" className="btn btn-pri" onClick={this.onApply}>

@@ -28,7 +28,7 @@ const Pagination = props => {
       );
     }
 
-    return pagers;
+    return pagers.length > 1 ? pagers : <></>;
   };
 
   return (

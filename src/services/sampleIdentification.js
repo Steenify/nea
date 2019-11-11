@@ -4,7 +4,7 @@ const SAMPLE_IDENTIFICATION_API = {
   CLAIM_SAMPLE: '/vcs2/app/sampleId/identify/claimSample',
   GET_LIST_TASKS_CLAIM: '/vcs2/app/sampleId/identify/commonpool',
   VALIDATE_SCANNED_BARCODE: '/vcs2/app/sampleId/recSamp/validateBarcode',
-  GET_LIST_TASKS_MY_WORKSPACE: '/vcs2/app/sampleId/identify/workspace',
+  GET_SAMPLE_IDENTIFICATION_MY_WORKSPACE: '/vcs2/app/sampleId/identify/workspace',
   GET_QUERIES_STATUS: '/vcs2/app/sampleId/query/sampleStatus',
   GET_QUERY_INSPECTION_FORM_STATUSES: '/vcs2/app/inspmgmt/queryinspectionform/listing',
   GET_SAMPLE_INFO: '/vcs2/app/sampleId/identify/sampleInfo',
@@ -38,9 +38,9 @@ export const validateScannedBarcode = (data = { barcodeId: 'string' }) =>
     functionName: 'validateRecSampleBarcode',
   });
 
-export const getListTaskMyWorkspace = () =>
+export const getSampleIdentificationMyWorkspace = () =>
   request({
-    url: SAMPLE_IDENTIFICATION_API.GET_LIST_TASKS_MY_WORKSPACE,
+    url: SAMPLE_IDENTIFICATION_API.GET_SAMPLE_IDENTIFICATION_MY_WORKSPACE,
     method: 'GET',
     functionName: 'ehiWorkspace',
   });

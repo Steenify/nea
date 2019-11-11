@@ -1,12 +1,14 @@
 import { combineReducers } from 'redux';
+import latestInspectionListing from './latestInspection/reducer';
 import groundSurveillanceListing from './groundSurveillance/reducer';
 import groundSurveillanceDetail from './groundSurveillanceDetail/reducer';
 import queryInspectionFormStatus from './queryInspectionFormStatus/reducer';
 import queryInspectionFormDetail from './queryInspectionFormDetail/reducer';
+import queryForm3Status from './queryForm3Status/reducer';
 import depositSendSamples from './deposit-send-samples/reducer';
-import officerWorkspace from './officerWorkspace/reducer';
 import officerSof from './officerSof/reducer';
 import trackStatus from './trackSampleStatus/reducer';
+import listOfSamplesIDed from './listOfSamplesIDed/reducer';
 import queryRodentInspection from './queryRodentInspection/reducer';
 import queryRodentInspectionDetail from './queryRodentInspectionDetail/reducer';
 import queryFogging from './queryFogging/reducer';
@@ -15,14 +17,16 @@ import queryLateSubmission from './queryLateSubmission/reducer';
 import blockSummary from './blockSummary/reducer';
 
 export default combineReducers({
+  latestInspectionListing,
   groundSurveillanceListing,
   groundSurveillanceDetail,
   queryInspectionFormStatus,
   queryInspectionFormDetail,
+  queryForm3Status,
   depositSendSamples,
-  officerWorkspace,
   officerSof,
   trackStatus,
+  listOfSamplesIDed,
   queryRodentInspection,
   queryRodentInspectionDetail,
   queryFogging,

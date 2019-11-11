@@ -18,7 +18,6 @@ import Dashboard from 'pages/dashboard';
 
 // Sample Identification
 import SampleClaimTask from 'modules/sampleIdentification/claimTask';
-import SampleMyWorkspace from 'modules/sampleIdentification/myWorkspace';
 import QuerySampleStatus from 'modules/sampleIdentification/querySampleStatus';
 import QueryInspectionFormStatus from 'modules/sampleIdentification/queryInspectionFormStatus';
 import SampleDetail from 'modules/sampleIdentification/formDetail';
@@ -30,16 +29,19 @@ import GroundSurveillanceListing from 'modules/vectorInspection/groundSurveillan
 import VectorQueryInspectionFormStatus from 'modules/vectorInspection/queryInspectionFormStatus';
 import VectorQueryInspectionFormDetail from 'modules/vectorInspection/queryInspectionFormDetail';
 import DepositSendSamples from 'modules/vectorInspection/deposit-send-samples';
-import OfficerWorkspace from 'modules/vectorInspection/officerWorkspace';
 import OfficerSof from 'modules/vectorInspection/officerSof';
 import InsertCallLetter from 'modules/vectorInspection/insertCallLetter';
+import LatestInspection from 'modules/vectorInspection/latestInspection';
 import LatestInspection1 from 'modules/vectorInspection/latestInspection1';
 import LatestInspection3 from 'modules/vectorInspection/latestInspection3';
+import QueryForm3Status from 'modules/vectorInspection/queryForm3Status';
 import QueryRodentInspection from 'modules/vectorInspection/queryRodentInspection';
 import QueryRodentInspectionDetail from 'modules/vectorInspection/queryRodentInspectionDetail';
 import QueryFogging from 'modules/vectorInspection/queryFogging';
 import QueryAuditTask from 'modules/vectorInspection/queryAuditTask';
 import TrackSampleStatus from 'modules/vectorInspection/trackSampleStatus';
+import ListSamplesIDed from 'modules/vectorInspection/listOfSamplesIDed';
+import CreateForm3 from 'modules/vectorInspection/listOfSamplesIDed/createForm3';
 import BlockChart from 'modules/vectorInspection/blockChart';
 import QueryLateSubmission from 'modules/vectorInspection/queryLateSubmission';
 
@@ -60,7 +62,6 @@ const App = () => (
 
         {/* Sample Identification */}
         <Route exact path="/sample-identification/claim-task" component={SampleClaimTask} />
-        <Route exact path="/sample-identification/my-workspace" component={SampleMyWorkspace} />
         <Route exact path="/sample-identification/query-sample-status" component={QuerySampleStatus} />
         <Route exact path="/sample-identification/query-inspection-form-status" component={QueryInspectionFormStatus} />
         <Route exact path="/sample-identification/detail" component={SampleDetail} />
@@ -85,19 +86,26 @@ const App = () => (
           component={VectorQueryInspectionFormDetail}
         />
         <Route exact path="/vector-inspection/deposit-send-samples" component={DepositSendSamples} />
-        <Route exact path="/vector-inspection/officer-workspace" component={OfficerWorkspace} />
         <Route exact path="/vector-inspection/officer-sof" component={OfficerSof} />
         <Route exact path="/vector-inspection/insert-call-letter" component={InsertCallLetter} />
+        <Route exact path="/vector-inspection/latest-inspection" component={LatestInspection} />
         <Route exact path="/vector-inspection/latest-inspection1" component={LatestInspection1} />
         <Route exact path="/vector-inspection/latest-inspection3" component={LatestInspection3} />
+        <Route exact path="/vector-inspection/query-form-3-status" component={QueryForm3Status} />
         <Route exact path="/vector-inspection/query-rodent-inspection" component={QueryRodentInspection} />
         <Route exact path="/vector-inspection/query-rodent-inspection/detail" component={QueryRodentInspectionDetail} />
-        <Route exact path="/vector-inspection/query-fogging" component={QueryFogging} />
-        <Route exact path="/vector-inspection/query-audit-task" component={QueryAuditTask} />
-        <Route exact path="/vector-inspection/query-late-submission" component={QueryLateSubmission} />
         <Route exact path="/vector-inspection/block-summary" component={BlockSummary} />
         <Route exact path="/vector-inspection/blockchart" component={BlockChart} />
         <Route exact path="/vector-inspection/track-sample-status" component={TrackSampleStatus} />
+        <Route exact path="/vector-inspection/list-of-samples-id-ed" component={ListSamplesIDed} />
+        <Route exact path="/vector-inspection/list-of-samples-id-ed/create-form3" component={CreateForm3} />
+
+        {/* Fogging Audit */}
+        <Route exact path="/rodent-audit/query-audit-task" component={QueryAuditTask} />
+        <Route exact path="/rodent-audit/query-late-submission" component={QueryLateSubmission} />
+
+        {/* Fogging Audit */}
+        <Route exact path="/fogging-audit/query-fogging" component={QueryFogging} />
 
         {/* Others */}
         <Route component={NotFound} />

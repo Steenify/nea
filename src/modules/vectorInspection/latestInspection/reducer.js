@@ -1,13 +1,14 @@
 import update from 'react-addons-update';
-import { ANALYST_TASK_SEARCH, ANALYST_TASK_FILTER } from './action';
+import { LATEST_INSPECTION_LISTING_FILTER, GET_LATEST_INSPECTION_LISTING } from './action';
 
 const initialState = {
   ui: {
     isLoading: false,
+    errorMessage: null,
   },
   data: {
-    taskList: [],
-    filteredTaskList: [],
+    list: [],
+    filteredList: [],
   },
 };
 
@@ -15,35 +16,32 @@ const reducer = (state = initialState, action) => {
   const { type, payload } = action;
 
   switch (type) {
-    case ANALYST_TASK_SEARCH.PENDING:
+    case GET_LATEST_INSPECTION_LISTING.PENDING:
       return update(state, {
         ui: {
           isLoading: { $set: true },
         },
       });
-    case ANALYST_TASK_SEARCH.SUCCESS:
+    case GET_LATEST_INSPECTION_LISTING.SUCCESS:
       return update(state, {
         ui: {
           isLoading: { $set: false },
         },
         data: {
-          taskList: { $set: payload },
-          filteredTaskList: { $set: payload },
+          list: { $set: payload },
+          filteredList: { $set: payload },
         },
       });
-    case ANALYST_TASK_SEARCH.ERROR:
+    case GET_LATEST_INSPECTION_LISTING.ERROR:
       return update(state, {
         ui: {
           isLoading: { $set: false },
         },
-        data: {
-          taskList: { $set: [] },
-        },
       });
-    case ANALYST_TASK_FILTER:
+    case LATEST_INSPECTION_LISTING_FILTER:
       return update(state, {
         data: {
-          filteredTaskList: { $set: payload },
+          filteredList: { $set: payload },
         },
       });
     default:

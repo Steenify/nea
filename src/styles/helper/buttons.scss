@@ -68,7 +68,7 @@
 		height: 40px;
 	}
 	.btn-primary:not(.active) {
-		border-color: $text-light-grey2;
+		border-color: $text-light-grey;
 		background-color: transparent;
 		color: $text-grey;
 	}
@@ -101,7 +101,11 @@
 		border: 1px solid $border-black;
 		background-color: transparent;
 	}
-	&.badge-light { border: 1px solid $border-grey; background-color: $bg-light-grey2; color: $text-black}
+	&.badge-light {
+		border: 1px solid $border-grey;
+		background-color: $bg-light-grey2;
+		color: $text-black;
+	}
 }
 
 .add-line-item {
@@ -145,4 +149,66 @@
 		padding: 15px 20px 15px 50px;
 		border-radius: 10px;
 	}
+}
+
+.custom-radio .form-input:checked,
+.custom-radio .form-input:not(:checked) {
+    position: absolute;
+    left: -9999px;
+}
+.custom-radio .form-input:checked + label,
+.custom-radio .form-input:not(:checked) + label
+{
+    position: relative;
+    padding-left: 28px;
+    cursor: pointer;
+    line-height: 20px;
+    display: inline-block;
+    color: $text-blue;
+}
+.custom-radio .form-input:checked + .form-label:before,
+.custom-radio .form-input:not(:checked) + .form-label:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 18px;
+    height: 18px;
+    border: 1px solid $border-grey;
+    border-radius: 100%;
+    background: $bg-white;
+}
+.custom-radio .form-input:checked + .form-label:after,
+.custom-radio .form-input:not(:checked) + .form-label:after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    background: $bg-blue;
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    border-radius: 100%;
+    -webkit-transition: all 0.2s ease;
+    transition: all 0.2s ease;
+}
+.custom-radio .form-input:not(:checked) + .form-label:after {
+    opacity: 0;
+    -webkit-transform: scale(0);
+    transform: scale(0);
+}
+.custom-radio .form-input:checked + .form-label:after {
+    opacity: 1;
+    -webkit-transform: scale(1);
+    transform: scale(1);
+}
+
+
+
+.custom-checkbox .custom-control-label {
+	padding-left: 7px;
+}
+
+.custom-checkbox .custom-control-label::before,
+.custom-control-label::after {
+	margin-left: 5px;
 }

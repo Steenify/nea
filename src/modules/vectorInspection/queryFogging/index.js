@@ -97,13 +97,13 @@ const filterData = [
   },
   {
     type: FilterType.SEARCH,
-    id: 'auditorNames',
+    id: 'auditorName',
     title: 'Auditor Name',
     values: ['Ages', 'Albert'],
   },
   {
     type: FilterType.SELECT,
-    id: 'auditStatus',
+    id: 'auditTaskStatus',
     title: 'Audit Task Status',
     values: [
       'Not created',
