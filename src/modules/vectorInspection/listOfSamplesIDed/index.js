@@ -141,6 +141,10 @@ const ListOfSamplesIDed = props => {
 
   const toggleModal = () => setIsShowModal(!isShowModal);
 
+  useEffect(() => {
+    document.title = 'NEA | List of Samples ID-ed';
+  }, []);
+
   return (
     <>
       <Header />

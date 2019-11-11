@@ -16,6 +16,7 @@ class MyWorkspace extends Component {
   }
 
   componentDidMount() {
+    document.title = 'NEA | My Workspace';
     const { sampleMyWorkspaceSearchAction } = this.props;
     sampleMyWorkspaceSearchAction();
   }

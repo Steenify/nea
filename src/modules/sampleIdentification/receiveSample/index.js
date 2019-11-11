@@ -49,6 +49,7 @@ class ReceiveSample extends Component {
   }
 
   componentDidMount() {
+    document.title = 'NEA | Receive Sample';
     const { resetReceiveSampleReducerAction } = this.props;
     resetReceiveSampleReducerAction();
   }

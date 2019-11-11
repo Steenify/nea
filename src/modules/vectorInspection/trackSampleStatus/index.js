@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'react-router-dom';
 import { useDebounce } from 'use-debounce';
@@ -15,7 +15,7 @@ import Footer from 'components/ui/footer';
 
 import './style.scss';
 
-import * as action from './action';
+import { getTrackListingAction, getTrackListingFilterAction, defaultFilterValue } from './action';
 
 const searchData = [
   {
@@ -80,7 +80,7 @@ const columns = [
   },
 ];
 
-const filterValues = [
+const filterData = [
   {
     type: FilterType.SELECT,
     title: 'Sample Status',
@@ -115,49 +115,31 @@ const TrackSampleStatus = props => {
     },
   } = props;
 
-  const [sortValue, setSortValue] = useState({
-    id: 'breedingDectionDate',
-    label: 'Breeding Detection',
-    desc: false,
-  });
-
-  const [filterValue, setFilterValue] = useState();
-
-  const [searchText, setSearchText] = useState('');
+  const [sortValue, setSortValue] = useState(defaultFilterValue.sortValue);
+  const [searchType, setSearchTypeValue] = useState(defaultFilterValue.searchType);
+  const [searchText, setSearchTextValue] = useState(defaultFilterValue.searchText);
+  const [filterValue, setFilterValue] = useState(defaultFilterValue.filterValue);
+  const filterRef = useRef(null);
 
   const [debounceSearchText] = useDebounce(searchText, 1000);
 
-  const [searchType, setSearchType] = useState('inspectionId');
-
-  const onChangeFilter = data => {
-    setFilterValue(data);
-  };
-
-  const onChangeSort = value => {
-    setSortValue(value);
-  };
-
-  const onChangeText = text => {
-    setSearchText(text);
-  };
-
-  const onChangeSearchType = event => {
-    setSearchType(event.target.value);
-  };
-
-  const filterSample = () => {
-    getTrackListingFilterAction({ searchText, searchType, sortValue, filterValue });
-  };
-
   useEffect(() => {
+    document.title = 'NEA | Track Sample Status';
     getTrackListingAction({
       startDate: 'string',
       endDate: 'string',
+    }).then(() => {
+      if (filterRef) filterRef.current.onClear();
     });
   }, []);
 
   useEffect(() => {
-    filterSample();
+    getTrackListingFilterAction({
+      sortValue,
+      searchType,
+      searchText,
+      filterValue,
+    });
   }, [debounceSearchText, searchType, sortValue, filterValue]);
 
   return (
@@ -180,16 +162,23 @@ const TrackSampleStatus = props => {
                 placeholder="Search by keyword"
                 searchTypes={searchData}
                 value={searchText}
-                onChangeText={onChangeText}
-                onChangeSearchType={onChangeSearchType}
+                onChangeText={setSearchTextValue}
+                onChangeSearchType={e => {
+                  setSearchTypeValue(e.target.value);
+                }}
               />
-              <Filter className="navbar-nav filterWrapper" data={filterValues} onChange={onChangeFilter} />
+              <Filter
+                ref={filterRef}
+                className="navbar-nav filterWrapper"
+                onChange={setFilterValue}
+                data={filterData}
+              />
               <Sort
                 className="navbar-nav sortWrapper"
                 data={columns}
                 value={sortValue}
                 desc={sortValue.desc}
-                onChange={onChangeSort}
+                onChange={setSortValue}
               />
             </div>
           </div>
@@ -210,8 +199,8 @@ const mapStateToProps = ({ global, vectorInspectionReducers: { trackStatus } }) 
 });
 
 const mapDispatchToProps = {
-  getTrackListingAction: action.getTrackListingAction,
-  getTrackListingFilterAction: action.getTrackListingFilterAction,
+  getTrackListingAction,
+  getTrackListingFilterAction,
 };
 
 export default connect(

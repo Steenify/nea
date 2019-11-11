@@ -82,6 +82,7 @@ const LatestInspection = props => {
   const [debounceSearchText] = useDebounce(searchText, 1000);
 
   useEffect(() => {
+    document.title = 'NEA | Latest Inspection';
     getLatestInspectionListingAction().then(() => {
       if (filterRef) filterRef.current.onClear();
     });

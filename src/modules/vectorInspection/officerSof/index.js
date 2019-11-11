@@ -28,6 +28,7 @@ class OfficerSof extends Component {
   }
 
   componentDidMount() {
+    document.title = 'NEA | SOF Detail';
     const {
       resetSOFDetailAction,
       getSOFDetailAction,

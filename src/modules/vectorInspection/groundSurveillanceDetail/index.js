@@ -20,6 +20,7 @@ class GroundSurveillanceDetail extends Component {
   }
 
   componentDidMount() {
+    document.title = 'NEA | Ground Surveillance for RCC';
     const {
       getGroundSurveillanceDetailAction,
       location: { search },

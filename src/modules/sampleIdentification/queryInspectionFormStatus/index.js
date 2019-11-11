@@ -69,6 +69,7 @@ class QueryInspectionFormStatus extends Component {
   }
 
   componentDidMount() {
+    document.title = 'NEA | Query Inspection Form Status';
     const { formQueryStatusSearchAction } = this.props;
     formQueryStatusSearchAction();
   }

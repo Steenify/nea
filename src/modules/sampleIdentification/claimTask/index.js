@@ -35,6 +35,7 @@ class ClaimTask extends Component {
   }
 
   componentDidMount() {
+    document.title = 'NEA | Claim Tasks';
     const { sampleTaskSearchAction } = this.props;
     sampleTaskSearchAction();
   }

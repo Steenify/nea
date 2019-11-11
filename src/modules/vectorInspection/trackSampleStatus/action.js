@@ -1,6 +1,18 @@
 import { actionCreator, filterFunc, actionTryCatchCreator } from 'utils';
 import { getTrackListingService } from 'services/vectorInspection';
 
+export const defaultFilterValue = {
+  searchText: '',
+  searchType: 'all',
+  datePickerValue: null,
+  filterValue: null,
+  sortValue: {
+    id: 'inspectionDate',
+    label: 'Inspection Date',
+    desc: false,
+  },
+};
+
 export const VECTOR_INSPECTION_GET_TRACK_LISTING_FILTER = 'VECTOR_INSPECTION_GET_TRACK_LISTING_FILTER';
 export const getTrackListingFilterAction = filterData => (dispatch, getState) => {
   const {
@@ -30,7 +42,7 @@ export const getTrackListingAction = params => async dispatch => {
       payload: data,
     });
 
-    dispatch(getTrackListingFilterAction({}));
+    dispatch(getTrackListingFilterAction(defaultFilterValue));
   };
   const onError = error => {
     dispatch({ type: VECTOR_INSPECTION_GET_TRACK_LISTING.ERROR, payload: error });

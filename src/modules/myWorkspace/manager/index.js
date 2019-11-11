@@ -253,6 +253,7 @@ const MyWorkspace = ({
   const [activeTabNav, toggleTabNav] = useState('0');
 
   useEffect(() => {
+    document.title = 'NEA | My Workspace';
     console.log('====================================');
     console.log('something in manager workspace');
     console.log('====================================');
