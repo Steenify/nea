@@ -213,6 +213,15 @@ export const getBlockSummaryList = data =>
     data,
   });
 
+export const getBlockChartData = (data = {}) =>
+  request({
+    host:
+      'https://virtserver.swaggerhub.com/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/blocksummary/block/blockchart/view',
+    url: '',
+    method: 'POST',
+    data,
+  });
+
 export const getTrackListingService = () =>
   request({
     url: VECTOR_INSPECTION_API.GET_TRACK_LISTING,
