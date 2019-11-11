@@ -19,6 +19,7 @@ const VECTOR_INSPECTION_API = {
   GET_PENDING_SOF_LISTING: '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/sof/listing',
   GET_SOF_DETAIL: '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/sof/detail',
   GET_TRACK_LISTING: '/inspmgmt/sample/track/listing',
+  GET_BLOCK_SUMMARY_LISTING: '/inspmgmt/blocksummary/listing',
 };
 
 export const getQueryForm3StatusService = (data = {}) =>
@@ -206,9 +207,19 @@ export const getLateSubmissionList = () =>
 
 export const getBlockSummaryList = data =>
   request({
-    host: 'https://virtserver.swaggerhub.com',
-    url: VECTOR_INSPECTION_API.GET_PENDING_SOF_LISTING,
-    method: 'GET',
+    host: 'https://virtserver.swaggerhub.com/starhub-nea-vcs2/api-documentation/InspectionManagement',
+    url: VECTOR_INSPECTION_API.GET_BLOCK_SUMMARY_LISTING,
+    method: 'POST',
+    data,
+  });
+
+export const getBlockChartData = (data = {}) =>
+  request({
+    host:
+      'https://virtserver.swaggerhub.com/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/blocksummary/block/blockchart/view',
+    url: '',
+    method: 'POST',
+    data,
   });
 
 export const getTrackListingService = () =>

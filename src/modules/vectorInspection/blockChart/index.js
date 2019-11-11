@@ -1,4 +1,4 @@
-import React, { Fragment, Component, useState } from 'react';
+import React, { Fragment, Component, useState, useEffect } from 'react';
 
 import { Link, withRouter } from 'react-router-dom';
 import { TabContent, TabPane, Nav, NavItem, NavLink } from 'reactstrap';
@@ -7,13 +7,23 @@ import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
 import Breadcrumb from 'components/ui/breadcrumb';
 import Footer from 'components/ui/footer';
-
+import { connect } from 'react-redux';
+import { getBlockChartAction } from './action';
+import InPageLoading from 'components/common/inPageLoading';
 import './style.scss';
 import CustomModal from 'components/common/modal';
 
-const BlockChart = () => {
-  const [isShowConfirmModal, setShowConfirmModal] = useState(true);
+const BlockChart = ({ selectedBlock, getBlockChartAction, ui: { isLoading }, data }) => {
+  const [isShowConfirmModal, setShowConfirmModal] = useState(false);
   const toggleConfirmModal = () => setShowConfirmModal(!isShowConfirmModal);
+
+  useEffect(() => {
+    console.log('====================================');
+    console.log(selectedBlock);
+    console.log('====================================');
+    getBlockChartAction();
+  }, []);
+
   return (
     <Fragment>
       <Header />
@@ -92,7 +102,7 @@ const BlockChart = () => {
                 </div>
               </div>
               <div className="col-md-3 offset-md-2 marginTop30 text-right">
-                <a href="#" className="btn btn-sec">
+                <a href="/vector-inspection/breedingSummary" className="btn btn-sec">
                   Breeding Summary
                 </a>
               </div>
@@ -112,7 +122,7 @@ const BlockChart = () => {
                     <li>
                       <div className="paddingBottom10">Total number of S35 served for this block : 5</div>
                       <div>
-                        <a href="#" className="btn btn-pri">
+                        <a href="/vector-inspection/notice-of-entry" className="btn btn-pri">
                           View S35
                         </a>
                       </div>
@@ -132,6 +142,7 @@ const BlockChart = () => {
           </div>
           <Footer />
           <CustomModal isOpen={isShowConfirmModal} onCancel={toggleConfirmModal} type="info-modal" />
+          <InPageLoading isLoading={isLoading} />
         </div>
       </div>
     </Fragment>
@@ -981,4 +992,27 @@ const BlockChartTable = ({ data = [] }) => {
     </div>
   );
 };
-export default BlockChart;
+
+const mapStateToProps = (
+  {
+    global,
+    vectorInspectionReducers: {
+      blockSummary: {
+        data: { selectedBlock },
+      },
+      blockChart,
+    },
+  },
+  ownProps,
+) => ({
+  ...ownProps,
+  ...blockChart,
+  selectedBlock,
+  fontSize: global.ui.fontSize,
+});
+
+const mapDispatchToProps = { getBlockChartAction };
+export default connect(
+  mapStateToProps,
+  mapDispatchToProps,
+)(withRouter(BlockChart));

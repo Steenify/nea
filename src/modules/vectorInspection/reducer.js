@@ -15,6 +15,7 @@ import queryFogging from './queryFogging/reducer';
 import queryAuditTask from './queryAuditTask/reducer';
 import queryLateSubmission from './queryLateSubmission/reducer';
 import blockSummary from './blockSummary/reducer';
+import blockChart from './blockChart/reducer';
 
 export default combineReducers({
   latestInspectionListing,
@@ -33,4 +34,5 @@ export default combineReducers({
   queryAuditTask,
   queryLateSubmission,
   blockSummary,
+  blockChart,
 });

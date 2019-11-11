@@ -5,7 +5,7 @@ export const FILTER_BLOCK_SUMMARY = 'FILTER_BLOCK_SUMMARY';
 export const filterBlockSummaryAction = filterData => (dispatch, getState) => {
   const {
     vectorInspectionReducers: {
-      queryFogging: {
+      blockSummary: {
         data: { list },
       },
     },
@@ -29,7 +29,7 @@ export const getBlockSummaryListAction = () => async dispatch => {
   const onSuccess = data => {
     dispatch({
       type: GET_BLOCK_SUMMARY.SUCCESS,
-      payload: data.sampleIdList,
+      payload: data.samples,
     });
     dispatch(
       filterBlockSummaryAction({
@@ -48,4 +48,12 @@ export const getBlockSummaryListAction = () => async dispatch => {
     });
   };
   await actionTryCatchCreator(getBlockSummaryList(), onPending, onSuccess, onError);
+};
+
+export const SELECT_BLOCK_SUMMARY = 'SELECT_BLOCK_SUMMARY';
+export const selectBlockSummaryAction = (block = {}) => dispatch => {
+  dispatch({
+    type: SELECT_BLOCK_SUMMARY,
+    payload: block,
+  });
 };
