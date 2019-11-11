@@ -13,15 +13,6 @@ export const getBlockSummaryListAction = () => async dispatch => {
       type: GET_BREEDING_SUMMARY.SUCCESS,
       payload: data.sampleIdList,
     });
-    dispatch(
-      filterBlockSummaryAction({
-        sortValue: {
-          id: 'breedingDectionDate',
-          label: 'Breeding Detection',
-          desc: false,
-        },
-      }),
-    );
   };
   const onError = error => {
     dispatch({

@@ -45,6 +45,8 @@ import CreateForm3 from 'modules/vectorInspection/listOfSamplesIDed/createForm3'
 import BlockChart from 'modules/vectorInspection/blockChart';
 import QueryLateSubmission from 'modules/vectorInspection/queryLateSubmission';
 import BreedingSummary from 'modules/vectorInspection/breedingSummary';
+import BlockChartDetail from 'modules/vectorInspection/blockSummaryDetail';
+import blockSummaryDetail from 'modules/vectorInspection/blockSummaryDetail';
 
 const App = () => (
   <Router>
@@ -101,7 +103,7 @@ const App = () => (
         <Route exact path="/vector-inspection/list-of-samples-id-ed" component={ListSamplesIDed} />
         <Route exact path="/vector-inspection/list-of-samples-id-ed/create-form3" component={CreateForm3} />
         <Route exact path="/vector-inspection/breedingSummary" component={BreedingSummary} />
-
+        <Route exact path="/vector-inspection/block-summary-detail" component={blockSummaryDetail} />
         {/* Fogging Audit */}
         <Route exact path="/rodent-audit/query-audit-task" component={QueryAuditTask} />
         <Route exact path="/rodent-audit/query-late-submission" component={QueryLateSubmission} />
