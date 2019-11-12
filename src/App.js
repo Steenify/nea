@@ -108,8 +108,9 @@ const App = () => (
         <Route exact path="/vector-inspection/breedingSummary" component={BreedingSummary} />
         <Route exact path="/vector-inspection/block-summary/detail" component={BlockSummaryDetail} />
         <Route exact path="/vector-inspection/block-summary/landed-detail" component={BlockSummaryLandedDetail} />
-        <Route exact path="/vector-inspection/block-summary-landed-list" component={BlockSummaryLandedList} />
+        {/* <Route exact path="/vector-inspection/block-summary-landed-list" component={BlockSummaryLandedList} /> */}
         {/* Fogging Audit */}
+        <Route exact path="/vector-inspection/latest-inspection/detail" component={BlockSummaryDetail} />
         <Route exact path="/rodent-audit/query-audit-task" component={QueryAuditTask} />
         <Route exact path="/rodent-audit/query-late-submission" component={QueryLateSubmission} />
 

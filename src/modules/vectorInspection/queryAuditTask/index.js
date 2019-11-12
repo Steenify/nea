@@ -45,55 +45,67 @@ const columns = [
   {
     Header: 'Task Type',
     accessor: 'taskType',
+    width: 150,
   },
   {
     Header: 'Task ID',
     accessor: 'taskId',
+    width: 150,
   },
   {
     Header: 'Inspection Date',
     accessor: 'inspectionDate',
+    width: 200,
   },
   {
     Header: 'Audit Date',
     accessor: 'auditDate',
+    width: 200,
   },
   {
     Header: 'RO',
     accessor: 'ro',
+    width: 100,
   },
   {
     Header: 'GRC',
     accessor: 'grc',
+    width: 150,
   },
-
   {
     Header: 'Division',
     accessor: 'division',
+    width: 200,
   },
   {
     Header: 'Location',
     accessor: 'location',
+    width: 300,
   },
   {
     Header: 'Action Taken by Contractor',
     accessor: 'contractorAction',
+    width: 200,
   },
   {
     Header: 'Audit Status',
     accessor: 'auditStatus',
+    width: 150,
   },
   {
     Header: 'Burrow Count Discrepancies',
     accessor: 'burrowCount',
+    width: 150,
   },
   {
     Header: "Contractor's Reply Date ",
     accessor: 'contractorReplyDate',
+    width: 150,
   },
   {
     Header: 'Show Cause Status',
     accessor: 'showCauseStatus',
+    width: 150,
   },
 ];
 
@@ -229,7 +241,4 @@ const mapDispatchToProps = {
   filterAuditTaskAction,
 };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(withRouter(QueryAuditTask));
+export default connect(mapStateToProps, mapDispatchToProps)(withRouter(QueryAuditTask));

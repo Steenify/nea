@@ -48,7 +48,7 @@ const columns = [
   },
   {
     Header: 'RO',
-    accessor: 'regionOfficeCode',
+    accessor: 'regionOffice',
     width: 100,
   },
   {
@@ -69,7 +69,7 @@ const mockData = [
     block: '300',
     postalCode: '550300',
     premiseType: 'HDB',
-    ro: 'CRO',
+    regionOffice: 'CRO',
     division: 'Ang Mo Kio',
     officerName: 'John Smith Anthony Cumberbatch',
   },
@@ -101,9 +101,6 @@ const LatestInspection = props => {
   }, []);
 
   useEffect(() => {
-    console.log('====================================');
-    console.log('hmmmm');
-    console.log('====================================');
     latestInspectionListingFilterAction({
       sortValue,
       searchType,
@@ -115,7 +112,7 @@ const LatestInspection = props => {
   const filterData = [
     {
       type: FilterType.SELECT,
-      id: 'regionOfficeCode',
+      id: 'regionOffice',
       title: 'RO',
       values: ['CRO', 'ERO', 'WRO'],
     },

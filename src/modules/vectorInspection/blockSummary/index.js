@@ -149,8 +149,7 @@ const BlockSummary = ({
     const index = rowInfo?.index || 0;
     if (!block) return;
     storeData('selectedBlock', block);
-    const path =
-      index === 1 ? '/vector-inspection/block-summary-landed-list' : '/vector-inspection/block-summary/block-chart';
+    const path = '/vector-inspection/block-summary/block-chart';
     history.push(path, { block });
   };
 
