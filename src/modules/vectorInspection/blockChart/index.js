@@ -1,6 +1,6 @@
 import React, { Fragment, Component, useState, useEffect } from 'react';
 
-import { Link, withRouter } from 'react-router-dom';
+import { Link, withRouter, Redirect } from 'react-router-dom';
 import { TabContent, TabPane, Nav, NavItem, NavLink } from 'reactstrap';
 
 import Header from 'components/ui/header';
@@ -12,17 +12,30 @@ import { getBlockChartAction } from './action';
 import InPageLoading from 'components/common/inPageLoading';
 import './style.scss';
 import CustomModal from 'components/common/modal';
+import { getData } from 'utils';
 
-const BlockChart = ({ selectedBlock, getBlockChartAction, ui: { isLoading }, data }) => {
+const BlockChart = ({
+  getBlockChartAction,
+  ui: { isLoading },
+  data: { blockChart },
+  location: { pathname, state },
+}) => {
   const [isShowConfirmModal, setShowConfirmModal] = useState(false);
+  const [redirectLink, setRedirectLink] = useState('');
   const toggleConfirmModal = () => setShowConfirmModal(!isShowConfirmModal);
+  const block = state?.block || null;
+  console.log('TCL: block', block);
+  const showMoreAction = state?.showMoreAction || false;
 
   useEffect(() => {
-    console.log('====================================');
-    console.log(selectedBlock);
-    console.log('====================================');
-    getBlockChartAction();
+    if (!block) return;
+    const { inspectionDateFrom, inspectionDateTo, postalCode, blockHouseNo } = block;
+
+    getBlockChartAction({ inspectionDateFrom, inspectionDateTo, postalCode, blockNo: blockHouseNo });
   }, []);
+  if (!block) {
+    return <Redirect to={pathname.slice(0, pathname.lastIndexOf('/'))} />;
+  }
 
   return (
     <Fragment>
@@ -107,38 +120,40 @@ const BlockChart = ({ selectedBlock, getBlockChartAction, ui: { isLoading }, dat
                 </a>
               </div>
             </div>
-            <div className="row">
-              <div className="col-md-12">
-                <div className="twoBtnsCont paddingTop30 paddingBottom30">
-                  <ul>
-                    <li>
-                      <div className="paddingBottom10">Generate Call Letter for inaccessible units</div>
-                      <div>
-                        <a href="#" className="btn btn-pri">
-                          Generate Call Letter
-                        </a>
-                      </div>
-                    </li>
-                    <li>
-                      <div className="paddingBottom10">Total number of S35 served for this block : 5</div>
-                      <div>
-                        <a href="/vector-inspection/notice-of-entry" className="btn btn-pri">
-                          View S35
-                        </a>
-                      </div>
-                    </li>
-                  </ul>
-                </div>
-                <div className="text-center paddingTop30 paddingBottom30">
-                  <div className="paddingBottom10">Generate Call Letter for inaccessible units</div>
-                  <div>
-                    <a href="#" className="btn btn-pri">
-                      Confirm
-                    </a>
+            {showMoreAction && (
+              <div className="row">
+                <div className="col-md-12">
+                  <div className="twoBtnsCont paddingTop30 paddingBottom30">
+                    <ul>
+                      <li>
+                        <div className="paddingBottom10">Generate Call Letter for inaccessible units</div>
+                        <div>
+                          <a href="#" className="btn btn-pri">
+                            Generate Call Letter
+                          </a>
+                        </div>
+                      </li>
+                      <li>
+                        <div className="paddingBottom10">Total number of S35 served for this block : 5</div>
+                        <div>
+                          <a href="/vector-inspection/notice-of-entry" className="btn btn-pri">
+                            View S35
+                          </a>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+                  <div className="text-center paddingTop30 paddingBottom30">
+                    <div className="paddingBottom10">Generate Call Letter for inaccessible units</div>
+                    <div>
+                      <a href="#" className="btn btn-pri">
+                        Confirm
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
+            )}
           </div>
           <Footer />
           <CustomModal isOpen={isShowConfirmModal} onCancel={toggleConfirmModal} type="info-modal" />
@@ -993,26 +1008,11 @@ const BlockChartTable = ({ data = [] }) => {
   );
 };
 
-const mapStateToProps = (
-  {
-    global,
-    vectorInspectionReducers: {
-      blockSummary: {
-        data: { selectedBlock },
-      },
-      blockChart,
-    },
-  },
-  ownProps,
-) => ({
+const mapStateToProps = ({ global, vectorInspectionReducers: { blockChart } }, ownProps) => ({
   ...ownProps,
   ...blockChart,
-  selectedBlock,
   fontSize: global.ui.fontSize,
 });
 
 const mapDispatchToProps = { getBlockChartAction };
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(withRouter(BlockChart));
+export default connect(mapStateToProps, mapDispatchToProps)(withRouter(BlockChart));

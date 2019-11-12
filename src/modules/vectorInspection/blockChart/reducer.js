@@ -6,7 +6,9 @@ const initialState = {
     isLoading: false,
     errorMessage: null,
   },
-  data: null,
+  data: {
+    blockChart: null,
+  },
 };
 
 const reducer = (state = initialState, action) => {
@@ -25,7 +27,7 @@ const reducer = (state = initialState, action) => {
           isLoading: { $set: false },
         },
         data: {
-          $set: payload,
+          blockChart: { $set: payload },
         },
       });
     case GET_BLOCK_CHART.ERROR:
@@ -33,9 +35,10 @@ const reducer = (state = initialState, action) => {
         ui: {
           isLoading: { $set: false },
         },
-        data: null,
+        data: {
+          blockChart: { $set: null },
+        },
       });
-
     default:
       return state;
   }

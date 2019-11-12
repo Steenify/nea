@@ -1,5 +1,5 @@
 import update from 'react-addons-update';
-import { GET_BLOCK_SUMMARY, FILTER_BLOCK_SUMMARY, SELECT_BLOCK_SUMMARY } from './action';
+import { GET_BLOCK_SUMMARY, FILTER_BLOCK_SUMMARY } from './action';
 
 const initialState = {
   ui: {
@@ -9,7 +9,6 @@ const initialState = {
   data: {
     list: [],
     filteredList: [],
-    selectedBlock: null,
   },
 };
 
@@ -47,12 +46,6 @@ const reducer = (state = initialState, action) => {
       return update(state, {
         data: {
           filteredList: { $set: payload },
-        },
-      });
-    case SELECT_BLOCK_SUMMARY:
-      return update(state, {
-        data: {
-          selectedBlock: { $set: payload },
         },
       });
     default:

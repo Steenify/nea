@@ -20,7 +20,7 @@ import { actionCreator, sortFunc, filterFunc, actionTryCatchCreator } from 'util
 // };
 
 export const GET_BLOCK_CHART = actionCreator('GET_BLOCK_CHART');
-export const getBlockChartAction = () => async dispatch => {
+export const getBlockChartAction = (data = {}) => async dispatch => {
   const onPending = () => {
     dispatch({
       type: GET_BLOCK_CHART.PENDING,
@@ -38,5 +38,5 @@ export const getBlockChartAction = () => async dispatch => {
       payload: error,
     });
   };
-  await actionTryCatchCreator(getBlockChartData(), onPending, onSuccess, onError);
+  await actionTryCatchCreator(getBlockChartData(data), onPending, onSuccess, onError);
 };

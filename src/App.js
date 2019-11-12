@@ -44,9 +44,10 @@ import ListSamplesIDed from 'modules/vectorInspection/listOfSamplesIDed';
 import CreateForm3 from 'modules/vectorInspection/listOfSamplesIDed/createForm3';
 import BlockChart from 'modules/vectorInspection/blockChart';
 import QueryLateSubmission from 'modules/vectorInspection/queryLateSubmission';
-import BreedingSummary from 'modules/vectorInspection/breedingSummary';
-import BlockChartDetail from 'modules/vectorInspection/blockSummaryDetail';
-import blockSummaryDetail from 'modules/vectorInspection/blockSummaryDetail';
+import BreedingSummary from 'modules/vectorInspection/blockSummary/breedingSummary';
+import BlockSummaryDetail from 'modules/vectorInspection/blockSummary/blockSummaryDetail';
+import BlockSummaryLandedDetail from 'modules/vectorInspection/blockSummary/blockSummaryLandedDetail';
+import BlockSummaryLandedList from 'modules/vectorInspection/blockSummary/blockSummaryLandedList';
 
 const App = () => (
   <Router>
@@ -98,12 +99,16 @@ const App = () => (
         <Route exact path="/vector-inspection/query-rodent-inspection" component={QueryRodentInspection} />
         <Route exact path="/vector-inspection/query-rodent-inspection/detail" component={QueryRodentInspectionDetail} />
         <Route exact path="/vector-inspection/block-summary" component={BlockSummary} />
-        <Route exact path="/vector-inspection/blockchart" component={BlockChart} />
+        <Route exact path="/vector-inspection/block-summary/block-chart" component={BlockChart} />
+        <Route exact path="/vector-inspection/latest-inspection/block-chart" component={BlockChart} />
+
         <Route exact path="/vector-inspection/track-sample-status" component={TrackSampleStatus} />
         <Route exact path="/vector-inspection/list-of-samples-id-ed" component={ListSamplesIDed} />
         <Route exact path="/vector-inspection/list-of-samples-id-ed/create-form3" component={CreateForm3} />
         <Route exact path="/vector-inspection/breedingSummary" component={BreedingSummary} />
-        <Route exact path="/vector-inspection/block-summary-detail" component={blockSummaryDetail} />
+        <Route exact path="/vector-inspection/block-summary/detail" component={BlockSummaryDetail} />
+        <Route exact path="/vector-inspection/block-summary/landed-detail" component={BlockSummaryLandedDetail} />
+        <Route exact path="/vector-inspection/block-summary-landed-list" component={BlockSummaryLandedList} />
         {/* Fogging Audit */}
         <Route exact path="/rodent-audit/query-audit-task" component={QueryAuditTask} />
         <Route exact path="/rodent-audit/query-late-submission" component={QueryLateSubmission} />

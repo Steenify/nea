@@ -1,7 +1,7 @@
-import React, { Fragment, Component } from 'react';
+import React, { Fragment, Component, useState, useEffect, useRef } from 'react';
 import { withRouter } from 'react-router-dom';
 import { storeData, getFilterArrayOfListForKey } from 'utils';
-
+import { useDebounce } from 'use-debounce';
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
 import Footer from 'components/ui/footer';
@@ -13,19 +13,15 @@ import { debounce } from 'lodash';
 import DateRangePickerSelect from 'components/common/dateRangPickerSelect';
 import Filter, { FilterType } from 'components/common/filter';
 import InPageLoading from 'components/common/inPageLoading';
-import { filterBlockSummaryAction, getBlockSummaryListAction, selectBlockSummaryAction } from './action';
+import { filterBlockSummaryAction, getBlockSummaryListAction } from './action';
 const searchData = [
   {
-    label: 'All',
-    value: 'all',
-  },
-  {
     label: 'Road Name',
-    value: 'roadName',
+    value: 'ROAD_NAME',
   },
   {
     label: 'Postal Code',
-    value: 'postalCode',
+    value: 'POSTAL_CODE',
   },
 ];
 
@@ -86,202 +82,148 @@ const columns = [
     accessor: 'inspector',
   },
 ];
+const defaultFilterValue = {
+  searchText: '',
+  searchType: 'ROAD_NAME',
+  datePickerValue: null,
+  filterValue: {
+    regionOffice: [],
+    premisesType: [],
+    inspectors: [],
+    divisions: [],
+  },
+  sortValue: {
+    id: 'foggingDate',
+    label: 'Fogging Date',
+    desc: false,
+  },
+};
 
-class QueryFogging extends Component {
-  constructor(props) {
-    super(props);
-    this.state = {
-      searchText: '',
-      searchType: 'all',
-      datePickerValue: null,
-      filterValue: null,
-      sortValue: {
-        id: 'foggingDate',
-        label: 'Fogging Date',
-        desc: false,
-      },
-    };
+const BlockSummary = ({
+  getBlockSummaryListAction,
+  filterBlockSummaryAction,
+  fontSize,
+  ui: { isLoading },
+  data: { filteredList, list },
+  history,
+}) => {
+  const [sortValue, setSortValue] = useState(defaultFilterValue.sortValue);
+  const [searchType, setSearchTypeValue] = useState(defaultFilterValue.searchType);
+  const [searchText, setSearchTextValue] = useState(defaultFilterValue.searchText);
+  const [filterValue, setFilterValue] = useState(defaultFilterValue.filterValue);
+  const [datePickerValue, setDatePickerValue] = useState(defaultFilterValue.datePickerValue);
+  const filterRef = useRef(null);
+  const [debounceSearchText] = useDebounce(searchText, 1000);
 
-    this.filterTaskList = debounce(this.filterTaskList, 500);
-  }
-
-  componentDidMount() {
-    const { getBlockSummaryListAction } = this.props;
-    getBlockSummaryListAction().then(() => {
-      if (this.filterRef) this.filterRef.onClear();
-    });
-  }
-
-  filterTaskList = () => {
-    const { filterBlockSummaryAction } = this.props;
-    const { sortValue, searchType, searchText, datePickerValue, filterValue } = this.state;
-    filterBlockSummaryAction({
-      sortValue,
+  useEffect(() => {
+    console.log('TCL: searchType', searchType);
+    console.log('TCL: searchText', searchText);
+    console.log('TCL: datePickerValue', datePickerValue);
+    console.log('TCL: filterValue', filterValue);
+    getBlockSummaryListAction({
       searchType,
-      searchText,
-      datePickerValue,
-      filterValue,
+      searchKeyword: searchText,
+      inspectionDateFrom: 'string',
+      inspectionDateTo: 'string',
+      propertyType: 'BLOCK',
+      regionOffice: 'string',
+      divisions: ['string'],
+      inspectors: ['string'],
     });
-  };
+  }, [debounceSearchText, searchType, filterValue, datePickerValue, getBlockSummaryListAction]);
 
-  onChangeSearchType = event => {
-    this.setState(
-      {
-        searchType: event.target.value,
-      },
-      () => {
-        this.filterTaskList();
-      },
-    );
-  };
-
-  onChangeSearchText = text => {
-    this.setState(
-      {
-        searchText: text,
-      },
-      () => {
-        this.filterTaskList();
-      },
-    );
-  };
-
-  onChangeDatePicker = datePickerValue => {
-    this.setState(
-      {
-        datePickerValue,
-      },
-      () => {
-        this.filterTaskList();
-      },
-    );
-  };
-
-  onChangeSort = sortValue => {
-    console.log('TCL: QueryRodentInspection -> sortValue', sortValue);
-    this.setState(
-      {
-        sortValue,
-      },
-      () => {
-        this.filterTaskList();
-      },
-    );
-  };
-
-  onChangeFilter = data => {
-    console.log('TCL: QueryRodentInspection -> data', data);
-    this.setState(
-      {
-        filterValue: data,
-      },
-      () => {
-        this.filterTaskList();
-      },
-    );
-  };
-
-  getTrProps = (state, rowInfo, instance) => {
+  const getTrProps = (state, rowInfo, instance) => {
     return {
-      onClick: debounce(() => this.onRowClick(rowInfo), 500),
+      onClick: debounce(() => onRowClick(rowInfo), 500),
     };
   };
 
-  onRowClick = rowInfo => {
+  const onRowClick = rowInfo => {
     const block = rowInfo?.original;
+    const index = rowInfo?.index || 0;
     if (!block) return;
-    this.props.selectBlockSummaryAction(block);
-    const path = '/vector-inspection/blockchart';
-    this.props.history.push(path);
+    storeData('selectedBlock', block);
+    const path =
+      index === 1 ? '/vector-inspection/block-summary-landed-list' : '/vector-inspection/block-summary/block-chart';
+    history.push(path, { block });
   };
 
-  render() {
-    const { searchText, sortValue } = this.state;
-    const {
-      fontSize,
-      ui: { isLoading },
-      data: { filteredList, list },
-    } = this.props;
+  const filterData = [
+    {
+      type: FilterType.SELECT,
+      id: 'regionOffice',
+      title: 'RO',
+      values: getFilterArrayOfListForKey(list, 'regionOffice'),
+    },
+    {
+      type: FilterType.SELECT,
+      id: 'premisesType',
+      title: 'Premise Type',
+      values: getFilterArrayOfListForKey(list, 'premisesType'),
+    },
+    {
+      type: FilterType.SEARCH,
+      id: 'inspectors',
+      title: 'inspector',
+      values: getFilterArrayOfListForKey(list, 'inspector'),
+    },
+    {
+      type: FilterType.SEARCH,
+      id: 'divisions',
+      title: 'Division',
+      values: getFilterArrayOfListForKey(list, 'division'),
+    },
+  ];
 
-    const filterData = [
-      {
-        type: FilterType.SELECT,
-        id: 'regionOffice',
-        title: 'RO',
-        values: getFilterArrayOfListForKey(list, 'regionOffice'),
-      },
-      {
-        type: FilterType.SELECT,
-        id: 'premisesType',
-        title: 'Premise Type',
-        values: getFilterArrayOfListForKey(list, 'premisesType'),
-      },
-      {
-        type: FilterType.SEARCH,
-        id: 'officerName',
-        title: 'inspector',
-        values: getFilterArrayOfListForKey(list, 'inspector'),
-      },
-      {
-        type: FilterType.SEARCH,
-        id: 'division',
-        title: 'Division',
-        values: getFilterArrayOfListForKey(list, 'division'),
-      },
-    ];
-
-    return (
-      <Fragment>
-        <Header />
-        <div className="main-content workspace__main">
-          <NavBar active={'Block Summary'} />
-          <div className="contentWrapper">
-            <div className="main-title">
-              <h1>Block Summary</h1>
-            </div>
-            <div className="navbar navbar-expand filterMainWrapper">
-              <div className="collapse navbar-collapse" id="navbarSupportedContent">
-                <SearchBox
-                  name="barcode" // TODO: change it
-                  placeholder="Search by keyword"
-                  onChangeText={this.onChangeSearchText}
-                  searchTypes={searchData}
-                  value={searchText}
-                  onChangeSearchType={this.onChangeSearchType}
-                />
-                <DateRangePickerSelect
-                  className="navbar-nav filterWrapper ml-auto"
-                  onChange={this.onChangeDatePicker}
-                  selectData={dateSelectData}
-                />
-                <Filter
-                  ref={ref => {
-                    this.filterRef = ref;
-                  }}
-                  className="navbar-nav filterWrapper"
-                  onChange={this.onChangeFilter}
-                  data={filterData}
-                />
-                <Sort
-                  className="navbar-nav sortWrapper"
-                  data={columns}
-                  value={sortValue}
-                  desc={sortValue.desc}
-                  onChange={this.onChangeSort}
-                />
-              </div>
-            </div>
-            <div className="tabsContainer" style={{ fontSize: `${fontSize}px` }}>
-              <DataTable data={filteredList} columns={columns} getTrProps={this.getTrProps} />
-            </div>
-            <InPageLoading isLoading={isLoading} />
-            <Footer />
+  return (
+    <Fragment>
+      <Header />
+      <div className="main-content workspace__main">
+        <NavBar active={'Block Summary'} />
+        <div className="contentWrapper">
+          <div className="main-title">
+            <h1>Block Summary</h1>
           </div>
+          <div className="navbar navbar-expand filterMainWrapper">
+            <div className="collapse navbar-collapse" id="navbarSupportedContent">
+              <SearchBox
+                name="barcode" // TODO: change it
+                placeholder="Search by keyword"
+                onChangeText={setSearchTextValue}
+                searchTypes={searchData}
+                value={searchText}
+                onChangeSearchType={e => setSearchTypeValue(e.target.value)}
+              />
+              <DateRangePickerSelect
+                className="navbar-nav filterWrapper ml-auto"
+                onChange={setDatePickerValue}
+                selectData={dateSelectData}
+              />
+              <Filter
+                ref={filterRef}
+                className="navbar-nav filterWrapper"
+                onChange={setFilterValue}
+                data={filterData}
+              />
+              <Sort
+                className="navbar-nav sortWrapper"
+                data={columns}
+                value={sortValue}
+                desc={sortValue.desc}
+                onChange={setSortValue}
+              />
+            </div>
+          </div>
+          <div className="tabsContainer" style={{ fontSize: `${fontSize}px` }}>
+            <DataTable data={[...filteredList, ...filteredList]} columns={columns} getTrProps={getTrProps} />
+          </div>
+          <InPageLoading isLoading={isLoading} />
+          <Footer />
         </div>
-      </Fragment>
-    );
-  }
-}
+      </div>
+    </Fragment>
+  );
+};
 
 const mapStateToProps = ({ global, vectorInspectionReducers: { blockSummary } }, ownProps) => ({
   ...ownProps,
@@ -292,10 +234,6 @@ const mapStateToProps = ({ global, vectorInspectionReducers: { blockSummary } },
 const mapDispatchToProps = {
   getBlockSummaryListAction,
   filterBlockSummaryAction,
-  selectBlockSummaryAction,
 };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(withRouter(QueryFogging));
+export default connect(mapStateToProps, mapDispatchToProps)(withRouter(BlockSummary));

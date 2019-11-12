@@ -20,7 +20,7 @@ export const filterBlockSummaryAction = filterData => (dispatch, getState) => {
 };
 
 export const GET_BLOCK_SUMMARY = actionCreator('GET_BLOCK_SUMMARY');
-export const getBlockSummaryListAction = () => async dispatch => {
+export const getBlockSummaryListAction = (data = {}) => async dispatch => {
   const onPending = () => {
     dispatch({
       type: GET_BLOCK_SUMMARY.PENDING,
@@ -47,13 +47,5 @@ export const getBlockSummaryListAction = () => async dispatch => {
       payload: error,
     });
   };
-  await actionTryCatchCreator(getBlockSummaryList(), onPending, onSuccess, onError);
-};
-
-export const SELECT_BLOCK_SUMMARY = 'SELECT_BLOCK_SUMMARY';
-export const selectBlockSummaryAction = (block = {}) => dispatch => {
-  dispatch({
-    type: SELECT_BLOCK_SUMMARY,
-    payload: block,
-  });
+  await actionTryCatchCreator(getBlockSummaryList(data), onPending, onSuccess, onError);
 };

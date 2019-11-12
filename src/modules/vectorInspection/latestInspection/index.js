@@ -59,7 +59,19 @@ const columns = [
   {
     Header: 'Officer Name',
     accessor: 'officerName',
-    width: 200,
+    // width: 200,
+  },
+];
+
+const mockData = [
+  {
+    roadName: 'Ang Mo Kio Ave 5',
+    block: '300',
+    postalCode: '550300',
+    premiseType: 'HDB',
+    ro: 'CRO',
+    division: 'Ang Mo Kio',
+    officerName: 'John Smith Anthony Cumberbatch',
   },
 ];
 
@@ -89,6 +101,9 @@ const LatestInspection = props => {
   }, []);
 
   useEffect(() => {
+    console.log('====================================');
+    console.log('hmmmm');
+    console.log('====================================');
     latestInspectionListingFilterAction({
       sortValue,
       searchType,
@@ -113,10 +128,14 @@ const LatestInspection = props => {
   ];
 
   const getTrProps = (state, rowInfo) => {
-    if (rowInfo && rowInfo.row) {
+    if (rowInfo && rowInfo.row && rowInfo.original) {
       return {
         onClick: () => {
           // history.push(`/vector-inspection/query-rodent-inspection/detail?rccId=${rowInfo.row.rccId}`);
+          history.push('/vector-inspection/latest-inspection/block-chart', {
+            block: rowInfo.original,
+            showMoreAction: true,
+          });
         },
       };
     }
@@ -159,7 +178,7 @@ const LatestInspection = props => {
             </div>
           </div>
           <div className="tabsContainer" style={{ fontSize: `${fontSize}px` }}>
-            <DataTable data={filteredList || []} columns={columns} getTrProps={getTrProps} />
+            <DataTable data={mockData || []} columns={columns} getTrProps={getTrProps} />
           </div>
           <InPageLoading isLoading={isLoading} />
           <Footer />
@@ -180,7 +199,4 @@ const mapDispatchToProps = {
   getLatestInspectionListingAction,
 };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(withRouter(LatestInspection));
+export default connect(mapStateToProps, mapDispatchToProps)(withRouter(LatestInspection));
