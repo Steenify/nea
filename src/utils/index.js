@@ -68,13 +68,16 @@ export const dateTimeFormatStrings = [
   'DD/MM/YYYY HH:mm',
   'DD/MM/YYYY HH:mm:ss',
   'YYYY/MM/DD HH:mm:ss',
+  'hh:mm A',
 ];
 
-export const dateFormatString = 'DD MMM YYYY';
-export const timeFormatString = 'hh:mm A';
+export const dateFormatString = 'DD/MM/YYYY';
+export const time12FormatString = 'hh:mm A';
+export const time24FormatString = 'HH:mm';
 
 export const dateStringFromDate = date => moment(date).format(dateFormatString);
-export const timeStringFromDate = date => moment(date).format(timeFormatString);
+export const time12StringFromDate = date => moment(date).format(time12FormatString);
+export const time24StringFromDate = date => moment(date).format(time24FormatString);
 export const dateFromString = string => moment(string, dateTimeFormatStrings);
 
 export const filterFunc = (item, filterData) => {

@@ -7,7 +7,7 @@ import moment from 'moment';
 import { randomString } from 'utils';
 
 const SingleDatePickerInput = props => {
-  const { date, onDateChange } = props;
+  const { date, onChangeDate } = props;
 
   const [selectedDate, setDate] = useState(date);
   const [focused, setFocused] = useState(false);
@@ -32,7 +32,7 @@ const SingleDatePickerInput = props => {
 
   const handleDateChange = date => {
     setDate(date);
-    if (onDateChange) onDateChange(date);
+    if (onChangeDate) onChangeDate(date);
   };
 
   return (

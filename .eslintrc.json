@@ -33,6 +33,7 @@
     "react/prefer-stateless-function": "off",
     "operator-linebreak": "off",
     "react/jsx-curly-newline": "off",
-    "no-underscore-dangle": "off"
+    "no-underscore-dangle": "off",
+    "react/jsx-props-no-spreading": "off"
   }
 }

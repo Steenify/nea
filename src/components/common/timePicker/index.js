@@ -1,20 +1,19 @@
 import React, { useState } from 'react';
 import TimePicker from 'rc-time-picker';
+import moment from 'moment';
+import { dateFromString } from 'utils';
 // import 'rc-time-picker/assets/index.css';
 
-import TimePickerIcon from 'assets/img/time-picker-icon.png';
+// import TimePickerIcon from 'assets/img/time-picker-icon.png';
 
-const format = 'h:mm';
+const format = 'HH:mm';
 
 const TimePickerInput = props => {
   const { onChangeTime, time, className, inputClassName } = props;
-  const [selectedTime, setSelectedTime] = useState(time);
+  const selectedTime = time ? dateFromString(time) || moment().minute(0) : null;
 
   const handleChangeTime = time => {
-    setSelectedTime(time);
-    if (onChangeTime) onChangeTime(time);
-
-    console.log(time && time.format(format));
+    if (onChangeTime) onChangeTime(time?.format('HH:mm') || '');
   };
 
   return (
