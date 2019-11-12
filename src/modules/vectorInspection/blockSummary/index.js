@@ -13,7 +13,7 @@ import { debounce } from 'lodash';
 import DateRangePickerSelect from 'components/common/dateRangPickerSelect';
 import Filter, { FilterType } from 'components/common/filter';
 import InPageLoading from 'components/common/inPageLoading';
-import { filterBlockSummaryAction, getBlockSummaryListAction } from './action';
+import { filterBlockSummaryAction, getBlockSummaryListAction, sortBlockSummaryAction } from './action';
 const searchData = [
   {
     label: 'Road Name',
@@ -102,6 +102,7 @@ const defaultFilterValue = {
 const BlockSummary = ({
   getBlockSummaryListAction,
   filterBlockSummaryAction,
+  sortBlockSummaryAction,
   fontSize,
   ui: { isLoading },
   data: { filteredList, list },
@@ -129,8 +130,13 @@ const BlockSummary = ({
       regionOffice: 'string',
       divisions: ['string'],
       inspectors: ['string'],
+      sortValue,
     });
   }, [debounceSearchText, searchType, filterValue, datePickerValue, getBlockSummaryListAction]);
+
+  useEffect(() => {
+    sortBlockSummaryAction(sortValue);
+  }, [sortValue]);
 
   const getTrProps = (state, rowInfo, instance) => {
     return {
@@ -234,6 +240,7 @@ const mapStateToProps = ({ global, vectorInspectionReducers: { blockSummary } },
 const mapDispatchToProps = {
   getBlockSummaryListAction,
   filterBlockSummaryAction,
+  sortBlockSummaryAction,
 };
 
 export default connect(mapStateToProps, mapDispatchToProps)(withRouter(BlockSummary));

@@ -19,8 +19,25 @@ export const filterBlockSummaryAction = filterData => (dispatch, getState) => {
   });
 };
 
+export const SORT_BLOCK_SUMMARY = 'SORT_BLOCK_SUMMARY';
+export const sortBlockSummaryAction = sortValue => (dispatch, getState) => {
+  const {
+    vectorInspectionReducers: {
+      blockSummary: {
+        data: { list },
+      },
+    },
+  } = getState();
+  const sortedList = list.sort((a, b) => sortFunc(a, b, sortValue));
+
+  dispatch({
+    type: SORT_BLOCK_SUMMARY,
+    payload: sortedList,
+  });
+};
+
 export const GET_BLOCK_SUMMARY = actionCreator('GET_BLOCK_SUMMARY');
-export const getBlockSummaryListAction = (data = {}) => async dispatch => {
+export const getBlockSummaryListAction = ({ sortValue, ...data }) => async dispatch => {
   const onPending = () => {
     dispatch({
       type: GET_BLOCK_SUMMARY.PENDING,
