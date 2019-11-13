@@ -216,7 +216,7 @@ export const getBlockSummaryList = data =>
 export const getBlockChartData = (data = {}) =>
   request({
     host:
-      'https://virtserver.swaggerhub.com/starhub-nea-vcs2/api-documentation/InspectionManagement/inspMgmt/blockSummary/block/blockChart/view',
+      'https://virtserver.swaggerhub.com/starhub-nea-vcs2/api-documentation/InspectionManagement/inspMgmt/blockSummary/block/blockChart',
     url: '',
     method: 'POST',
     data,

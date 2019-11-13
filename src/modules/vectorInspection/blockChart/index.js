@@ -17,15 +17,43 @@ import { getData } from 'utils';
 const BlockChart = ({
   getBlockChartAction,
   ui: { isLoading },
-  data: { blockChart },
+  data: {
+    blockChart: {
+      blockHouseNo = 'BLK',
+      roadName = '',
+      postalCode = '',
+      inspectionDateFrom = '',
+      inspectionDateTo = '',
+      summary: {
+        gravitrapPositive = 0,
+        gravitrapTotal = 0,
+        totalUnits = 0,
+        checked = 0,
+        refused = 0,
+        vacant = 0,
+        locked = 0,
+        totalBalance = 0,
+        numberOfBreeding = 0,
+        accessibility = '0%',
+      },
+      levels = [],
+    },
+  },
   location: { pathname, state },
+  history: { goBack },
 }) => {
   const [isShowConfirmModal, setShowConfirmModal] = useState(false);
   const toggleConfirmModal = () => setShowConfirmModal(!isShowConfirmModal);
   const block = state?.block || null;
-  console.log('TCL: state', state);
-  console.log('TCL: block', block);
   const showMoreAction = state?.showMoreAction || false;
+  const setOfColumns = new Set(
+    levels
+      .map(item => item?.units?.filter(unit => unit.isUnitExisted).map(unit => unit?.unitNo || 0) || [])
+      .flat(Infinity),
+  );
+  const columns = [...setOfColumns].sort();
+
+  console.log('TCL: columns', columns);
 
   useEffect(() => {
     if (!block) return;
@@ -37,6 +65,238 @@ const BlockChart = ({
     return <Redirect to={pathname.slice(0, pathname.lastIndexOf('/'))} />;
   }
 
+  const TitleDiv = () => (
+    <div className="go-back">
+      <a onClick={goBack}>{`Back to ${blockHouseNo}, ${roadName}, ${postalCode}`}</a>
+    </div>
+  );
+
+  const BodyDiv = () => (
+    <div className="bg-white paddingLeft30 paddingRight30 paddingTop30 paddingBottom10">
+      <div className="row">
+        <div className="col-md-12">
+          <div className="downloadBtn">
+            <a href="#">Download Block Chart in Excel</a>
+          </div>
+        </div>
+      </div>
+      <div className="row">
+        <div className="col-md-12 offset-md-10 paddingTop30">
+          <a style={{ color: '#0077ff' }} className="text-blue" onClick={toggleConfirmModal}>
+            View Legend
+          </a>
+        </div>
+      </div>
+      <div className="row">
+        <div className="col-md-12">
+          <div>{`Inspection Date: ${inspectionDateFrom} to ${inspectionDateTo}`}</div>
+        </div>
+      </div>
+    </div>
+  );
+
+  const BlockChartSummary = () => (
+    <div className="blkChartSummary">
+      <div className="cols text-center">
+        <div className="label">Total Units</div>
+        <div className="display bold-font">{totalUnits}</div>
+      </div>
+      <div className="cols text-center">
+        <div className="label">Checked</div>
+        <div className="display bold-font">{checked}</div>
+      </div>
+      <div className="cols text-center text-blue">
+        <div className="label">Refused</div>
+        <div className="display bold-font">{refused}</div>
+      </div>
+      <div className="cols text-center text-blue">
+        <div className="label">Vacant</div>
+        <div className="display bold-font">{vacant}</div>
+      </div>
+      <div className="cols text-center text-blue">
+        <div className="label">Locked</div>
+        <div className="display bold-font">{locked}</div>
+      </div>
+      <div className="cols text-center">
+        <div className="label">Total Balance</div>
+        <div className="display bold-font">{totalBalance}</div>
+      </div>
+      <div className="cols text-center">
+        <div className="label">No. of Breeding</div>
+        <div className="display bold-font">{numberOfBreeding}</div>
+      </div>
+      <div className="cols text-center">
+        <div className="label">Accessibility</div>
+        <div className="display bold-font">{accessibility}</div>
+      </div>
+      <div className="clearfix"></div>
+    </div>
+  );
+
+  const BlockChartSubSummary = () => {
+    const totalGravitrapPositive = levels.map(item => item.gravitrapPositive || 0).reduce((a, b) => a + b, 0);
+    const totalGravitrap = levels.map(item => item.gravitrapTotal || 0).reduce((a, b) => a + b, 0);
+    return (
+      <div className="row">
+        <div className="col-md-7">
+          <div className="gravitrapSummary">
+            <div className="gravitrapLHS">Gravitrap</div>
+            <div className="gravitrapRHS">{`Positive : ${totalGravitrapPositive} | Total : ${totalGravitrap}`}</div>
+          </div>
+        </div>
+        <div className="col-md-3 offset-md-2 marginTop30 text-right">
+          <a href="/vector-inspection/breedingSummary" className="btn btn-sec">
+            Breeding Summary
+          </a>
+        </div>
+      </div>
+    );
+  };
+
+  const ActionDiv = () => (
+    <div className="row">
+      <div className="col-md-12">
+        <div className="twoBtnsCont paddingTop30 paddingBottom30">
+          <ul>
+            <li>
+              <div className="paddingBottom10">Generate Call Letter for inaccessible units</div>
+              <div>
+                <a href="#" className="btn btn-pri">
+                  Generate Call Letter
+                </a>
+              </div>
+            </li>
+            <li>
+              <div className="paddingBottom10">Total number of S35 served for this block : 5</div>
+              <div>
+                <a href="/vector-inspection/notice-of-entry" className="btn btn-pri">
+                  View S35
+                </a>
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div className="text-center paddingTop30 paddingBottom30">
+          <div className="paddingBottom10">Generate Call Letter for inaccessible units</div>
+          <div>
+            <a href="#" className="btn btn-pri">
+              Confirm
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  const BlockChartTableHeader = () => {
+    return (
+      <thead>
+        <tr className="tbl-headings">
+          <th align="left" valign="middle">
+            <div className="background">
+              <span className="bottom">Level</span>
+              <span className="top">Unit</span>
+              <div className="line"></div>
+            </div>
+          </th>
+          {columns.map(item => (
+            <th align="center" valign="middle" key={item}>
+              {item}
+            </th>
+          ))}
+        </tr>
+      </thead>
+    );
+  };
+
+  const BlockChartTableBody = () => {
+    const body = levels
+      .sort()
+      .reverse()
+      .map(level => {
+        const units = level?.units || [];
+        const { floorNo, gravitrapPositive, gravitrapTotal } = level;
+        return (
+          <tr className="bg-white" key={floorNo}>
+            <td align="left" align="middle">
+              <div className="lvlLeft">
+                <div>
+                  <u>Gravitrap</u>
+                </div>
+                {gravitrapPositive > 0 && (
+                  <div className="label1">
+                    <span>Positive</span> - {gravitrapPositive}
+                  </div>
+                )}
+                {gravitrapTotal > 0 && (
+                  <div className="label1">
+                    <span>Total</span> - {gravitrapTotal}
+                  </div>
+                )}
+              </div>
+              <div className="lvlRight paddingTop25">{floorNo}</div>
+            </td>
+            {columns.map(unitNo => {
+              const key = `${unitNo} -- ${floorNo}`;
+              const unit = units.find(temp => temp.isUnitExisted && temp.unitNo === unitNo);
+              if (!unit) return <td align="center" align="middle" key={key}></td>;
+              const {
+                accessibility,
+                inspectionDate,
+                isBreedingFound,
+                isTreated,
+                isCallLetterIssued,
+                isSection35Issued,
+                isSection35ReminderIssued,
+                isSection36Issued,
+              } = unit;
+              let accessColor = '';
+              const accessibilityText = accessibility || 'N/A';
+              switch (accessibilityText.toLowerCase()) {
+                case 'ac':
+                  accessColor = 'text-blue';
+                  break;
+                case 'il':
+                  accessColor = 'text-green';
+                  break;
+                case 'ir':
+                  accessColor = 'text-dark-red';
+                  break;
+                case 'vc':
+                  accessColor = 'text-orange';
+                  break;
+                default:
+                  break;
+              }
+              return (
+                <td align="center" align="middle" key={key}>
+                  <div className={`legendValue ${accessColor}`}>
+                    <div className="sup text-red"></div>
+                    {accessibilityText}
+                  </div>
+                  <div>{inspectionDate || 'No date'}</div>
+                </td>
+              );
+            })}
+          </tr>
+        );
+      });
+    return <tbody>{body}</tbody>;
+  };
+
+  const BlockChartTable = () => {
+    return (
+      <div className={'tables__main tabsContainer'}>
+        <div className="tblCompo blkTbl">
+          <table>
+            <BlockChartTableHeader />
+            <BlockChartTableBody />
+          </table>
+        </div>
+      </div>
+    );
+  };
+
   return (
     <Fragment>
       <Header />
@@ -44,114 +304,14 @@ const BlockChart = ({
         <NavBar active="task" />
         <div className="contentWrapper">
           <Breadcrumb />
-          <div className="go-back">
-            <a onClick={toggleConfirmModal}>Back to Blk 794, Woodlands Dr 72, Woodsvale, S738095</a>
-          </div>
-          <div className="bg-white paddingLeft30 paddingRight30 paddingTop30 paddingBottom10">
-            <div className="row">
-              <div className="col-md-12">
-                <div className="downloadBtn">
-                  <a href="#">Download Block Chart in Excel</a>
-                </div>
-              </div>
-            </div>
-            <div className="row">
-              <div className="col-md-12 offset-md-10 paddingTop30">
-                <a style={{ color: '#0077ff' }} className="text-blue" onClick={toggleConfirmModal}>
-                  View Legend
-                </a>
-              </div>
-            </div>
-            <div className="row">
-              <div className="col-md-12">
-                <div>Inspection Date: 01/01/2019 to 30/01/2019</div>
-              </div>
-            </div>
-          </div>
-          <BlockChartTable />
+          <TitleDiv />
+          <BodyDiv />
+          {columns.length > 0 && <BlockChartTable />}
+          {/* <BlockChartTable1 /> */}
           <div className="blkChartSummaryCont">
-            <div className="blkChartSummary">
-              <div className="cols text-center">
-                <div className="label">Total Units</div>
-                <div className="display bold-font">80</div>
-              </div>
-              <div className="cols text-center">
-                <div className="label">Checked</div>
-                <div className="display bold-font">80</div>
-              </div>
-              <div className="cols text-center text-blue">
-                <div className="label">Refused</div>
-                <div className="display bold-font">4</div>
-              </div>
-              <div className="cols text-center text-blue">
-                <div className="label">Vacant</div>
-                <div className="display bold-font">9</div>
-              </div>
-              <div className="cols text-center text-blue">
-                <div className="label">Locked</div>
-                <div className="display bold-font">20</div>
-              </div>
-              <div className="cols text-center">
-                <div className="label">Total Balance</div>
-                <div className="display bold-font">0</div>
-              </div>
-              <div className="cols text-center">
-                <div className="label">No. of Breeding</div>
-                <div className="display bold-font">12</div>
-              </div>
-              <div className="cols text-center">
-                <div className="label">Accessibility</div>
-                <div className="display bold-font">58.75%</div>
-              </div>
-              <div className="clearfix"></div>
-            </div>
-            <div className="row">
-              <div className="col-md-7">
-                <div className="gravitrapSummary">
-                  <div className="gravitrapLHS">Gravitrap</div>
-                  <div className="gravitrapRHS">Positive : 7 | Total : 15</div>
-                </div>
-              </div>
-              <div className="col-md-3 offset-md-2 marginTop30 text-right">
-                <a href="/vector-inspection/breedingSummary" className="btn btn-sec">
-                  Breeding Summary
-                </a>
-              </div>
-            </div>
-            {showMoreAction && (
-              <div className="row">
-                <div className="col-md-12">
-                  <div className="twoBtnsCont paddingTop30 paddingBottom30">
-                    <ul>
-                      <li>
-                        <div className="paddingBottom10">Generate Call Letter for inaccessible units</div>
-                        <div>
-                          <a href="#" className="btn btn-pri">
-                            Generate Call Letter
-                          </a>
-                        </div>
-                      </li>
-                      <li>
-                        <div className="paddingBottom10">Total number of S35 served for this block : 5</div>
-                        <div>
-                          <a href="/vector-inspection/notice-of-entry" className="btn btn-pri">
-                            View S35
-                          </a>
-                        </div>
-                      </li>
-                    </ul>
-                  </div>
-                  <div className="text-center paddingTop30 paddingBottom30">
-                    <div className="paddingBottom10">Generate Call Letter for inaccessible units</div>
-                    <div>
-                      <a href="#" className="btn btn-pri">
-                        Confirm
-                      </a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
+            <BlockChartSummary />
+            <BlockChartSubSummary />
+            {showMoreAction && <ActionDiv />}
           </div>
           <Footer />
           <CustomModal isOpen={isShowConfirmModal} onCancel={toggleConfirmModal} type="info-modal" />
@@ -162,7 +322,7 @@ const BlockChart = ({
   );
 };
 
-const BlockChartTable = ({ data = [] }) => {
+const BlockChartTable1 = ({ data = [] }) => {
   const renderTableRow = () => {
     return data.map(item => (
       <tr className="bg-white">

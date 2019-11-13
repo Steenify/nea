@@ -1,13 +1,18 @@
 import update from 'react-addons-update';
 import { GET_BLOCK_CHART } from './action';
 
+const defaultResponse = {
+  levels: [],
+  summary: {},
+};
+
 const initialState = {
   ui: {
     isLoading: false,
     errorMessage: null,
   },
   data: {
-    blockChart: null,
+    blockChart: defaultResponse,
   },
 };
 
@@ -36,7 +41,7 @@ const reducer = (state = initialState, action) => {
           isLoading: { $set: false },
         },
         data: {
-          blockChart: { $set: null },
+          blockChart: { $set: defaultResponse },
         },
       });
     default:
