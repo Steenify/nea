@@ -48,6 +48,7 @@ import BreedingSummary from 'modules/vectorInspection/blockSummary/breedingSumma
 import BlockSummaryDetail from 'modules/vectorInspection/blockSummary/blockSummaryDetail';
 import BlockSummaryLandedDetail from 'modules/vectorInspection/blockSummary/blockSummaryLandedDetail';
 import BlockSummaryLandedList from 'modules/vectorInspection/blockSummary/blockSummaryLandedList';
+import ViewS36 from 'modules/vectorInspection/S36';
 
 const App = () => (
   <Router>
@@ -108,6 +109,7 @@ const App = () => (
         <Route exact path="/vector-inspection/breedingSummary" component={BreedingSummary} />
         <Route exact path="/vector-inspection/block-summary/detail" component={BlockSummaryDetail} />
         <Route exact path="/vector-inspection/block-summary/landed-detail" component={BlockSummaryLandedDetail} />
+        <Route exact path="/vector-inspection/view-s36" component={ViewS36} />
         {/* <Route exact path="/vector-inspection/block-summary-landed-list" component={BlockSummaryLandedList} /> */}
         {/* Fogging Audit */}
         <Route exact path="/vector-inspection/latest-inspection/detail" component={BlockSummaryDetail} />

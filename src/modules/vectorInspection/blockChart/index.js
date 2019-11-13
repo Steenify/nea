@@ -21,9 +21,9 @@ const BlockChart = ({
   location: { pathname, state },
 }) => {
   const [isShowConfirmModal, setShowConfirmModal] = useState(false);
-  const [redirectLink, setRedirectLink] = useState('');
   const toggleConfirmModal = () => setShowConfirmModal(!isShowConfirmModal);
   const block = state?.block || null;
+  console.log('TCL: state', state);
   console.log('TCL: block', block);
   const showMoreAction = state?.showMoreAction || false;
 
@@ -45,9 +45,7 @@ const BlockChart = ({
         <div className="contentWrapper">
           <Breadcrumb />
           <div className="go-back">
-            <a href="#" onClick={toggleConfirmModal}>
-              Back to Blk 794, Woodlands Dr 72, Woodsvale, S738095
-            </a>
+            <a onClick={toggleConfirmModal}>Back to Blk 794, Woodlands Dr 72, Woodsvale, S738095</a>
           </div>
           <div className="bg-white paddingLeft30 paddingRight30 paddingTop30 paddingBottom10">
             <div className="row">
@@ -59,7 +57,7 @@ const BlockChart = ({
             </div>
             <div className="row">
               <div className="col-md-12 offset-md-10 paddingTop30">
-                <a href="#" className="text-blue" onClick={toggleConfirmModal}>
+                <a style={{ color: '#0077ff' }} className="text-blue" onClick={toggleConfirmModal}>
                   View Legend
                 </a>
               </div>

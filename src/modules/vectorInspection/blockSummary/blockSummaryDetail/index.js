@@ -77,12 +77,6 @@ const mapStateToProps = ({ global, vectorInspectionReducers: { blockSummary } },
   fontSize: global.ui.fontSize,
 });
 
-const mapDispatchToProps = {
-  // getBlockSummaryListAction,
-  // filterBlockSummaryAction,
-};
+const mapDispatchToProps = {};
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(withRouter(BlockSummaryDetail));
+export default connect(mapStateToProps, mapDispatchToProps)(withRouter(BlockSummaryDetail));
