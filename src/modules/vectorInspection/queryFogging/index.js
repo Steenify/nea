@@ -140,13 +140,13 @@ const QueryFogging = props => {
     getFoggingListAction().then(() => {
       if (filterRef) filterRef.current.onClear();
     });
-  }, []);
+  }, [getFoggingListAction]);
 
   useEffect(() => {
     filterQueryFoggingAction({
       sortValue,
       searchType,
-      searchText,
+      debounceSearchText,
       filterValue,
       datePickerValue,
     });

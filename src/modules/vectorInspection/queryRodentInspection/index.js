@@ -138,13 +138,13 @@ const QueryRodentInspection = props => {
     getRodentInspectionListAction().then(() => {
       if (filterRef) filterRef.current.onClear();
     });
-  }, []);
+  }, [getRodentInspectionListAction]);
 
   useEffect(() => {
     filterQueryRodentInspectionAction({
       sortValue,
       searchType,
-      searchText,
+      debounceSearchText,
       datePickerValue,
       filterValue,
     });

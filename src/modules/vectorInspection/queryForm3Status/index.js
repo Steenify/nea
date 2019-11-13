@@ -99,13 +99,13 @@ const QueryForm3Status = props => {
     getQueryForm3StatusAction().then(() => {
       if (filterRef) filterRef.current.onClear();
     });
-  }, []);
+  }, [getQueryForm3StatusAction]);
 
   useEffect(() => {
     queryForm3StatusFilterAction({
       sortValue,
       searchType,
-      searchText,
+      debounceSearchText,
       filterValue,
       datePickerValue,
     });

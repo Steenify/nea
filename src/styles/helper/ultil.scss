@@ -1998,10 +1998,10 @@ h3 {
 	height: 48px !important;
 }
 
-.rc-time-picker-clear {
+.rc-time-picker-clear,
+.rc-time-picker-clear:hover {
 	display: flex;
 	align-items: center;
 	height: 48px !important;
 	line-height: 20px !important;
-	top: 0 !important;
 }

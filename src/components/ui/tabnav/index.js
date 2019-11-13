@@ -16,7 +16,7 @@ class TabNav extends Component {
         {menu.map((menu, index) => (
           <NavItem key={`tab_nav_${index + 1}`}>
             <NavLink
-              className={activeTab === index.toString() ? 'active' : ''}
+              className={`${className} ${activeTab === index.toString() ? 'active' : ''}`}
               onClick={() => {
                 onToggleTab(index.toString());
               }}

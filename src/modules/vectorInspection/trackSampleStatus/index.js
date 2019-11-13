@@ -131,16 +131,16 @@ const TrackSampleStatus = props => {
     }).then(() => {
       if (filterRef) filterRef.current.onClear();
     });
-  }, []);
+  }, [getTrackListingAction]);
 
   useEffect(() => {
     getTrackListingFilterAction({
       sortValue,
       searchType,
-      searchText,
+      debounceSearchText,
       filterValue,
     });
-  }, [debounceSearchText, searchType, sortValue, filterValue]);
+  }, [debounceSearchText, searchType, sortValue, filterValue, getTrackListingFilterAction]);
 
   return (
     <>

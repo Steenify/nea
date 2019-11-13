@@ -102,7 +102,7 @@ const QueryRodentInspectionDetail = props => {
     if (rccId) {
       getRodentInspectionDetailAction({ rccId });
     }
-  }, []);
+  }, [getRodentInspectionDetailAction, rccId]);
 
   const handleBack = () => {
     history.goBack();
@@ -117,9 +117,7 @@ const QueryRodentInspectionDetail = props => {
           <BreadCrumb page="Detail" parent="Query Rodent Inspection" />
           <div className="paddingBottom50">
             <div className="go-back">
-              <a href="#" onClick={handleBack}>
-                RCCID: {rccId}
-              </a>
+              <a onClick={handleBack}>RCCID: {rccId}</a>
             </div>
             <div className="tabsContainer" style={{ fontSize: `${fontSize}px` }}>
               <DataTable data={filteredList || []} columns={columns} />
