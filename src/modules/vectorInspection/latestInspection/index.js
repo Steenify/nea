@@ -86,13 +86,13 @@ const LatestInspection = props => {
     getLatestInspectionListingAction().then(() => {
       if (filterRef) filterRef.current.onClear();
     });
-  }, []);
+  }, [getLatestInspectionListingAction]);
 
   useEffect(() => {
     latestInspectionListingFilterAction({
       sortValue,
       searchType,
-      searchText,
+      debounceSearchText,
       filterValue,
     });
   }, [debounceSearchText, searchType, sortValue, filterValue, latestInspectionListingFilterAction]);

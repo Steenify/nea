@@ -76,7 +76,7 @@ class FormDetail extends Component {
             {isDetailLoaded && (
               <div className="paddingBottom50">
                 <div className="go-back">
-                  <a href="#" onClick={this.handleBack}>
+                  <a onClick={this.handleBack}>
                     Inspection ID: {formDetail && formDetail.info && formDetail.info.inspectionId}
                   </a>
                 </div>

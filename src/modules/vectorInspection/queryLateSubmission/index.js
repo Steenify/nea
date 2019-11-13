@@ -127,13 +127,13 @@ const QueryLateSubmission = props => {
     getLateSubmissionListAction().then(() => {
       if (filterRef) filterRef.current.onClear();
     });
-  }, []);
+  }, [getLateSubmissionListAction]);
 
   useEffect(() => {
     filterLateSubmissionAction({
       sortValue,
       searchType,
-      searchText,
+      debounceSearchText,
       filterValue,
       datePickerValue,
     });

@@ -47,7 +47,7 @@ const OfficerSof = props => {
     if (isEditing != null) {
       setIsEditing(isEditing);
     }
-  }, []);
+  }, [getSOFDetailAction, resetSOFDetailAction, search]);
 
   const validate = values => {
     // Officer Info

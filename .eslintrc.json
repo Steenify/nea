@@ -21,7 +21,7 @@
     "arrow-parens": "off",
     "object-curly-newline": "off",
     "jsx-a11y/label-has-associated-control": "off",
-    "jsx-a11y/anchor-is-valid": "off",
+    "jsx-a11y/anchor-is-valid": 0,
     "react/jsx-one-expression-per-line": "off",
     "no-nested-ternary": "off",
     "jsx-a11y/no-noninteractive-element-interactions": "off",

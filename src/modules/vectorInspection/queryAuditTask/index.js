@@ -154,13 +154,13 @@ const QueryAuditTask = props => {
     getAuditTaskListAction().then(() => {
       if (filterRef) filterRef.current.onClear();
     });
-  }, []);
+  }, [getAuditTaskListAction]);
 
   useEffect(() => {
     filterAuditTaskAction({
       sortValue,
       searchType,
-      searchText,
+      debounceSearchText,
       filterValue,
       datePickerValue,
     });

@@ -44,7 +44,7 @@ const OfficerWorkspace = props => {
   useEffect(() => {
     document.title = 'NEA | My Workspace';
     getPendingSOFListingAction();
-  }, []);
+  }, [getPendingSOFListingAction]);
 
   const getTrProps = (state, rowInfo) => {
     if (rowInfo && rowInfo.row) {

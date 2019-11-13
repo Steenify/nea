@@ -3,29 +3,29 @@ import { request } from 'utils/request';
 const VECTOR_INSPECTION_API = {
   QUERY_FORM3_STATUS: '',
   GET_LATEST_INSPECTION_LISTING: '',
-  GET_RODENT_INSPECTION_LISTING: '/inspmgmt/query/rodentinspections',
-  GET_GROUND_SURVEILLANCE_LISTING: '/inspmgmt/ground/surveillanceforredcluster',
-  GET_GROUND_SURVEILLANCE_DETAIL: '/inspmgmt/ground/surveillanceforredcluster/details',
-  GET_QUERY_INSPECTION_FORM_STATUSES: '/vcs2/app/inspmgmt/queryinspectionform/listing',
-  GET_QUERY_INSPECTION_FORM_DETAIL: '/vcs2/app/inspmgmt/queryinspectionform/detail',
-  GET_DEPOSIT_LISTING: '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/sample/deposit/listing',
-  GET_SEND_LISTING: '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/sample/send/listing',
+  GET_RODENT_INSPECTION_LISTING: '/inspMgmt/query/rodentInspections',
+  GET_GROUND_SURVEILLANCE_LISTING: '/inspMgmt/ground/surveillanceForRedCluster',
+  GET_GROUND_SURVEILLANCE_DETAIL: '/inspMgmt/ground/surveillanceForRedCluster/Details',
+  GET_QUERY_INSPECTION_FORM_STATUSES: '/vcs2/app/inspMgmt/queryInspectionForm/listing',
+  GET_QUERY_INSPECTION_FORM_DETAIL: '/vcs2/app/inspMgmt/queryInspectionForm/detail',
+  GET_DEPOSIT_LISTING: '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspMgmt/sample/deposit/listing',
+  GET_SEND_LISTING: '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspMgmt/sample/send/listing',
   VALIDATE_BARCODE_DEPOSIT:
-    '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/sample/deposit/validatebarcode',
+    '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspMgmt/sample/deposit/validateBarcode',
   VALIDATE_BARCODE_SEND:
-    '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/sample/send/validatebarcode',
-  SUBMIT_DEPOSIT: '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/sample/deposit/submit',
-  SUBMIT_SEND: '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/sample/send/submit',
-  GET_PENDING_SOF_LISTING: '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/sof/listing',
-  GET_SOF_DETAIL: '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/sof/detail',
-  GET_TRACK_LISTING: '/inspmgmt/sample/track/listing',
-  GET_BLOCK_SUMMARY_LISTING: '/inspmgmt/blocksummary/listing',
+    '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspMgmt/sample/send/validateBarcode',
+  SUBMIT_DEPOSIT: '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspMgmt/sample/deposit/submit',
+  SUBMIT_SEND: '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspMgmt/sample/send/submit',
+  GET_PENDING_SOF_LISTING: '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspMgmt/sof/listing',
+  GET_SOF_DETAIL: '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspMgmt/sof/detail',
+  GET_TRACK_LISTING: '/inspMgmt/sample/track/listing',
+  GET_BLOCK_SUMMARY_LISTING: '/inspMgmt/blockSummary/listing',
 };
 
 export const getQueryForm3StatusService = (data = {}) =>
   request({
     host:
-      'https://virtserver.swaggerhub.com/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/ground/surveillanceforredcluster',
+      'https://virtserver.swaggerhub.com/starhub-nea-vcs2/api-documentation/InspectionManagement/inspMgmt/ground/surveillanceForRedCluster',
     // url: VECTOR_INSPECTION_API.GET_GROUND_SURVEILLANCE_LISTING,
     method: 'GET',
     data,
@@ -35,7 +35,7 @@ export const getQueryForm3StatusService = (data = {}) =>
 export const getLatestInspectionListingService = (data = {}) =>
   request({
     host:
-      'https://virtserver.swaggerhub.com/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/ground/surveillanceforredcluster',
+      'https://virtserver.swaggerhub.com/starhub-nea-vcs2/api-documentation/InspectionManagement/inspMgmt/ground/surveillanceForRedCluster',
     // url: VECTOR_INSPECTION_API.GET_GROUND_SURVEILLANCE_LISTING,
     method: 'GET',
     data,
@@ -49,7 +49,7 @@ export const getGroundSurveillanceDetailService = (
 ) =>
   request({
     host:
-      'https://virtserver.swaggerhub.com/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/ground/surveillanceforredcluster/details?rccId=16003',
+      'https://virtserver.swaggerhub.com/starhub-nea-vcs2/api-documentation/InspectionManagement/inspMgmt/ground/surveillanceForRedCluster/details?rccId=16003',
     // url: VECTOR_INSPECTION_API.GET_GROUND_SURVEILLANCE_DETAIL,
     method: 'POST',
     data,
@@ -59,7 +59,7 @@ export const getGroundSurveillanceDetailService = (
 export const getGroundSurveillanceListingService = (data = {}) =>
   request({
     host:
-      'https://virtserver.swaggerhub.com/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/ground/surveillanceforredcluster',
+      'https://virtserver.swaggerhub.com/starhub-nea-vcs2/api-documentation/InspectionManagement/inspMgmt/ground/surveillanceForRedCluster',
     // url: VECTOR_INSPECTION_API.GET_GROUND_SURVEILLANCE_LISTING,
     method: 'GET',
     data,
@@ -216,7 +216,7 @@ export const getBlockSummaryList = data =>
 export const getBlockChartData = (data = {}) =>
   request({
     host:
-      'https://virtserver.swaggerhub.com/starhub-nea-vcs2/api-documentation/InspectionManagement/inspmgmt/blocksummary/block/blockchart/view',
+      'https://virtserver.swaggerhub.com/starhub-nea-vcs2/api-documentation/InspectionManagement/inspMgmt/blockSummary/block/blockChart/view',
     url: '',
     method: 'POST',
     data,

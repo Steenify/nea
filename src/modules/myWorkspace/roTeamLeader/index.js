@@ -231,7 +231,14 @@ const MyWorkspace = ({
     getRodentShowCauseListAction();
     getFoggingExpiredTaskListAction();
     getFoggingRecommendationListAction();
-  }, []);
+  }, [
+    getFoggingExpiredTaskListAction,
+    getRodentShowCauseListAction,
+    getInspectionRequestListAction,
+    getInspectionForm3ListAction,
+    getRodentExpiredTaskListAction,
+    getFoggingRecommendationListAction,
+  ]);
 
   const entryRequestTrProps = (state, rowInfo) => {
     return {
