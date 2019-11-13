@@ -13,6 +13,8 @@ import DateRangePickerSelect from 'components/common/dateRangPickerSelect';
 import Filter, { FilterType } from 'components/common/filter';
 import InPageLoading from 'components/common/inPageLoading';
 
+import { getFilterArrayOfListForKey } from 'utils';
+
 import { queryForm3StatusFilterAction, getQueryForm3StatusAction, defaultFilterValue } from './action';
 
 const searchData = [
@@ -80,7 +82,6 @@ const QueryForm3Status = props => {
     getQueryForm3StatusAction,
     queryForm3StatusFilterAction,
     fontSize,
-    history,
     ui: { isLoading },
     data: { filteredList, list },
   } = props;
@@ -105,7 +106,7 @@ const QueryForm3Status = props => {
     queryForm3StatusFilterAction({
       sortValue,
       searchType,
-      debounceSearchText,
+      searchText: debounceSearchText,
       filterValue,
       datePickerValue,
     });
@@ -122,7 +123,7 @@ const QueryForm3Status = props => {
       type: FilterType.SEARCH,
       id: 'form3Status',
       title: 'Status',
-      values: Array.from(new Set(list.map(item => item.form3Status))),
+      values: getFilterArrayOfListForKey(list, 'form3Status'),
     },
   ];
 

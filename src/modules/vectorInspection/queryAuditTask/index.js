@@ -172,7 +172,7 @@ const QueryAuditTask = props => {
     filterAuditTaskAction({
       sortValue,
       searchType,
-      debounceSearchText,
+      searchText: debounceSearchText,
       filterValue,
       datePickerValue,
     });
@@ -241,4 +241,7 @@ const mapDispatchToProps = {
   filterAuditTaskAction,
 };
 
-export default connect(mapStateToProps, mapDispatchToProps)(withRouter(QueryAuditTask));
+export default connect(
+  mapStateToProps,
+  mapDispatchToProps,
+)(withRouter(QueryAuditTask));

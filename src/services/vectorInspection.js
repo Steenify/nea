@@ -1,69 +1,34 @@
 import { request } from 'utils/request';
+import { API_URLS, hostConfigs } from 'constants/index';
 
-const VECTOR_INSPECTION_API = {
-  QUERY_FORM3_STATUS: '',
-  GET_LATEST_INSPECTION_LISTING: '',
-  GET_RODENT_INSPECTION_LISTING: '/inspMgmt/query/rodentInspections',
-  GET_GROUND_SURVEILLANCE_LISTING: '/inspMgmt/ground/surveillanceForRedCluster',
-  GET_GROUND_SURVEILLANCE_DETAIL: '/inspMgmt/ground/surveillanceForRedCluster/Details',
-  GET_QUERY_INSPECTION_FORM_STATUSES: '/vcs2/app/inspMgmt/queryInspectionForm/listing',
-  GET_QUERY_INSPECTION_FORM_DETAIL: '/vcs2/app/inspMgmt/queryInspectionForm/detail',
-  GET_DEPOSIT_LISTING: '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspMgmt/sample/deposit/listing',
-  GET_SEND_LISTING: '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspMgmt/sample/send/listing',
-  VALIDATE_BARCODE_DEPOSIT:
-    '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspMgmt/sample/deposit/validateBarcode',
-  VALIDATE_BARCODE_SEND:
-    '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspMgmt/sample/send/validateBarcode',
-  SUBMIT_DEPOSIT: '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspMgmt/sample/deposit/submit',
-  SUBMIT_SEND: '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspMgmt/sample/send/submit',
-  GET_PENDING_SOF_LISTING: '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspMgmt/sof/listing',
-  GET_SOF_DETAIL: '/starhub-nea-vcs2/api-documentation/InspectionManagement/inspMgmt/sof/detail',
-  GET_TRACK_LISTING: '/inspMgmt/sample/track/listing',
-  GET_BLOCK_SUMMARY_LISTING: '/inspMgmt/blockSummary/listing',
-};
+const { VECTOR_INSPECTION } = API_URLS;
 
 export const getQueryForm3StatusService = (data = {}) =>
   request({
-    host:
-      'https://virtserver.swaggerhub.com/starhub-nea-vcs2/api-documentation/InspectionManagement/inspMgmt/ground/surveillanceForRedCluster',
-    // url: VECTOR_INSPECTION_API.GET_GROUND_SURVEILLANCE_LISTING,
-    method: 'GET',
+    host: hostConfigs.swagger.HostAPI,
     data,
-    functionName: 'something',
+    ...VECTOR_INSPECTION.QUERY_FORM3_STATUS,
   });
 
 export const getLatestInspectionListingService = (data = {}) =>
   request({
-    host:
-      'https://virtserver.swaggerhub.com/starhub-nea-vcs2/api-documentation/InspectionManagement/inspMgmt/ground/surveillanceForRedCluster',
-    // url: VECTOR_INSPECTION_API.GET_GROUND_SURVEILLANCE_LISTING,
-    method: 'GET',
+    host: hostConfigs.swagger.HostAPI,
     data,
-    functionName: 'something',
+    ...VECTOR_INSPECTION.GET_LATEST_INSPECTION_LISTING,
   });
 
-export const getGroundSurveillanceDetailService = (
-  data = {
-    rccId: '16003',
-  },
-) =>
+export const getGroundSurveillanceDetailService = (data = { rccId: '16003' }) =>
   request({
-    host:
-      'https://virtserver.swaggerhub.com/starhub-nea-vcs2/api-documentation/InspectionManagement/inspMgmt/ground/surveillanceForRedCluster/details?rccId=16003',
-    // url: VECTOR_INSPECTION_API.GET_GROUND_SURVEILLANCE_DETAIL,
-    method: 'POST',
+    host: hostConfigs.swagger.HostAPI,
     data,
-    functionName: 'groundSurveillanceForRedClusterDetail',
+    ...VECTOR_INSPECTION.GET_GROUND_SURVEILLANCE_DETAIL,
   });
 
 export const getGroundSurveillanceListingService = (data = {}) =>
   request({
-    host:
-      'https://virtserver.swaggerhub.com/starhub-nea-vcs2/api-documentation/InspectionManagement/inspMgmt/ground/surveillanceForRedCluster',
-    // url: VECTOR_INSPECTION_API.GET_GROUND_SURVEILLANCE_LISTING,
-    method: 'GET',
+    host: hostConfigs.swagger.HostAPI,
     data,
-    functionName: 'groundSurveillanceForRedCluster',
+    ...VECTOR_INSPECTION.GET_GROUND_SURVEILLANCE_LISTING,
   });
 
 export const getQueryInspectionFormDetail = (
@@ -76,52 +41,40 @@ export const getQueryInspectionFormDetail = (
   },
 ) =>
   request({
-    url: VECTOR_INSPECTION_API.GET_QUERY_INSPECTION_FORM_DETAIL,
-    method: 'POST',
     data,
-    functionName: 'viewQueryInspectionFormDetail',
+    ...VECTOR_INSPECTION.GET_QUERY_INSPECTION_FORM_DETAIL,
   });
 
-export const getQueryInspectionFormStatuses = (
-  data = {
-    roCdList: ['string'],
-  },
-) =>
+export const getQueryInspectionFormStatuses = (data = { roCdList: ['string'] }) =>
   request({
-    url: VECTOR_INSPECTION_API.GET_QUERY_INSPECTION_FORM_STATUSES,
-    method: 'POST',
     data,
-    functionName: 'listQueryInspectionForm',
+    ...VECTOR_INSPECTION.GET_QUERY_INSPECTION_FORM_STATUSES,
   });
 
 export const getDepositListingService = () =>
   request({
-    host: 'https://virtserver.swaggerhub.com',
-    url: VECTOR_INSPECTION_API.GET_DEPOSIT_LISTING,
-    method: 'GET',
+    host: hostConfigs.swagger.HostAPI,
+    ...VECTOR_INSPECTION.GET_DEPOSIT_LISTING,
   });
 
 export const getSendListingService = () =>
   request({
-    host: 'https://virtserver.swaggerhub.com',
-    url: VECTOR_INSPECTION_API.GET_SEND_LISTING,
-    method: 'GET',
+    host: hostConfigs.swagger.HostAPI,
+    ...VECTOR_INSPECTION.GET_SEND_LISTING,
   });
 
 export const validateBarcodeDepositService = (data = { barcodeId: 'string' }) =>
   request({
-    host: 'https://virtserver.swaggerhub.com',
-    url: VECTOR_INSPECTION_API.VALIDATE_BARCODE_DEPOSIT,
-    method: 'GET',
-    params: data,
+    data,
+    host: hostConfigs.swagger.HostAPI,
+    ...VECTOR_INSPECTION.VALIDATE_BARCODE_DEPOSIT,
   });
 
 export const validateBarcodeSendService = (data = { barcodeId: 'string' }) =>
   request({
-    host: 'https://virtserver.swaggerhub.com',
-    url: VECTOR_INSPECTION_API.VALIDATE_BARCODE_SEND,
-    method: 'GET',
-    params: data,
+    data,
+    host: hostConfigs.swagger.HostAPI,
+    ...VECTOR_INSPECTION.VALIDATE_BARCODE_SEND,
   });
 
 export const submitDepositService = (
@@ -137,10 +90,9 @@ export const submitDepositService = (
   },
 ) =>
   request({
-    host: 'https://virtserver.swaggerhub.com',
-    url: VECTOR_INSPECTION_API.SUBMIT_DEPOSIT,
-    method: 'POST',
     data,
+    host: hostConfigs.swagger.HostAPI,
+    ...VECTOR_INSPECTION.SUBMIT_DEPOSIT,
   });
 
 export const submitSendService = (
@@ -156,75 +108,52 @@ export const submitSendService = (
   },
 ) =>
   request({
-    host: 'https://virtserver.swaggerhub.com',
-    url: VECTOR_INSPECTION_API.SUBMIT_SEND,
-    method: 'POST',
     data,
+    host: hostConfigs.swagger.HostAPI,
+    ...VECTOR_INSPECTION.SUBMIT_SEND,
   });
 
 export const getPendingSOFListingService = () =>
   request({
-    host: 'https://virtserver.swaggerhub.com',
-    url: VECTOR_INSPECTION_API.GET_PENDING_SOF_LISTING,
-    method: 'GET',
+    host: hostConfigs.swagger.HostAPI,
+    ...VECTOR_INSPECTION.GET_PENDING_SOF_LISTING,
   });
 
 export const getSOFDetailService = data =>
   request({
-    host: 'https://virtserver.swaggerhub.com',
-    url: VECTOR_INSPECTION_API.GET_SOF_DETAIL,
-    method: 'POST',
     data,
+    host: hostConfigs.swagger.HostAPI,
+    ...VECTOR_INSPECTION.GET_SOF_DETAIL,
   });
 
 export const getRodentInspectionList = () =>
   request({
-    host: 'https://virtserver.swaggerhub.com/starhub-nea-vcs2/api-documentation/InspectionManagement',
-    url: VECTOR_INSPECTION_API.GET_RODENT_INSPECTION_LISTING,
-    method: 'GET',
-  });
-
-export const getFoggingList = () =>
-  request({
-    host: 'https://virtserver.swaggerhub.com',
-    url: VECTOR_INSPECTION_API.GET_PENDING_SOF_LISTING,
-    method: 'GET',
-  });
-
-export const getAuditTaskList = () =>
-  request({
-    host: 'https://virtserver.swaggerhub.com',
-    url: VECTOR_INSPECTION_API.GET_PENDING_SOF_LISTING,
-    method: 'GET',
-  });
-
-export const getLateSubmissionList = () =>
-  request({
-    host: 'https://virtserver.swaggerhub.com',
-    url: VECTOR_INSPECTION_API.GET_PENDING_SOF_LISTING,
-    method: 'GET',
+    host: hostConfigs.swagger.HostAPI,
+    ...VECTOR_INSPECTION.GET_RODENT_INSPECTION_LISTING,
   });
 
 export const getBlockSummaryList = data =>
   request({
-    host: 'https://virtserver.swaggerhub.com/starhub-nea-vcs2/api-documentation/InspectionManagement',
-    url: VECTOR_INSPECTION_API.GET_BLOCK_SUMMARY_LISTING,
-    method: 'POST',
+    host: hostConfigs.swagger.HostAPI,
     data,
+    ...VECTOR_INSPECTION.GET_BLOCK_SUMMARY_LISTING,
   });
 
 export const getBlockChartData = (data = {}) =>
   request({
-    host:
-      'https://virtserver.swaggerhub.com/starhub-nea-vcs2/api-documentation/InspectionManagement/inspMgmt/blockSummary/block/blockChart',
-    url: '',
-    method: 'POST',
+    host: hostConfigs.swagger.HostAPI,
     data,
+    ...VECTOR_INSPECTION.BLOCK_SUMMARY_BLOCK_BLOCK_CHART,
   });
 
-export const getTrackListingService = () =>
+export const getTrackListingService = (data = { startDate: 'string', endDate: 'string' }) =>
   request({
-    url: VECTOR_INSPECTION_API.GET_TRACK_LISTING,
-    method: 'GET',
-    functionName: 'listTrackSample',
+    data,
+    ...VECTOR_INSPECTION.SAMPLE_TRACK_LISTING,
+  });
+
+export const saveUrgentSampleService = data =>
+  request({
+    data,
+    ...VECTOR_INSPECTION.SAMPLE_TRACK_SAVE_URGENT,
   });

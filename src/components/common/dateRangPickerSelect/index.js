@@ -16,13 +16,14 @@ import './style.scss';
 class DateRangePickerSelect extends Component {
   constructor(props) {
     super(props);
-    const { selectData } = this.props;
+    const { selectData, data } = this.props;
     this.state = {
       startDate: null,
       endDate: null,
       selectedValue: selectData && selectData.length > 0 ? selectData[0].value : '',
       focusedInput: 'startDate',
       open: false,
+      ...(data || {}),
     };
   }
 
@@ -156,12 +157,12 @@ class DateRangePickerSelect extends Component {
 
             <div className="filterBtnsCont clearfix">
               <div className="filterBtns">
-                <a href="#" className="btn btn-pri" onClick={this.onApply}>
+                <a className="btn btn-pri" onClick={this.onApply}>
                   Apply
                 </a>
               </div>
               <div className="filterBtns">
-                <a href="#" className="btn btn-sec" onClick={this.onClear}>
+                <a className="btn btn-sec" onClick={this.onClear}>
                   Reset
                 </a>
               </div>

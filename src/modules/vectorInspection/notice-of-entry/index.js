@@ -17,7 +17,7 @@ const NoticeOfEntry = ({}) => {
         <div className="contentWrapper">
           <Breadcrumb />
           <div className="go-back">
-            <a href="#">Back to Section 35: Notice to Enter Premises</a>
+            <a className="cursor-pointer">Back to Section 35: Notice to Enter Premises</a>
           </div>
           <div className="mainBox">
             <div className="row paddingBottom20">

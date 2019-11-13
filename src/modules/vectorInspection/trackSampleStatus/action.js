@@ -1,10 +1,14 @@
 import { actionCreator, filterFunc, actionTryCatchCreator } from 'utils';
-import { getTrackListingService } from 'services/vectorInspection';
+import { getTrackListingService, saveUrgentSampleService } from 'services/vectorInspection';
+import moment from 'moment';
 
 export const defaultFilterValue = {
   searchText: '',
-  searchType: 'all',
-  datePickerValue: null,
+  searchType: 'inspectionId',
+  datePickerValue: {
+    startDate: moment().subtract(30, 'days'),
+    endDate: moment(),
+  },
   filterValue: null,
   sortValue: {
     id: 'inspectionDate',
@@ -49,4 +53,22 @@ export const getTrackListingAction = params => async dispatch => {
   };
 
   await actionTryCatchCreator(getTrackListingService(params), onPending, onSuccess, onError);
+};
+
+export const VECTOR_INSPECTION_SAMPLE_TRACK_SAVE_URGENT = actionCreator('VECTOR_INSPECTION_SAMPLE_TRACK_SAVE_URGENT');
+export const saveUrgentAction = params => async dispatch => {
+  const onPending = () => {
+    dispatch({ type: VECTOR_INSPECTION_SAMPLE_TRACK_SAVE_URGENT.PENDING });
+  };
+  const onSuccess = data => {
+    dispatch({
+      type: VECTOR_INSPECTION_SAMPLE_TRACK_SAVE_URGENT.SUCCESS,
+      payload: data,
+    });
+  };
+  const onError = error => {
+    dispatch({ type: VECTOR_INSPECTION_SAMPLE_TRACK_SAVE_URGENT.ERROR, payload: error });
+  };
+
+  await actionTryCatchCreator(saveUrgentSampleService(params), onPending, onSuccess, onError);
 };

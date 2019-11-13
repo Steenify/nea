@@ -36,7 +36,7 @@ class LatestInspection1 extends Component {
           <div className="contentWrapper">
             <Breadcrumb />
             <div className="go-back">
-              <a href="#" onClick={this.handleBack}>
+              <a className="cursor-pointer" onClick={this.handleBack}>
                 Back to Insert Call Letter
               </a>
             </div>

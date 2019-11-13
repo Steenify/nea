@@ -13,6 +13,8 @@ import DateRangePickerSelect from 'components/common/dateRangPickerSelect';
 import Filter, { FilterType } from 'components/common/filter';
 import InPageLoading from 'components/common/inPageLoading';
 
+import { getFilterArrayOfListForKey } from 'utils';
+
 import { filterQueryRodentInspectionAction, getRodentInspectionListAction, defaultFilterValue } from './action';
 
 const searchData = [
@@ -144,7 +146,7 @@ const QueryRodentInspection = props => {
     filterQueryRodentInspectionAction({
       sortValue,
       searchType,
-      debounceSearchText,
+      searchText: debounceSearchText,
       datePickerValue,
       filterValue,
     });
@@ -161,66 +163,49 @@ const QueryRodentInspection = props => {
       type: FilterType.SEARCH,
       id: 'division',
       title: 'Division',
-      values: Array.from(new Set(list.map(item => item.division))),
+      values: getFilterArrayOfListForKey(list, 'division'),
     },
     {
       type: FilterType.SELECT,
       id: 'inspectionType',
       title: 'Inspection Type',
-      // values: ['PM', 'GR', 'TC', 'CS'],
-      values: Array.from(new Set(list.map(item => item.inspectionType))),
+      values: getFilterArrayOfListForKey(list, 'inspectionType'),
     },
     {
       type: FilterType.SELECT,
       id: 'premiseType',
       title: 'Premise Type',
-      // values: ['Market', 'Food centre', 'Vacant', 'FLat', 'Forested area (FO)', 'Bin center'],
-      values: Array.from(new Set(list.map(item => item.premiseType))),
+      values: getFilterArrayOfListForKey(list, 'premiseType'),
     },
     {
       type: FilterType.SEARCH,
       id: 'landOwner',
       title: 'Land Owner',
-      // values: ['SAF', 'Landowner 1', 'Landowner 2'],
-      values: Array.from(new Set(list.map(item => item.landOwner))),
+      values: getFilterArrayOfListForKey(list, 'landOwner'),
     },
     {
       type: FilterType.SELECT,
       id: 'tcInspectionType',
       title: 'TC Inspection Type',
-      // values: ['NA', 'TC', 'TC Inspection 1', 'TC Inspection 2'],
-      values: Array.from(new Set(list.map(item => item.tcInspectionType))),
+      values: getFilterArrayOfListForKey(list, 'tcInspectionType'),
     },
     {
       type: FilterType.SELECT,
       id: 'signsOfInfestation',
       title: 'Signs of Infestation',
-      // values: [
-      //   'Dropping',
-      //   'Old Glueboards',
-      //   'Rub Marks',
-      //   'Gnaw Marks',
-      //   'Footprints',
-      //   'Live Rat',
-      //   'Dead Rat',
-      //   'Defect',
-      //   'Burrow',
-      // ],
-      values: Array.from(new Set(list.map(item => item.signsOfInfestation))),
+      values: getFilterArrayOfListForKey(list, 'signsOfInfestation'),
     },
     {
       type: FilterType.SELECT,
       id: 'breedingHabitats',
       title: 'Breeding Habitats',
-      // values: ['Side of stall', 'Behind stall', 'Above stall', 'Dish washing area'],
-      values: Array.from(new Set(list.map(item => item.breedingHabitats))),
+      values: getFilterArrayOfListForKey(list, 'breedingHabitats'),
     },
     {
       type: FilterType.SELECT,
       id: 'preventiveMeasures',
       title: 'Preventive Measures',
-      // values: ['Burrow sealed', 'Burrow treatment', 'Burrow treated'],
-      values: Array.from(new Set(list.map(item => item.preventiveMeasures))),
+      values: getFilterArrayOfListForKey(list, 'preventiveMeasures'),
     },
   ];
 

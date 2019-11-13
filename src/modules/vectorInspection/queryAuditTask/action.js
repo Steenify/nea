@@ -1,4 +1,4 @@
-import { getAuditTaskList } from 'services/vectorInspection';
+import { getAuditTaskList } from 'services/rodentAudit';
 import { actionCreator, sortFunc, filterFunc, actionTryCatchCreator } from 'utils';
 
 export const defaultFilterValue = {

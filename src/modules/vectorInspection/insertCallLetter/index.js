@@ -38,7 +38,7 @@ const InsertCallLetter = props => {
         <div className="contentWrapper">
           <Breadcrumb />
           <div className="go-back">
-            <a href="#">Back to Insert Call Letter</a>
+            <a className="cursor-pointer">Back to Insert Call Letter</a>
           </div>
           <div className="mainBox">
             <div className="row paddingBottom20">

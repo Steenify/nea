@@ -1,3 +1,4 @@
+/* eslint-disable react/jsx-wrap-multilines */
 import React, { useState, useEffect, useRef } from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'react-router-dom';
@@ -9,13 +10,17 @@ import Breadcrumb from 'components/ui/breadcrumb';
 import SearchBox from 'components/common/searchBox';
 import Sort from 'components/common/sort';
 import Filter, { FilterType } from 'components/common/filter';
+import DateRangePickerSelect from 'components/common/dateRangPickerSelect';
 import DataTable from 'components/common/data-table';
 import InPageLoading from 'components/common/inPageLoading';
+import CustomModal from 'components/common/modal';
 import Footer from 'components/ui/footer';
+
+import { dateFormatString, getFilterArrayOfListForKey } from 'utils';
 
 import './style.scss';
 
-import { getTrackListingAction, getTrackListingFilterAction, defaultFilterValue } from './action';
+import { getTrackListingAction, getTrackListingFilterAction, saveUrgentAction, defaultFilterValue } from './action';
 
 const searchData = [
   {
@@ -32,73 +37,14 @@ const searchData = [
   },
   {
     label: 'RO Officer',
-    value: 'roOfficer',
+    value: 'depositorName',
   },
 ];
 
-const columns = [
+const dateSelectData = [
   {
-    Header: 'Breeding Detection',
-    accessor: 'breedingDetectionDateTime',
-  },
-  {
-    Header: 'Inspection ID',
-    accessor: 'inspectionId',
-  },
-  {
-    Header: 'Barcode ID',
-    accessor: 'barcodeId',
-    Cell: cellInfo => (
-      <a href="#" className="text-blue" onClick={() => this.navigateToDetail(cellInfo.row.barcodeId)}>
-        {cellInfo.row.barcodeId}
-      </a>
-    ),
-  },
-  {
-    Header: 'Sample ID',
-    accessor: 'sampleId',
-  },
-  {
-    Header: 'Deposited by',
-    accessor: 'depositorName',
-  },
-  {
-    Header: 'Sender Name',
-    accessor: 'senderName',
-  },
-  {
-    Header: 'Sent as at',
-    accessor: 'sendDateTime',
-  },
-  {
-    Header: 'Received by EHI as at',
-    accessor: 'receivedDateTime',
-  },
-  {
-    Header: 'Identification Status',
-    accessor: 'sampleStatusDesc',
-  },
-];
-
-const filterData = [
-  {
-    type: FilterType.SELECT,
-    title: 'Sample Status',
-    id: 'receivedDateTime',
-    values: [
-      'Collected by Officer',
-      'Deposited by Officer',
-      'Rejected by Sender',
-      'Sent to EHI',
-      'Received by EHI',
-      'Rejected by EHI',
-    ],
-  },
-  {
-    type: FilterType.SELECT,
-    title: 'Identification Status',
-    id: 'sampleStatusDesc',
-    values: ['ID Pending', 'ID Completed'],
+    label: 'Date and Time Collected',
+    value: 'breedingDetectionDateTime',
   },
 ];
 
@@ -106,41 +52,201 @@ const TrackSampleStatus = props => {
   const {
     getTrackListingAction,
     getTrackListingFilterAction,
+    saveUrgentAction,
     global: {
       ui: { fontSize },
     },
     trackStatus: {
       ui: { isLoading },
-      data: { filteredSamples },
+      data: { filteredSamples, samples },
     },
+    history,
   } = props;
 
   const [sortValue, setSortValue] = useState(defaultFilterValue.sortValue);
   const [searchType, setSearchTypeValue] = useState(defaultFilterValue.searchType);
   const [searchText, setSearchTextValue] = useState(defaultFilterValue.searchText);
   const [filterValue, setFilterValue] = useState(defaultFilterValue.filterValue);
+  const [datePickerValue, setDatePickerValue] = useState(defaultFilterValue.datePickerValue);
   const filterRef = useRef(null);
 
   const [debounceSearchText] = useDebounce(searchText, 1000);
 
-  useEffect(() => {
-    document.title = 'NEA | Track Sample Status';
+  const [barcodeIds, setBarcodeIds] = useState([]);
+  const isSelectAll = barcodeIds.length > 0 && barcodeIds.length === filteredSamples.length;
+  const [urgentReason, setUrgentReason] = useState('');
+  const [isModalOpen, toggleModal] = useState(false);
+
+  const getSamples = () => {
     getTrackListingAction({
-      startDate: 'string',
-      endDate: 'string',
+      startDate: datePickerValue.startDate.format(dateFormatString),
+      endDate: datePickerValue.endDate.format(dateFormatString),
     }).then(() => {
       if (filterRef) filterRef.current.onClear();
     });
-  }, [getTrackListingAction]);
+  };
+
+  const saveUrgentSample = () => {
+    setBarcodeIds([]);
+    setUrgentReason('');
+    toggleModal(false);
+    saveUrgentAction({ barcodeIds, urgentReason }).then(() => {
+      getSamples();
+    });
+  };
+
+  useEffect(() => {
+    document.title = 'NEA | Track Sample Status';
+    getSamples();
+  }, []);
 
   useEffect(() => {
     getTrackListingFilterAction({
       sortValue,
       searchType,
-      debounceSearchText,
+      searchText: debounceSearchText,
       filterValue,
     });
   }, [debounceSearchText, searchType, sortValue, filterValue, getTrackListingFilterAction]);
+
+  const getTrProps = (_, rowInfo) => {
+    const props = {};
+    if (rowInfo) {
+      if (rowInfo.row._original.isUrgentCase) {
+        props.className = 'bg-danger';
+      }
+      if (rowInfo.row._original.isPrioritized) {
+        props.className = 'bg-warning';
+      }
+    }
+    return props;
+  };
+
+  const onCheckSample = barcodeId => {
+    const index = barcodeIds.findIndex(id => id === barcodeId);
+    if (index > -1) {
+      barcodeIds.splice(index, 1);
+    } else {
+      barcodeIds.push(barcodeId);
+    }
+    setBarcodeIds([...barcodeIds]);
+  };
+
+  const onCheckAllSample = () => {
+    if (isSelectAll) {
+      filteredSamples.forEach(sample => {
+        const index = barcodeIds.findIndex(id => id === sample.barcodeId);
+        if (index > -1) barcodeIds.splice(index, 1);
+      });
+      setBarcodeIds([...barcodeIds]);
+    } else {
+      filteredSamples.forEach(sample => {
+        const index = barcodeIds.findIndex(id => id === sample.barcodeId);
+        if (index < 0) barcodeIds.push(sample.barcodeId);
+      });
+      setBarcodeIds([...barcodeIds]);
+    }
+  };
+
+  const columns = [
+    {
+      width: 64,
+      Cell: cellInfo => (
+        <div style={{ textAlign: 'center' }}>
+          <div className="custom-control custom-checkbox">
+            <input
+              type="checkbox"
+              className="custom-control-input"
+              id={`custom_search_check__${cellInfo.row.barcodeId}`}
+              checked={barcodeIds.includes(cellInfo.row.barcodeId)}
+              onChange={() => onCheckSample(cellInfo.row.barcodeId)}
+            />
+            <label className="custom-control-label" htmlFor={`custom_search_check__${cellInfo.row.barcodeId}`} />
+          </div>
+        </div>
+      ),
+      Header: () => (
+        <div style={{ textAlign: 'center' }}>
+          <div className="custom-control custom-checkbox">
+            <input
+              type="checkbox"
+              className="custom-control-input"
+              id="custom_search_check_all"
+              checked={isSelectAll}
+              onChange={() => onCheckAllSample()}
+            />
+            <label className="custom-control-label" htmlFor="custom_search_check_all" />
+          </div>
+        </div>
+      ),
+    },
+    {
+      Header: 'Breeding Detection',
+      accessor: 'breedingDetectionDateTime',
+      width: 250,
+    },
+    {
+      Header: 'Inspection ID',
+      accessor: 'inspectionId',
+      Cell: cellInfo => (
+        <a
+          className="text-blue"
+          onClick={() =>
+            history.push(
+              `/vector-inspection/query-inspection-form-status/detail?inspectionId=${cellInfo.row._original.inspectionId}`,
+            )
+          }
+        >
+          {cellInfo.row.inspectionId}
+        </a>
+      ),
+      width: 200,
+    },
+    {
+      Header: 'Barcode ID',
+      accessor: 'barcodeId',
+      width: 200,
+    },
+    {
+      Header: 'Sample ID',
+      accessor: 'sampleId',
+      width: 200,
+    },
+    {
+      Header: 'Deposited by',
+      accessor: 'depositorName',
+      width: 200,
+    },
+    {
+      Header: 'Sender Name',
+      accessor: 'senderName',
+      width: 200,
+    },
+    {
+      Header: 'Sent as at',
+      accessor: 'sendDateTime',
+      width: 250,
+    },
+    {
+      Header: 'Received by EHI as at',
+      accessor: 'receivedDateTime',
+      width: 250,
+    },
+    {
+      Header: 'Identification Status',
+      accessor: 'sampleStatusDesc',
+      width: 250,
+    },
+  ];
+
+  const filterData = [
+    {
+      type: FilterType.SELECT,
+      title: 'Identification Status',
+      id: 'sampleStatusDesc',
+      values: getFilterArrayOfListForKey(samples, 'sampleStatusDesc'),
+    },
+  ];
 
   return (
     <>
@@ -167,6 +273,12 @@ const TrackSampleStatus = props => {
                   setSearchTypeValue(e.target.value);
                 }}
               />
+              <DateRangePickerSelect
+                className="navbar-nav filterWrapper ml-auto"
+                onChange={setDatePickerValue}
+                selectData={dateSelectData}
+                data={datePickerValue}
+              />
               <Filter
                 ref={filterRef}
                 className="navbar-nav filterWrapper"
@@ -183,10 +295,53 @@ const TrackSampleStatus = props => {
             </div>
           </div>
           <div className="tabsContainer" style={{ fontSize: `${fontSize}px` }}>
-            <DataTable data={filteredSamples} columns={columns} />
+            {barcodeIds.length > 0 && (
+              <div className="d-flex">
+                <div className="receive__numbers">
+                  <div className="receive__number receive__accepted">
+                    <span className="receive__label">Samples Selected:</span>
+                    <span>{barcodeIds.length}</span>
+                  </div>
+                </div>
+                <div className="d-flex align-items-center ml-auto">
+                  <button type="button" className="btn btn-primary" onClick={() => toggleModal(true)}>
+                    Urgent Sample
+                  </button>
+                </div>
+              </div>
+            )}
+            <DataTable data={filteredSamples} columns={columns} getTrProps={getTrProps} />
           </div>
           <InPageLoading isLoading={isLoading} />
           <Footer />
+          <CustomModal
+            isOpen={isModalOpen}
+            type="action-modal"
+            headerTitle="Urgent Reason"
+            cancelTitle="Cancel"
+            onCancel={() => {
+              toggleModal(!isModalOpen);
+              setUrgentReason('');
+            }}
+            confirmTitle="Save"
+            onConfirm={saveUrgentSample}
+            content={
+              <div className="form-nea__checkgroup-ul show">
+                <div className="form-group modal-others">
+                  <label className="custom-textbox d-block">
+                    <textarea
+                      className="form-control textField modal-reason"
+                      type="text"
+                      placeholder="Please state reason"
+                      value={urgentReason}
+                      onChange={e => setUrgentReason(e.target.value)}
+                      rows="5"
+                    />
+                  </label>
+                </div>
+              </div>
+            }
+          />
         </div>
       </div>
     </>
@@ -201,6 +356,7 @@ const mapStateToProps = ({ global, vectorInspectionReducers: { trackStatus } }) 
 const mapDispatchToProps = {
   getTrackListingAction,
   getTrackListingFilterAction,
+  saveUrgentAction,
 };
 
 export default connect(

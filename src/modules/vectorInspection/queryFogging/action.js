@@ -1,4 +1,4 @@
-import { getFoggingList } from 'services/vectorInspection';
+import { getFoggingList } from 'services/foggingAudit';
 import { actionCreator, sortFunc, filterFunc, actionTryCatchCreator } from 'utils';
 
 export const defaultFilterValue = {

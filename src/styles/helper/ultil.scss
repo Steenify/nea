@@ -1494,7 +1494,7 @@ h3 {
 }
 
 .text-blue {
-	color: $text-blue;
+	color: $text-blue !important;
 }
 
 .text-green {
@@ -2004,4 +2004,10 @@ h3 {
 	align-items: center;
 	height: 48px !important;
 	line-height: 20px !important;
+}
+
+/* CURSOR
+-------------------------------------------------- */
+.cursor-pointer {
+	cursor: pointer;
 }

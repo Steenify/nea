@@ -1,14 +1,11 @@
-import React, { Fragment, Component } from 'react';
-
-import { Link, withRouter } from 'react-router-dom';
-import { TabContent, TabPane, Nav, NavItem, NavLink } from 'reactstrap';
+import React from 'react';
 
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
 import Breadcrumb from 'components/ui/breadcrumb';
 import Footer from 'components/ui/footer';
 
-const NoticeOfEntry = ({}) => {
+const NoticeOfEntry = () => {
   return (
     <>
       <Header />
@@ -17,7 +14,7 @@ const NoticeOfEntry = ({}) => {
         <div className="contentWrapper">
           <Breadcrumb />
           <div className="go-back">
-            <a href="#">Back to Section 36: Notice to Enter Premises</a>
+            <a className="cursor-pointer">Back to Section 36: Notice to Enter Premises</a>
           </div>
           <div className="mainBox">
             <div className="row paddingBottom20">
@@ -109,14 +106,14 @@ const NoticeOfEntry = ({}) => {
             <div className="row">
               <div className="col-lg-12">
                 <div className="downloadBtn">
-                  <a href="#">Download S36</a>
+                  <a>Download S36</a>
                 </div>
               </div>
             </div>
           </div>
 
           {/* <div className="text-center marginTop10 marginBottom50">
-<a href="#" className="btn btn-pri">Submit</a>
+<a className="btn btn-pri">Submit</a>
 </div> */}
           <Footer />
         </div>

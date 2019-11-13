@@ -12,6 +12,8 @@ import DataTable from 'components/common/data-table';
 import Filter, { FilterType } from 'components/common/filter';
 import InPageLoading from 'components/common/inPageLoading';
 
+import { getFilterArrayOfListForKey } from 'utils';
+
 import { latestInspectionListingFilterAction, getLatestInspectionListingAction, defaultFilterValue } from './action';
 
 const searchData = [
@@ -63,18 +65,6 @@ const columns = [
   },
 ];
 
-const mockData = [
-  {
-    roadName: 'Ang Mo Kio Ave 5',
-    block: '300',
-    postalCode: '550300',
-    premiseType: 'HDB',
-    regionOffice: 'CRO',
-    division: 'Ang Mo Kio',
-    officerName: 'John Smith Anthony Cumberbatch',
-  },
-];
-
 const LatestInspection = props => {
   const {
     getLatestInspectionListingAction,
@@ -104,7 +94,7 @@ const LatestInspection = props => {
     latestInspectionListingFilterAction({
       sortValue,
       searchType,
-      debounceSearchText,
+      searchText: debounceSearchText,
       filterValue,
     });
   }, [debounceSearchText, searchType, sortValue, filterValue, latestInspectionListingFilterAction]);
@@ -120,7 +110,7 @@ const LatestInspection = props => {
       type: FilterType.SEARCH,
       id: 'officerName',
       title: 'Officer Name',
-      values: Array.from(new Set(list.map(item => item.officerName))),
+      values: getFilterArrayOfListForKey(list, 'officerName'),
     },
   ];
 
@@ -175,7 +165,7 @@ const LatestInspection = props => {
             </div>
           </div>
           <div className="tabsContainer" style={{ fontSize: `${fontSize}px` }}>
-            <DataTable data={mockData || []} columns={columns} getTrProps={getTrProps} />
+            <DataTable data={filteredList || []} columns={columns} getTrProps={getTrProps} />
           </div>
           <InPageLoading isLoading={isLoading} />
           <Footer />
@@ -196,4 +186,7 @@ const mapDispatchToProps = {
   getLatestInspectionListingAction,
 };
 
-export default connect(mapStateToProps, mapDispatchToProps)(withRouter(LatestInspection));
+export default connect(
+  mapStateToProps,
+  mapDispatchToProps,
+)(withRouter(LatestInspection));

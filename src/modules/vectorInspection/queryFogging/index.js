@@ -146,7 +146,7 @@ const QueryFogging = props => {
     filterQueryFoggingAction({
       sortValue,
       searchType,
-      debounceSearchText,
+      searchText: debounceSearchText,
       filterValue,
       datePickerValue,
     });

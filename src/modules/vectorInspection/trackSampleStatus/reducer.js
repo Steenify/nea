@@ -1,5 +1,9 @@
 import update from 'react-addons-update';
-import { VECTOR_INSPECTION_GET_TRACK_LISTING, VECTOR_INSPECTION_GET_TRACK_LISTING_FILTER } from './action';
+import {
+  VECTOR_INSPECTION_GET_TRACK_LISTING,
+  VECTOR_INSPECTION_GET_TRACK_LISTING_FILTER,
+  VECTOR_INSPECTION_SAMPLE_TRACK_SAVE_URGENT,
+} from './action';
 
 const initialState = {
   ui: {
@@ -15,6 +19,7 @@ export default (state = initialState, action) => {
   const { type, payload } = action;
 
   switch (type) {
+    case VECTOR_INSPECTION_SAMPLE_TRACK_SAVE_URGENT.PENDING:
     case VECTOR_INSPECTION_GET_TRACK_LISTING.PENDING: {
       return update(state, { ui: { isLoading: { $set: true } } });
     }
@@ -28,6 +33,14 @@ export default (state = initialState, action) => {
         },
       });
     }
+    case VECTOR_INSPECTION_SAMPLE_TRACK_SAVE_URGENT.SUCCESS: {
+      return update(state, {
+        ui: {
+          isLoading: { $set: false },
+        },
+      });
+    }
+    case VECTOR_INSPECTION_SAMPLE_TRACK_SAVE_URGENT.ERROR:
     case VECTOR_INSPECTION_GET_TRACK_LISTING.ERROR: {
       return update(state, { ui: { isLoading: { $set: false } } });
     }

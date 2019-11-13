@@ -174,7 +174,7 @@ class QueryInspectionFormStatus extends Component {
         Header: 'Inspection Form ID',
         accessor: 'inspectionId',
         Cell: cellInfo => (
-          <a href="#" className="text-blue" onClick={() => this.navigateToDetail(cellInfo.row.inspectionId)}>
+          <a className="text-blue cursor-pointer" onClick={() => this.navigateToDetail(cellInfo.row.inspectionId)}>
             {cellInfo.row.inspectionId}
           </a>
         ),

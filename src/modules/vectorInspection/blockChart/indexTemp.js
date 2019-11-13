@@ -34,7 +34,7 @@ class BlockChart extends Component {
           <div className="contentWrapper">
             <Breadcrumb />
             <div className="go-back">
-              <a href="#" onClick={this.handleBack}>
+              <a className="cursor-pointer" onClick={this.handleBack}>
                 Back to Blk 794, Woodlands Dr 72, Woodsvale, S738095
               </a>
             </div>

@@ -1,4 +1,4 @@
-import { getLateSubmissionList } from 'services/vectorInspection';
+import { getLateSubmissionList } from 'services/rodentAudit';
 import { actionCreator, sortFunc, filterFunc, actionTryCatchCreator } from 'utils';
 
 export const defaultFilterValue = {

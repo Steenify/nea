@@ -228,12 +228,12 @@ class Filter extends Component {
 
             <div className="filterBtnsCont">
               <div className="filterBtns">
-                <a href="#" className="btn btn-pri" onClick={this.onApply}>
+                <a className="btn btn-pri" onClick={this.onApply}>
                   Apply
                 </a>
               </div>
               <div className="filterBtns">
-                <a href="#" className="btn btn-sec" onClick={this.onClear}>
+                <a className="btn btn-sec" onClick={this.onClear}>
                   Reset
                 </a>
               </div>

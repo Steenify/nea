@@ -3,10 +3,10 @@
 import { request } from 'utils/request';
 
 const FILE_OPERATION_API = {
-  UPLOAD: '/vcs2/app/fileOperation/upload',
+  UPLOAD: '/fileOperation/upload',
   DOWNLOAD: '/starhub-nea-vcs2/api-documentation/CommonAPI/fileoperation/download',
   DELETE: '/starhub-nea-vcs2/api-documentation/CommonAPI/fileoperation/delete',
-  GET_CONFIGS: '/vcs2/app/fileOperation/configurations',
+  GET_CONFIGS: '/fileOperation/configurations',
 };
 
 export const uploadFile = (

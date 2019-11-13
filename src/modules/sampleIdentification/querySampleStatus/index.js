@@ -18,6 +18,9 @@ import { debounce } from 'lodash';
 import DateRangePickerSelect from 'components/common/dateRangPickerSelect';
 import Filter, { FilterType } from 'components/common/filter';
 import InPageLoading from 'components/common/inPageLoading';
+
+import { getFilterArrayOfListForKey } from 'utils';
+
 import { sampleQueryStatusSearch, sampleQueryStatusFilter, defaultFilterValue } from './action';
 
 import './style.scss';
@@ -168,13 +171,13 @@ class QuerySampleStatus extends Component {
         type: FilterType.SEARCH,
         id: 'officerName',
         title: 'Officer Name',
-        values: Array.from(new Set(taskList.map(item => item.officerName).sort())),
+        values: getFilterArrayOfListForKey(taskList, 'officerName'),
       },
       {
         type: FilterType.SEARCH,
         id: 'analystName',
         title: 'Lab Analyst Name',
-        values: Array.from(new Set(taskList.map(item => item.analystName).sort())),
+        values: getFilterArrayOfListForKey(taskList, 'analystName'),
       },
       {
         type: FilterType.SELECT,
@@ -205,7 +208,7 @@ class QuerySampleStatus extends Component {
         Header: 'Barcode ID',
         accessor: 'barcodeId',
         Cell: cellInfo => (
-          <a href="#" className="text-blue" onClick={() => this.navigateToDetail(cellInfo.row.barcodeId)}>
+          <a className="text-blue cursor-pointer" onClick={() => this.navigateToDetail(cellInfo.row.barcodeId)}>
             {cellInfo.row.barcodeId}
           </a>
         ),

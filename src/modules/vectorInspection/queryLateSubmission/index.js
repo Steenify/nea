@@ -133,7 +133,7 @@ const QueryLateSubmission = props => {
     filterLateSubmissionAction({
       sortValue,
       searchType,
-      debounceSearchText,
+      searchText: debounceSearchText,
       filterValue,
       datePickerValue,
     });
