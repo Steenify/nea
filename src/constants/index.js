@@ -118,14 +118,14 @@ export const API_URLS = {
       functionName: '',
       method: 'GET',
     },
-    GET_GROUND_SURVEILLANCE_LISTING: {
-      url: '/InspectionManagement/inspMgmt/ground/surveillanceForRedCluster',
-      functionName: 'groundSurveillanceForRedCluster',
+    GROUND_SURVEILLANCE_FOR_RED_CLUSTER: {
+      url: '/inspMgmt/ground/surveillanceForRedCluster',
+      functionName: 'getSurveillanceForRedCluster',
       method: 'GET',
     },
-    GET_GROUND_SURVEILLANCE_DETAIL: {
-      url: '/InspectionManagement/inspMgmt/ground/surveillanceForRedCluster/detail',
-      functionName: 'groundSurveillanceForRedClusterDetail',
+    GROUND_SURVEILLANCE_FOR_RED_CLUSTER_DETAIL: {
+      url: '/inspMgmt/ground/surveillanceForRedCluster/detail',
+      functionName: 'getSurveillanceForRedClusterDetail',
       method: 'POST',
     },
     GET_QUERY_INSPECTION_FORM_STATUSES: {
@@ -189,8 +189,8 @@ export const API_URLS = {
       method: 'POST',
     },
     BLOCK_SUMMARY_LISTING: {
-      url: '/InspectionManagement/inspMgmt/blockSummary/listing',
-      functionName: '',
+      url: '/inspMgmt/blockSummary/listing',
+      functionName: 'getBlockSummaryListing',
       method: 'POST',
     },
     BLOCK_SUMMARY_BLOCK_BLOCK_CHART: {

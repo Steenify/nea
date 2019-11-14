@@ -11,7 +11,7 @@ export const getGroundSurveillanceDetailAction = () => async dispatch => {
   const onSuccess = data => {
     dispatch({
       type: GET_GROUND_SURVEILLANCE_DETAIL.SUCCESS,
-      payload: data.InspectionSampleRodentDetailResponseVO.listOfResponseVO,
+      payload: data.listOfResponseVO,
     });
   };
   const onError = error => {

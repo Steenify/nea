@@ -150,6 +150,7 @@ const TrackSampleStatus = props => {
 
   const columns = [
     {
+      fixed: 'left',
       width: 64,
       Cell: cellInfo => (
         <div style={{ textAlign: 'center' }}>

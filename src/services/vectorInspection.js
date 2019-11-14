@@ -19,16 +19,14 @@ export const getLatestInspectionListingService = (data = {}) =>
 
 export const getGroundSurveillanceDetailService = (data = { rccId: '16003' }) =>
   request({
-    host: hostConfigs.swagger.HostAPI,
     data,
-    ...VECTOR_INSPECTION.GET_GROUND_SURVEILLANCE_DETAIL,
+    ...VECTOR_INSPECTION.GROUND_SURVEILLANCE_FOR_RED_CLUSTER_DETAIL,
   });
 
 export const getGroundSurveillanceListingService = (data = {}) =>
   request({
-    host: hostConfigs.swagger.HostAPI,
     data,
-    ...VECTOR_INSPECTION.GET_GROUND_SURVEILLANCE_LISTING,
+    ...VECTOR_INSPECTION.GROUND_SURVEILLANCE_FOR_RED_CLUSTER,
   });
 
 export const getQueryInspectionFormDetail = (
@@ -134,7 +132,6 @@ export const getRodentInspectionList = () =>
 
 export const getBlockSummaryList = data =>
   request({
-    host: hostConfigs.swagger.HostAPI,
     data,
     ...VECTOR_INSPECTION.BLOCK_SUMMARY_LISTING,
   });

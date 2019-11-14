@@ -64,5 +64,15 @@ export const getBlockSummaryListAction = ({ sortValue, ...data }) => async dispa
       payload: error,
     });
   };
-  await actionTryCatchCreator(getBlockSummaryList(data), onPending, onSuccess, onError);
+  const params = {
+    searchType: 'POSTAL_CODE',
+    searchKeyword: 'A',
+    // inspectionDateFrom: 'string',
+    // inspectionDateTo: 'string',
+    // propertyType: 'BLOCK',
+    // regionOffice: 'string',
+    // divisions: ['string'],
+    // inspectors: ['string'],
+  };
+  await actionTryCatchCreator(getBlockSummaryList(params), onPending, onSuccess, onError);
 };

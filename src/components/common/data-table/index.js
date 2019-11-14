@@ -1,8 +1,12 @@
 import React, { Component } from 'react';
+
+import withFixedColumns from 'react-table-hoc-fixed-columns';
 import ReactTable from 'react-table';
 
 import Paging from 'components/common/pagination';
 import ShowList from 'components/ui/showlist';
+
+const ReactTableFixedColumns = withFixedColumns(ReactTable);
 
 class DataTable extends Component {
   constructor(props) {
@@ -49,7 +53,7 @@ class DataTable extends Component {
           pageSizeHidden={pageSizeHidden}
           title={title}
         />
-        <ReactTable
+        <ReactTableFixedColumns
           className={`react__table ${tableClassName}`}
           data={data}
           columns={columns}

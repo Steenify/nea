@@ -39,8 +39,7 @@ export const getGroundSurveillanceListingAction = () => async dispatch => {
   const onSuccess = data => {
     dispatch({
       type: GET_GROUND_SURVEILLANCE_LISTING.SUCCESS,
-      //payload: data.clusters,
-      payload: data.InspectionSampleRodentResponseVO.listOfResponseVO,
+      payload: data.listOfResponseVO,
     });
     dispatch(groundSurveillanceListingFilterAction(defaultFilterValue));
   };
