@@ -1,4 +1,4 @@
-import React, { Fragment, Component } from 'react';
+import React, { Fragment, Component, useEffect } from 'react';
 import { withRouter } from 'react-router-dom';
 import { storeData } from 'utils';
 
@@ -13,29 +13,53 @@ import { debounce } from 'lodash';
 import DateRangePickerSelect from 'components/common/dateRangPickerSelect';
 import Filter, { FilterType } from 'components/common/filter';
 import InPageLoading from 'components/common/inPageLoading';
-// import { filterBlockSummaryAction, getBlockSummaryListAction } from './action';
+import { getBreedingSummaryAction } from './action';
 import Breadcrumb from 'components/ui/breadcrumb';
 
 const columns = [
   {
     Header: 'Inspection as at',
-    accessor: 'something',
+    accessor: 'inspectionDateTime',
   },
   {
     Header: 'Unit',
-    accessor: 'something',
+    accessor: 'unit',
+    // width: 200,
   },
   {
     Header: 'Specimen Type',
-    accessor: 'something',
+    accessor: 'specimenType',
+    // width: 250,
   },
   {
     Header: 'Officer Name',
-    accessor: 'name',
+    accessor: 'inspector',
   },
 ];
 
-const BreedingSummary = ({ fontSize, ui: { isLoading } }) => {
+const BreedingSummary = ({
+  history: { goBack },
+  fontSize,
+  ui: { isLoading },
+  getBreedingSummaryAction,
+  data: {
+    blockHouseNo = 'BLK',
+    roadName = '',
+    postalCode = '',
+    inspectionDateFrom = '',
+    inspectionDateTo = '',
+    breedingSummary = [],
+  },
+}) => {
+  useEffect(() => {
+    getBreedingSummaryAction({
+      inspectionDateFrom: 'string',
+      inspectionDateTo: 'string',
+      blockHouseNo: 'string',
+      postalCode: 'string',
+    });
+  }, []);
+
   return (
     <Fragment>
       <Header />
@@ -44,12 +68,12 @@ const BreedingSummary = ({ fontSize, ui: { isLoading } }) => {
         <div className="contentWrapper">
           <Breadcrumb page={'Breeding Summary'} parent={'Block Summary'} />
           <div className="go-back">
-            <a href="#">Breeding Summary for Blk 300, Ang Mo Kio Ave 5</a>
+            <a onClick={goBack}>{`Back to ${[blockHouseNo, roadName, postalCode].filter(i => i).join(', ')}`}</a>
           </div>
 
-          <div className="paddingLeft30">Inspection Date: 01/01/2019 to 30/01/2019</div>
+          <div className="paddingLeft30">{`Inspection Date: ${inspectionDateFrom} to ${inspectionDateTo}`}</div>
           <div className="tabsContainer" style={{ fontSize: `${fontSize}px` }}>
-            <DataTable data={[]} columns={columns} />
+            <DataTable data={breedingSummary} columns={columns} />
           </div>
           <InPageLoading isLoading={isLoading} />
           <Footer />
@@ -59,18 +83,14 @@ const BreedingSummary = ({ fontSize, ui: { isLoading } }) => {
   );
 };
 
-const mapStateToProps = ({ global, vectorInspectionReducers: { blockSummary } }, ownProps) => ({
+const mapStateToProps = ({ global, vectorInspectionReducers: { blockBreedingSummary } }, ownProps) => ({
   ...ownProps,
-  ...blockSummary,
+  ...blockBreedingSummary,
   fontSize: global.ui.fontSize,
 });
 
 const mapDispatchToProps = {
-  // getBlockSummaryListAction,
-  // filterBlockSummaryAction,
+  getBreedingSummaryAction,
 };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(withRouter(BreedingSummary));
+export default connect(mapStateToProps, mapDispatchToProps)(withRouter(BreedingSummary));

@@ -11,9 +11,7 @@ const initialState = {
     isLoading: false,
     errorMessage: null,
   },
-  data: {
-    blockChart: defaultResponse,
-  },
+  data: defaultResponse,
 };
 
 const reducer = (state = initialState, action) => {
@@ -31,18 +29,14 @@ const reducer = (state = initialState, action) => {
         ui: {
           isLoading: { $set: false },
         },
-        data: {
-          blockChart: { $set: payload },
-        },
+        data: { $set: payload },
       });
     case GET_BLOCK_CHART.ERROR:
       return update(state, {
         ui: {
           isLoading: { $set: false },
         },
-        data: {
-          blockChart: { $set: defaultResponse },
-        },
+        data: { $set: defaultResponse },
       });
     default:
       return state;

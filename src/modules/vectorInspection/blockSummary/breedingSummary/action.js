@@ -1,8 +1,8 @@
-import { getBlockSummaryList } from 'services/vectorInspection';
+import { getBreedingSummaryService } from 'services/vectorInspection';
 import { actionCreator, sortFunc, filterFunc, actionTryCatchCreator } from 'utils';
 
 export const GET_BREEDING_SUMMARY = actionCreator('GET_BREEDING_SUMMARY');
-export const getBlockSummaryListAction = () => async dispatch => {
+export const getBreedingSummaryAction = (data = {}) => async dispatch => {
   const onPending = () => {
     dispatch({
       type: GET_BREEDING_SUMMARY.PENDING,
@@ -11,7 +11,7 @@ export const getBlockSummaryListAction = () => async dispatch => {
   const onSuccess = data => {
     dispatch({
       type: GET_BREEDING_SUMMARY.SUCCESS,
-      payload: data.sampleIdList,
+      payload: data?.blockChart,
     });
   };
   const onError = error => {
@@ -20,5 +20,5 @@ export const getBlockSummaryListAction = () => async dispatch => {
       payload: error,
     });
   };
-  await actionTryCatchCreator(getBlockSummaryList(), onPending, onSuccess, onError);
+  await actionTryCatchCreator(getBreedingSummaryService(data), onPending, onSuccess, onError);
 };

@@ -198,6 +198,11 @@ export const API_URLS = {
       functionName: '',
       method: 'POST',
     },
+    BLOCK_SUMMARY_BLOCK_BREEDING: {
+      url: '/InspectionManagement/inspMgmt/blockSummary/block/breedingSummary',
+      functionName: '',
+      method: 'POST',
+    },
   },
   RODENT_AUDIT: {
     AUDIT_TASK: {

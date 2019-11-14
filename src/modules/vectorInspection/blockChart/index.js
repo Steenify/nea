@@ -18,26 +18,24 @@ const BlockChart = ({
   getBlockChartAction,
   ui: { isLoading },
   data: {
-    blockChart: {
-      blockHouseNo = 'BLK',
-      roadName = '',
-      postalCode = '',
-      inspectionDateFrom = '',
-      inspectionDateTo = '',
-      summary: {
-        gravitrapPositive = 0,
-        gravitrapTotal = 0,
-        totalUnits = 0,
-        checked = 0,
-        refused = 0,
-        vacant = 0,
-        locked = 0,
-        totalBalance = 0,
-        numberOfBreeding = 0,
-        accessibility = '0%',
-      },
-      levels = [],
+    blockHouseNo = 'BLK',
+    roadName = '',
+    postalCode = '',
+    inspectionDateFrom = '',
+    inspectionDateTo = '',
+    summary: {
+      gravitrapPositive = 0,
+      gravitrapTotal = 0,
+      totalUnits = 0,
+      checked = 0,
+      refused = 0,
+      vacant = 0,
+      locked = 0,
+      totalBalance = 0,
+      numberOfBreeding = 0,
+      accessibility = '0%',
     },
+    levels = [],
   },
   location: { pathname, state },
   history: { goBack },
@@ -67,7 +65,7 @@ const BlockChart = ({
 
   const TitleDiv = () => (
     <div className="go-back">
-      <a onClick={goBack}>{`Back to ${blockHouseNo}, ${roadName}, ${postalCode}`}</a>
+      <a onClick={goBack}>{`Back to ${[blockHouseNo, roadName, postalCode].filter(i => i).join(', ')}`}</a>
     </div>
   );
 
@@ -210,77 +208,89 @@ const BlockChart = ({
   };
 
   const BlockChartTableBody = () => {
-    const body = levels
-      .sort()
-      .reverse()
-      .map(level => {
-        const units = level?.units || [];
-        const { floorNo, gravitrapPositive, gravitrapTotal } = level;
-        return (
-          <tr className="bg-white" key={floorNo}>
-            <td align="left" align="middle">
-              <div className="lvlLeft">
-                <div>
-                  <u>Gravitrap</u>
-                </div>
-                {gravitrapPositive > 0 && (
-                  <div className="label1">
-                    <span>Positive</span> - {gravitrapPositive}
-                  </div>
-                )}
-                {gravitrapTotal > 0 && (
-                  <div className="label1">
-                    <span>Total</span> - {gravitrapTotal}
-                  </div>
-                )}
+    const body = levels.map(level => {
+      const units = level?.units || [];
+      const { floorNo, gravitrapPositive, gravitrapTotal } = level;
+      return (
+        <tr className="bg-white" key={floorNo}>
+          <td align="left" align="middle">
+            <div className="lvlLeft">
+              <div>
+                <u>Gravitrap</u>
               </div>
-              <div className="lvlRight paddingTop25">{floorNo}</div>
-            </td>
-            {columns.map(unitNo => {
-              const key = `${unitNo} -- ${floorNo}`;
-              const unit = units.find(temp => temp.isUnitExisted && temp.unitNo === unitNo);
-              if (!unit) return <td align="center" align="middle" key={key}></td>;
-              const {
-                accessibility,
-                inspectionDate,
-                isBreedingFound,
-                isTreated,
-                isCallLetterIssued,
-                isSection35Issued,
-                isSection35ReminderIssued,
-                isSection36Issued,
-              } = unit;
-              let accessColor = '';
-              const accessibilityText = accessibility || 'N/A';
-              switch (accessibilityText.toLowerCase()) {
-                case 'ac':
-                  accessColor = 'text-blue';
-                  break;
-                case 'il':
-                  accessColor = 'text-green';
-                  break;
-                case 'ir':
-                  accessColor = 'text-dark-red';
-                  break;
-                case 'vc':
-                  accessColor = 'text-orange';
-                  break;
-                default:
-                  break;
-              }
-              return (
-                <td align="center" align="middle" key={key}>
-                  <div className={`legendValue ${accessColor}`}>
-                    <div className="sup text-red"></div>
-                    {accessibilityText}
-                  </div>
-                  <div>{inspectionDate || 'No date'}</div>
-                </td>
-              );
-            })}
-          </tr>
-        );
-      });
+              {gravitrapPositive > 0 && (
+                <div className="label1">
+                  <span>Positive</span> - {gravitrapPositive}
+                </div>
+              )}
+              {gravitrapTotal > 0 && (
+                <div className="label1">
+                  <span>Total</span> - {gravitrapTotal}
+                </div>
+              )}
+            </div>
+            <div className="lvlRight paddingTop25">{floorNo}</div>
+          </td>
+          {columns.map(unitNo => {
+            const key = `${unitNo} -- ${floorNo}`;
+            const unit = units.find(temp => temp.isUnitExisted && temp.unitNo === unitNo);
+            if (!unit) return <td align="center" align="middle" key={key}></td>;
+            const {
+              accessibility,
+              inspectionDate,
+              isBreedingFound,
+              isTreated,
+              isCallLetterIssued,
+              isSection35Issued,
+              isSection35ReminderIssued,
+              isSection36Issued,
+            } = unit;
+            let accessColor = '';
+            const accessibilityText = accessibility || 'N/A';
+            switch (accessibilityText.toLowerCase()) {
+              case 'ac':
+                accessColor = 'text-blue';
+                break;
+              case 'il':
+                accessColor = 'text-green';
+                break;
+              case 'ir':
+                accessColor = 'text-dark-red';
+                break;
+              case 'vc':
+                accessColor = 'text-orange';
+                break;
+              default:
+                break;
+            }
+
+            let subText = '';
+            if (isBreedingFound) {
+              subText = 'BR';
+            } else if (isTreated) {
+              subText = 'T';
+            } else if (isCallLetterIssued) {
+              subText = 'CL';
+            } else if (isSection35Issued) {
+              subText = 'S35';
+            } else if (isSection35ReminderIssued) {
+              subText = 'S35R';
+            } else if (isSection36Issued) {
+              subText = 'S36';
+            }
+            return (
+              <td align="center" align="middle" key={key}>
+                <div className={`legendValue ${accessColor}`}>
+                  <div className="sup text-red">{subText}</div>
+                  {accessibilityText}
+                </div>
+                <div>{inspectionDate || 'No date'}</div>
+              </td>
+            );
+          })}
+        </tr>
+      );
+    });
     return <tbody>{body}</tbody>;
   };
 
@@ -1166,11 +1176,22 @@ const BlockChartTable1 = ({ data = [] }) => {
   );
 };
 
-const mapStateToProps = ({ global, vectorInspectionReducers: { blockChart } }, ownProps) => ({
-  ...ownProps,
-  ...blockChart,
-  fontSize: global.ui.fontSize,
-});
+const mapStateToProps = ({ global, vectorInspectionReducers: { blockChart } }, ownProps) => {
+  const temp = {
+    ...blockChart,
+    data: {
+      data: {
+        ...blockChart.data,
+        levels: blockChart.data.levels.sort((a, b) => -1),
+      },
+    },
+  };
+  return {
+    ...ownProps,
+    ...blockChart,
+    fontSize: global.ui.fontSize,
+  };
+};
 
 const mapDispatchToProps = { getBlockChartAction };
 export default connect(mapStateToProps, mapDispatchToProps)(withRouter(BlockChart));

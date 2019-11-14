@@ -1,14 +1,13 @@
 import update from 'react-addons-update';
 import { GET_BREEDING_SUMMARY } from './action';
 
+const defaultResponseData = {};
 const initialState = {
   ui: {
     isLoading: false,
     errorMessage: null,
   },
-  data: {
-    list: [],
-  },
+  data: defaultResponseData,
 };
 
 const reducer = (state = initialState, action) => {
@@ -26,9 +25,7 @@ const reducer = (state = initialState, action) => {
         ui: {
           isLoading: { $set: false },
         },
-        data: {
-          list: { $set: [] },
-        },
+        data: { $set: payload || defaultResponseData },
       });
     case GET_BREEDING_SUMMARY.ERROR:
       return update(state, {
@@ -36,7 +33,7 @@ const reducer = (state = initialState, action) => {
           isLoading: { $set: false },
         },
         data: {
-          list: { $set: [] },
+          list: { $set: defaultResponseData },
         },
       });
     default:

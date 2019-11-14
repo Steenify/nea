@@ -136,7 +136,7 @@ export const getBlockSummaryList = data =>
   request({
     host: hostConfigs.swagger.HostAPI,
     data,
-    ...VECTOR_INSPECTION.GET_BLOCK_SUMMARY_LISTING,
+    ...VECTOR_INSPECTION.BLOCK_SUMMARY_LISTING,
   });
 
 export const getBlockChartData = (data = {}) =>
@@ -156,4 +156,11 @@ export const saveUrgentSampleService = data =>
   request({
     data,
     ...VECTOR_INSPECTION.SAMPLE_TRACK_SAVE_URGENT,
+  });
+
+export const getBreedingSummaryService = (data = {}) =>
+  request({
+    host: hostConfigs.swagger.HostAPI,
+    data,
+    ...VECTOR_INSPECTION.BLOCK_SUMMARY_BLOCK_BREEDING,
   });

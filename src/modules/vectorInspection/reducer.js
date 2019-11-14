@@ -17,6 +17,7 @@ import queryLateSubmission from './queryLateSubmission/reducer';
 import blockSummary from './blockSummary/reducer';
 import blockChart from './blockChart/reducer';
 import blockSummaryLandedDetail from './blockSummary/blockSummaryLandedDetail/reducer';
+import blockBreedingSummary from './blockSummary/breedingSummary/reducer';
 
 export default combineReducers({
   latestInspectionListing,
@@ -37,4 +38,5 @@ export default combineReducers({
   blockSummary,
   blockChart,
   blockSummaryLandedDetail,
+  blockBreedingSummary,
 });
