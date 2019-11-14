@@ -220,7 +220,7 @@ const BlockSummary = ({
             </div>
           </div>
           <div className="tabsContainer" style={{ fontSize: `${fontSize}px` }}>
-            <DataTable data={[filteredList]} columns={columns} getTrProps={getTrProps} />
+            <DataTable data={filteredList} columns={columns} getTrProps={getTrProps} />
           </div>
           <InPageLoading isLoading={isLoading} />
           <Footer />

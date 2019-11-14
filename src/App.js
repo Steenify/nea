@@ -106,7 +106,7 @@ const App = () => (
         <Route exact path="/vector-inspection/track-sample-status" component={TrackSampleStatus} />
         <Route exact path="/vector-inspection/list-of-samples-id-ed" component={ListSamplesIDed} />
         <Route exact path="/vector-inspection/list-of-samples-id-ed/create-form3" component={CreateForm3} />
-        <Route exact path="/vector-inspection/breedingSummary" component={BreedingSummary} />
+        <Route exact path="/vector-inspection/block-summary/breeding-summary" component={BreedingSummary} />
         <Route exact path="/vector-inspection/block-summary/detail" component={BlockSummaryDetail} />
         <Route exact path="/vector-inspection/block-summary/landed-detail" component={BlockSummaryLandedDetail} />
         <Route exact path="/vector-inspection/view-s36" component={ViewS36} />

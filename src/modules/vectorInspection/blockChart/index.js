@@ -54,10 +54,11 @@ const BlockChart = ({
   console.log('TCL: columns', columns);
 
   useEffect(() => {
+    document.title = 'NEA | Block Chart';
     if (!block) return;
     const { inspectionDateFrom, inspectionDateTo, postalCode, blockHouseNo } = block;
 
-    getBlockChartAction({ inspectionDateFrom, inspectionDateTo, postalCode, blockNo: blockHouseNo });
+    getBlockChartAction({ inspectionDateFrom, inspectionDateTo, postalCode, blockHouseNo });
   }, []);
   if (!block) {
     return <Redirect to={pathname.slice(0, pathname.lastIndexOf('/'))} />;
@@ -143,9 +144,12 @@ const BlockChart = ({
           </div>
         </div>
         <div className="col-md-3 offset-md-2 marginTop30 text-right">
-          <a href="/vector-inspection/breedingSummary" className="btn btn-sec">
+          <Link
+            to={{ pathname: '/vector-inspection/block-summary/breeding-summary', state: { block } }}
+            className="btn btn-sec"
+          >
             Breeding Summary
-          </a>
+          </Link>
         </div>
       </div>
     );
@@ -313,7 +317,7 @@ const BlockChart = ({
       <div className="main-content">
         <NavBar active="task" />
         <div className="contentWrapper">
-          <Breadcrumb />
+          <Breadcrumb page={'Block Chart'} parent={'Block Summary'} />
           <TitleDiv />
           <BodyDiv />
           {columns.length > 0 && <BlockChartTable />}

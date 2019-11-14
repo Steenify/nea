@@ -1,5 +1,5 @@
 import React, { Fragment, Component, useEffect } from 'react';
-import { withRouter } from 'react-router-dom';
+import { withRouter, Redirect } from 'react-router-dom';
 import { storeData } from 'utils';
 
 import Header from 'components/ui/header';
@@ -39,6 +39,7 @@ const columns = [
 
 const BreedingSummary = ({
   history: { goBack },
+  location: { state, pathname },
   fontSize,
   ui: { isLoading },
   getBreedingSummaryAction,
@@ -51,14 +52,23 @@ const BreedingSummary = ({
     breedingSummary = [],
   },
 }) => {
+  const block = state?.block;
+
   useEffect(() => {
+    document.title = 'NEA | Breeding Summary';
+    if (!block) return;
+    const { inspectionDateFrom, inspectionDateTo, postalCode, blockHouseNo } = block;
     getBreedingSummaryAction({
-      inspectionDateFrom: 'string',
-      inspectionDateTo: 'string',
-      blockHouseNo: 'string',
-      postalCode: 'string',
+      inspectionDateFrom,
+      inspectionDateTo,
+      postalCode,
+      blockHouseNo,
     });
   }, []);
+
+  if (!block) {
+    return <Redirect to={pathname.slice(0, pathname.lastIndexOf('/'))} />;
+  }
 
   return (
     <Fragment>
