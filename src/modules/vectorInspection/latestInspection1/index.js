@@ -62,11 +62,11 @@ class LatestInspection1 extends Component {
               </div>
               <div>
                 <div className="row paddingBottom20">
-                  <div className="col-lg-3">Premises Inspection Date</div>
+                  <div className="col-lg-3 small-grey-text mr-0">Premises Inspection Date</div>
                   <div className="col-lg-5 bold-font">01/01/2019</div>
                 </div>
                 <div className="row paddingBottom20">
-                  <div className="col-lg-3">Premises Inspection Time</div>
+                  <div className="col-lg-3 small-grey-text mr-0">Premises Inspection Time</div>
                   <div className="col-lg-6 ">
                     <div className="time-picker-box">
                       <span className="marginRight20">From</span>
@@ -95,13 +95,13 @@ class LatestInspection1 extends Component {
                   </div>
                 </div>
                 <div className="row paddingBottom20">
-                  <div className="col-lg-3">Officer Telephone Number</div>
+                  <div className="col-lg-3 small-grey-text mr-0">Officer Telephone Number</div>
                   <div className="col-lg-5 bold-font">
                     <input type="text" className="form-control" />
                   </div>
                 </div>
                 <div className="row paddingBottom20">
-                  <div className="col-lg-3">Head RO</div>
+                  <div className="col-lg-3 small-grey-text mr-0">Head RO</div>
                   <div className="col-lg-5">
                     <div className="nea-select-box navtab-select form-group">
                       <select className="form-control" defaultValue="" placeholder="Please select">
