@@ -114,14 +114,35 @@ export const submitSendService = (
 export const getPendingSOFListingService = () =>
   request({
     host: hostConfigs.swagger.HostAPI,
-    ...VECTOR_INSPECTION.GET_PENDING_SOF_LISTING,
+    ...VECTOR_INSPECTION.SOF_LISTING,
   });
 
 export const getSOFDetailService = data =>
   request({
     data,
     host: hostConfigs.swagger.HostAPI,
-    ...VECTOR_INSPECTION.GET_SOF_DETAIL,
+    ...VECTOR_INSPECTION.SOF_DETAIL,
+  });
+
+export const sofSaveService = data =>
+  request({
+    data,
+    host: hostConfigs.swagger.HostAPI,
+    ...VECTOR_INSPECTION.SOF_SAVE,
+  });
+
+export const sofSubmitService = data =>
+  request({
+    data,
+    host: hostConfigs.swagger.HostAPI,
+    ...VECTOR_INSPECTION.SOF_SUBMIT,
+  });
+
+export const sofDownloadService = data =>
+  request({
+    data,
+    host: hostConfigs.swagger.HostAPI,
+    ...VECTOR_INSPECTION.SOF_DOWNLOAD,
   });
 
 export const getRodentInspectionList = () =>

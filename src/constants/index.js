@@ -168,13 +168,28 @@ export const API_URLS = {
       functionName: '',
       method: 'POST',
     },
-    GET_PENDING_SOF_LISTING: {
+    SOF_LISTING: {
       url: '/InspectionManagement/inspMgmt/sof/listing',
       functionName: '',
       method: 'GET',
     },
-    GET_SOF_DETAIL: {
+    SOF_DETAIL: {
       url: '/InspectionManagement/inspMgmt/sof/detail',
+      functionName: '',
+      method: 'POST',
+    },
+    SOF_SAVE: {
+      url: '/InspectionManagement/inspMgmt/sof/save',
+      functionName: '',
+      method: 'POST',
+    },
+    SOF_SUBMIT: {
+      url: '/InspectionManagement/inspMgmt/sof/submit',
+      functionName: '',
+      method: 'POST',
+    },
+    SOF_DOWNLOAD: {
+      url: '/InspectionManagement/inspMgmt/sof/download',
       functionName: '',
       method: 'POST',
     },

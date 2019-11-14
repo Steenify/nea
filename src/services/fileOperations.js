@@ -4,7 +4,7 @@ import { request } from 'utils/request';
 
 const FILE_OPERATION_API = {
   UPLOAD: '/fileOperation/upload',
-  DOWNLOAD: '/starhub-nea-vcs2/api-documentation/CommonAPI/fileoperation/download',
+  DOWNLOAD: '/fileOperation/download',
   DELETE: '/starhub-nea-vcs2/api-documentation/CommonAPI/fileoperation/delete',
   GET_CONFIGS: '/fileOperation/configurations',
 };
@@ -30,7 +30,6 @@ export const downloadFile = (
   },
 ) =>
   request({
-    host: 'https://virtserver.swaggerhub.com',
     url: `${FILE_OPERATION_API.DOWNLOAD}?query=${data.fileId}`,
     method: 'GET',
   });

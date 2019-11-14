@@ -15,7 +15,7 @@ import InPageLoading from 'components/common/inPageLoading';
 import StatementOfcer from './statementOfficer';
 import AdditionalInfo from './additionalInfo';
 
-import { getSOFDetailAction, resetSOFDetailAction } from './action';
+import { getSOFDetailAction, sofSaveAction, sofSubmitAction, sofDownloadAction, resetSOFDetailAction } from './action';
 
 import './style.scss';
 
@@ -23,6 +23,9 @@ const OfficerSof = props => {
   const {
     resetSOFDetailAction,
     getSOFDetailAction,
+    sofDownloadAction,
+    sofSaveAction,
+    sofSubmitAction,
     location: { search },
     history,
     ui: { isLoading, isSubmitted },
@@ -96,16 +99,25 @@ const OfficerSof = props => {
     if (isHousekeepingIssues == null) additionalInfo.isHousekeepingIssues = '(Required)';
     if (isHousekeepingIssues && !housekeepingIssuesRemark) additionalInfo.housekeepingIssuesRemark = '(Required)';
 
-    const errors = {
-      officerInfo,
-      additionalInfo,
-    };
-    console.log('errors', errors);
+    const errors = {};
+    if (Object.keys(officerInfo).length > 0) errors.officerInfo = officerInfo;
+    if (Object.keys(additionalInfo).length > 0) errors.additionalInfo = additionalInfo;
+    console.log(errors);
+
     return errors;
   };
 
   const onSubmit = (values, actions) => {
-    console.log('onSubmit', values.isSaving);
+    console.log('onSubmit', values);
+    if (values.isSaving) {
+      sofSaveAction(values).then(() => {
+        setIsEditing(false);
+      });
+    } else {
+      sofSubmitAction(values).then(() => {
+        setIsEditing(false);
+      });
+    }
     actions.setSubmitting(false);
     actions.setErrors({});
   };
@@ -196,10 +208,18 @@ const OfficerSof = props => {
                       )}
                       {!isEditing && (
                         <>
-                          <button type="button" className="btn btn-outline-primary mr-3 float-right">
+                          <button
+                            type="button"
+                            className="btn btn-outline-primary mr-3 float-right"
+                            onClick={() => sofDownloadAction(inspectionId)}
+                          >
                             Download
                           </button>
-                          <button type="button" className="btn btn-outline-primary mr-3 float-right">
+                          <button
+                            type="button"
+                            className="btn btn-outline-primary mr-3 float-right"
+                            onClick={() => setIsEditing(true)}
+                          >
                             Amend
                           </button>
                         </>
@@ -242,6 +262,9 @@ const mapStateToProps = ({ global, vectorInspectionReducers: { officerSof } }, o
 const mapDispatchToProps = {
   getSOFDetailAction,
   resetSOFDetailAction,
+  sofSubmitAction,
+  sofSaveAction,
+  sofDownloadAction,
 };
 
 export default connect(

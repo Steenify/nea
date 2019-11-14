@@ -1,5 +1,5 @@
 import update from 'react-addons-update';
-import { VECTOR_INSPECTION_GET_SOF_DETAIL, VECTOR_INSPECTION_RESET_SOF_DETAIL } from './action';
+import { VECTOR_INSPECTION_SOF_DETAIL, VECTOR_INSPECTION_RESET_SOF_DETAIL } from './action';
 
 const initialState = {
   ui: {
@@ -13,14 +13,14 @@ const reducer = (state = initialState, action) => {
   const { type, payload } = action;
 
   switch (type) {
-    case VECTOR_INSPECTION_GET_SOF_DETAIL.PENDING: {
+    case VECTOR_INSPECTION_SOF_DETAIL.PENDING: {
       return update(state, {
         ui: {
           isLoading: { $set: true },
         },
       });
     }
-    case VECTOR_INSPECTION_GET_SOF_DETAIL.SUCCESS: {
+    case VECTOR_INSPECTION_SOF_DETAIL.SUCCESS: {
       return update(state, {
         ui: {
           isLoading: { $set: false },
@@ -28,7 +28,7 @@ const reducer = (state = initialState, action) => {
         data: { $set: payload },
       });
     }
-    case VECTOR_INSPECTION_GET_SOF_DETAIL.ERROR: {
+    case VECTOR_INSPECTION_SOF_DETAIL.ERROR: {
       return update(state, {
         ui: {
           isLoading: { $set: false },
