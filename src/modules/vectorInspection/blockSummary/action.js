@@ -46,7 +46,7 @@ export const getBlockSummaryListAction = ({ sortValue, ...data }) => async dispa
   const onSuccess = data => {
     dispatch({
       type: GET_BLOCK_SUMMARY.SUCCESS,
-      payload: data.samples,
+      payload: data.inspections,
     });
     dispatch(
       filterBlockSummaryAction({
@@ -65,10 +65,10 @@ export const getBlockSummaryListAction = ({ sortValue, ...data }) => async dispa
     });
   };
   const params = {
-    searchType: 'POSTAL_CODE',
-    searchKeyword: 'A',
-    // inspectionDateFrom: 'string',
-    // inspectionDateTo: 'string',
+    // searchType: 'POSTAL_CODE',
+    // searchKeyword: '',
+    inspectionDateFrom: '20/11/2018',
+    inspectionDateTo: '20/11/2019',
     // propertyType: 'BLOCK',
     // regionOffice: 'string',
     // divisions: ['string'],
