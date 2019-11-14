@@ -173,7 +173,7 @@ class Detailpage extends Component {
                                 </div>
                                 <div className="col-md-3 col-xl-6">
                                   <div className="nea-btn-group">
-                                    <button type="button" className="btn btn-outline-primary mr-2">
+                                    <button type="button" className="btn btn-sec mr-2">
                                       Clear
                                     </button>
                                     <button type="button" className="btn btn-primary">
@@ -426,7 +426,7 @@ class Detailpage extends Component {
                                           <input type="radio" name="options" id="option1" value="" />
                                           Destroy
                                         </label>
-                                        <label className="btn btn-primary active">
+                                        <label className="btn btn-pri active">
                                           <input type="radio" name="options" id="option2" checked value="research" />
                                           Research
                                         </label>
@@ -491,7 +491,7 @@ class Detailpage extends Component {
                                     </div>
                                     <div className="row">
                                       <div className="col-12 text-center">
-                                        <button className="btn btn-outline-primary my-5" type="button">
+                                        <button className="btn btn-sec my-5" type="button">
                                           Add Findings
                                         </button>
                                       </div>
@@ -581,7 +581,7 @@ class Detailpage extends Component {
                                     <small className="mr-3" style={{ alignSelf: 'center' }}>
                                       Save as at <span>01/02/2019 18:00</span>
                                     </small>
-                                    <button type="button" className="btn btn-outline-primary">
+                                    <button type="button" className="btn btn-sec">
                                       Edit
                                     </button>
                                   </div>
@@ -623,7 +623,7 @@ class Detailpage extends Component {
                                   </div>
                                 </div>
                               </div>
-                              <button className="btn btn-outline-primary m-4 add-findings" type="button">
+                              <button className="btn btn-sec m-4 add-findings" type="button">
                                 Add Findings
                               </button>
                             </CardBody>
@@ -695,7 +695,7 @@ class Detailpage extends Component {
                                   </div>
                                 </div>
                               </div>
-                              <button className="btn btn-outline-primary m-4 add-findings" type="button">
+                              <button className="btn btn-sec m-4 add-findings" type="button">
                                 Add Findings
                               </button>
                             </CardBody>
@@ -711,7 +711,10 @@ class Detailpage extends Component {
                           <div className="row">
                             <div className="col-12">
                               <div className="label-group paddingBottom30">
-                                <p className="col-form-label">I certify that I have examined the speciment(s) and the result of my findings are indicated above</p>
+                                <p className="col-form-label">
+                                  I certify that I have examined the speciment(s) and the result of my findings are
+                                  indicated above
+                                </p>
                               </div>
                             </div>
                           </div>
@@ -771,7 +774,7 @@ class Detailpage extends Component {
                             <div className="col-md-12 justify-content-end">
                               <div className="label-group">
                                 <p className="mb-0">Ben Wong (Auto-populated)</p>
-                                <p className="small-grey-text mb-0">Name  Designation of Analyst Appointed</p>
+                                <p className="small-grey-text mb-0">Name Designation of Analyst Appointed</p>
                               </div>
                             </div>
                           </div>

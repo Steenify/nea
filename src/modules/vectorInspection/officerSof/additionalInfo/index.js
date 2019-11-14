@@ -76,38 +76,42 @@ const AdditionalInfo = props => {
     return (
       <>
         <div className="col-md-5 col-lg-5 col-3">
-          <FormGroup check>
-            <Label check>
-              <Field
-                type="radio"
-                name={name}
-                value={true}
-                checked={value === true}
-                onChange={() => {
-                  if (setFieldValue) setFieldValue(name, true);
-                }}
-                disabled={!isEditing}
-              />{' '}
+          <div className="custom-radio">
+            <input
+              className="form-input"
+              id={`${name}_yes`}
+              type="radio"
+              name={name}
+              value={true}
+              checked={value === true}
+              onChange={() => {
+                if (setFieldValue) setFieldValue(name, true);
+              }}
+              disabled={!isEditing}
+            />
+            <label className="form-label" htmlFor={`${name}_yes`}>
               Yes
-            </Label>
-          </FormGroup>
+            </label>
+          </div>
         </div>
         <div className="col-md-5 col-lg-5 col-3">
-          <FormGroup check>
-            <Label check>
-              <Field
-                type="radio"
-                name={name}
-                value={false}
-                checked={value === false}
-                onChange={() => {
-                  if (setFieldValue) setFieldValue(name, false);
-                }}
-                disabled={!isEditing}
-              />{' '}
+          <div className="custom-radio">
+            <input
+              className="form-input"
+              id={`${name}_no`}
+              type="radio"
+              name={name}
+              value={false}
+              checked={value === false}
+              onChange={() => {
+                if (setFieldValue) setFieldValue(name, false);
+              }}
+              disabled={!isEditing}
+            />
+            <label className="form-label" htmlFor={`${name}_no`}>
               No
-            </Label>
-          </FormGroup>
+            </label>
+          </div>
         </div>
       </>
     );

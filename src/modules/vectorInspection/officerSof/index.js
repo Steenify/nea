@@ -184,7 +184,7 @@ const OfficerSof = props => {
                         <>
                           <button
                             type="button"
-                            className="btn btn-primary float-right"
+                            className="btn btn-pri float-right"
                             disabled={isSubmitting}
                             onClick={() => {
                               setFieldValue('isSaving', false, false);
@@ -195,7 +195,7 @@ const OfficerSof = props => {
                           </button>
                           <button
                             type="button"
-                            className="btn btn-outline-primary mr-3 float-right"
+                            className="btn btn-sec mr-3 float-right"
                             disabled={isSubmitting}
                             onClick={() => {
                               setFieldValue('isSaving', true, false);
@@ -210,14 +210,14 @@ const OfficerSof = props => {
                         <>
                           <button
                             type="button"
-                            className="btn btn-outline-primary mr-3 float-right"
+                            className="btn btn-sec mr-3 float-right"
                             onClick={() => sofDownloadAction(inspectionId)}
                           >
                             Download
                           </button>
                           <button
                             type="button"
-                            className="btn btn-outline-primary mr-3 float-right"
+                            className="btn btn-sec mr-3 float-right"
                             onClick={() => setIsEditing(true)}
                           >
                             Amend

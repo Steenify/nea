@@ -207,7 +207,7 @@ const StatementOfcer = props => {
                     <br />
                   </div>
                   <div className="col-md-4">
-                    <button type="button" className="btn btn-outline-primary float-right">
+                    <button type="button" className="btn btn-sec float-right">
                       Upload Additional Documents
                     </button>
                     <br />

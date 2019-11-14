@@ -577,7 +577,7 @@ class EditableFindings extends React.Component {
                                 {sampleTreatmentLOV.map(treatment => (
                                   <label
                                     key={`sample_treatment_${treatment.code}`}
-                                    className={`btn btn-primary ${
+                                    className={`btn btn-pri ${
                                       values.sampleTreatment === treatment.code ? 'active' : ''
                                     }`}
                                   >
