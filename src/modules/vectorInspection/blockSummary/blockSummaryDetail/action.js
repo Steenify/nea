@@ -1,8 +1,17 @@
-import { getBlockSummaryList } from 'services/vectorInspection';
+import { getBlockDetailService } from 'services/vectorInspection';
 import { actionCreator, sortFunc, filterFunc, actionTryCatchCreator } from 'utils';
 
 export const GET_BLOCK_SUMMARY_DETAIL = actionCreator('GET_BLOCK_SUMMARY_DETAIL');
-export const getBlockSummaryDetailAction = () => async dispatch => {
+export const getBlockSummaryDetailAction = (
+  data = {
+    inspectionDateFrom: 'string',
+    inspectionDateTo: 'string',
+    postalCode: 'string',
+    blockHouseNo: 'string',
+    floorNo: 'string',
+    unitNo: 'string',
+  },
+) => async dispatch => {
   const onPending = () => {
     dispatch({
       type: GET_BLOCK_SUMMARY_DETAIL.PENDING,
@@ -11,7 +20,7 @@ export const getBlockSummaryDetailAction = () => async dispatch => {
   const onSuccess = data => {
     dispatch({
       type: GET_BLOCK_SUMMARY_DETAIL.SUCCESS,
-      payload: data.sampleIdList,
+      payload: data,
     });
   };
   const onError = error => {
@@ -20,5 +29,5 @@ export const getBlockSummaryDetailAction = () => async dispatch => {
       payload: error,
     });
   };
-  await actionTryCatchCreator(getBlockSummaryList(), onPending, onSuccess, onError);
+  await actionTryCatchCreator(getBlockDetailService(data), onPending, onSuccess, onError);
 };

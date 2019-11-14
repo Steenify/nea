@@ -1,8 +1,9 @@
 import React, { Fragment, Component, useState, useEffect, useRef } from 'react';
 import { withRouter } from 'react-router-dom';
-import { storeData, getFilterArrayOfListForKey } from 'utils';
+import { storeData, getFilterArrayOfListForKey, dateStringFromDate } from 'utils';
 import { useDebounce } from 'use-debounce';
 import Header from 'components/ui/header';
+import TabNav from 'components/ui/tabnav';
 import NavBar from 'components/layout/navbar';
 import Footer from 'components/ui/footer';
 import Sort from 'components/common/sort';
@@ -13,7 +14,8 @@ import { debounce } from 'lodash';
 import DateRangePickerSelect from 'components/common/dateRangPickerSelect';
 import Filter, { FilterType } from 'components/common/filter';
 import InPageLoading from 'components/common/inPageLoading';
-import { filterBlockSummaryAction, getBlockSummaryListAction, sortBlockSummaryAction } from './action';
+import moment from 'moment';
+import { getBlockSummaryListAction, sortBlockSummaryAction } from './action';
 const searchData = [
   {
     label: 'Road Name',
@@ -27,12 +29,8 @@ const searchData = [
 
 const dateSelectData = [
   {
-    label: 'Inspection Date From',
+    label: 'Inspection Date',
     value: 'inspectionDateFrom',
-  },
-  {
-    label: 'Inspection Date To',
-    value: 'inspectionDateTo',
   },
 ];
 
@@ -50,7 +48,7 @@ const columns = [
   {
     Header: 'Road name',
     accessor: 'roadName',
-    width: 150,
+    width: 200,
   },
   {
     Header: 'Block',
@@ -85,7 +83,7 @@ const columns = [
 const defaultFilterValue = {
   searchText: '',
   searchType: 'ROAD_NAME',
-  datePickerValue: null,
+  datePickerValue: {},
   filterValue: {
     regionOffice: [],
     premisesType: [],
@@ -93,19 +91,18 @@ const defaultFilterValue = {
     divisions: [],
   },
   sortValue: {
-    id: 'foggingDate',
-    label: 'Fogging Date',
+    id: 'inspectionDateFrom',
+    label: 'Inspection Date From',
     desc: false,
   },
 };
 
 const BlockSummary = ({
   getBlockSummaryListAction,
-  filterBlockSummaryAction,
   sortBlockSummaryAction,
   fontSize,
   ui: { isLoading },
-  data: { filteredList, list },
+  data: { filteredList = [], list = [] },
   history,
 }) => {
   const [sortValue, setSortValue] = useState(defaultFilterValue.sortValue);
@@ -113,26 +110,43 @@ const BlockSummary = ({
   const [searchText, setSearchTextValue] = useState(defaultFilterValue.searchText);
   const [filterValue, setFilterValue] = useState(defaultFilterValue.filterValue);
   const [datePickerValue, setDatePickerValue] = useState(defaultFilterValue.datePickerValue);
+  const [activeTab, setActiveTab] = useState('0');
   const filterRef = useRef(null);
   const [debounceSearchText] = useDebounce(searchText, 1000);
+
+  const fromDateDefault = moment().add(-30, 'days');
+  const toDateDefault = moment();
+
+  console.log('====================================');
+  console.log(dateStringFromDate(fromDateDefault), ' -- ', dateStringFromDate(toDateDefault));
+  console.log('====================================');
 
   useEffect(() => {
     console.log('TCL: searchType', searchType);
     console.log('TCL: searchText', searchText);
     console.log('TCL: datePickerValue', datePickerValue);
     console.log('TCL: filterValue', filterValue);
-    getBlockSummaryListAction({
-      searchType,
-      searchKeyword: searchText,
-      inspectionDateFrom: 'string',
-      inspectionDateTo: 'string',
-      propertyType: 'BLOCK',
-      regionOffice: 'string',
-      divisions: ['string'],
-      inspectors: ['string'],
+
+    const searchTextParam =
+      searchText === ''
+        ? {}
+        : {
+            searchType,
+            searchKeyword: searchText,
+          };
+    getBlockSummaryListAction(
+      {
+        ...searchTextParam,
+        inspectionDateFrom: dateStringFromDate(datePickerValue?.startDate || fromDateDefault),
+        inspectionDateTo: dateStringFromDate(datePickerValue?.endDate || toDateDefault),
+        propertyType: activeTab === '1' ? 'LANDED' : 'BLOCK',
+        // regionOffice: 'CRO',
+        // divisions: [],
+        // inspectors: [],
+      },
       sortValue,
-    });
-  }, [debounceSearchText, searchType, filterValue, datePickerValue, getBlockSummaryListAction]);
+    );
+  }, [debounceSearchText, searchType, filterValue, datePickerValue, getBlockSummaryListAction, activeTab]);
 
   useEffect(() => {
     sortBlockSummaryAction(sortValue);
@@ -149,7 +163,10 @@ const BlockSummary = ({
     const index = rowInfo?.index || 0;
     if (!block) return;
     storeData('selectedBlock', block);
-    const path = '/vector-inspection/block-summary/block-chart';
+    const path =
+      activeTab === '0'
+        ? '/vector-inspection/block-summary/block-chart'
+        : '/vector-inspection/block-summary/landed-detail';
     history.push(path, { block });
   };
 
@@ -160,12 +177,12 @@ const BlockSummary = ({
       title: 'RO',
       values: getFilterArrayOfListForKey(list, 'regionOffice'),
     },
-    {
-      type: FilterType.SELECT,
-      id: 'premisesType',
-      title: 'Premise Type',
-      values: getFilterArrayOfListForKey(list, 'premisesType'),
-    },
+    // {
+    //   type: FilterType.SELECT,
+    //   id: 'premisesType',
+    //   title: 'Premise Type',
+    //   values: getFilterArrayOfListForKey(list, 'premisesType'),
+    // },
     {
       type: FilterType.SEARCH,
       id: 'inspectors',
@@ -179,6 +196,12 @@ const BlockSummary = ({
       values: getFilterArrayOfListForKey(list, 'division'),
     },
   ];
+
+  const tabNavMenu = ['Block', 'Landed'];
+
+  const tableTitle = `Inspection date: ${dateStringFromDate(
+    datePickerValue?.startDate || fromDateDefault,
+  )} to ${dateStringFromDate(datePickerValue?.endDate || toDateDefault)}`;
 
   return (
     <Fragment>
@@ -204,12 +227,12 @@ const BlockSummary = ({
                 onChange={setDatePickerValue}
                 selectData={dateSelectData}
               />
-              <Filter
+              {/* <Filter
                 ref={filterRef}
                 className="navbar-nav filterWrapper"
                 onChange={setFilterValue}
                 data={filterData}
-              />
+              /> */}
               <Sort
                 className="navbar-nav sortWrapper"
                 data={columns}
@@ -219,8 +242,13 @@ const BlockSummary = ({
               />
             </div>
           </div>
+          <nav className="tab__main">
+            <div className="tabsContainer">
+              <TabNav onToggleTab={setActiveTab} activeTab={activeTab} menu={tabNavMenu} />
+            </div>
+          </nav>
           <div className="tabsContainer" style={{ fontSize: `${fontSize}px` }}>
-            <DataTable data={filteredList} columns={columns} getTrProps={getTrProps} />
+            <DataTable data={list} columns={columns} getTrProps={getTrProps} title={tableTitle} />
           </div>
           <InPageLoading isLoading={isLoading} />
           <Footer />
@@ -238,7 +266,6 @@ const mapStateToProps = ({ global, vectorInspectionReducers: { blockSummary } },
 
 const mapDispatchToProps = {
   getBlockSummaryListAction,
-  filterBlockSummaryAction,
   sortBlockSummaryAction,
 };
 

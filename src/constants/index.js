@@ -218,6 +218,16 @@ export const API_URLS = {
       functionName: '',
       method: 'POST',
     },
+    BLOCK_SUMMARY_BLOCK_DETAIL: {
+      url: '/InspectionManagement/inspMgmt/blockSummary/block/detail',
+      functionName: '',
+      method: 'POST',
+    },
+    BLOCK_SUMMARY_LANDED_DETAIL: {
+      url: '/InspectionManagement/inspMgmt/blockSummary/landed/detail',
+      functionName: '',
+      method: 'POST',
+    },
   },
   RODENT_AUDIT: {
     AUDIT_TASK: {

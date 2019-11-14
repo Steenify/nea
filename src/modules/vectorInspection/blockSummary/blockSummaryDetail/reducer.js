@@ -1,14 +1,16 @@
 import update from 'react-addons-update';
 import { GET_BLOCK_SUMMARY_DETAIL } from './action';
 
+const defaultResponse = {
+  inspectionDetails: [],
+};
+
 const initialState = {
   ui: {
     isLoading: false,
     errorMessage: null,
   },
-  data: {
-    list: [],
-  },
+  data: defaultResponse,
 };
 
 const reducer = (state = initialState, action) => {
@@ -26,18 +28,14 @@ const reducer = (state = initialState, action) => {
         ui: {
           isLoading: { $set: false },
         },
-        data: {
-          list: { $set: [] },
-        },
+        data: { $set: payload },
       });
     case GET_BLOCK_SUMMARY_DETAIL.ERROR:
       return update(state, {
         ui: {
           isLoading: { $set: false },
         },
-        data: {
-          list: { $set: [] },
-        },
+        data: { $set: defaultResponse },
       });
     default:
       return state;
