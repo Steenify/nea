@@ -1,5 +1,5 @@
 import update from 'react-addons-update';
-import { GET_BLOCK_SUMMARY, FILTER_BLOCK_SUMMARY } from './action';
+import { GET_BLOCK_SUMMARY, FILTER_BLOCK_SUMMARY, SORT_BLOCK_SUMMARY } from './action';
 
 const initialState = {
   ui: {
@@ -28,8 +28,8 @@ const reducer = (state = initialState, action) => {
           isLoading: { $set: false },
         },
         data: {
-          list: { $set: [] },
-          filteredList: { $set: [] },
+          list: { $set: payload },
+          // filteredList: { $set: [] },
         },
       });
     case GET_BLOCK_SUMMARY.ERROR:
@@ -43,6 +43,12 @@ const reducer = (state = initialState, action) => {
         },
       });
     case FILTER_BLOCK_SUMMARY:
+      return update(state, {
+        data: {
+          filteredList: { $set: payload },
+        },
+      });
+    case SORT_BLOCK_SUMMARY:
       return update(state, {
         data: {
           filteredList: { $set: payload },

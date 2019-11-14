@@ -16,6 +16,7 @@ class MyWorkspace extends Component {
   }
 
   componentDidMount() {
+    document.title = 'NEA | My Workspace';
     const { sampleMyWorkspaceSearchAction } = this.props;
     sampleMyWorkspaceSearchAction();
   }
@@ -67,7 +68,7 @@ class MyWorkspace extends Component {
         Header: 'Barcode ID',
         accessor: 'barcodeId',
         Cell: cellInfo => (
-          <a href="#" className="text-blue" onClick={() => this.navigateToDetail(cellInfo.row.barcodeId)}>
+          <a className="text-blue" onClick={() => this.navigateToDetail(cellInfo.row.barcodeId)}>
             {cellInfo.row.barcodeId}
           </a>
         ),

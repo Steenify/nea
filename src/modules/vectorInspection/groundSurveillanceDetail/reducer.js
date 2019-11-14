@@ -7,7 +7,7 @@ const initialState = {
     errorMessage: null,
   },
   data: {
-    cluster: [],
+    clusters: [],
   },
 };
 
@@ -27,7 +27,7 @@ const reducer = (state = initialState, action) => {
           isLoading: { $set: false },
         },
         data: {
-          cluster: { $set: payload },
+          clusters: { $set: payload },
         },
       });
     case GET_GROUND_SURVEILLANCE_DETAIL.ERROR:

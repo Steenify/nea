@@ -1,16 +1,24 @@
-import { actionCreator, actionTryCatchCreator } from 'utils';
-import { getTrackListingService } from 'services/vectorInspection';
+import { actionCreator, filterFunc, actionTryCatchCreator } from 'utils';
+import { getTrackListingService, saveUrgentSampleService } from 'services/vectorInspection';
+import moment from 'moment';
+
+export const defaultFilterValue = {
+  searchText: '',
+  searchType: 'inspectionId',
+  datePickerValue: {
+    startDate: moment().subtract(30, 'days'),
+    endDate: moment(),
+  },
+  filterValue: null,
+  sortValue: {
+    id: 'inspectionDate',
+    label: 'Inspection Date',
+    desc: false,
+  },
+};
 
 export const VECTOR_INSPECTION_GET_TRACK_LISTING_FILTER = 'VECTOR_INSPECTION_GET_TRACK_LISTING_FILTER';
-export const getTrackListingFilterAction = ({ searchText, searchType, sortValue, filterValue }) => (
-  dispatch,
-  getState,
-) => {
-  console.log('SEARCH TEXT', searchText);
-  console.log('SEARCH TYPE', searchType);
-  console.log('SORT VALUE', sortValue);
-  console.log('FILTER VALUE', filterValue);
-
+export const getTrackListingFilterAction = filterData => (dispatch, getState) => {
   const {
     vectorInspectionReducers: {
       trackStatus: {
@@ -19,28 +27,7 @@ export const getTrackListingFilterAction = ({ searchText, searchType, sortValue,
     },
   } = getState();
 
-  const filteredSamples = samples.filter(item => {
-    let check = true;
-
-    if (searchType && searchText) {
-      check =
-        searchText === '' || (item[searchType] && item[searchType].toLowerCase().includes(searchText.toLowerCase()));
-    }
-
-    if (filterValue) {
-      // console.log('Filter', filterValue);
-      const { receivedDateTime, sampleStatusDesc } = filterValue;
-      if (receivedDateTime && receivedDateTime.length > 0) {
-        check = check && item.receivedDateTime?.match(receivedDateTime);
-      }
-
-      if (sampleStatusDesc && sampleStatusDesc.length > 0) {
-        check = check && item.sampleStatusDesc?.match(sampleStatusDesc);
-      }
-    }
-
-    return check;
-  });
+  const filteredSamples = samples.filter(item => filterFunc(item, filterData));
 
   dispatch({
     type: VECTOR_INSPECTION_GET_TRACK_LISTING_FILTER,
@@ -54,18 +41,34 @@ export const getTrackListingAction = params => async dispatch => {
     dispatch({ type: VECTOR_INSPECTION_GET_TRACK_LISTING.PENDING });
   };
   const onSuccess = data => {
-    console.log(data);
-
     dispatch({
       type: VECTOR_INSPECTION_GET_TRACK_LISTING.SUCCESS,
       payload: data,
     });
 
-    dispatch(getTrackListingFilterAction({}));
+    dispatch(getTrackListingFilterAction(defaultFilterValue));
   };
   const onError = error => {
     dispatch({ type: VECTOR_INSPECTION_GET_TRACK_LISTING.ERROR, payload: error });
   };
 
   await actionTryCatchCreator(getTrackListingService(params), onPending, onSuccess, onError);
+};
+
+export const VECTOR_INSPECTION_SAMPLE_TRACK_SAVE_URGENT = actionCreator('VECTOR_INSPECTION_SAMPLE_TRACK_SAVE_URGENT');
+export const saveUrgentAction = params => async dispatch => {
+  const onPending = () => {
+    dispatch({ type: VECTOR_INSPECTION_SAMPLE_TRACK_SAVE_URGENT.PENDING });
+  };
+  const onSuccess = data => {
+    dispatch({
+      type: VECTOR_INSPECTION_SAMPLE_TRACK_SAVE_URGENT.SUCCESS,
+      payload: data,
+    });
+  };
+  const onError = error => {
+    dispatch({ type: VECTOR_INSPECTION_SAMPLE_TRACK_SAVE_URGENT.ERROR, payload: error });
+  };
+
+  await actionTryCatchCreator(saveUrgentSampleService(params), onPending, onSuccess, onError);
 };

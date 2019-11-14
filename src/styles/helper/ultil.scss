@@ -1494,7 +1494,7 @@ h3 {
 }
 
 .text-blue {
-	color: $text-blue;
+	color: $text-blue !important;
 }
 
 .text-green {
@@ -1687,6 +1687,29 @@ h3 {
 
 .not-full-width {
 	max-width: 100%;
+	width: auto;
+}
+
+.wf-100 {
+	width: 100px !important;
+}
+
+.wf-200 {
+	width: 200px !important;
+}
+
+.wf-300 {
+	width: 300px !important;
+}
+
+.wf-400 {
+	width: 400px !important;
+}
+
+/* HEIGHTS
+-------------------------------------------------- */
+.hf-48 {
+	height: 48px !important;
 }
 
 /* BUTTONS
@@ -1855,7 +1878,7 @@ h3 {
 .DayPicker__withBorder,
 .DateRangePickerInput__withBorder {
 	border: none;
-	box-shadow: none;
+	// box-shadow: none;
 }
 .DayPickerNavigation_button__default {
 	border: none;
@@ -1959,10 +1982,32 @@ h3 {
 
 .DateInput_input {
 	font-size: $font_size;
+	color: $text-blue;
 }
 
 .CalendarMonth_caption {
 	color: $text-black;
 	font-family: $fontBold;
 	font-size: $font_size_l;
+}
+
+/* RC TIME PICKER
+-------------------------------------------------- */
+.rc-time-picker-input {
+	font-size: $font_size !important;
+	height: 48px !important;
+}
+
+.rc-time-picker-clear,
+.rc-time-picker-clear:hover {
+	display: flex;
+	align-items: center;
+	height: 48px !important;
+	line-height: 20px !important;
+}
+
+/* CURSOR
+-------------------------------------------------- */
+.cursor-pointer {
+	cursor: pointer;
 }

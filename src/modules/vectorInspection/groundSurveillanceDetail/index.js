@@ -20,6 +20,7 @@ class GroundSurveillanceDetail extends Component {
   }
 
   componentDidMount() {
+    document.title = 'NEA | Ground Surveillance for RCC';
     const {
       getGroundSurveillanceDetailAction,
       location: { search },
@@ -83,9 +84,7 @@ class GroundSurveillanceDetail extends Component {
             <BreadCrumb page="Ground Surveillance for RCC" parent="Inspection Management" />
             <div className="paddingBottom50">
               <div className="go-back">
-                <a href="#" onClick={this.handleBack}>
-                  RCCID: {rccId}
-                </a>
+                <a onClick={this.handleBack}>RCCID: {rccId}</a>
               </div>
               <div className="tabsContainer" style={{ fontSize: `${fontSize}px` }}>
                 <DataTable data={clusters} columns={columns} getTrProps={this.getTrProps} />

@@ -9,7 +9,7 @@ import { Button, Modal, ModalHeader, ModalBody, ModalFooter } from 'reactstrap';
 
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
-import ShowList from 'components/ui/showlist';
+import ShowList from 'components/common/showlist';
 import Footer from 'components/ui/footer';
 import Sort from 'components/common/sort';
 import Paging from 'components/common/pagination';

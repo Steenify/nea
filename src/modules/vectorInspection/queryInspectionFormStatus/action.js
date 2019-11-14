@@ -1,8 +1,7 @@
 /* eslint-disable no-console */
 /* eslint-disable operator-linebreak */
 import { getQueryInspectionFormStatuses } from 'services/vectorInspection';
-import { actionCreator, sortFunc, dateTimeFormatStrings, actionTryCatchCreator } from 'utils';
-import Moment from 'moment';
+import { actionCreator, sortFunc, filterFunc, actionTryCatchCreator } from 'utils';
 
 export const defaultFilterValue = {
   sortValue: {
@@ -17,10 +16,7 @@ export const defaultFilterValue = {
 };
 
 export const FORM_QUERY_STATUS_FILTER = 'FORM_QUERY_STATUS_FILTER';
-export const formQueryStatusFilter = ({ searchText, searchType, sortValue, filterValue, datePickerValue }) => (
-  dispatch,
-  getState,
-) => {
+export const formQueryStatusFilter = filterData => (dispatch, getState) => {
   const {
     vectorInspectionReducers: {
       queryInspectionFormStatus: {
@@ -28,37 +24,8 @@ export const formQueryStatusFilter = ({ searchText, searchType, sortValue, filte
       },
     },
   } = getState();
-
-  const filteredList = taskList
-    .filter(item => {
-      let check = true;
-      if (searchType && searchText) {
-        // console.log('Search', searchType, searchText, item[searchType]);
-        check = searchText === '' || item[searchType].toLowerCase().includes(searchText.toLowerCase());
-      }
-      if (datePickerValue) {
-        const { startDate, endDate } = datePickerValue;
-        const dateCompare = Moment(item[datePickerValue.selectedValue], dateTimeFormatStrings);
-        if (endDate) {
-          check = endDate.endOf('day').diff(dateCompare) >= 0 && check;
-        }
-        if (startDate) {
-          check = dateCompare.diff(startDate.startOf('day')) >= 0 && check;
-        }
-      }
-      if (filterValue) {
-        // console.log('Filter', filterValue);
-        const { regions, statuses } = filterValue;
-        if (regions && regions.length > 0) {
-          check = check && regions.includes(item.regionOfficeCode);
-        }
-        if (statuses && statuses.length > 0) {
-          check = check && statuses.includes(item.inspectionFormStatus);
-        }
-      }
-      return check;
-    })
-    .sort((a, b) => sortFunc(a, b, sortValue));
+  const { sortValue } = filterData;
+  const filteredList = taskList.filter(item => filterFunc(item, filterData)).sort((a, b) => sortFunc(a, b, sortValue));
 
   dispatch({
     type: FORM_QUERY_STATUS_FILTER,

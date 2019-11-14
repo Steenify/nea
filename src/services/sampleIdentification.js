@@ -1,67 +1,40 @@
 import { request } from 'utils/request';
+import { API_URLS } from 'constants/index';
 
-const SAMPLE_IDENTIFICATION_API = {
-  CLAIM_SAMPLE: '/vcs2/app/sampleId/identify/claimSample',
-  GET_LIST_TASKS_CLAIM: '/vcs2/app/sampleId/identify/commonpool',
-  VALIDATE_SCANNED_BARCODE: '/vcs2/app/sampleId/recSamp/validateBarcode',
-  GET_SAMPLE_IDENTIFICATION_MY_WORKSPACE: '/vcs2/app/sampleId/identify/workspace',
-  GET_QUERIES_STATUS: '/vcs2/app/sampleId/query/sampleStatus',
-  GET_QUERY_INSPECTION_FORM_STATUSES: '/vcs2/app/inspmgmt/queryinspectionform/listing',
-  GET_SAMPLE_INFO: '/vcs2/app/sampleId/identify/sampleInfo',
-  SUBMIT_RECEIVED_SAMPLE: '/vcs2/app/sampleId/recSamp/submitReceivedSamples',
-  CERTIFY_FINDINGS: '/vcs2/app/sampleId/identify/certifyInspectionForm',
-  SUBMIT_FINDINGS: '/vcs2/app/sampleId/identify/submitFindings',
-  GET_EMAIL_GROUPS: '/vcs2/app/sampleId/identify/getCertifyGroups',
-};
+const { SAMPLE_IDENTIFICATION } = API_URLS;
 
 export const getListTasksClaim = (data = { roCdList: ['string'] }) =>
   request({
-    url: SAMPLE_IDENTIFICATION_API.GET_LIST_TASKS_CLAIM,
-    method: 'GET',
-    functionName: 'ehiCommonpool',
     data,
+    ...SAMPLE_IDENTIFICATION.COMMON_POOL,
   });
 
 export const claimSampleService = (data = { barcodeId: 'string' }) =>
   request({
-    url: SAMPLE_IDENTIFICATION_API.CLAIM_SAMPLE,
-    method: 'POST',
     data,
-    functionName: 'claimSample',
+    ...SAMPLE_IDENTIFICATION.CLAIM_SAMPLE,
   });
 
 export const validateScannedBarcode = (data = { barcodeId: 'string' }) =>
   request({
-    url: SAMPLE_IDENTIFICATION_API.VALIDATE_SCANNED_BARCODE,
-    method: 'POST',
     data,
-    functionName: 'validateRecSampleBarcode',
+    ...SAMPLE_IDENTIFICATION.VALIDATE_BARCODE,
   });
 
 export const getSampleIdentificationMyWorkspace = () =>
   request({
-    url: SAMPLE_IDENTIFICATION_API.GET_SAMPLE_IDENTIFICATION_MY_WORKSPACE,
-    method: 'GET',
-    functionName: 'ehiWorkspace',
+    ...SAMPLE_IDENTIFICATION.MY_WORKSPACE,
   });
 
 export const getQueriesStatus = () =>
   request({
-    url: SAMPLE_IDENTIFICATION_API.GET_QUERIES_STATUS,
-    method: 'GET',
-    functionName: 'listQuerySampleStatus',
+    ...SAMPLE_IDENTIFICATION.QUERY_SAMPLE_STATUS,
   });
 
-export const getSampleInfo = (
-  data = {
-    barcodeId: 'string',
-  },
-) =>
+export const getSampleInfo = (data = { barcodeId: 'string' }) =>
   request({
-    url: SAMPLE_IDENTIFICATION_API.GET_SAMPLE_INFO,
-    method: 'POST',
     data,
-    functionName: 'querySampleInfo',
+    ...SAMPLE_IDENTIFICATION.SAMPLE_INFO,
   });
 
 export const submitReceivedSample = (
@@ -77,10 +50,8 @@ export const submitReceivedSample = (
   },
 ) =>
   request({
-    url: SAMPLE_IDENTIFICATION_API.SUBMIT_RECEIVED_SAMPLE,
-    method: 'POST',
     data,
-    functionName: 'submitReceivedSamples',
+    ...SAMPLE_IDENTIFICATION.SUBMIT_RECEIVED_SAMPLE,
   });
 
 export const certifyFindings = (
@@ -89,10 +60,8 @@ export const certifyFindings = (
   },
 ) =>
   request({
-    url: SAMPLE_IDENTIFICATION_API.CERTIFY_FINDINGS,
-    method: 'POST',
     data,
-    functionName: 'certifyInspectionForm',
+    ...SAMPLE_IDENTIFICATION.CERTIFY_INSPECTION_FORM,
   });
 
 export const submitFindingService = (
@@ -121,15 +90,11 @@ export const submitFindingService = (
   },
 ) =>
   request({
-    url: SAMPLE_IDENTIFICATION_API.SUBMIT_FINDINGS,
-    method: 'POST',
     data,
-    functionName: 'submitFindings',
+    ...SAMPLE_IDENTIFICATION.SUBMIT_FINDINGS,
   });
 
 export const getEmailGroupsLOV = () =>
   request({
-    url: SAMPLE_IDENTIFICATION_API.GET_EMAIL_GROUPS,
-    method: 'GET',
-    functionName: 'getCertifyGroups',
+    ...SAMPLE_IDENTIFICATION.GET_EMAIL_GROUPS,
   });

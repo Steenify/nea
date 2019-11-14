@@ -52,6 +52,7 @@ class DepositSendSamples extends Component {
   }
 
   componentDidMount() {
+    document.title = 'NEA | Deposit - Send Samples';
     this.getListing();
   }
 
@@ -132,7 +133,7 @@ class DepositSendSamples extends Component {
     const { barcodeId, listType } = this.state;
     const {
       ui: { isLoading },
-      data: { filteredSamples, samples },
+      data: { filteredSamples },
       fontSize,
     } = this.props;
     const depositColumns = [
@@ -228,21 +229,21 @@ class DepositSendSamples extends Component {
                   <span>30</span>
                 </div>
 
-                <img src={Arrow} className="receive__arrow"/>
+                <img alt="arrow" src={Arrow} className="receive__arrow" />
 
                 <div className="receive__number receive__accepted">
                   <span className="receive__label">Total Sample Deposited</span>
                   <span>20</span>
                 </div>
 
-                <img src={Arrow} className="receive__arrow"/>
+                <img alt="arrow" src={Arrow} className="receive__arrow" />
 
                 <div className="receive__number receive__accepted">
                   <span className="receive__label">Collected by Sender</span>
                   <span>20</span>
                 </div>
 
-                <img src={Arrow} className="receive__arrow"/>
+                <img alt="arrow" src={Arrow} className="receive__arrow" />
 
                 <div className="receive__number receive__accepted">
                   <span className="receive__label">Received by EHI</span>

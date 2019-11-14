@@ -32,6 +32,7 @@ const mockData = [
 
 const MyWorkspace = ({ fontSize, getMyWorkspaceAction, ui: { isLoading }, data: { workspaceList } }) => {
   useEffect(() => {
+    document.title = 'NEA | My Workspace';
     // getMyWorkspaceAction();
   }, []);
 

@@ -1,74 +1,65 @@
 /* eslint-disable react/jsx-boolean-value */
-import React, { Component } from 'react';
-import { FormGroup, Label, Input } from 'reactstrap';
-import { Formik, Field, Form, ErrorMessage, FieldArray } from 'formik';
+import React, { useState } from 'react';
+import { FormGroup, Label } from 'reactstrap';
+import { Field, ErrorMessage } from 'formik';
 
-class AdditionalInfo extends Component {
-  constructor(props) {
-    super(props);
-    const { sof } = this.props;
-    const editingRemarks = new Set();
-    if (sof?.additionalInfo?.isEditable) {
-      if (sof?.additionalInfo?.elderResidentsRemark) {
-        editingRemarks.add('elderResidentsRemark');
-      }
-      if (sof?.additionalInfo?.maidDomesticHelperRemark) {
-        editingRemarks.add('maidDomesticHelperRemark');
-      }
-      if (sof?.additionalInfo?.otherOccupantsRemark) {
-        editingRemarks.add('otherOccupantsRemark');
-      }
-      if (sof?.additionalInfo?.personWithDisabilitiesRemark) {
-        editingRemarks.add('personWithDisabilitiesRemark');
-      }
-      if (sof?.additionalInfo?.hoardingIssuesRemark) {
-        editingRemarks.add('hoardingIssuesRemark');
-      }
-      if (sof?.additionalInfo?.housekeepingIssuesRemark) {
-        editingRemarks.add('housekeepingIssuesRemark');
-      }
+import ValidationField from 'components/common/validationField';
+
+const AdditionalInfo = props => {
+  const { fontSize, setFieldValue, isEditing, values } = props;
+  // const isEditing = values?.additionalInfo?.isEditable || false;
+
+  const defaultEditingRemarks = [];
+
+  if (values?.additionalInfo?.isEditable) {
+    if (values?.additionalInfo?.elderResidentsRemark) {
+      defaultEditingRemarks.push('additionalInfo.elderResidentsRemark');
     }
-
-    this.state = {
-      editingRemarks,
-      isAmending: false,
-    };
+    if (values?.additionalInfo?.maidDomesticHelperRemark) {
+      defaultEditingRemarks.push('additionalInfo.maidDomesticHelperRemark');
+    }
+    if (values?.additionalInfo?.otherOccupantsRemark) {
+      defaultEditingRemarks.push('additionalInfo.otherOccupantsRemark');
+    }
+    if (values?.additionalInfo?.personWithDisabilitiesRemark) {
+      defaultEditingRemarks.push('additionalInfo.personWithDisabilitiesRemark');
+    }
+    if (values?.additionalInfo?.hoardingIssuesRemark) {
+      defaultEditingRemarks.push('additionalInfo.hoardingIssuesRemark');
+    }
+    if (values?.additionalInfo?.housekeepingIssuesRemark) {
+      defaultEditingRemarks.push('additionalInfo.housekeepingIssuesRemark');
+    }
   }
 
-  onAddRemark = remark => {
-    const { editingRemarks } = this.state;
-    if (editingRemarks.has(remark)) {
-      editingRemarks.delete(remark);
-    } else {
-      editingRemarks.add(remark);
-    }
-    this.setState({
-      editingRemarks,
-    });
-  };
+  const [editingRemarks, setEditingRemarks] = useState(defaultEditingRemarks);
 
-  renderRemark = (name, value) => {
-    const { sof } = this.props;
-    const { editingRemarks } = this.state;
-    const isEditable = sof?.additionalInfo?.isEditable || false;
-    if (isEditable) {
-      if (editingRemarks.has(name)) {
+  const renderRemark = (name, value) => {
+    if (isEditing) {
+      if (editingRemarks.includes(name)) {
         return (
           <>
             <div className="bold-text">Remarks</div>
             <div>
-              <Field component="textarea" name={name} className="textareaField" rows="3" placeholder="Remarks" />
+              <ValidationField name={name} placeholder="Remarks" inputComponent="textarea" />
             </div>
           </>
         );
       }
       return (
-        <div className="add-line-item">
-          <a className="add-line--a" onClick={() => this.onAddRemark(name)}>
-            <span className="add-line-plus">+</span>
-            <span className="add-line-text">Add Remarks</span>
-          </a>
-        </div>
+        <>
+          <div className="add-line-item">
+            <button
+              type="button"
+              className="add-line--a btn"
+              onClick={() => setEditingRemarks([...editingRemarks, name])}
+            >
+              <span className="add-line-plus">+</span>
+              <span className="add-line-text">Add Remarks</span>
+            </button>
+          </div>
+          <ErrorMessage className="col-form-error-label" name={name} component="div" />
+        </>
       );
     }
     return value && value !== '' ? (
@@ -81,10 +72,7 @@ class AdditionalInfo extends Component {
     );
   };
 
-  renderRadioGroup = (name, value, setFieldValue) => {
-    const { sof } = this.props;
-    const isEditable = sof?.additionalInfo?.isEditable || false;
-
+  const renderRadioGroup = (name, value) => {
     return (
       <>
         <div className="col-md-5 col-lg-5 col-3">
@@ -95,8 +83,10 @@ class AdditionalInfo extends Component {
                 name={name}
                 value={true}
                 checked={value === true}
-                onChange={() => setFieldValue(name, true)}
-                disabled={!isEditable}
+                onChange={() => {
+                  if (setFieldValue) setFieldValue(name, true);
+                }}
+                disabled={!isEditing}
               />{' '}
               Yes
             </Label>
@@ -110,8 +100,10 @@ class AdditionalInfo extends Component {
                 name={name}
                 value={false}
                 checked={value === false}
-                onChange={() => setFieldValue(name, false)}
-                disabled={!isEditable}
+                onChange={() => {
+                  if (setFieldValue) setFieldValue(name, false);
+                }}
+                disabled={!isEditing}
               />{' '}
               No
             </Label>
@@ -121,110 +113,70 @@ class AdditionalInfo extends Component {
     );
   };
 
-  render() {
-    const { sof } = this.props;
-    const { editingRemarks } = this.state;
-    const isEditable = sof?.additionalInfo?.isEditable || false;
-    const isElderResidents = sof?.additionalInfo?.isElderResidents || false;
-    const isMaidDomesticHelper = sof?.additionalInfo?.isMaidDomesticHelper || false;
-    const isOtherOccupants = sof?.additionalInfo?.isOtherOccupants || false;
-    const isPersonWithDisabilities = sof?.additionalInfo?.isPersonWithDisabilities || false;
-    const isHoardingIssues = sof?.additionalInfo?.isHoardingIssues || false;
-    const isHousekeepingIssues = sof?.additionalInfo?.isHousekeepingIssues || false;
-    return (
-      <>
-        <Formik
-          initialValues={sof?.additionalInfo}
-          validate={values => {
-            const errors = {};
-            return errors;
-          }}
-          onSubmit={(values, actions) => {
-            actions.setSubmitting(false);
-            actions.setErrors({});
-          }}
-          render={({ values, errors, isSubmitting, setFieldValue }) => {
-            return (
-              <Form>
-                <div className="marginTop20 marginBottom60">
-                  <div className="remarksCont bg-white">
-                    <div className="row">
-                      <div className="col-md-4 col-lg-3 bold-text">Elder residents</div>
-                      <div className="col-md-3 col-lg-2 xs-paddingBottom10 xs-paddingTop10">
-                        <div className="row">
-                          {this.renderRadioGroup('isElderResidents', values.isElderResidents, setFieldValue)}
-                        </div>
-                      </div>
-                      <div className="col-md-5 col-lg-7">{this.renderRemark('elderResidentsRemark')}</div>
-                    </div>
-                  </div>
-                  <div className="remarksCont bg-white">
-                    <div className="row">
-                      <div className="col-md-4 col-lg-3 bold-text">Maid/ domestic helper</div>
-                      <div className="col-md-3 col-lg-2 xs-paddingBottom10 xs-paddingTop10">
-                        <div className="row">
-                          {this.renderRadioGroup('isMaidDomesticHelper', values.isMaidDomesticHelper, setFieldValue)}
-                        </div>
-                      </div>
-                      <div className="col-md-5 col-lg-7">{this.renderRemark('maidDomesticHelperRemark')}</div>
-                    </div>
-                  </div>
-                  <div className="remarksCont bg-white">
-                    <div className="row">
-                      <div className="col-md-4 col-lg-3 bold-text">Other occupants</div>
-                      <div className="col-md-3 col-lg-2 xs-paddingBottom10 xs-paddingTop10">
-                        <div className="row">
-                          {this.renderRadioGroup('isOtherOccupants', values.isOtherOccupants, setFieldValue)}
-                        </div>
-                      </div>
-                      <div className="col-md-5 col-lg-7">{this.renderRemark('otherOccupantsRemark')}</div>
-                    </div>
-                  </div>
-                  <div className="remarksCont bg-white">
-                    <div className="row">
-                      <div className="col-md-4 col-lg-3 bold-text">Person(s) with disabilities</div>
-                      <div className="col-md-3 col-lg-2 xs-paddingBottom10 xs-paddingTop10">
-                        <div className="row">
-                          {this.renderRadioGroup(
-                            'isPersonWithDisabilities',
-                            values.isPersonWithDisabilities,
-                            setFieldValue,
-                          )}
-                        </div>
-                      </div>
-                      <div className="col-md-5 col-lg-7">{this.renderRemark('personWithDisabilitiesRemark')}</div>
-                    </div>
-                  </div>
-                  <div className="remarksCont bg-white">
-                    <div className="row">
-                      <div className="col-md-4 col-lg-3 bold-text">Hoarding issues</div>
-                      <div className="col-md-3 col-lg-2 xs-paddingBottom10 xs-paddingTop10">
-                        <div className="row">
-                          {this.renderRadioGroup('isHoardingIssues', values.isHoardingIssues, setFieldValue)}
-                        </div>
-                      </div>
-                      <div className="col-md-5 col-lg-7">{this.renderRemark('hoardingIssuesRemark')}</div>
-                    </div>
-                  </div>
-                  <div className="remarksCont bg-white">
-                    <div className="row">
-                      <div className="col-md-4 col-lg-3 bold-text">Housekeeping issues</div>
-                      <div className="col-md-3 col-lg-2 xs-paddingBottom10 xs-paddingTop10">
-                        <div className="row">
-                          {this.renderRadioGroup('isHousekeepingIssues', values.isHousekeepingIssues, setFieldValue)}
-                        </div>
-                      </div>
-                      <div className="col-md-5 col-lg-7">{this.renderRemark('housekeepingIssuesRemark')}</div>
-                    </div>
-                  </div>
-                </div>
-              </Form>
-            );
-          }}
-        />
-      </>
-    );
-  }
-}
+  const AdditionalInfos = [
+    {
+      label: 'Elder residents',
+      name: 'additionalInfo.isElderResidents',
+      remarkName: 'additionalInfo.elderResidentsRemark',
+      value: values?.additionalInfo?.isElderResidents,
+      remarkValue: values?.additionalInfo?.elderResidentsRemark,
+    },
+    {
+      label: 'Maid/ domestic helper',
+      name: 'additionalInfo.isMaidDomesticHelper',
+      remarkName: 'additionalInfo.maidDomesticHelperRemark',
+      value: values?.additionalInfo?.isMaidDomesticHelper,
+      remarkValue: values?.additionalInfo?.maidDomesticHelperRemark,
+    },
+    {
+      label: 'Other occupants',
+      name: 'additionalInfo.isOtherOccupants',
+      remarkName: 'additionalInfo.otherOccupantsRemark',
+      value: values?.additionalInfo?.isOtherOccupants,
+      remarkValue: values?.additionalInfo?.otherOccupantsRemark,
+    },
+    {
+      label: 'Person(s) with disabilities',
+      name: 'additionalInfo.isPersonWithDisabilities',
+      remarkName: 'additionalInfo.personWithDisabilitiesRemark',
+      value: values?.additionalInfo?.isPersonWithDisabilities,
+      remarkValue: values?.additionalInfo?.personWithDisabilitiesRemark,
+    },
+    {
+      label: 'Hoarding issues',
+      name: 'additionalInfo.isHoardingIssues',
+      remarkName: 'additionalInfo.hoardingIssuesRemark',
+      value: values?.additionalInfo?.isHoardingIssues,
+      remarkValue: values?.additionalInfo?.hoardingIssuesRemark,
+    },
+    {
+      label: 'Housekeeping issues',
+      name: 'additionalInfo.isHousekeepingIssues',
+      remarkName: 'additionalInfo.housekeepingIssuesRemark',
+      value: values?.additionalInfo?.isHousekeepingIssues,
+      remarkValue: values?.additionalInfo?.housekeepingIssuesRemark,
+    },
+  ];
+  return (
+    <>
+      <div className="marginTop20 marginBottom60" style={{ fontSize: `${fontSize}px` }}>
+        {AdditionalInfos.map((info, index) => (
+          <div className="remarksCont bg-white" key={`additional_info_${index + 1}`}>
+            <div className="row">
+              <div className="col-md-4 col-lg-3 bold-text">
+                {info.label}
+                <ErrorMessage className="col-form-error-label" name={info.name} component="div" />
+              </div>
+              <div className="col-md-3 col-lg-2 xs-paddingBottom10 xs-paddingTop10">
+                <div className="row">{renderRadioGroup(info.name, info.value)}</div>
+              </div>
+              <div className="col-md-5 col-lg-7">{renderRemark(info.remarkName, info.remarkValue)}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </>
+  );
+};
 
 export default AdditionalInfo;

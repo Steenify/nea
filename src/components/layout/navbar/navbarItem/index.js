@@ -5,7 +5,7 @@ import { Collapse } from 'reactstrap';
 const NavbarItem = props => {
   const { item, active } = props;
   const hasSubMenu = item.subMenus?.length > 0;
-  const openActive = active === item.name || item.subMenus?.find(subMenu => subMenu.name === active);
+  const openActive = active === item.name || item.subMenus?.find(subMenu => subMenu.name === active) != null;
 
   const [isOpen, toggle] = useState(openActive);
 

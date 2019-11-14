@@ -35,6 +35,7 @@ class ClaimTask extends Component {
   }
 
   componentDidMount() {
+    document.title = 'NEA | Claim Tasks';
     const { sampleTaskSearchAction } = this.props;
     sampleTaskSearchAction();
   }
@@ -154,7 +155,7 @@ class ClaimTask extends Component {
         Header: 'Barcode ID',
         accessor: 'barcodeId',
         Cell: cellInfo => (
-          <a href="#" className="text-blue" onClick={() => this.navigateToDetail(cellInfo.row.barcodeId)}>
+          <a className="text-blue cursor-pointer" onClick={() => this.navigateToDetail(cellInfo.row.barcodeId)}>
             {cellInfo.row.barcodeId}
           </a>
         ),

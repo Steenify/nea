@@ -4,11 +4,11 @@ import { request } from 'utils/request';
 import { SampleFindingStatusLOV } from 'constants/data-list';
 
 const SPECIMEN_ADMINISTRATION_API = {
-  GET_SPECIMENS: '/vcs2/app/specimen/lov',
-  GET_SPECIES_FOR_SPECIMEN: '/vcs2/app/specimen/getInfoForSpecimen',
-  GET_RODENT_SPECIMEN_TYPE: '/vcs2/app/mastercd/lov',
-  GET_SURVEY_PURPOSE: '/vcs2/app/mastercd/lov',
-  GET_SAMPLE_TREATMENT: '/vcs2/app/mastercd/lov',
+  GET_SPECIMENS: '/specimen/lov',
+  GET_SPECIES_FOR_SPECIMEN: '/specimen/getInfoForSpecimen',
+  GET_RODENT_SPECIMEN_TYPE: '/mastercd/lov',
+  GET_SURVEY_PURPOSE: '/mastercd/lov',
+  GET_SAMPLE_TREATMENT: '/mastercd/lov',
 };
 
 export const getSpecimenLOV = () =>

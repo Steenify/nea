@@ -39,7 +39,8 @@ export const actionTryCatchCreator = async (service, onPending, onSucess, onErro
     const { status, data } = await service;
     if (status === 200) {
       const errorArray = data.errorMessage || data.errorMessageList || [];
-      if (data.status === 'Pass') {
+      // TODO: remove !data.status
+      if (!data.status || data.status === 'Pass') {
         if (onSucess) onSucess(data);
         if (errorArray.length > 0) {
           toast.error(errorArray.join(', '));
@@ -67,13 +68,48 @@ export const dateTimeFormatStrings = [
   'DD/MM/YYYY HH:mm',
   'DD/MM/YYYY HH:mm:ss',
   'YYYY/MM/DD HH:mm:ss',
+  'hh:mm A',
 ];
 
-export const dateFormatString = 'DD MMM YYYY';
-export const timeFormatString = 'hh:mm A';
+export const dateFormatString = 'DD/MM/YYYY';
+export const time12FormatString = 'hh:mm A';
+export const time24FormatString = 'HH:mm';
 
 export const dateStringFromDate = date => moment(date).format(dateFormatString);
-export const timeStringFromDate = date => moment(date).format(timeFormatString);
+export const time12StringFromDate = date => moment(date).format(time12FormatString);
+export const time24StringFromDate = date => moment(date).format(time24FormatString);
+export const dateFromString = string => moment(string, dateTimeFormatStrings);
+
+export const filterFunc = (item, filterData) => {
+  const { searchText, searchType, filterValue, datePickerValue } = filterData;
+  let check = true;
+  if (searchType && searchText) {
+    // console.log('Search', searchType, searchText);
+    check =
+      searchText === '' || (item[searchType] && item[searchType].toLowerCase().includes(searchText.toLowerCase()));
+  }
+  if (datePickerValue) {
+    const { startDate, endDate } = datePickerValue;
+    const dateCompare = moment(item[datePickerValue.selectedValue], dateTimeFormatStrings);
+    if (endDate) {
+      check = endDate.endOf('day').diff(dateCompare) >= 0 && check;
+    }
+    if (startDate) {
+      check = dateCompare.diff(startDate.startOf('day')) >= 0 && check;
+    }
+  }
+  if (filterValue) {
+    // console.log('Filter', filterValue, Object.keys(filterValue));
+    const keys = Object.keys(filterValue);
+    keys.forEach(key => {
+      // console.log(filterValue[key], item[key]);
+      if (filterValue[key]?.length > 0 && item[key]) {
+        check = check && filterValue[key].includes(item[key]);
+      }
+    });
+  }
+  return check;
+};
 
 export const sortFunc = (a, b, sortValue) => {
   const { id, desc } = sortValue;
@@ -93,4 +129,22 @@ export const sortFunc = (a, b, sortValue) => {
   return first >= second ? 1 : -1;
 };
 
+export const randomString = () =>
+  Math.random()
+    .toString(36)
+    .substring(2, 15) +
+  Math.random()
+    .toString(36)
+    .substring(2, 15);
+
+export const getFilterArrayOfListForKey = (list, key) => {
+  return Array.from(new Set(list.map(item => item[key]).sort()));
+};
+
+export const queryString = params =>
+  typeof params === 'object'
+    ? Object.keys(params)
+        .map(key => key + '=' + params[key])
+        .join('&')
+    : '';
 // export { getData, storeData, actionCreator, actionTryCatchCreator, sortFunc };

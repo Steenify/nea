@@ -7,11 +7,12 @@
 }
 
 .go-back {
+	margin: 15px 30px 35px 65px;
 	a {
 		font-family: $fontBold;
 		position: relative;
-		margin: 15px 30px 35px 65px;
 		display: inline-block;
+		cursor: pointer;
 
 		&:before {
 			content: '';

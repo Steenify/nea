@@ -28,8 +28,8 @@ const reducer = (state = initialState, action) => {
           isLoading: { $set: false },
         },
         data: {
-          list: { $set: [] },
-          filteredList: { $set: [] },
+          list: { $set: payload },
+          filteredList: { $set: payload },
         },
       });
     case GET_QUERY_RODENT_INSPECTION.ERROR:

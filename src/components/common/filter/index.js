@@ -200,7 +200,7 @@ class Filter extends Component {
                           All
                         </label>
                       </div>
-                      <div style={{ overflowY: 'auto', height: 153 }}>
+                      <div style={{ overflowY: 'auto', height: 152 }}>
                         {item.values.map((value, i) => (
                           <div
                             className="custom-control custom-checkbox paddingBottom5"
@@ -228,12 +228,12 @@ class Filter extends Component {
 
             <div className="filterBtnsCont">
               <div className="filterBtns">
-                <a href="#" className="btn btn-pri" onClick={this.onApply}>
+                <a className="btn btn-pri" onClick={this.onApply}>
                   Apply
                 </a>
               </div>
               <div className="filterBtns">
-                <a href="#" className="btn btn-sec" onClick={this.onClear}>
+                <a className="btn btn-sec" onClick={this.onClear}>
                   Reset
                 </a>
               </div>

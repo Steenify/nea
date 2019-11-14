@@ -36,7 +36,7 @@ const LOIPendingColumns = [
     accessor: 'form3Id',
     width: 150,
     // Cell: cellInfo => (
-    //   <a href="#" className="text-blue" onClick={() => {}}>
+    //   <a className="text-blue cursor-pointer" onClick={() => {}}>
     //     {cellInfo.row.form3Id}
     //   </a>
     // ),
@@ -54,10 +54,10 @@ const LOIPendingColumns = [
     accessor: 'action',
     // Cell: cellInfo => (
     //   <div>
-    //     <a href="#" className="text-blue" onClick={() => {}}>
+    //     <a className="text-blue cursor-pointer" onClick={() => {}}>
     //       {cellInfo.row.rejectionReason}
     //     </a>
-    //     <a href="#" className="text-blue" onClick={() => {}}>
+    //     <a className="text-blue cursor-pointer" onClick={() => {}}>
     //       {cellInfo.row.rejectionReason}
     //     </a>
     //   </div>
@@ -84,7 +84,7 @@ const noEnforcementPendingColumns = [
     accessor: 'form3Id',
     width: 150,
     // Cell: cellInfo => (
-    //   <a href="#" className="text-blue" onClick={() => {}}>
+    //   <a className="text-blue cursor-pointer" onClick={() => {}}>
     //     {cellInfo.row.form3Id}
     //   </a>
     // ),
@@ -95,10 +95,10 @@ const noEnforcementPendingColumns = [
 
     // Cell: cellInfo => (
     //   <div>
-    //     <a href="#" className="text-blue" onClick={() => {}}>
+    //     <a className="text-blue cursor-pointer" onClick={() => {}}>
     //       {cellInfo.row.rejectionReason}
     //     </a>
-    //     <a href="#" className="text-blue" onClick={() => {}}>
+    //     <a className="text-blue cursor-pointer" onClick={() => {}}>
     //       {cellInfo.row.rejectionReason}
     //     </a>
     //   </div>
@@ -253,6 +253,7 @@ const MyWorkspace = ({
   const [activeTabNav, toggleTabNav] = useState('0');
 
   useEffect(() => {
+    document.title = 'NEA | My Workspace';
     console.log('====================================');
     console.log('something in manager workspace');
     console.log('====================================');

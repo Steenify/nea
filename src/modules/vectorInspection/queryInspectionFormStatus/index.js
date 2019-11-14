@@ -20,13 +20,13 @@ import './style.scss';
 const filterData = [
   {
     type: FilterType.SELECT,
-    id: 'regions',
+    id: 'regionOfficeCode',
     title: 'RO',
     values: ['CRO', 'ERO', 'WRO'],
   },
   {
     type: FilterType.SELECT,
-    id: 'statuses',
+    id: 'inspectionFormStatus',
     title: 'Status',
     values: ['Ready to submit', 'Submitted', 'Not Submitted'],
   },
@@ -65,6 +65,7 @@ class QueryInspectionFormStatus extends Component {
   }
 
   componentDidMount() {
+    document.title = 'NEA | Query Inspection Form Status';
     const { formQueryStatusSearchAction } = this.props;
     formQueryStatusSearchAction();
   }

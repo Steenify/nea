@@ -1,6 +1,7 @@
-import React, { Fragment, Component } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { withRouter } from 'react-router-dom';
-import { storeData } from 'utils';
+import { connect } from 'react-redux';
+import { useDebounce } from 'use-debounce';
 
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
@@ -8,26 +9,11 @@ import Footer from 'components/ui/footer';
 import Sort from 'components/common/sort';
 import SearchBox from 'components/common/searchBox';
 import DataTable from 'components/common/data-table';
-import { connect } from 'react-redux';
-import { debounce } from 'lodash';
 import DateRangePickerSelect from 'components/common/dateRangPickerSelect';
 import Filter, { FilterType } from 'components/common/filter';
 import InPageLoading from 'components/common/inPageLoading';
-import { filterLateSubmissionAction, getLateSubmissionListAction } from './action';
-const searchData = [
-  {
-    label: 'All',
-    value: 'all',
-  },
-  {
-    label: 'Task ID',
-    value: 'taskId',
-  },
-  {
-    label: 'Location',
-    value: 'location',
-  },
-];
+
+import { filterLateSubmissionAction, getLateSubmissionListAction, defaultFilterValue } from './action';
 
 const dateSelectData = [
   {
@@ -43,50 +29,58 @@ const dateSelectData = [
 const columns = [
   {
     Header: 'RO',
-    accessor: 'ro',
+    accessor: 'regionOfficeCode',
     width: 100,
   },
   {
     Header: 'GRC',
     accessor: 'grc',
+    width: 200,
   },
   {
     Header: 'Division',
     accessor: 'division',
+    width: 150,
   },
   {
     Header: 'Report Type',
     accessor: 'reportType',
+    width: 150,
   },
   {
     Header: 'Report File Name',
     accessor: 'reportFileName',
+    width: 300,
   },
   {
     Header: 'Expected Date',
     accessor: 'expectedDate',
+    width: 150,
   },
   {
     Header: 'Actual Date',
     accessor: 'actualDate',
+    width: 150,
   },
 
   {
     Header: 'No. of days of delay',
-    accessor: 'location',
+    accessor: 'something',
+    width: 150,
   },
   {
     Header: 'Show Cause Status',
     accessor: 'causeStatus',
+    width: 200,
   },
 ];
 
 const filterData = [
   {
     type: FilterType.SELECT,
-    id: 'regions',
+    id: 'ro',
     title: 'RO',
-    values: ['Central', 'Eastern', 'Western'],
+    values: ['CRO', 'ERO', 'WRO'],
   },
   {
     type: FilterType.SELECT,
@@ -96,7 +90,7 @@ const filterData = [
   },
   {
     type: FilterType.SELECT,
-    id: 'showCauseStatus',
+    id: 'causeStatus',
     title: 'Show Cause Status',
     values: [
       'No lapses',
@@ -111,160 +105,91 @@ const filterData = [
   },
 ];
 
-class QueryLateSubmission extends Component {
-  constructor(props) {
-    super(props);
-    this.state = {
-      searchText: '',
-      searchType: 'all',
-      datePickerValue: null,
-      filterValue: null,
-      sortValue: {
-        id: 'ro',
-        label: 'RO',
-        desc: false,
-      },
-    };
+const QueryLateSubmission = props => {
+  const {
+    getLateSubmissionListAction,
+    filterLateSubmissionAction,
+    fontSize,
+    ui: { isLoading },
+  } = props;
 
-    this.filterTaskList = debounce(this.filterTaskList, 500);
-  }
+  const [sortValue, setSortValue] = useState(defaultFilterValue.sortValue);
+  const [searchType, setSearchTypeValue] = useState(defaultFilterValue.searchType);
+  const [searchText, setSearchTextValue] = useState(defaultFilterValue.searchText);
+  const [datePickerValue, setDatePickerValue] = useState(defaultFilterValue.datePickerValue);
+  const [filterValue, setFilterValue] = useState(defaultFilterValue.filterValue);
+  const filterRef = useRef(null);
 
-  componentDidMount() {
-    const { getLateSubmissionListAction } = this.props;
+  const [debounceSearchText] = useDebounce(searchText, 1000);
+
+  useEffect(() => {
+    document.title = 'NEA | Query Late Submission';
     getLateSubmissionListAction().then(() => {
-      if (this.filterRef) this.filterRef.onClear();
+      if (filterRef) filterRef.current.onClear();
     });
-  }
+  }, [getLateSubmissionListAction]);
 
-  filterTaskList = () => {
-    const { filterLateSubmissionAction } = this.props;
-    const { sortValue, searchType, searchText, datePickerValue, filterValue } = this.state;
+  useEffect(() => {
     filterLateSubmissionAction({
       sortValue,
       searchType,
-      searchText,
-      datePickerValue,
+      searchText: debounceSearchText,
       filterValue,
+      datePickerValue,
     });
-  };
+  }, [debounceSearchText, searchType, sortValue, filterValue, datePickerValue, filterLateSubmissionAction]);
 
-  onChangeSearchType = event => {
-    this.setState(
-      {
-        searchType: event.target.value,
-      },
-      () => {
-        this.filterTaskList();
-      },
-    );
-  };
-
-  onChangeSearchText = text => {
-    this.setState(
-      {
-        searchText: text,
-      },
-      () => {
-        this.filterTaskList();
-      },
-    );
-  };
-
-  onChangeDatePicker = datePickerValue => {
-    console.log('TCL: ÷ -> datePickerValue', datePickerValue);
-
-    this.setState(
-      {
-        datePickerValue,
-      },
-      () => {
-        this.filterTaskList();
-      },
-    );
-  };
-
-  onChangeSort = sortValue => {
-    console.log('TCL: ÷ -> sortValue', sortValue);
-    this.setState(
-      {
-        sortValue,
-      },
-      () => {
-        this.filterTaskList();
-      },
-    );
-  };
-
-  onChangeFilter = data => {
-    console.log('TCL: ÷ -> data', data);
-    this.setState(
-      {
-        filterValue: data,
-      },
-      () => {
-        this.filterTaskList();
-      },
-    );
-  };
-
-  render() {
-    const { searchText, sortValue } = this.state;
-    const {
-      fontSize,
-      ui: { isLoading },
-    } = this.props;
-    return (
-      <Fragment>
-        <Header />
-        <div className="main-content workspace__main">
-          <NavBar active={'Query Late Submission'} />
-          <div className="contentWrapper">
-            <div className="main-title">
-              <h1>Query Late Submission</h1>
-            </div>
-            <div className="navbar navbar-expand filterMainWrapper">
-              <div className="collapse navbar-collapse" id="navbarSupportedContent">
-                <SearchBox
-                  name="barcode" // TODO: change it
-                  placeholder="Search by report file name"
-                  onChangeText={this.onChangeSearchText}
-                  searchTypes={[]}
-                  value={searchText}
-                  onChangeSearchType={this.onChangeSearchType}
-                />
-                <DateRangePickerSelect
-                  className="navbar-nav filterWrapper ml-auto"
-                  onChange={this.onChangeDatePicker}
-                  selectData={dateSelectData}
-                />
-                <Filter
-                  ref={ref => {
-                    this.filterRef = ref;
-                  }}
-                  className="navbar-nav filterWrapper"
-                  onChange={this.onChangeFilter}
-                  data={filterData}
-                />
-                <Sort
-                  className="navbar-nav sortWrapper"
-                  data={columns}
-                  value={sortValue}
-                  desc={sortValue.desc}
-                  onChange={this.onChangeSort}
-                />
-              </div>
-            </div>
-            <div className="tabsContainer" style={{ fontSize: `${fontSize}px` }}>
-              <DataTable data={[]} columns={columns} />
-            </div>
-            <InPageLoading isLoading={isLoading} />
-            <Footer />
+  return (
+    <>
+      <Header />
+      <div className="main-content workspace__main">
+        <NavBar active="Query Late Submission" />
+        <div className="contentWrapper">
+          <div className="main-title">
+            <h1>Query Late Submission</h1>
           </div>
+          <div className="navbar navbar-expand filterMainWrapper">
+            <div className="collapse navbar-collapse" id="navbarSupportedContent">
+              <SearchBox
+                name="barcode" // TODO: change it
+                placeholder="Search by report file name"
+                onChangeText={setSearchTextValue}
+                searchTypes={[]}
+                value={searchText}
+                onChangeSearchType={e => {
+                  setSearchTypeValue(e.target.value);
+                }}
+              />
+              <DateRangePickerSelect
+                className="navbar-nav filterWrapper ml-auto"
+                onChange={setDatePickerValue}
+                selectData={dateSelectData}
+              />
+              <Filter
+                ref={filterRef}
+                className="navbar-nav filterWrapper"
+                onChange={setFilterValue}
+                data={filterData}
+              />
+              <Sort
+                className="navbar-nav sortWrapper"
+                data={columns}
+                value={sortValue}
+                desc={sortValue.desc}
+                onChange={setSortValue}
+              />
+            </div>
+          </div>
+          <div className="tabsContainer" style={{ fontSize: `${fontSize}px` }}>
+            <DataTable data={[]} columns={columns} />
+          </div>
+          <InPageLoading isLoading={isLoading} />
+          <Footer />
         </div>
-      </Fragment>
-    );
-  }
-}
+      </div>
+    </>
+  );
+};
 
 const mapStateToProps = ({ global, vectorInspectionReducers: { queryLateSubmission } }, ownProps) => ({
   ...ownProps,
