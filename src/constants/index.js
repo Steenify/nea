@@ -114,7 +114,7 @@ export const API_URLS = {
       method: 'GET',
     },
     GET_RODENT_INSPECTION_LISTING: {
-      url: '/InspectionManagement/inspMgmt/query/rodentInspections',
+      url: '/InspectionManagement/inspMgmt/query/rodentinspections',
       functionName: '',
       method: 'GET',
     },
