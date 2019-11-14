@@ -1,5 +1,5 @@
-import React, { Fragment, Component } from 'react';
-import { withRouter } from 'react-router-dom';
+import React, { Fragment, Component, useEffect } from 'react';
+import { withRouter, Redirect } from 'react-router-dom';
 import { storeData } from 'utils';
 
 import Header from 'components/ui/header';
@@ -13,21 +13,22 @@ import { debounce } from 'lodash';
 import DateRangePickerSelect from 'components/common/dateRangPickerSelect';
 import Filter, { FilterType } from 'components/common/filter';
 import InPageLoading from 'components/common/inPageLoading';
-// import { filterBlockSummaryAction, getBlockSummaryListAction } from './action';
+import { getBlockSummaryDetailAction } from './action';
 import Breadcrumb from 'components/ui/breadcrumb';
+import { Level } from 'chalk';
 
 const columns = [
   {
     Header: 'Inspection as at',
-    accessor: 'something',
+    accessor: 'inspectionDateTime',
   },
   {
     Header: 'Status',
-    accessor: 'something',
+    accessor: 'accessibilityStatus',
   },
   {
     Header: 'Additional Info',
-    accessor: 'something',
+    accessor: 'additionalInfo',
   },
   {
     Header: '',
@@ -35,19 +36,48 @@ const columns = [
   },
   {
     Header: 'Preventive Measure',
-    accessor: 'name',
+    accessor: 'preventiveMeasures',
   },
   {
     Header: 'Breeding',
-    accessor: 'name',
+    accessor: 'breedingDetected',
   },
   {
     Header: 'Officer Name',
-    accessor: 'name',
+    accessor: 'inspector',
   },
 ];
 
-const BlockSummaryDetail = ({ fontSize, ui: { isLoading } }) => {
+const BlockSummaryDetail = ({
+  getBlockSummaryDetailAction,
+  fontSize,
+  location: { pathname, state },
+  history: { goBack },
+  ui: { isLoading },
+  data: {
+    blockHouseNo = 'BLK',
+    roadName = '',
+    postalCode = '',
+    inspectionDateFrom = '',
+    inspectionDateTo = '',
+    floorNo = '',
+    unitNo = '',
+    inspectionDetails = [],
+  },
+}) => {
+  const unit = state?.unit;
+
+  useEffect(() => {
+    document.title = 'NEA | Block Detail';
+    if (!unit) return;
+    // const { inspectionDateFrom, inspectionDateTo, postalCode, blockHouseNo, floorNo, unitNo } = unit;
+    getBlockSummaryDetailAction(unit);
+  }, []);
+
+  if (!unit) {
+    return <Redirect to={pathname.slice(0, pathname.lastIndexOf('/'))} />;
+  }
+
   return (
     <Fragment>
       <Header />
@@ -56,12 +86,14 @@ const BlockSummaryDetail = ({ fontSize, ui: { isLoading } }) => {
         <div className="contentWrapper">
           <Breadcrumb page={'Detail'} parent={'Block Summary'} />
           <div className="go-back">
-            <a href="#">Blk 300, Ang Mo Kio Ave 5, S550300, #09-102</a>
+            <a onClick={goBack}>{`Back to ${[blockHouseNo, roadName, postalCode, `#${floorNo} - ${unitNo}`]
+              .filter(i => i)
+              .join(', ')}`}</a>
           </div>
 
-          <div className="paddingLeft30">Inspection Date: 01/01/2019 to 30/01/2019</div>
+          <div className="paddingLeft30">{`Inspection Date: ${inspectionDateFrom} to ${inspectionDateTo}`}</div>
           <div className="tabsContainer" style={{ fontSize: `${fontSize}px` }}>
-            <DataTable data={[]} columns={columns} />
+            <DataTable data={inspectionDetails} columns={columns} />
           </div>
           <InPageLoading isLoading={isLoading} />
           <Footer />
@@ -71,12 +103,12 @@ const BlockSummaryDetail = ({ fontSize, ui: { isLoading } }) => {
   );
 };
 
-const mapStateToProps = ({ global, vectorInspectionReducers: { blockSummary } }, ownProps) => ({
+const mapStateToProps = ({ global, vectorInspectionReducers: { blockSummaryDetail } }, ownProps) => ({
   ...ownProps,
-  ...blockSummary,
+  ...blockSummaryDetail,
   fontSize: global.ui.fontSize,
 });
 
-const mapDispatchToProps = {};
+const mapDispatchToProps = { getBlockSummaryDetailAction };
 
 export default connect(mapStateToProps, mapDispatchToProps)(withRouter(BlockSummaryDetail));

@@ -8,7 +8,6 @@ const initialState = {
   },
   data: {
     list: [],
-    filteredList: [],
   },
 };
 
@@ -42,16 +41,10 @@ const reducer = (state = initialState, action) => {
           filteredList: { $set: [] },
         },
       });
-    case FILTER_BLOCK_SUMMARY:
-      return update(state, {
-        data: {
-          filteredList: { $set: payload },
-        },
-      });
     case SORT_BLOCK_SUMMARY:
       return update(state, {
         data: {
-          filteredList: { $set: payload },
+          list: { $set: payload },
         },
       });
     default:

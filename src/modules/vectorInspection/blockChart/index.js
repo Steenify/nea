@@ -284,11 +284,18 @@ const BlockChart = ({
             }
             return (
               <td align="center" align="middle" key={key}>
-                <div className={`legendValue ${accessColor}`}>
-                  <div className="sup text-red">{subText}</div>
-                  {accessibilityText}
-                </div>
-                <div>{inspectionDate || 'No date'}</div>
+                <Link
+                  to={{
+                    pathname: '/vector-inspection/block-summary/detail',
+                    state: { unit: { ...block, floorNo, unit } },
+                  }}
+                >
+                  <div className={`legendValue ${accessColor}`}>
+                    <div className="sup text-red">{subText}</div>
+                    {accessibilityText}
+                  </div>
+                  <div>{inspectionDate || 'No date'}</div>
+                </Link>
               </td>
             );
           })}

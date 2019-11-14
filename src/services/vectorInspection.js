@@ -182,3 +182,17 @@ export const getBreedingSummaryService = (data = {}) =>
     data,
     ...VECTOR_INSPECTION.BLOCK_SUMMARY_BLOCK_BREEDING,
   });
+
+export const getBlockDetailService = (data = {}) =>
+  request({
+    host: hostConfigs.swagger.HostAPI,
+    data,
+    ...VECTOR_INSPECTION.BLOCK_SUMMARY_BLOCK_DETAIL,
+  });
+
+export const getBlockLandedDetailService = (data = {}) =>
+  request({
+    host: hostConfigs.swagger.HostAPI,
+    data,
+    ...VECTOR_INSPECTION.BLOCK_SUMMARY_LANDED_DETAIL,
+  });

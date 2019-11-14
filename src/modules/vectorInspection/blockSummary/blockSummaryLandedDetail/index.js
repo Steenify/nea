@@ -1,5 +1,5 @@
 import React, { Fragment, Component, useEffect } from 'react';
-import { withRouter } from 'react-router-dom';
+import { withRouter, Redirect } from 'react-router-dom';
 import { storeData } from 'utils';
 
 import Header from 'components/ui/header';
@@ -19,15 +19,15 @@ import Breadcrumb from 'components/ui/breadcrumb';
 const columns = [
   {
     Header: 'Inspection as at',
-    accessor: 'something',
+    accessor: 'inspectionDateTime',
   },
   {
     Header: 'Status',
-    accessor: 'something',
+    accessor: 'accessibilityStatus',
   },
   {
     Header: 'Additional Info',
-    accessor: 'something',
+    accessor: 'additionalInfo',
   },
   {
     Header: '',
@@ -35,40 +35,63 @@ const columns = [
   },
   {
     Header: 'Preventive Measure',
-    accessor: 'name',
+    accessor: 'preventiveMeasures',
   },
   {
     Header: 'Breeding',
-    accessor: 'name',
+    accessor: 'breedingDetected',
   },
   {
     Header: 'Roof Gutter Check',
-    accessor: 'roofGutterCheck',
+    accessor: 'roofGutterChecked',
   },
   {
     Header: 'Officer Name',
-    accessor: 'name',
+    accessor: 'inspector',
   },
 ];
 
-const BlockSummaryDetail = ({ fontSize, ui: { isLoading }, getBlockSummaryDetailAction }) => {
+const BlockSummaryDetail = ({
+  fontSize,
+  ui: { isLoading },
+  getBlockSummaryDetailAction,
+  history: { goBack },
+  location: { pathname, state },
+  data: {
+    blockHouseNo = '',
+    roadName = '',
+    postalCode = '',
+    inspectionDateFrom = '',
+    inspectionDateTo = '',
+    inspectionDetails = [],
+  },
+}) => {
+  const block = state?.block;
   useEffect(() => {
-    getBlockSummaryDetailAction();
+    document.title = 'Landed Detail';
+    if (!block) return;
+    const { inspectionDateFrom, inspectionDateTo, postalCode, blockHouseNo } = block;
+    getBlockSummaryDetailAction({ inspectionDateFrom, inspectionDateTo, postalCode, blockHouseNo });
   }, []);
+
+  if (!block) {
+    return <Redirect to={pathname.slice(0, pathname.lastIndexOf('/'))} />;
+  }
+
   return (
     <Fragment>
       <Header />
       <div className="main-content workspace__main">
         <NavBar active={'Block Summary'} />
         <div className="contentWrapper">
-          <Breadcrumb page={'Detail'} parent={'Block Summary'} />
+          <Breadcrumb page={'Landed Detail'} parent={'Block Summary'} />
           <div className="go-back">
-            <a href="#">Blk 300, Ang Mo Kio Ave 5, S550300, #09-102</a>
+            <a onClick={goBack}>{`Back to ${[blockHouseNo, roadName, postalCode].filter(i => i).join(', ')}`}</a>
           </div>
 
-          <div className="paddingLeft30">Inspection Date: 01/01/2019 to 30/01/2019</div>
+          <div className="paddingLeft30">{`Inspection Date: ${inspectionDateFrom} to ${inspectionDateTo}`}</div>
           <div className="tabsContainer" style={{ fontSize: `${fontSize}px` }}>
-            <DataTable data={[]} columns={columns} />
+            <DataTable data={inspectionDetails} columns={columns} />
           </div>
           <InPageLoading isLoading={isLoading} />
           <Footer />
