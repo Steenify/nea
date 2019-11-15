@@ -44,15 +44,12 @@ class DateRangePickerSelect extends Component {
     }
   };
 
-  toggle = event => {
-    if (event) {
-      event.preventDefault();
-    }
+  toggle = open => {
 
-    this.setState(oldState => ({
-      open: !oldState.open,
+    this.setState({
+      open,
       focusedInput: 'startDate',
-    }));
+    });
   };
 
   onChangeSelect = value => {
@@ -75,14 +72,14 @@ class DateRangePickerSelect extends Component {
     this.setState({
       ...data,
     });
-    this.toggle();
+    this.toggle(false);
     onChange(data);
   };
 
   onApply = () => {
     const { onChange } = this.props;
     const { startDate, endDate, selectedValue } = this.state;
-    this.toggle();
+    this.toggle(false);
     onChange({ startDate, endDate, selectedValue });
   };
 
@@ -98,7 +95,7 @@ class DateRangePickerSelect extends Component {
     return (
       <ul className={`datepicker__toggle  ${className || ''}`}>
         <li className={`nav-item dropdown position-static ${open ? 'show' : ''}`}>
-          <a className="nav-link dropdown-toggle" href="#" onClick={this.toggle} role="button">
+          <a className="nav-link dropdown-toggle" href="#" onClick={() => this.toggle(!open)} role="button">
             Custom Date Range
             <div style={{ marginLeft: 8, display: 'inline-block' }}>
               {open ? <CalendarWhiteIcon /> : <CalendarIcon />}
@@ -178,11 +175,10 @@ DateRangePickerSelect.defaultProps = {
   statusFilter: true,
 };
 
-const mapStateToProps = () => ({});
+export default DateRangePickerSelect;
 
-const mapDispatchToProps = {};
+// const mapStateToProps = () => ({});
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(DateRangePickerSelect);
+// const mapDispatchToProps = {};
+
+// export default connect(mapStateToProps, mapDispatchToProps)(DateRangePickerSelect);

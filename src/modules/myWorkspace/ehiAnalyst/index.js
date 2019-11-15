@@ -68,7 +68,7 @@ class MyWorkspace extends Component {
         Header: 'Barcode ID',
         accessor: 'barcodeId',
         Cell: cellInfo => (
-          <a className="text-blue" onClick={() => this.navigateToDetail(cellInfo.row.barcodeId)}>
+          <a className="text-blue cursor-pointer" onClick={() => this.navigateToDetail(cellInfo.row.barcodeId)}>
             {cellInfo.row.barcodeId}
           </a>
         ),
@@ -113,7 +113,4 @@ const mapDispatchToProps = {
   sampleMyWorkspaceFilterAction: sampleMyWorkspaceFilter,
 };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(withRouter(MyWorkspace));
+export default connect(mapStateToProps, mapDispatchToProps)(withRouter(MyWorkspace));

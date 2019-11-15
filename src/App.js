@@ -7,7 +7,7 @@ import FlashScreen from 'pages/flashscreen';
 import Ui from 'pages/ui';
 import TaskDetail from 'pages/taskdetail';
 import MyWorkspace from 'pages/myworkspace';
-import ClaimTask from 'pages/claimtask';
+import ClaimTask from 'pages/claim-task';
 import DetailPage from 'pages/detail';
 import NoticeOfEntry from 'modules/vectorInspection/notice-of-entry';
 import BlockSummary from 'modules/vectorInspection/blockSummary';

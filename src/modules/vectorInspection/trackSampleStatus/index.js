@@ -272,9 +272,7 @@ const TrackSampleStatus = props => {
                 searchTypes={searchData}
                 value={searchText}
                 onChangeText={setSearchTextValue}
-                onChangeSearchType={e => {
-                  setSearchTypeValue(e.target.value);
-                }}
+                onChangeSearchType={setSearchTypeValue}
               />
               <DateRangePickerSelect
                 className="navbar-nav filterWrapper ml-auto"
@@ -312,7 +310,7 @@ const TrackSampleStatus = props => {
 
           <div className="tabsContainer" style={{ fontSize: `${fontSize}px` }}>
             {barcodeIds.length > 0 && (
-              <div className="d-flex">
+              <div className="d-flex mt-3 mb-3">
                 <div className="receive__numbers">
                   <FloatingNumber title="Samples Selected:" number={barcodeIds.length} />
                 </div>

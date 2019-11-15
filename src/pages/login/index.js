@@ -20,6 +20,7 @@ const Login = ({ history, updateUserRoleAction }) => {
       history.push('/dashboard');
     }
   };
+  const UserRoleList = Object.keys(UserRole);
   return (
     <div className="loginBG">
       <div className="container">
@@ -39,94 +40,18 @@ const Login = ({ history, updateUserRoleAction }) => {
               <form>
                 <div className="row">
                   <div className="col-md-12 paddingTop20">
-                    {/* <div className="">
-                      <button
-                        onClick={handleLogin}
-                        token="Admin"
-                        data-role={UserRole.Admin}
-                        type="button"
-                        className="btn btn-pri mb-3"
-                      >
-                        Sign in Supper Admin
-                      </button>
-                    </div> */}
-                    <div className="">
-                      <button
-                        onClick={handleLogin}
-                        token={UserRoleToken.EHI_Analyst}
-                        data-role={UserRole.EHI_Analyst}
-                        type="button"
-                        className="btn btn-pri mb-3 test"
-                      >
-                        Sign in EHI Analyst
-                      </button>
-                    </div>
-                    <div className="">
-                      <button
-                        onClick={handleLogin}
-                        token={UserRoleToken.EHI_Admin}
-                        data-role={UserRole.EHI_Admin}
-                        type="button"
-                        className="btn btn-pri mb-3"
-                      >
-                        Sign in EHI Admin
-                      </button>
-                    </div>
-                    <div className="">
-                      <button
-                        onClick={handleLogin}
-                        token={UserRoleToken.RO_Officer}
-                        data-role={UserRole.RO_Officer}
-                        type="button"
-                        className="btn btn-pri mb-3"
-                      >
-                        Sign in RO Officer
-                      </button>
-                    </div>
-                    <div className="">
-                      <button
-                        onClick={handleLogin}
-                        token={UserRoleToken.RO_TL}
-                        data-role={UserRole.RO_TL}
-                        type="button"
-                        className="btn btn-pri mb-3"
-                      >
-                        Sign in RO Team Leader
-                      </button>
-                    </div>
-                    <div className="">
-                      <button
-                        onClick={handleLogin}
-                        token={UserRoleToken.Manager}
-                        data-role={UserRole.Manager}
-                        type="button"
-                        className="btn btn-pri mb-3"
-                      >
-                        Sign in Manager
-                      </button>
-                    </div>
-                    <div className="">
-                      <button
-                        onClick={handleLogin}
-                        token={UserRoleToken.RCU_Officer}
-                        data-role={UserRole.RCU_Officer}
-                        type="button"
-                        className="btn btn-pri mb-3"
-                      >
-                        Sign in RCU Officer
-                      </button>
-                    </div>
-                    <div className="">
-                      <button
-                        onClick={handleLogin}
-                        token={UserRoleToken.RCU_TL}
-                        data-role={UserRole.RCU_TL}
-                        type="button"
-                        className="btn btn-pri mb-3"
-                      >
-                        Sign in RCU TL
-                      </button>
-                    </div>
+                    {UserRoleList.map((role, index) => (
+                      <div className="" key={`user_role_${index + 1}`}>
+                        <button
+                          onClick={handleLogin}
+                          token={UserRoleToken[role]}
+                          data-role={UserRole[role]}
+                          type="button"
+                          className="btn btn-pri mb-3 test">
+                          Sign in {role}
+                        </button>
+                      </div>
+                    ))}
                   </div>
                 </div>
               </form>
@@ -147,9 +72,4 @@ const mapDispatchToProps = {
   updateUserRoleAction: updateUserRole,
 };
 
-export default withRouter(
-  connect(
-    mapStateToProps,
-    mapDispatchToProps,
-  )(Login),
-);
+export default withRouter(connect(mapStateToProps, mapDispatchToProps)(Login));

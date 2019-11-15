@@ -42,7 +42,10 @@ class SearchBox extends Component {
           <div className={`searchForm ${hasSelect ? 'hasSelect' : ''}`}>
             {hasSelect && (
               <div className="form-group searchTypeList showList">
-                <select className="form-control" id="sel1" onChange={onChangeSearchType}>
+                <select
+                  className="form-control"
+                  id="sel1"
+                  onChange={e => onChangeSearchType && onChangeSearchType(e.target.value)}>
                   {searchTypes.map((item, index) => (
                     <option key={`search_type_list__${index.toString()}`} value={item.value}>
                       {item.label}

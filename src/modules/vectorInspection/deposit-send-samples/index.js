@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import React, { useRef, useState, useEffect, useMemo } from 'react';
 import { withRouter } from 'react-router-dom';
 import { connect } from 'react-redux';
 import { Nav, NavItem, NavLink } from 'reactstrap';
@@ -21,6 +21,8 @@ import {
   validateBarcodeSendAction,
   submitDepositAction,
   submitSendAction,
+  defaultFilterData,
+  sampleFilterAction,
 } from './action';
 
 import './style.scss';
@@ -41,56 +43,87 @@ const sendDateSelectData = [
     value: 'depositedDateTime',
   },
 ];
+const depositColumns = [
+  {
+    Header: 'Breeding Detection',
+    accessor: 'breedingDetectionDateTime',
+  },
+  {
+    Header: 'Inspection ID',
+    accessor: 'inspectionId',
+  },
+  {
+    Header: 'Barcode ID',
+    accessor: 'barcodeId',
+  },
+  {
+    Header: 'Action',
+    className: 'th-center',
+    accessor: 'action',
+  },
+];
+const sendColumns = [
+  {
+    Header: 'Breeding Detection',
+    accessor: 'breedingDetectionDateTime',
+  },
+  {
+    Header: 'Inspection ID',
+    accessor: 'inspectionId',
+  },
+  {
+    Header: 'Barcode ID',
+    accessor: 'barcodeId',
+  },
+  {
+    Header: 'Deposited as at',
+    accessor: 'depositedDateTime',
+  },
+  {
+    Header: 'Action',
+    className: 'th-center',
+    accessor: 'action',
+  },
+];
 
-class DepositSendSamples extends Component {
-  constructor(props) {
-    super(props);
-    this.state = {
-      datePickerValue: null,
-      barcodeId: '',
-      listType: 'deposit',
-    };
-  }
+const DepositSendSamples = props => {
+  const {
+    getDepositListingAction,
+    getSendListingAction,
+    validateBarcodeDepositAction,
+    validateBarcodeSendAction,
+    sampleFilterAction,
+    ui: { isLoading },
+    data: { filteredSamples, scannedSample },
+    fontSize,
+  } = props;
 
-  componentDidMount() {
+  const [listType, setListType] = useState('deposit');
+  const [barcodeId, setBarcodeId] = useState('');
+  const [datePickerValue, setDatePickerValue] = useState(defaultFilterData.datePickerValue);
+  const searchBoxRef = useRef(null);
+  const datePickerRef = useRef(null);
+
+  useEffect(() => {
     document.title = 'NEA | Deposit - Send Samples';
-    this.getListing();
-  }
-
-  getListing = () => {
-    const { listType } = this.state;
-    const { getDepositListingAction, getSendListingAction } = this.props;
     if (listType === 'deposit') {
       getDepositListingAction().then(() => {
-        if (this.searchBox.inputRef) this.searchBox.inputRef.focus();
+        if (searchBoxRef?.current.inputRef) searchBoxRef.current.inputRef.focus();
       });
     } else {
       getSendListingAction().then(() => {
-        if (this.searchBox.inputRef) this.searchBox.inputRef.focus();
+        if (searchBoxRef?.current.inputRef) searchBoxRef.current.inputRef.focus();
       });
     }
-  };
+    if (datePickerRef && datePickerRef.current) datePickerRef.current.onClear();
+  }, [listType, getDepositListingAction, getSendListingAction]);
 
-  onChangeSearchText = text => {
-    this.setState({
-      barcodeId: text,
-    });
-  };
+  useEffect(() => {
+    sampleFilterAction({ datePickerValue });
+  }, [datePickerValue, sampleFilterAction]);
 
-  onChangeListType = listType => {
-    this.setState(
-      {
-        listType,
-      },
-      this.getListing,
-    );
-  };
-
-  onSubmitBarcode = event => {
+  const onSubmitBarcode = event => {
     event.preventDefault();
-    const { listType, barcodeId } = this.state;
-    const { validateBarcodeDepositAction, validateBarcodeSendAction } = this.props;
-
     if (barcodeId && barcodeId.trim()) {
       if (listType === 'deposit') {
         validateBarcodeDepositAction(barcodeId.trim());
@@ -100,21 +133,7 @@ class DepositSendSamples extends Component {
     }
   };
 
-  onChangeDatePicker = datePickerValue => {
-    this.setState(
-      {
-        datePickerValue,
-      },
-      () => {
-        this.filterTaskList();
-      },
-    );
-  };
-
-  getTrProps = (state, rowInfo) => {
-    const {
-      data: { scannedSample },
-    } = this.props;
+  const getTrProps = (state, rowInfo) => {
     let className = '';
     if (rowInfo) {
       if (rowInfo.row._original.isScanned) {
@@ -130,125 +149,75 @@ class DepositSendSamples extends Component {
     return { className };
   };
 
-  render() {
-    const { barcodeId, listType } = this.state;
-    const {
-      ui: { isLoading },
-      data: { filteredSamples },
-      fontSize,
-    } = this.props;
-    const depositColumns = [
-      {
-        Header: 'Breeding Detection',
-        accessor: 'breedingDetectionDateTime',
-      },
-      {
-        Header: 'Inspection ID',
-        accessor: 'inspectionId',
-      },
-      {
-        Header: 'Barcode ID',
-        accessor: 'barcodeId',
-      },
-      {
-        Header: 'Action',
-        className: 'th-center',
-        accessor: 'action',
-      },
-    ];
-    const sendColumns = [
-      {
-        Header: 'Breeding Detection',
-        accessor: 'breedingDetectionDateTime',
-      },
-      {
-        Header: 'Inspection ID',
-        accessor: 'inspectionId',
-      },
-      {
-        Header: 'Barcode ID',
-        accessor: 'barcodeId',
-      },
-      {
-        Header: 'Deposited as at',
-        accessor: 'depositedDateTime',
-      },
-      {
-        Header: 'Action',
-        className: 'th-center',
-        accessor: 'action',
-      },
-    ];
-    const isDepositType = listType === 'deposit';
-    return (
-      <>
-        <Header />
-        <div className="main-content workspace__main">
-          <NavBar active="Deposit / Send Samples" />
-          <div className="contentWrapper">
-            <div className="main-title">
-              <h1>Deposit / Send Samples</h1>
+  const isDepositType = useMemo(() => listType === 'deposit', [listType]);
+
+  return (
+    <>
+      <Header />
+      <div className="main-content workspace__main">
+        <NavBar active="Deposit / Send Samples" />
+        <div className="contentWrapper">
+          <div className="main-title">
+            <h1>Deposit / Send Samples</h1>
+          </div>
+          <div className="navbar navbar-expand filterMainWrapper">
+            <div className="filterWrapper">
+              <Nav tabs className="navtab-tabs">
+                <NavItem>
+                  <NavLink className={isDepositType ? 'active' : ''} onClick={() => setListType('deposit')}>
+                    Deposit
+                  </NavLink>
+                </NavItem>
+                <NavItem>
+                  <NavLink className={!isDepositType ? 'active' : ''} onClick={() => setListType('send')}>
+                    Sent to EHI
+                  </NavLink>
+                </NavItem>
+              </Nav>
             </div>
-            <div className="navbar navbar-expand filterMainWrapper">
-              <div className="filterWrapper">
-                <Nav tabs className="navtab-tabs">
-                  <NavItem>
-                    <NavLink className={isDepositType ? 'active' : ''} onClick={() => this.onChangeListType('deposit')}>
-                      Deposit
-                    </NavLink>
-                  </NavItem>
-                  <NavItem>
-                    <NavLink className={!isDepositType ? 'active' : ''} onClick={() => this.onChangeListType('send')}>
-                      Sent to EHI
-                    </NavLink>
-                  </NavItem>
-                </Nav>
-              </div>
-              <div className="collapse navbar-collapse" id="navbarSupportedContent">
-                <SearchBox
-                  autoFocus
-                  name="barcode"
-                  placeholder="Please scan or enter Barcode ID"
-                  onChangeText={this.onChangeSearchText}
-                  value={barcodeId}
-                  onSubmit={this.onSubmitBarcode}
-                  ref={ref => {
-                    this.searchBox = ref;
-                  }}
-                />
-                <DateRangePickerSelect
-                  className="navbar-nav filterWrapper ml-auto"
-                  onChange={this.onChangeDatePicker}
-                  selectData={isDepositType ? depositDateSelectData : sendDateSelectData}
-                />
-              </div>
-            </div>
-            <div className="main-title">
-              <div className="receive__numbers">
-                <FloatingNumber title="Total Sample Collected" number={30} />
-                <Arrow className="receive__arrow" />
-                <FloatingNumber title="Total Sample Deposited" number={20} />
-                <Arrow className="receive__arrow" />
-                <FloatingNumber title="Collected by Sender" number={20} />
-                <Arrow className="receive__arrow" />
-                <FloatingNumber title="Received by EHI" number={0} />
-              </div>
-            </div>
-            <div className="tabsContainer" style={{ fontSize: `${fontSize}px` }}>
-              <DataTable
-                data={filteredSamples}
-                columns={isDepositType ? depositColumns : sendColumns}
-                getTrProps={this.getTrProps}
+            <div className="collapse navbar-collapse" id="navbarSupportedContent">
+              <SearchBox
+                autoFocus
+                name="barcode"
+                placeholder="Please scan or enter Barcode ID"
+                onChangeText={setBarcodeId}
+                value={barcodeId}
+                onSubmit={onSubmitBarcode}
+                ref={searchBoxRef}
+              />
+              <DateRangePickerSelect
+                className="navbar-nav filterWrapper ml-auto"
+                onChange={setDatePickerValue}
+                selectData={isDepositType ? depositDateSelectData : sendDateSelectData}
+                ref={datePickerRef}
               />
             </div>
-            <InPageLoading isLoading={isLoading} />
-            <Footer />
           </div>
+          <div className="main-title">
+            <div className="receive__numbers">
+              <FloatingNumber title="Total Sample Collected" number={30} />
+              <Arrow className="receive__arrow" />
+              <FloatingNumber title="Total Sample Deposited" number={20} />
+              <Arrow className="receive__arrow" />
+              <FloatingNumber title="Collected by Sender" number={20} />
+              <Arrow className="receive__arrow" />
+              <FloatingNumber title="Received by EHI" number={0} />
+            </div>
+          </div>
+          <div className="tabsContainer" style={{ fontSize: `${fontSize}px` }}>
+            <DataTable
+              data={filteredSamples}
+              columns={isDepositType ? depositColumns : sendColumns}
+              getTrProps={getTrProps}
+            />
+          </div>
+          <InPageLoading isLoading={isLoading} />
+          <Footer />
         </div>
-      </>
-    );
-  }
-}
+      </div>
+    </>
+  );
+};
 
 const mapStateToProps = ({ global, vectorInspectionReducers: { depositSendSamples } }, ownProps) => ({
   ...ownProps,
@@ -263,51 +232,7 @@ const mapDispatchToProps = {
   validateBarcodeSendAction,
   submitDepositAction,
   submitSendAction,
+  sampleFilterAction,
 };
 
 export default connect(mapStateToProps, mapDispatchToProps)(withRouter(DepositSendSamples));
-
-// class DepositSendSamples extends Component {
-//   constructor(props) {
-//     super(props);
-
-//     this.toggle = this.toggle.bind(this);
-//     this.state = {
-//       activeTab: '0'
-//     };
-//   }
-
-//   toggle(tab) {
-//     if (this.state.activeTab !== tab) {
-//       this.setState({
-//         activeTab: tab
-//       });
-//     }
-//   }
-
-//   render () {
-//     return (
-//       <Fragment>
-//         <Header />
-//         <div className="main-content workspace__main">
-//           <NavBar active="workspace" />
-//           <div className="contentWrapper">
-//             <BreadCrumb />
-//             <div className="paddingBottom50">
-//                 <div className="main-title">
-//                     <h1>Deposit / Send Samples</h1>
-//                 </div>
-//                 <Filter />
-//                 <ShowList />
-//                 <Tables />
-//                 <Pagination />
-//             </div>
-//             <Footer />
-//           </div>
-//         </div>
-//       </Fragment>
-//     )
-//   }
-// }
-
-// export default DepositSendSamples;

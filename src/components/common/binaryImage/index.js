@@ -1,6 +1,5 @@
 import React, { Component } from 'react';
 import { downloadFile } from 'services/fileOperations';
-import { downloadSuccess } from 'constants/api-fake-data/fake-file-operatation';
 import { common } from 'assets';
 
 class BinaryImage extends Component {
@@ -16,9 +15,7 @@ class BinaryImage extends Component {
 
   async componentDidMount() {
     const { fileId, onImageLoaded } = this.props;
-    //const { status, data } = await downloadFile({ fileId });
-    const status = 200;
-    const data = downloadSuccess;
+    const { status, data } = await downloadFile({ fileId });
     let src = '';
 
     if (status === 200 && data.status === 'Pass') {

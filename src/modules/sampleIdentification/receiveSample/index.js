@@ -19,7 +19,6 @@ import InPageLoading from 'components/common/inPageLoading';
 import DropBox from 'components/common/dropbox';
 import FloatingNumber from 'components/common/floating-number';
 import { SampleRejectReasons } from 'constants/data-list';
-import { FileSubmissionRule } from 'constants/file-operation';
 import {
   receiveSampleFilter,
   receiveValidateBarcode,

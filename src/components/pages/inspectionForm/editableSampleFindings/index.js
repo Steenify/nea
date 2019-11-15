@@ -2,8 +2,6 @@
 import React from 'react';
 import { Formik, Field, Form, ErrorMessage, FieldArray } from 'formik';
 
-import { SampleFindingStatusLOV, SpecimensLOV } from 'constants/data-list';
-
 import { actionTryCatchCreator } from 'utils';
 
 import {
@@ -20,7 +18,7 @@ import CustomModal from 'components/common/modal';
 const LarvalInstars = ['1', '2', '3', '4'];
 
 const initialState = {
-  statusLOV: SampleFindingStatusLOV,
+  statusLOV: [],
   specimenLOV: [],
   isSelectingRodentSpecimen: false,
   rodentSpecimenTypeLOV: [],
@@ -411,8 +409,7 @@ class EditableFindings extends React.Component {
                           component="select"
                           name="findingStatus"
                           className="form-control"
-                          placeholder="Please select"
-                        >
+                          placeholder="Please select">
                           {statusLOV.map((item, sIndex) => (
                             <option value={item} key={`finding_status_select_${sIndex.toString()}`}>
                               {item}
@@ -428,16 +425,14 @@ class EditableFindings extends React.Component {
                         type="button"
                         className="btn btn-sec mr-2"
                         disabled={isSubmitting}
-                        onClick={() => this.setState({ isShowRemoveModal: true })}
-                      >
+                        onClick={() => this.setState({ isShowRemoveModal: true })}>
                         Remove
                       </button>
                       <button
                         type="reset"
                         className="btn btn-sec mr-2"
                         disabled={isSubmitting}
-                        onClick={this.onClickClear}
-                      >
+                        onClick={this.onClickClear}>
                         Clear
                       </button>
                       <button type="submit" className="btn btn-pri" disabled={isSubmitting}>
@@ -462,13 +457,11 @@ class EditableFindings extends React.Component {
                                 const { value } = e.target;
                                 setFieldValue('specimenName', value);
                                 this.onSelectSpecimen(value);
-                              }}
-                            >
+                              }}>
                               {specimenLOV.map(specimen => (
                                 <option
                                   key={`specimen_type_${specimen.specimenTypeCd}`}
-                                  value={specimen.specimenTypeCd}
-                                >
+                                  value={specimen.specimenTypeCd}>
                                   {specimen.specimenName}
                                 </option>
                               ))}
@@ -486,8 +479,7 @@ class EditableFindings extends React.Component {
                                 component="select"
                                 name="specimenType"
                                 className="form-control"
-                                placeholder="Please select"
-                              >
+                                placeholder="Please select">
                                 {rodentSpecimenTypeLOV.map(type => (
                                   <option key={`rodent_specimen_type_${type.code}`} value={type.code}>
                                     {type.codeDesc}
@@ -539,8 +531,7 @@ class EditableFindings extends React.Component {
                                     const { value } = e.target;
                                     setFieldValue('speciesName', value);
                                     this.onSelectSpecies(value);
-                                  }}
-                                >
+                                  }}>
                                   {checkSpecimen &&
                                     speciesLOV.map((item, index) => (
                                       <option value={item.speciesCode} key={`species_type_${index + 1}`}>
@@ -579,8 +570,7 @@ class EditableFindings extends React.Component {
                                     key={`sample_treatment_${treatment.code}`}
                                     className={`btn btn-pri ${
                                       values.sampleTreatment === treatment.code ? 'active' : ''
-                                    }`}
-                                  >
+                                    }`}>
                                     <Field type="radio" name="sampleTreatment" value={treatment.code} />
                                     {treatment.codeDesc}
                                   </label>
@@ -599,8 +589,7 @@ class EditableFindings extends React.Component {
                                       component="select"
                                       name="purpose"
                                       className="form-control"
-                                      placeholder="Please select"
-                                    >
+                                      placeholder="Please select">
                                       {purposeLOV.map(purpose => (
                                         <option key={`purporse_LOV_${purpose.code}`} value={purpose.code}>
                                           {purpose.codeDesc}

@@ -156,9 +156,7 @@ const QueryLateSubmission = props => {
                 onChangeText={setSearchTextValue}
                 searchTypes={[]}
                 value={searchText}
-                onChangeSearchType={e => {
-                  setSearchTypeValue(e.target.value);
-                }}
+                onChangeSearchType={setSearchTypeValue}
               />
               <DateRangePickerSelect
                 className="navbar-nav filterWrapper ml-auto"
