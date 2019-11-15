@@ -193,71 +193,6 @@
 	font-weight: bold;
 }*/
 
-.filterWrapper {
-	// background-color: $bg-white;
-
-	tabsContainer {
-		border-bottom: none;
-
-		.nav-link {
-			background-color: $bg-light-grey1;
-			color: $bg-black;
-			border-radius: 10px;
-			height: 45px;
-
-			&:hover {
-				border-bottom: none;
-				color: $bg-black !important;
-				font-weight: normal;
-			}
-
-			&.active {
-				background-color: $bg-blue;
-				color: $bg-white !important;
-			}
-		}
-	}
-
-	& .filterSortWrapper {
-		padding-top: 10px;
-		text-align: right;
-
-		@include max-lg {
-			text-align: left;
-			padding-top: 15px;
-		}
-	}
-
-	& .filterCont {
-		display: inline-block;
-		font-size: $font_size;
-		padding-right: 50px;
-
-		& svg {
-			padding-left: 10px;
-			width: 30px;
-		}
-	}
-	& .sortCont {
-		display: inline-block;
-		font-size: $font_size;
-
-		& svg {
-			padding-left: 10px;
-			width: 30px;
-		}
-
-		& .btn-link {
-			text-decoration: none;
-			color: $text-black;
-
-			&:hover {
-				border: solid 1px #fff;
-			}
-		}
-	}
-}
-
 /*.showListCont {
 	padding: 12px 30px;
 }
@@ -457,10 +392,41 @@
 	max-width: 600px;
 }
 
-.form-inline { -webkit-box-align: start; -ms-flex-align: start; align-items: flex-start; -webkit-box-flex: 1; -ms-flex: 1 0 auto; flex: 1 0 auto; }
-.form-inline .form-control { width: 100%; }
-.form-inline label { -webkit-box-pack: start; -ms-flex-pack: start; justify-content: flex-start; }
-.form-inline .form-group__stacked { position: relative; -webkit-box-align: start; -ms-flex-align: start; align-items: flex-start; margin-right: 30px; }
-.form-inline .form-group label { margin-bottom: 10px; }
-.form-group.form-group__stacked .searchIcon { position: absolute; right: 10px; top: 40px; width: 20px; z-index: 9; cursor: pointer;}
-.input-group-prepend select.form-control { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.form-inline {
+	-webkit-box-align: start;
+	-ms-flex-align: start;
+	align-items: flex-start;
+	-webkit-box-flex: 1;
+	-ms-flex: 1 0 auto;
+	flex: 1 0 auto;
+}
+.form-inline .form-control {
+	width: 100%;
+}
+.form-inline label {
+	-webkit-box-pack: start;
+	-ms-flex-pack: start;
+	justify-content: flex-start;
+}
+.form-inline .form-group__stacked {
+	position: relative;
+	-webkit-box-align: start;
+	-ms-flex-align: start;
+	align-items: flex-start;
+	margin-right: 30px;
+}
+.form-inline .form-group label {
+	margin-bottom: 10px;
+}
+.form-group.form-group__stacked .searchIcon {
+	position: absolute;
+	right: 10px;
+	top: 40px;
+	width: 20px;
+	z-index: 9;
+	cursor: pointer;
+}
+.input-group-prepend select.form-control {
+	border-top-right-radius: 0;
+	border-bottom-right-radius: 0;
+}

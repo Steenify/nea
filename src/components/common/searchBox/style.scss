@@ -9,12 +9,40 @@
 
 	& .searchForm {
 		display: flex;
+
 		& .searchTypeList {
 			display: flex;
-			margin-right: 8px;
-
 			& .form-control {
 				height: 45px;
+			}
+		}
+
+		& .searchWrapper {
+			& .searchTextfield {
+				height: 45px;
+			}
+		}
+
+		&.hasSelect {
+			& .searchTypeList {
+				display: flex;
+				// margin-right: 8px;
+
+				& .form-control {
+					height: 45px;
+
+					border-top-right-radius: 0;
+					border-bottom-right-radius: 0;
+				}
+			}
+
+			& .searchWrapper {
+				& .searchTextfield {
+					height: 45px;
+					border-top-left-radius: 0;
+					border-bottom-left-radius: 0;
+					border-left-width: 0;
+				}
 			}
 		}
 	}

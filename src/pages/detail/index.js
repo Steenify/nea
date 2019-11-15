@@ -176,7 +176,7 @@ class Detailpage extends Component {
                                     <button type="button" className="btn btn-sec mr-2">
                                       Clear
                                     </button>
-                                    <button type="button" className="btn btn-primary">
+                                    <button type="button" className="btn btn-pri">
                                       Save
                                     </button>
                                   </div>
@@ -422,7 +422,7 @@ class Detailpage extends Component {
                                         <label className="col-form-label">Sample Treatment</label>
                                       </div>
                                       <div className="col-9 btn-group btn-group-toggle" data-toggle="buttons">
-                                        <label className="btn btn-primary">
+                                        <label className="btn btn-pri">
                                           <input type="radio" name="options" id="option1" value="" />
                                           Destroy
                                         </label>

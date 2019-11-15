@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 import TimePicker from 'rc-time-picker';
 import moment from 'moment';
 import { dateFromString } from 'utils';
-// import 'rc-time-picker/assets/index.css';
+import 'rc-time-picker/assets/index.css';
 
-// import TimePickerIcon from 'assets/img/time-picker-icon.png';
+import { ReactComponent as TimePickerIcon } from 'assets/img/time-picker-icon.png';
 
 const format = 'HH:mm';
 
@@ -26,6 +26,9 @@ const TimePickerInput = props => {
       format={format}
       use24Hours
       placeholder="Time"
+      inputIcon={TimePickerIcon}
+      clearIcon={null}
+      allowEmpty={false}
     />
   );
 };

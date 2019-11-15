@@ -33,11 +33,14 @@ class SearchBox extends Component {
         <SearchIcon className="searchIcon" />
       </div>
     );
+
+    const hasSelect = searchTypes && searchTypes.length > 0;
+
     return (
       <ul className="navbar-nav searchFilter">
         <li>
-          <div className="searchForm">
-            {searchTypes && searchTypes.length > 0 && (
+          <div className={`searchForm ${hasSelect ? 'hasSelect' : ''}`}>
+            {hasSelect && (
               <div className="form-group searchTypeList showList">
                 <select className="form-control" id="sel1" onChange={onChangeSearchType}>
                   {searchTypes.map((item, index) => (

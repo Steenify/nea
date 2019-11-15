@@ -150,13 +150,15 @@ const OfficerSof = props => {
       isOtherOccupants: null,
       isPersonWithDisabilities: null,
       isHoardingIssues: null,
-      isHousekeepingIssues: null,
-      elderResidentsRemark: null,
-      otherOccupantsRemark: null,
-      personWithDisabilitiesRemark: null,
-      hoardingIssuesRemark: null,
-      housekeepingIssuesRemark: null,
+      isHousekeepingIssues: true,
+      elderResidentsRemark: '',
+      maidDomesticHelperRemark: '',
+      otherOccupantsRemark: '',
+      personWithDisabilitiesRemark: '',
+      hoardingIssuesRemark: '',
+      housekeepingIssuesRemark: '',
     },
+    ...sof,
   };
   return (
     <>
@@ -166,8 +168,9 @@ const OfficerSof = props => {
         <div className="contentWrapper">
           <BreadCrumb />
           {isDetailLoaded && (
-            <Formik initialValues={{ ...initialValues, ...sof }} validate={validate} onSubmit={onSubmit}>
-              {({ values, isSubmitting, setFieldValue, submitForm }) => {
+            <Formik initialValues={{ ...initialValues }} validate={validate} onSubmit={onSubmit}>
+              {({ values, isSubmitting, setFieldValue, submitForm, touched }) => {
+                console.log('touched', touched);
                 const childProps = {
                   sof,
                   fontSize,
