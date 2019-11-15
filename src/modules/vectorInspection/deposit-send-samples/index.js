@@ -10,8 +10,9 @@ import DataTable from 'components/common/data-table';
 import SearchBox from 'components/common/searchBox';
 import DateRangePickerSelect from 'components/common/dateRangPickerSelect';
 import InPageLoading from 'components/common/inPageLoading';
+import FloatingNumber from 'components/common/floating-number';
 
-import Arrow from 'assets/img/receive-number-arrow.png';
+import { ReactComponent as Arrow } from 'assets/svg/arrow-receive-number.svg';
 
 import {
   getDepositListingAction,
@@ -190,7 +191,7 @@ class DepositSendSamples extends Component {
             </div>
             <div className="navbar navbar-expand filterMainWrapper">
               <div className="filterWrapper">
-                <Nav tabs>
+                <Nav tabs className="navtab-tabs">
                   <NavItem>
                     <NavLink className={isDepositType ? 'active' : ''} onClick={() => this.onChangeListType('deposit')}>
                       Deposit
@@ -224,34 +225,16 @@ class DepositSendSamples extends Component {
             </div>
             <div className="main-title">
               <div className="receive__numbers">
-                <div className="receive__number receive__accepted">
-                  <span className="receive__label">Total Sample Collected</span>
-                  <span>30</span>
-                </div>
-
-                <img alt="arrow" src={Arrow} className="receive__arrow" />
-
-                <div className="receive__number receive__accepted">
-                  <span className="receive__label">Total Sample Deposited</span>
-                  <span>20</span>
-                </div>
-
-                <img alt="arrow" src={Arrow} className="receive__arrow" />
-
-                <div className="receive__number receive__accepted">
-                  <span className="receive__label">Collected by Sender</span>
-                  <span>20</span>
-                </div>
-
-                <img alt="arrow" src={Arrow} className="receive__arrow" />
-
-                <div className="receive__number receive__accepted">
-                  <span className="receive__label">Received by EHI</span>
-                  <span>0</span>
-                </div>
+                <FloatingNumber title="Total Sample Collected" number={30} />
+                <Arrow className="receive__arrow" />
+                <FloatingNumber title="Total Sample Deposited" number={20} />
+                <Arrow className="receive__arrow" />
+                <FloatingNumber title="Collected by Sender" number={20} />
+                <Arrow className="receive__arrow" />
+                <FloatingNumber title="Received by EHI" number={0} />
               </div>
             </div>
-            <div style={{ fontSize: `${fontSize}px` }}>
+            <div className="tabsContainer" style={{ fontSize: `${fontSize}px` }}>
               <DataTable
                 data={filteredSamples}
                 columns={isDepositType ? depositColumns : sendColumns}
@@ -282,10 +265,7 @@ const mapDispatchToProps = {
   submitSendAction,
 };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(withRouter(DepositSendSamples));
+export default connect(mapStateToProps, mapDispatchToProps)(withRouter(DepositSendSamples));
 
 // class DepositSendSamples extends Component {
 //   constructor(props) {

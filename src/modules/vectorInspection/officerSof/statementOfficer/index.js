@@ -25,7 +25,7 @@ const StatementOfcer = props => {
       <ValidationField
         name="officerInfo.inspectionDate"
         placeholder="Date"
-        inputClassName="d-inline wf-100 hf-48"
+        inputClassName="d-inline wf-150 hf-48"
         inputComponent="singleDatePicker"
         hideError
       />{' '}
@@ -33,7 +33,7 @@ const StatementOfcer = props => {
       <ValidationField
         name="officerInfo.inspectionTime"
         placeholder="Time"
-        inputClassName="d-inline wf-100 hf-48"
+        inputClassName="d-inline wf-150 hf-48"
         inputComponent="timePicker"
         hideError
       />{' '}
@@ -50,8 +50,7 @@ const StatementOfcer = props => {
         placeholder="Vector Type"
         inputClassName="d-inline hf-48"
         inputComponent="select"
-        hideError
-      >
+        hideError>
         <option value="">--Select--</option>
         <option value="MQ">Mosquito Breeding</option>
       </ValidationField>{' '}
@@ -63,8 +62,7 @@ const StatementOfcer = props => {
         placeholder="Witness Relationship"
         inputClassName="d-inline hf-48"
         inputComponent="select"
-        hideError
-      >
+        hideError>
         <option value="">--Select--</option>
         <option value="TENANT">Tenant</option>
       </ValidationField>{' '}
@@ -81,8 +79,7 @@ const StatementOfcer = props => {
         placeholder="Witness ID Type"
         inputClassName="d-inline hf-48"
         inputComponent="select"
-        hideError
-      >
+        hideError>
         <option value="">--Select--</option>
         <option value="NRIC">NRIC</option>
         <option value="FIN">FIN</option>

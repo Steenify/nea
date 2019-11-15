@@ -15,6 +15,9 @@ import DataTable from 'components/common/data-table';
 import InPageLoading from 'components/common/inPageLoading';
 import CustomModal from 'components/common/modal';
 import Footer from 'components/ui/footer';
+import FloatingNumber from 'components/common/floating-number';
+
+import { ReactComponent as Arrow } from 'assets/svg/arrow-receive-number.svg';
 
 import { dateFormatString, getFilterArrayOfListForKey } from 'utils';
 
@@ -196,8 +199,7 @@ const TrackSampleStatus = props => {
             history.push(
               `/vector-inspection/query-inspection-form-status/detail?inspectionId=${cellInfo.row._original.inspectionId}`,
             )
-          }
-        >
+          }>
           {cellInfo.row.inspectionId}
         </a>
       ),
@@ -295,17 +297,27 @@ const TrackSampleStatus = props => {
               />
             </div>
           </div>
+
+          <div className="main-title">
+            <div className="receive__numbers">
+              <FloatingNumber title="Total Sample Collected" number={30} />
+              <Arrow className="receive__arrow" />
+              <FloatingNumber title="Total Sample Deposited" number={20} />
+              <Arrow className="receive__arrow" />
+              <FloatingNumber title="Collected by Sender" number={20} />
+              <Arrow className="receive__arrow" />
+              <FloatingNumber title="Received by EHI" number={0} />
+            </div>
+          </div>
+
           <div className="tabsContainer" style={{ fontSize: `${fontSize}px` }}>
             {barcodeIds.length > 0 && (
               <div className="d-flex">
                 <div className="receive__numbers">
-                  <div className="receive__number receive__accepted">
-                    <span className="receive__label">Samples Selected:</span>
-                    <span>{barcodeIds.length}</span>
-                  </div>
+                  <FloatingNumber title="Samples Selected:" number={barcodeIds.length} />
                 </div>
                 <div className="d-flex align-items-center ml-auto">
-                  <button type="button" className="btn btn-primary" onClick={() => toggleModal(true)}>
+                  <button type="button" className="btn btn-pri" onClick={() => toggleModal(true)}>
                     Urgent Sample
                   </button>
                 </div>
@@ -360,7 +372,4 @@ const mapDispatchToProps = {
   saveUrgentAction,
 };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(withRouter(TrackSampleStatus));
+export default connect(mapStateToProps, mapDispatchToProps)(withRouter(TrackSampleStatus));

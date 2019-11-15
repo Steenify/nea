@@ -3,8 +3,6 @@ import FilterToggle from '../filtertoggle';
 import SortbyToggle from '../sortbytoggle';
 import Searh from '../search';
 
-import './style.scss';
-
 const Newfilter = () => (
   <div className="navbar navbar-expand filterMainWrapper">
     <div className="collapse navbar-collapse" id="navbarSupportedContent">

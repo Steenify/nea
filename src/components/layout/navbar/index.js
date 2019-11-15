@@ -105,7 +105,7 @@ const RO_Officer_Menu = [
   {
     name: 'Deposit/Send Sample',
     href: '/vector-inspection/deposit-send-samples',
-    className: 'cPool',
+    className: 'depositSendSample',
   },
   {
     name: 'My Workspace',
@@ -128,7 +128,7 @@ const RO_Officer_Menu = [
   },
   {
     name: 'Inspection Management',
-    className: 'subNav qrySample',
+    className: 'subNav inspMgmt',
     subMenus: [
       {
         name: 'Block Summary',
@@ -158,7 +158,7 @@ const RO_Officer_Menu = [
   },
   {
     name: 'Fogging Audit',
-    className: 'subNav qrySample',
+    className: 'subNav foggingAudit',
     subMenus: [
       {
         name: 'Query Fogging',
@@ -195,7 +195,7 @@ const RO_TL_Menu = [
   },
   {
     name: 'Inspection Management',
-    className: 'subNav qrySample',
+    className: 'subNav inspMgmt',
     subMenus: [
       {
         name: 'Block Summary',
@@ -225,7 +225,7 @@ const RO_TL_Menu = [
   },
   {
     name: 'Fogging Audit',
-    className: 'subNav qrySample',
+    className: 'subNav foggingAudit',
     subMenus: [
       {
         name: 'Query Fogging',
@@ -235,7 +235,7 @@ const RO_TL_Menu = [
   },
   {
     name: 'Rodent Audit',
-    className: 'subNav qrySample',
+    className: 'subNav rodentAudit',
     subMenus: [
       {
         name: 'Query Audit Task',
@@ -262,7 +262,7 @@ const Manager_Menu = [
   },
   {
     name: 'Inspection Management',
-    className: 'subNav qrySample',
+    className: 'subNav inspMgmt',
     subMenus: [
       {
         name: 'Block Summary',
@@ -280,7 +280,7 @@ const Manager_Menu = [
   },
   {
     name: 'Fogging Audit',
-    className: 'subNav qrySample',
+    className: 'subNav foggingAudit',
     subMenus: [
       {
         name: 'Ad Hoc Fogging Audit',
@@ -294,7 +294,7 @@ const Manager_Menu = [
   },
   {
     name: 'Rodent Audit',
-    className: 'subNav qrySample',
+    className: 'subNav rodentAudit',
     subMenus: [
       {
         name: 'Ad Hoc Rodent Audit',
@@ -321,7 +321,7 @@ const RCU_Officer_Menu = [
   {
     name: 'Deposit/Send Sample',
     href: '/vector-inspection/deposit-send-samples',
-    className: 'cPool',
+    className: 'depositSendSample',
   },
   {
     name: 'My Workspace',
@@ -340,7 +340,7 @@ const RCU_Officer_Menu = [
   },
   {
     name: 'Inspection Management',
-    className: 'subNav qrySample',
+    className: 'subNav inspMgmt',
     subMenus: [
       {
         name: 'Block Summary',
@@ -393,7 +393,7 @@ const RCU_TL_Menu = [
   },
   {
     name: 'Inspection Management',
-    className: 'subNav qrySample',
+    className: 'subNav inspMgmt',
     subMenus: [
       {
         name: 'Block Summary',
@@ -467,7 +467,7 @@ const NavBar = props => {
           </div>
         </div>
       </div>
-      <div className="leftNavCont bg-blue cbp-spmenu cbp-spmenu-vertical cbp-spmenu-left" id="cbp-spmenu-s1">
+      <div className="leftNavCont bg-dark-blue cbp-spmenu cbp-spmenu-vertical cbp-spmenu-left" id="cbp-spmenu-s1">
         <div>
           <div className="leftNavTitle">Vector Control System 2</div>
           <ul className="leftNav"> {renderMenu()} </ul>
@@ -490,7 +490,4 @@ const mapStateToProps = ({ global }, ownProps) => ({
 
 const mapDispatchToProps = {};
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(withRouter(NavBar));
+export default connect(mapStateToProps, mapDispatchToProps)(withRouter(NavBar));

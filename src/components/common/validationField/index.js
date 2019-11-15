@@ -62,8 +62,7 @@ const ValidationField = props => {
       className={`form-control ${inputClassName} ${meta.error ? 'form-error' : ''} m-1`}
       placeholder={placeholder}
       component={inputComponent}
-      rows={rows}
-    >
+      rows={rows}>
       {children}
     </Field>
   );

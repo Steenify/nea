@@ -1393,7 +1393,8 @@ a {
 }
 
 a:hover {
-	color: $text-black;
+	// color: $text-black;
+	color: $text-blue;
 }
 
 .hidden {
@@ -1578,7 +1579,12 @@ h3 {
 }
 
 .bg-blue {
-	background-color: #0077ff;
+	// background-color: #0077ff;
+	background-color: $bg-blue;
+}
+
+.bg-dark-blue {
+	background-color: $bg-dark-blue !important;
 }
 
 .bg-light-green {
@@ -1692,6 +1698,14 @@ h3 {
 
 .wf-100 {
 	width: 100px !important;
+}
+
+.wf-120 {
+	width: 120px !important;
+}
+
+.wf-150 {
+	width: 150px !important;
 }
 
 .wf-200 {
@@ -1991,8 +2005,40 @@ h3 {
 	font-size: $font_size_l;
 }
 
+/* SINGLE DATE PICKER
+-------------------------------------------------- */
+.SingleDatePickerInput {
+	border: solid 1px $border-grey;
+	border-radius: 10px;
+	background-color: white;
+
+	& .DateInput_input {
+		border: 0;
+		border-radius: 0;
+		padding: 0px 10px;
+	}
+
+	& .DateInput_input__focused,
+	& .DateInput_input:hover,
+	& .DateInput_input:focus,
+	& .DateInput_input:active {
+		background-color: transparent;
+	}
+}
+
 /* RC TIME PICKER
 -------------------------------------------------- */
+.rc-time-picker {
+	&:after {
+		content: '';
+		background: url(../../assets/img/time-picker-icon.png) no-repeat;
+		height: 25px;
+		width: 25px;
+		position: absolute;
+		top: 15px;
+		right: 15px;
+	}
+}
 .rc-time-picker-input {
 	font-size: $font_size !important;
 	height: 48px !important;

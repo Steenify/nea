@@ -17,6 +17,7 @@ import CustomModal from 'components/common/modal';
 import BinaryImage from 'components/common/binaryImage';
 import InPageLoading from 'components/common/inPageLoading';
 import DropBox from 'components/common/dropbox';
+import FloatingNumber from 'components/common/floating-number';
 import { SampleRejectReasons } from 'constants/data-list';
 import { FileSubmissionRule } from 'constants/file-operation';
 import {
@@ -389,8 +390,7 @@ class ReceiveSample extends Component {
                         sample: _original,
                         isReacceptSample: true,
                       })
-                    }
-                  >
+                    }>
                     Reaccept
                   </DropdownItem>
                 </DropdownMenu>
@@ -411,8 +411,7 @@ class ReceiveSample extends Component {
                           sample: _original,
                           isReacceptSample: false,
                         })
-                      }
-                    >
+                      }>
                       Accept
                     </DropdownItem>
                     <DropdownItem divider />
@@ -422,8 +421,7 @@ class ReceiveSample extends Component {
                           sample: _original,
                           isReviewReason: false,
                         })
-                      }
-                    >
+                      }>
                       Reject
                     </DropdownItem>
                   </DropdownMenu>
@@ -440,8 +438,7 @@ class ReceiveSample extends Component {
                     isReviewReason: false,
                     isClearData: true,
                   })
-                }
-              >
+                }>
                 Reject
               </button>
             );
@@ -535,15 +532,8 @@ class ReceiveSample extends Component {
             </div>
             <div className="main-title">
               <div className="receive__numbers">
-                <div className="receive__number receive__accepted">
-                  <span className="receive__label">Samples Accepted:</span>
-                  <span>{acceptedCount}</span>
-                </div>
-
-                <div className="receive__number receive__rejected">
-                  <span className="receive__label"> Samples Rejected:</span>
-                  <span>{rejectedCount}</span>
-                </div>
+                <FloatingNumber title="Samples Accepted:" number={acceptedCount} />
+                <FloatingNumber title="Samples Rejected:" number={rejectedCount} />
               </div>
             </div>
             <div className="paddingBottom50 tabsContainer">
@@ -617,7 +607,4 @@ const mapDispatchToProps = {
   submitReceivedSamplesAction: submitReceivedSamples,
 };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(withRouter(ReceiveSample));
+export default connect(mapStateToProps, mapDispatchToProps)(withRouter(ReceiveSample));

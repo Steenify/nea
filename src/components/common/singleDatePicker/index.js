@@ -6,6 +6,8 @@ import moment from 'moment';
 
 import { randomString } from 'utils';
 
+import { ReactComponent as CalendarIcon } from 'assets/svg/calendar.svg';
+
 const SingleDatePickerInput = props => {
   const { date, onChangeDate } = props;
 
@@ -48,6 +50,8 @@ const SingleDatePickerInput = props => {
       firstDayOfWeek={1}
       numberOfMonths={1}
       isOutsideRange={day => today.diff(day) < 1}
+      customInputIcon={<CalendarIcon />}
+      inputIconPosition="after"
     />
   );
 };
