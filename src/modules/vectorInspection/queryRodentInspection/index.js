@@ -236,9 +236,7 @@ const QueryRodentInspection = props => {
                 onChangeText={setSearchTextValue}
                 searchTypes={searchData}
                 value={searchText}
-                onChangeSearchType={e => {
-                  setSearchTypeValue(e.target.value);
-                }}
+                onChangeSearchType={setSearchTypeValue}
               />
               <DateRangePickerSelect
                 className="navbar-nav filterWrapper ml-auto"
@@ -282,7 +280,4 @@ const mapDispatchToProps = {
   getRodentInspectionListAction,
 };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(withRouter(QueryRodentInspection));
+export default connect(mapStateToProps, mapDispatchToProps)(withRouter(QueryRodentInspection));

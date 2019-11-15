@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { getData } from 'utils';
 import { UserRole } from 'constants/index';
 
@@ -7,6 +7,8 @@ import ROOfficerWorkspace from 'modules/myWorkspace/roOfficer';
 import ROTeamLeaderWorkspace from 'modules/myWorkspace/roTeamLeader';
 import RCUTeamLeaderWorkspace from 'modules/myWorkspace/rcuTeamLeader';
 import ManagerWorkspace from 'modules/myWorkspace/manager';
+import EPIInspectorWorkspace from 'modules/myWorkspace/epi-inspector';
+import EPICOB1Workspace from 'modules/myWorkspace/epi-cob1';
 
 const MyWorkspace = props => {
   const userRole = getData('userRole');
@@ -27,6 +29,12 @@ const MyWorkspace = props => {
     }
     case UserRole.Manager: {
       return <ManagerWorkspace />;
+    }
+    case UserRole.EPI_Inspector: {
+      return <EPIInspectorWorkspace />;
+    }
+    case UserRole.EPI_COB1: {
+      return <EPICOB1Workspace />;
     }
 
     default:

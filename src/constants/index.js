@@ -33,6 +33,8 @@ export const UserRole = {
   Manager: 'Manager',
   RCU_Officer: 'RCU_Officer',
   RCU_TL: 'RCU_TL',
+  EPI_Inspector: 'EPI_Inspector',
+  EPI_COB1: 'EPI_COB1',
 };
 
 export const UserRoleToken = {
@@ -47,6 +49,8 @@ export const UserRoleToken = {
   Manager: 'Manager',
   RCU_Officer: 'RCU_Officer',
   RCU_TL: 'RCU_TL',
+  EPI_Inspector: 'EPI_Inspector',
+  EPI_COB1: 'EPI_COB1',
 };
 
 export const API_URLS = {
@@ -248,4 +252,17 @@ export const API_URLS = {
       method: 'GET',
     },
   },
+  EPI: {
+    CASE_LIST: {
+      url: '/EPI-Investigation/epi/case/list',
+      functionName: '',
+      method: 'POST',
+    },
+    CASE_CLAIM: {
+      url: '/EPI-Investigation/epi/case/claim',
+      functionName: '',
+      method: 'POST',
+    },
+  },
+  REPORT: {},
 };

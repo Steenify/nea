@@ -145,9 +145,7 @@ const LatestInspection = props => {
                 onChangeText={setSearchTextValue}
                 searchTypes={searchData}
                 value={searchText}
-                onChangeSearchType={e => {
-                  setSearchTypeValue(e.target.value);
-                }}
+                onChangeSearchType={setSearchTypeValue}
               />
               <Filter
                 ref={filterRef}

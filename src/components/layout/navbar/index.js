@@ -11,17 +11,27 @@ import NavbarItem from './navbarItem';
 
 import './style.scss';
 
+const Dashboard = {
+  name: 'Dashboard',
+  href: '/dashboard',
+  className: 'dashboard',
+};
+
+const MyWorkspace = {
+  name: 'My Workspace',
+  href: '/my-workspace',
+  className: 'workspace',
+};
+
+const ClaimTask = {
+  name: 'Claim Task',
+  href: '/claim-task',
+  className: 'cPool',
+};
+
 const Admin_Menu = [
-  {
-    name: 'Dashboard',
-    href: '/dashboard',
-    className: 'dashboard',
-  },
-  {
-    name: 'Claim Task',
-    href: '/sample-identification/claim-task',
-    className: 'cPool',
-  },
+  Dashboard,
+  ClaimTask,
   {
     name: 'Sample Management',
     className: 'subNav qrySample',
@@ -43,11 +53,7 @@ const Admin_Menu = [
 ];
 
 const EHI_Admin_Menu = [
-  {
-    name: 'Dashboard',
-    href: '/dashboard',
-    className: 'dashboard',
-  },
+  Dashboard,
   {
     name: 'Sample Management',
     className: 'subNav qrySample',
@@ -61,21 +67,9 @@ const EHI_Admin_Menu = [
 ];
 
 const EHI_Analyst_Menu = [
-  {
-    name: 'Dashboard',
-    href: '/dashboard',
-    className: 'dashboard',
-  },
-  {
-    name: 'Claim Task',
-    href: '/sample-identification/claim-task',
-    className: 'cPool',
-  },
-  {
-    name: 'My Workspace',
-    href: '/my-workspace',
-    className: 'workspace',
-  },
+  Dashboard,
+  ClaimTask,
+  MyWorkspace,
   {
     name: 'Sample Management',
     className: 'subNav qrySample',
@@ -97,21 +91,13 @@ const EHI_Analyst_Menu = [
 ];
 
 const RO_Officer_Menu = [
-  {
-    name: 'Dashboard',
-    href: '/dashboard',
-    className: 'dashboard',
-  },
+  Dashboard,
   {
     name: 'Deposit/Send Sample',
     href: '/vector-inspection/deposit-send-samples',
     className: 'depositSendSample',
   },
-  {
-    name: 'My Workspace',
-    href: '/my-workspace',
-    className: 'workspace',
-  },
+  MyWorkspace,
   {
     name: 'Sample Management',
     className: 'subNav qrySample',
@@ -169,16 +155,8 @@ const RO_Officer_Menu = [
 ];
 
 const RO_TL_Menu = [
-  {
-    name: 'Dashboard',
-    href: '/dashboard',
-    className: 'dashboard',
-  },
-  {
-    name: 'My Workspace',
-    href: '/my-workspace',
-    className: 'workspace',
-  },
+  Dashboard,
+  MyWorkspace,
   {
     name: 'Sample Management',
     className: 'subNav qrySample',
@@ -250,16 +228,8 @@ const RO_TL_Menu = [
 ];
 
 const Manager_Menu = [
-  {
-    name: 'Dashboard',
-    href: '/dashboard',
-    className: 'dashboard',
-  },
-  {
-    name: 'My Workspace',
-    href: '/my-workspace',
-    className: 'workspace',
-  },
+  Dashboard,
+  MyWorkspace,
   {
     name: 'Inspection Management',
     className: 'subNav inspMgmt',
@@ -313,21 +283,13 @@ const Manager_Menu = [
 ];
 
 const RCU_Officer_Menu = [
-  {
-    name: 'Dashboard',
-    href: '/dashboard',
-    className: 'dashboard',
-  },
+  Dashboard,
   {
     name: 'Deposit/Send Sample',
     href: '/vector-inspection/deposit-send-samples',
     className: 'depositSendSample',
   },
-  {
-    name: 'My Workspace',
-    href: '/my-workspace',
-    className: 'workspace',
-  },
+  MyWorkspace,
   {
     name: 'Sample Management',
     className: 'subNav qrySample',
@@ -367,16 +329,8 @@ const RCU_Officer_Menu = [
 ];
 
 const RCU_TL_Menu = [
-  {
-    name: 'Dashboard',
-    href: '/dashboard',
-    className: 'dashboard',
-  },
-  {
-    name: 'My Workspace',
-    href: '/my-workspace',
-    className: 'workspace',
-  },
+  Dashboard,
+  MyWorkspace,
   {
     name: 'Sample Management',
     className: 'subNav qrySample',
@@ -419,6 +373,10 @@ const RCU_TL_Menu = [
   },
 ];
 
+const EPI_Inspector_Menu = [Dashboard, ClaimTask, MyWorkspace];
+
+const EPI_COB1_Menu = [Dashboard, ClaimTask, MyWorkspace];
+
 const NavBar = props => {
   const { className, showMenu, active, userRole } = props;
   console.log('TCL: userRole', userRole);
@@ -441,6 +399,10 @@ const NavBar = props => {
         return RCU_Officer_Menu;
       case UserRole.RCU_TL:
         return RCU_TL_Menu;
+      case UserRole.EPI_Inspector:
+        return EPI_Inspector_Menu;
+      case UserRole.EPI_COB1:
+        return EPI_COB1_Menu;
       default:
         return [];
     }

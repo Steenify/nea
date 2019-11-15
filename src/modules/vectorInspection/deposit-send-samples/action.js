@@ -6,10 +6,9 @@ import {
   validateBarcodeDepositService,
   validateBarcodeSendService,
 } from 'services/vectorInspection';
-import { actionCreator, sortFunc, dateTimeFormatStrings, actionTryCatchCreator } from 'utils';
-import Moment from 'moment';
+import { actionCreator, sortFunc, actionTryCatchCreator, filterFunc } from 'utils';
 
-const defaultFilterData = {
+export const defaultFilterData = {
   datePickerValue: {
     startDate: null,
     endDate: null,
@@ -18,7 +17,7 @@ const defaultFilterData = {
 };
 
 export const VECTOR_INSPECTION_DEPOSIT_SEND_FILTER = 'VECTOR_INSPECTION_DEPOSIT_SEND_FILTER';
-export const sampleQueryStatusFilter = (data = defaultFilterData) => (dispatch, getState) => {
+export const sampleFilterAction = (filterData = defaultFilterData) => (dispatch, getState) => {
   const {
     vectorInspectionReducers: {
       depositSendSamples: {
@@ -34,21 +33,7 @@ export const sampleQueryStatusFilter = (data = defaultFilterData) => (dispatch, 
     scannedList[scannedList.length - 1].hasBottomDivider = true;
   }
 
-  const { datePickerValue } = data;
-  const normalList = samples.filter(sample => {
-    let check = !sample.isScanned;
-    if (datePickerValue) {
-      const { startDate, endDate } = datePickerValue;
-      const dateCompare = Moment(sample[datePickerValue.selectedValue], dateTimeFormatStrings);
-      if (endDate) {
-        check = endDate.endOf('day').diff(dateCompare) >= 0 && check;
-      }
-      if (startDate) {
-        check = dateCompare.diff(startDate.startOf('day')) >= 0 && check;
-      }
-    }
-    return check;
-  });
+  const normalList = samples.filter(sample => !sample.isScanned).filter(item => filterFunc(item, filterData));
 
   dispatch({
     type: VECTOR_INSPECTION_DEPOSIT_SEND_FILTER,
@@ -68,7 +53,7 @@ export const getDepositListingAction = () => async dispatch => {
       type: VECTOR_INSPECTION_DEPOSIT_LISTING.SUCCESS,
       payload: data.samples,
     });
-    dispatch(sampleQueryStatusFilter());
+    dispatch(sampleFilterAction());
   };
   const onError = error => {
     dispatch({
@@ -91,7 +76,7 @@ export const getSendListingAction = () => async dispatch => {
       type: VECTOR_INSPECTION_SEND_LISTING.SUCCESS,
       payload: data.samples,
     });
-    dispatch(sampleQueryStatusFilter());
+    dispatch(sampleFilterAction());
   };
   const onError = error => {
     dispatch({
@@ -114,7 +99,7 @@ export const validateBarcodeSendAction = barcodeId => async dispatch => {
       type: VECTOR_INSPECTION_VALIDATE_SEND.SUCCESS,
       payload: data.sample,
     });
-    dispatch(sampleQueryStatusFilter());
+    dispatch(sampleFilterAction());
   };
   const onError = error => {
     dispatch({
@@ -137,7 +122,7 @@ export const validateBarcodeDepositAction = barcodeId => async dispatch => {
       type: VECTOR_INSPECTION_VALIDATE_DEPOSIT.SUCCESS,
       payload: data.sample,
     });
-    dispatch(sampleQueryStatusFilter());
+    dispatch(sampleFilterAction());
   };
   const onError = error => {
     dispatch({
@@ -160,7 +145,7 @@ export const submitDepositAction = params => async dispatch => {
       type: VECTOR_INSPECTION_SUBMIT_DEPOSIT.SUCCESS,
       payload: data.samples,
     });
-    dispatch(sampleQueryStatusFilter());
+    dispatch(sampleFilterAction());
   };
   const onError = error => {
     dispatch({
@@ -183,7 +168,7 @@ export const submitSendAction = params => async dispatch => {
       type: VECTOR_INSPECTION_SUBMIT_SEND.SUCCESS,
       payload: data.samples,
     });
-    dispatch(sampleQueryStatusFilter());
+    dispatch(sampleFilterAction());
   };
   const onError = error => {
     dispatch({

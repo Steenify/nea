@@ -1,7 +1,6 @@
 /* eslint-disable implicit-arrow-linebreak */
 /* eslint-disable import/prefer-default-export */
 import { request } from 'utils/request';
-import { SampleFindingStatusLOV } from 'constants/data-list';
 
 const SPECIMEN_ADMINISTRATION_API = {
   GET_SPECIMENS: '/specimen/lov',
@@ -70,4 +69,4 @@ export const getFindingStatusLOV = (
   data = {
     mastCode: 'VCS_SMP_TT',
   },
-) => ({ status: 200, data: SampleFindingStatusLOV });
+) => ({ status: 200, data: [] });
