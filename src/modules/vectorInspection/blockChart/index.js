@@ -41,6 +41,9 @@ const BlockChart = ({
   history: { goBack },
 }) => {
   const [isShowConfirmModal, setShowConfirmModal] = useState(false);
+  const [isGeneratingCallLetter, setIsGeneratingCallLetter] = useState(false);
+  const [selectedUnits, setSelectedUnits] = useState([]);
+
   const toggleConfirmModal = () => setShowConfirmModal(!isShowConfirmModal);
   const block = state?.block || null;
   const showMoreAction = state?.showMoreAction || false;
@@ -51,8 +54,6 @@ const BlockChart = ({
   );
   const columns = [...setOfColumns].sort();
 
-  console.log('TCL: columns', columns);
-
   useEffect(() => {
     document.title = 'NEA | Block Chart';
     if (!block) return;
@@ -60,9 +61,14 @@ const BlockChart = ({
 
     getBlockChartAction({ inspectionDateFrom, inspectionDateTo, postalCode, blockHouseNo });
   }, []);
+
   if (!block) {
     return <Redirect to={pathname.slice(0, pathname.lastIndexOf('/'))} />;
   }
+
+  const isAccessible = accessibility => {
+    return accessibility.toLowerCase() === 'ac';
+  };
 
   const TitleDiv = () => (
     <div className="go-back">
@@ -155,6 +161,33 @@ const BlockChart = ({
     );
   };
 
+  const onGenerateCallLetter = () => {
+    if (isGeneratingCallLetter) {
+      if (selectedUnits.length > 0) {
+        console.log('====================================');
+        console.log(selectedUnits);
+        console.log('====================================');
+        setSelectedUnits([]);
+      }
+      setIsGeneratingCallLetter(false);
+    } else {
+      setIsGeneratingCallLetter(true);
+    }
+  };
+
+  const isSameUnit = (u1, u2) => u1?.floorNo === u2?.floorNo && u1?.unitNo === u2?.unitNo;
+
+  const isSelected = unit => {
+    return selectedUnits.findIndex(u => isSameUnit(u, unit)) > -1;
+  };
+
+  const onSelectUnit = unit => {
+    if (isSelected(unit)) {
+      setSelectedUnits(selectedUnits.filter(u => !isSameUnit(u, unit)));
+    } else {
+      setSelectedUnits([...selectedUnits, unit]);
+    }
+  };
   const ActionDiv = () => (
     <div className="row">
       <div className="col-md-12">
@@ -163,8 +196,8 @@ const BlockChart = ({
             <li>
               <div className="paddingBottom10">Generate Call Letter for inaccessible units</div>
               <div>
-                <a href="#" className="btn btn-pri">
-                  Generate Call Letter
+                <a onClick={onGenerateCallLetter} className="btn btn-pri">
+                  {isGeneratingCallLetter ? 'Confirm' : 'Generate Call Letter'}
                 </a>
               </div>
             </li>
@@ -282,6 +315,33 @@ const BlockChart = ({
             } else if (isSection36Issued) {
               subText = 'S36';
             }
+            if (isGeneratingCallLetter) {
+              const selected = { ...unit, floorNo };
+              return isAccessible(accessibilityText) ? (
+                <td align="center" align="middle" key={key}>
+                  <div className={`legendValue ${accessColor}`}>
+                    <div className="sup text-red">{subText}</div>
+                    {accessibilityText}
+                  </div>
+                  <div>{inspectionDate || 'No date'}</div>
+                </td>
+              ) : (
+                <td
+                  align="center"
+                  align="middle"
+                  key={key}
+                  style={{ backgroundColor: isSelected(selected) ? '#0077ff' : 'skyblue' }}
+                  onClick={() => onSelectUnit(selected)}
+                >
+                  <div className={`legendValue ${accessColor}`}>
+                    <div className="sup text-red">{subText}</div>
+                    {accessibilityText}
+                  </div>
+                  <div>{inspectionDate || 'No date'}</div>
+                </td>
+              );
+            }
+
             return (
               <td align="center" align="middle" key={key}>
                 <Link

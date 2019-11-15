@@ -117,10 +117,6 @@ const BlockSummary = ({
   const fromDateDefault = moment().add(-30, 'days');
   const toDateDefault = moment();
 
-  console.log('====================================');
-  console.log(dateStringFromDate(fromDateDefault), ' -- ', dateStringFromDate(toDateDefault));
-  console.log('====================================');
-
   useEffect(() => {
     console.log('TCL: searchType', searchType);
     console.log('TCL: searchText', searchText);
