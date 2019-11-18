@@ -1,13 +1,9 @@
 /* eslint-disable implicit-arrow-linebreak */
 /* eslint-disable import/prefer-default-export */
 import { request } from 'utils/request';
+import { API_URLS, hostConfigs } from 'constants/index';
 
-const FILE_OPERATION_API = {
-  UPLOAD: '/fileOperation/upload',
-  DOWNLOAD: '/fileOperation/download',
-  DELETE: '/starhub-nea-vcs2/api-documentation/CommonAPI/fileoperation/delete',
-  GET_CONFIGS: '/fileOperation/configurations',
-};
+const { FILE_OPERATION_API } = API_URLS;
 
 export const uploadFile = (
   data = {
@@ -18,10 +14,8 @@ export const uploadFile = (
   },
 ) =>
   request({
-    url: FILE_OPERATION_API.UPLOAD,
-    method: 'POST',
+    ...FILE_OPERATION_API.UPLOAD,
     data,
-    functionName: 'uploadFile',
   });
 
 export const downloadFile = (
@@ -30,8 +24,8 @@ export const downloadFile = (
   },
 ) =>
   request({
-    url: `${FILE_OPERATION_API.DOWNLOAD}?query=${data.fileId}`,
-    method: 'GET',
+    ...FILE_OPERATION_API.DOWNLOAD,
+    data,
   });
 
 export const deleteFile = (
@@ -40,9 +34,9 @@ export const deleteFile = (
   },
 ) =>
   request({
-    host: 'https://virtserver.swaggerhub.com',
-    url: `${FILE_OPERATION_API.DELETE}?fileId=${data.fileId}`,
-    method: 'DELETE',
+    host: hostConfigs.swagger,
+    data,
+    ...FILE_OPERATION_API.DELETE,
   });
 
 export const getSysConfigurations = (
@@ -52,8 +46,6 @@ export const getSysConfigurations = (
   },
 ) =>
   request({
-    url: FILE_OPERATION_API.GET_CONFIGS,
-    method: 'POST',
+    ...FILE_OPERATION_API.GET_CONFIGS,
     data,
-    functionName: 'getSysConfigurations',
   });

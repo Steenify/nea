@@ -265,4 +265,26 @@ export const API_URLS = {
     },
   },
   REPORT: {},
+  FILE_OPERATION_API: {
+    UPLOAD: {
+      url: '/fileOperation/upload',
+      functionName: 'uploadFile',
+      method: 'POST',
+    },
+    DOWNLOAD: {
+      url: '/fileOperation/download',
+      functionName: 'downloadFile',
+      method: 'POST',
+    },
+    DELETE: {
+      url: '/CommonAPI/fileoperation/delete',
+      functionName: 'deleteFile',
+      method: 'DELETE',
+    },
+    GET_CONFIGS: {
+      url: '/fileOperation/configurations',
+      functionName: 'getSysConfigurations',
+      method: 'POST',
+    },
+  },
 };
