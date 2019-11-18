@@ -7,6 +7,7 @@ import uiReducer from 'pages/ui/reducer';
 import myWorkspaceReducers from 'modules/myWorkspace/reducer';
 import sampleIdentificationReducers from 'modules/sampleIdentification/reducer';
 import vectorInspectionReducers from 'modules/vectorInspection/reducer';
+import gravitrapAuditReducers from 'modules/gravitrapAudit/reducer';
 import { GLOBAL_ACTIONS } from './actions';
 
 const initialState = {
@@ -51,6 +52,7 @@ export default combineReducers({
   global,
   uiReducer,
   myWorkspaceReducers,
+  gravitrapAuditReducers,
   sampleIdentificationReducers,
   vectorInspectionReducers,
 });

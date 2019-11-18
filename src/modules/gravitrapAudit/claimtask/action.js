@@ -1,6 +1,6 @@
 import axios from 'axios';
 import { searchCommonPools, claimCommonPools } from 'services';
-import { actionCreator } from 'utils';
+import { actionCreator, filterFunc, sortFunc } from 'utils';
 
 export const HIDE_CLAIM_MODAL = 'HIDE_CLAIM_MODAL';
 export const hideClaimModal = () => dispatch => {
@@ -86,30 +86,16 @@ export const commonPoolSearch = () => async dispatch => {
 };
 
 export const COMMON_POOL_FILTER = 'COMMON_POOL_FILTER';
-export const commonPoolFilter = data => (dispatch, getState) => {
+export const commonPoolFilter = filterData => (dispatch, getState) => {
   const {
-    claimTaskReducer: {
-      data: { taskList },
+    gravitrapAuditReducers: {
+      claimTask: {
+        data: { taskList },
+      },
     },
   } = getState();
-  const filteredList = taskList
-    .filter(item => {
-      let checkSearch = item[data.searchType].toLowerCase().includes(data.searchText.toLowerCase());
-      const { divisions, premises } = data.filterValue;
-      if (divisions.length > 0 && !divisions.includes('All')) {
-        checkSearch = checkSearch && divisions.includes(item.divisionCd);
-      }
-      if (premises.length > 0 && !premises.includes('All')) {
-        checkSearch = checkSearch && premises.includes(item.premise);
-      }
-      return checkSearch;
-    })
-    .sort((a, b) => {
-      if (data.sortValue.desc) {
-        return a[data.id] > b[data.id];
-      }
-      return a[data.id] < b[data.id];
-    });
+  const { sortValue } = filterData;
+  const filteredList = taskList.filter(item => filterFunc(item, filterData)).sort((a, b) => sortFunc(a, b, sortValue));
   dispatch({
     type: COMMON_POOL_FILTER,
     payload: filteredList,

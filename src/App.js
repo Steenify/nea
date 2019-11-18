@@ -5,9 +5,8 @@ import Blocked from 'pages/blocked';
 import NotFound from 'pages/404';
 import FlashScreen from 'pages/flashscreen';
 import Ui from 'pages/ui';
-import TaskDetail from 'pages/taskdetail';
 import MyWorkspace from 'pages/myworkspace';
-import ClaimTask from 'pages/claimtask';
+
 import DetailPage from 'pages/detail';
 import NoticeOfEntry from 'modules/vectorInspection/notice-of-entry';
 import BlockSummary from 'modules/vectorInspection/blockSummary';
@@ -15,6 +14,10 @@ import Login from 'pages/login';
 import Dashboard from 'pages/dashboard';
 
 // import DetailPage from 'pages/detail';
+
+//Gravitrap Audit
+import ClaimTask from 'modules/gravitrapAudit/claimtask';
+import TaskDetail from 'modules/gravitrapAudit/taskdetail';
 
 // Sample Identification
 import SampleClaimTask from 'modules/sampleIdentification/claimTask';
@@ -57,9 +60,9 @@ const App = () => (
         <Route exact path="/blocked" component={Blocked} />
         <Route exact path="/" component={FlashScreen} />
         <Route exact path="/ui" component={Ui} />
-        <Route exact path="/task/:id" component={TaskDetail} />
+        <Route exact path="/gravitrap-audit/task/:id" component={TaskDetail} />
         <Route exact path="/my-workspace" component={MyWorkspace} />
-        <Route exact path="/claim-task" component={ClaimTask} />
+        <Route exact path="/gravitrap-audit/claim-task" component={ClaimTask} />
         <Route exact path="/detail" component={DetailPage} />
         <Route exact path="/vector-inspection/notice-of-entry" component={NoticeOfEntry} />
         <Route exact path="/login" component={Login} />

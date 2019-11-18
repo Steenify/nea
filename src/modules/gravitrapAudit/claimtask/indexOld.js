@@ -1,12 +1,12 @@
 /* eslint-disable no-nested-ternary */
 /* eslint-disable react/jsx-fragments */
-import React, { Fragment, Component } from 'react';
+import React, { Fragment, Component, useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { connect } from 'react-redux';
 import ReactTable from 'react-table';
 import { debounce, difference } from 'lodash';
 import { Button, Modal, ModalHeader, ModalBody, ModalFooter } from 'reactstrap';
-
+import { useDebounce } from 'use-debounce';
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
 import ShowList from 'components/common/showlist';
@@ -15,12 +15,43 @@ import Sort from 'components/common/sort';
 import Paging from 'components/common/pagination';
 import InPageLoading from 'components/common/inPageLoading';
 import AuditTaskFilter from 'components/common/audit-task-filter';
+import DataTable from 'components/common/data-table';
+import Filter, { FilterType } from 'components/common/filter';
+import SearchBox from 'components/common/searchBox';
 import { toast } from 'react-toastify';
 
 import { ReactComponent as SearchIcon } from 'assets/svg/search.svg';
 import { commonPoolSearch, commonPoolFilter, commonPoolClaim, hideClaimModal } from './action';
 
 import './style.scss';
+
+const searchData = [
+  {
+    label: 'Task ID',
+    value: 'vcs2CaseId',
+  },
+  {
+    label: 'Address',
+    value: 'roadName',
+  },
+];
+
+const defaultFilterValue = {
+  searchText: '',
+  searchType: 'vcs2CaseId',
+  datePickerValue: {},
+  filterValue: {
+    regionOffice: [],
+    premisesType: [],
+    inspectors: [],
+    divisions: [],
+  },
+  sortValue: {
+    id: 'inspectionDateFrom',
+    label: 'Inspection Date From',
+    desc: false,
+  },
+};
 
 class ClaimTask extends Component {
   constructor(props) {
@@ -211,15 +242,7 @@ class ClaimTask extends Component {
   };
 
   render() {
-    const {
-      page,
-      pageSize,
-      isShowFilter,
-      isShowSort,
-      sortValue,
-      selectedTask,
-      isSelectingAllTask,
-    } = this.state;
+    const { page, pageSize, isShowFilter, isShowSort, sortValue, selectedTask, isSelectingAllTask } = this.state;
     const {
       ui: { isLoading, showClaimModal },
       data: { filteredTaskList, claimFailedTasks },
@@ -272,7 +295,7 @@ class ClaimTask extends Component {
         Header: 'Task ID',
         accessor: 'vcs2CaseId',
         Cell: cellInfo => (
-          <Link className="text-blue" to={`/task/${cellInfo.row.vcs2CaseId}`}>
+          <Link className="text-blue" to={`/gravitrap-audit/task/${cellInfo.row.vcs2CaseId}`}>
             {cellInfo.row.vcs2CaseId}
           </Link>
         ),
@@ -315,11 +338,7 @@ class ClaimTask extends Component {
                   <div className="col-lg-7">
                     <div className="workspace__search">
                       <div className="form-group showList">
-                        <select
-                          className="form-control"
-                          id="sel1"
-                          onChange={this.onChangeSearchType}
-                        >
+                        <select className="form-control" id="sel1" onChange={this.onChangeSearchType}>
                           <option value="vcs2CaseId">Task ID</option>
                           <option value="roadName">Address</option>
                         </select>
@@ -357,11 +376,12 @@ class ClaimTask extends Component {
               </div>
             </div>
             <ShowList
+              className="tabsContainer"
               pageSize={pageSize}
               totalItems={filteredTaskList.length}
               onChangePageSize={this.onChangePageSize}
             />
-            <div className="workspace__table" style={{ fontSize: `${fontSize}px` }}>
+            <div className="workspace__table tabsContainer" style={{ fontSize: `${fontSize}px` }}>
               <ReactTable
                 data={filteredTaskList}
                 columns={columns}
@@ -372,19 +392,9 @@ class ClaimTask extends Component {
                 sortable={false}
                 style={{ marginBottom: 16 }}
               />
-              <Paging
-                number={page}
-                totalPages={filteredTaskList.length / pageSize}
-                onClickPager={this.onChangePage}
-              />
+              <Paging number={page} totalPages={filteredTaskList.length / pageSize} onClickPager={this.onChangePage} />
               <div className="workspace__claim_button_container">
-                <Button
-                  className="claimButton"
-                  outline
-                  size="lg"
-                  color="primary"
-                  onClick={this.onClaimTasks}
-                >
+                <Button className="claimButton" outline size="lg" color="primary" onClick={this.onClaimTasks}>
                   Claim Tasks
                 </Button>
               </div>
@@ -422,9 +432,9 @@ class ClaimTask extends Component {
   }
 }
 
-const mapStateToProps = ({ global, claimTaskReducer }, ownProps) => ({
+const mapStateToProps = ({ global, gravitrapAuditReducers: { claimTask } }, ownProps) => ({
   ...ownProps,
-  ...claimTaskReducer,
+  ...claimTask,
   fontSize: global.ui.fontSize,
 });
 
@@ -435,7 +445,4 @@ const mapDispatchToProps = {
   hideClaimModalAction: hideClaimModal,
 };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(ClaimTask);
+export default connect(mapStateToProps, mapDispatchToProps)(ClaimTask);

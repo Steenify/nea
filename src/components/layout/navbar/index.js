@@ -68,7 +68,7 @@ const EHI_Analyst_Menu = [
   },
   {
     name: 'Claim Task',
-    href: '/sample-identification/claim-task',
+    href: '/gravitrap-audit/claim-task',
     className: 'cPool',
   },
   {
@@ -77,7 +77,7 @@ const EHI_Analyst_Menu = [
     className: 'workspace',
   },
   {
-    name: 'Sample Management',
+    name: 'Gravitrap Audit',
     className: 'subNav qrySample',
     subMenus: [
       // {
@@ -85,13 +85,13 @@ const EHI_Analyst_Menu = [
       //   href: '/sample-identification/receive-sample',
       // },
       {
-        name: 'Query Sample Status',
-        href: '/sample-identification/query-sample-status',
+        name: 'Report',
+        href: '#',
       },
-      {
-        name: 'Query Inspection Form Status',
-        href: '/sample-identification/query-inspection-form-status',
-      },
+      // {
+      //   name: 'Query Inspection Form Status',
+      //   href: '/sample-identification/query-inspection-form-status',
+      // },
     ],
   },
 ];
