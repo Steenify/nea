@@ -52,6 +52,11 @@ import BlockSummaryLandedList from 'modules/vectorInspection/blockSummary/blockS
 import ViewS36 from 'modules/vectorInspection/S36';
 import PrintCallLetter from 'modules/vectorInspection/printCallLetter';
 
+// Fogging Audit
+import AdHocFoggingAudit from 'modules/fogging-audit/ad-hoc-fogging-audit';
+import AdHocFoggingAuditDetail from 'modules/fogging-audit/ad-hoc-detail';
+import AdHocFoggingAuditUpcomingDetail from 'modules/fogging-audit/ad-hoc-upcoming-fogging';
+
 const App = () => (
   <Router>
     <div className="app__main">
@@ -114,12 +119,16 @@ const App = () => (
         <Route exact path="/vector-inspection/block-summary/landed-detail" component={BlockSummaryLandedDetail} />
         <Route exact path="/vector-inspection/view-s36" component={ViewS36} />
         {/* <Route exact path="/vector-inspection/block-summary-landed-list" component={BlockSummaryLandedList} /> */}
-        {/* Fogging Audit */}
         <Route exact path="/vector-inspection/latest-inspection/detail" component={BlockSummaryDetail} />
+
+        {/* Rodent Audit */}
         <Route exact path="/rodent-audit/query-audit-task" component={QueryAuditTask} />
         <Route exact path="/rodent-audit/query-late-submission" component={QueryLateSubmission} />
 
         {/* Fogging Audit */}
+        <Route exact path="/fogging-audit/ad-hoc" component={AdHocFoggingAudit} />
+        <Route exact path="/fogging-audit/ad-hoc/detail" component={AdHocFoggingAuditDetail} />
+        <Route exact path="/fogging-audit/ad-hoc/upcoming-fogging" component={AdHocFoggingAuditUpcomingDetail} />
         <Route exact path="/fogging-audit/query-fogging" component={QueryFogging} />
 
         {/* Others */}

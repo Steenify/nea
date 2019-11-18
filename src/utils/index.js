@@ -1,5 +1,6 @@
 import moment from 'moment-timezone';
 import { toast } from 'react-toastify';
+import { FilterType } from 'components/common/filter';
 
 export const storeData = (key, value) => {
   try {
@@ -103,7 +104,18 @@ export const filterFunc = (item, filterData) => {
     const keys = Object.keys(filterValue);
     keys.forEach(key => {
       // console.log(filterValue[key], item[key]);
-      if (filterValue[key]?.length > 0 && item[key]) {
+      if (filterValue[key].type === FilterType.COMPARE) {
+        const { values } = filterValue[key];
+        values.forEach(value => {
+          const floatValue = parseFloat(item[key]);
+          if (floatValue) {
+            console.log(`return ${floatValue} ${value.comparision} `);
+            check = check && Function(`return ${floatValue} ${value.comparision} `)();
+          } else {
+            check = check && false;
+          }
+        });
+      } else if (filterValue[key]?.length > 0 && item[key]) {
         check = check && filterValue[key].includes(item[key]);
       }
     });

@@ -46,7 +46,7 @@ class DataTable extends Component {
     const { columns, getTrProps, pageSizeHidden, title, tableClassName } = this.props;
     return (
       <>
-        {!pageSizeHidden && title && (
+        {(!pageSizeHidden || title) && (
           <ShowList
             pageSize={pageSize}
             totalItems={data.length}
