@@ -223,12 +223,12 @@ const BlockSummary = ({
                 onChange={setDatePickerValue}
                 selectData={dateSelectData}
               />
-              {/* <Filter
+              <Filter
                 ref={filterRef}
                 className="navbar-nav filterWrapper"
                 onChange={setFilterValue}
                 data={filterData}
-              /> */}
+              />
               <Sort
                 className="navbar-nav sortWrapper"
                 data={columns}
