@@ -22,6 +22,7 @@ import QuerySampleStatus from 'modules/sampleIdentification/querySampleStatus';
 import QueryInspectionFormStatus from 'modules/sampleIdentification/queryInspectionFormStatus';
 import SampleDetail from 'modules/sampleIdentification/formDetail';
 import ReceiveSample from 'modules/sampleIdentification/receiveSample';
+import TrackSampleStatus from 'modules/sampleIdentification/trackSampleStatus';
 
 // Vector Inspection
 import GroundSurveillanceDetail from 'modules/vectorInspection/groundSurveillanceDetail';
@@ -39,7 +40,6 @@ import QueryRodentInspection from 'modules/vectorInspection/queryRodentInspectio
 import QueryRodentInspectionDetail from 'modules/vectorInspection/queryRodentInspectionDetail';
 import QueryFogging from 'modules/vectorInspection/queryFogging';
 import QueryAuditTask from 'modules/vectorInspection/queryAuditTask';
-import TrackSampleStatus from 'modules/vectorInspection/trackSampleStatus';
 import ListSamplesIDed from 'modules/vectorInspection/listOfSamplesIDed';
 import CreateForm3 from 'modules/vectorInspection/listOfSamplesIDed/createForm3';
 import BlockChart from 'modules/vectorInspection/blockChart';

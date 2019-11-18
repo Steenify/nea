@@ -152,11 +152,3 @@ export const randomString = () =>
 export const getFilterArrayOfListForKey = (list, key) => {
   return Array.from(new Set(list.map(item => item[key]).sort()));
 };
-
-export const queryString = params =>
-  typeof params === 'object'
-    ? Object.keys(params)
-        .map(key => key + '=' + params[key])
-        .join('&')
-    : '';
-// export { getData, storeData, actionCreator, actionTryCatchCreator, sortFunc };

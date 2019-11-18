@@ -25,7 +25,6 @@ export const hostConfigs = {
 };
 
 export const UserRole = {
-  Admin: 'Admin',
   EHI_Analyst: 'EHI_Analyst',
   EHI_Admin: 'EHI_Admin',
   RO_Officer: 'RO_Officer',

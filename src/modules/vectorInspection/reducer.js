@@ -7,7 +7,6 @@ import queryInspectionFormDetail from './queryInspectionFormDetail/reducer';
 import queryForm3Status from './queryForm3Status/reducer';
 import depositSendSamples from './deposit-send-samples/reducer';
 import officerSof from './officerSof/reducer';
-import trackStatus from './trackSampleStatus/reducer';
 import listOfSamplesIDed from './listOfSamplesIDed/reducer';
 import queryRodentInspection from './queryRodentInspection/reducer';
 import queryRodentInspectionDetail from './queryRodentInspectionDetail/reducer';
@@ -29,7 +28,6 @@ export default combineReducers({
   queryForm3Status,
   depositSendSamples,
   officerSof,
-  trackStatus,
   listOfSamplesIDed,
   queryRodentInspection,
   queryRodentInspectionDetail,

@@ -12,6 +12,10 @@ const initialState = {
   data: {
     samples: [],
     filteredSamples: [],
+    totalCollected: 0,
+    totalDeposited: 0,
+    totalSent: 0,
+    totalReceived: 0,
   },
 };
 
@@ -30,6 +34,10 @@ export default (state = initialState, action) => {
         },
         data: {
           samples: { $set: payload.samples },
+          totalCollected: { $set: payload.totalCollected },
+          totalDeposited: { $set: payload.totalDeposited },
+          totalReceived: { $set: payload.totalReceived },
+          totalSent: { $set: payload.totalSent },
         },
       });
     }

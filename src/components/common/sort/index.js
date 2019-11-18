@@ -58,8 +58,7 @@ class Sort extends Component {
             role="button"
             data-toggle="dropdown"
             aria-haspopup="true"
-            aria-expanded="false"
-          >
+            aria-expanded="false">
             Sort: {value.label}
             <div style={{ marginLeft: 8, display: 'inline' }}>
               {desc ? open ? <SortDescWhite /> : <SortDescBlue /> : open ? <SortAscWhite /> : <SortAscBlue />}
@@ -69,24 +68,17 @@ class Sort extends Component {
             <div className="clearfix">
               <div className="sortList">
                 <ul>
-                  {data.map((item, index) => {
-                    return (
+                  {data
+                    .filter(item => typeof item.Header === 'string')
+                    .map((item, index) => (
                       <li key={`popup_sort__${index.toString()}`}>
                         <a
-                          href="#"
-                          onClick={() =>
-                            onChange({
-                              id: item.accessor,
-                              label: item.Header,
-                              desc,
-                            })
-                          }
-                        >
+                          className="text-blue cursor-pointer"
+                          onClick={() => onChange({ id: item.accessor, label: item.Header, desc })}>
                           {item.Header}
                         </a>
                       </li>
-                    );
-                  })}
+                    ))}
                 </ul>
               </div>
 
@@ -131,7 +123,4 @@ const mapStateToProps = () => ({});
 
 const mapDispatchToProps = {};
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(Sort);
+export default connect(mapStateToProps, mapDispatchToProps)(Sort);

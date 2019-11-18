@@ -1,4 +1,4 @@
-import { actionCreator, filterFunc, actionTryCatchCreator } from 'utils';
+import { actionCreator, filterFunc, actionTryCatchCreator, sortFunc } from 'utils';
 import { getTrackListingService, saveUrgentSampleService } from 'services/vectorInspection';
 import moment from 'moment';
 
@@ -11,23 +11,25 @@ export const defaultFilterValue = {
   },
   filterValue: null,
   sortValue: {
-    id: 'inspectionDate',
-    label: 'Inspection Date',
+    id: 'breedingDetectionDateTime',
+    label: 'Breeding Detection Date',
     desc: false,
   },
 };
 
 export const VECTOR_INSPECTION_GET_TRACK_LISTING_FILTER = 'VECTOR_INSPECTION_GET_TRACK_LISTING_FILTER';
-export const getTrackListingFilterAction = filterData => (dispatch, getState) => {
+export const getTrackListingFilterAction = (filterData = defaultFilterValue) => (dispatch, getState) => {
   const {
-    vectorInspectionReducers: {
-      trackStatus: {
+    sampleIdentificationReducers: {
+      trackSampleStatus: {
         data: { samples },
       },
     },
   } = getState();
-
-  const filteredSamples = samples.filter(item => filterFunc(item, filterData));
+  const { sortValue } = filterData;
+  const filteredSamples = samples
+    .filter(item => filterFunc(item, filterData))
+    .sort((a, b) => sortFunc(a, b, sortValue));
 
   dispatch({
     type: VECTOR_INSPECTION_GET_TRACK_LISTING_FILTER,
@@ -46,7 +48,7 @@ export const getTrackListingAction = params => async dispatch => {
       payload: data,
     });
 
-    dispatch(getTrackListingFilterAction(defaultFilterValue));
+    dispatch(getTrackListingFilterAction());
   };
   const onError = error => {
     dispatch({ type: VECTOR_INSPECTION_GET_TRACK_LISTING.ERROR, payload: error });
