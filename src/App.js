@@ -46,6 +46,7 @@ import BlockChart from 'modules/vectorInspection/blockChart';
 import QueryLateSubmission from 'modules/vectorInspection/queryLateSubmission';
 import BreedingSummary from 'modules/vectorInspection/blockSummary/breedingSummary';
 import BlockSummaryDetail from 'modules/vectorInspection/blockSummary/blockSummaryDetail';
+import BlockSummarySearch from 'modules/vectorInspection/blockSummary/blockSummarySearch';
 import BlockSummaryLandedDetail from 'modules/vectorInspection/blockSummary/blockSummaryLandedDetail';
 import BlockSummaryLandedList from 'modules/vectorInspection/blockSummary/blockSummaryLandedList';
 import ViewS36 from 'modules/vectorInspection/S36';
@@ -102,9 +103,9 @@ const App = () => (
         <Route exact path="/vector-inspection/query-rodent-inspection" component={QueryRodentInspection} />
         <Route exact path="/vector-inspection/query-rodent-inspection/detail" component={QueryRodentInspectionDetail} />
         <Route exact path="/vector-inspection/block-summary" component={BlockSummary} />
+        <Route exact path="/vector-inspection/block-summary/block-summary-search" component={BlockSummarySearch} />
         <Route exact path="/vector-inspection/block-summary/block-chart" component={BlockChart} />
         <Route exact path="/vector-inspection/latest-inspection/block-chart" component={BlockChart} />
-
         <Route exact path="/vector-inspection/track-sample-status" component={TrackSampleStatus} />
         <Route exact path="/vector-inspection/list-of-samples-id-ed" component={ListSamplesIDed} />
         <Route exact path="/vector-inspection/list-of-samples-id-ed/create-form3" component={CreateForm3} />
