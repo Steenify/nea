@@ -101,7 +101,7 @@ class BlockSummarySearch extends Component {
                                     </div>
 
                                     <div className="button-group text-right">
-                                        <button type="submit" className="btn btn-primary marginTop30">Search</button>
+                                        <button type="submit" className="btn btn-pri marginTop30">Search</button>
                                     </div>
                                 </div>
                                 <div className="row">
