@@ -84,86 +84,96 @@ const CreateForm3 = props => {
 
               <div className="paddingBottom50 tabsContainer" style={{ fontSize: `${fontSize}px` }}>
                 {activeTabNav === '0' && (
-                  <>
+                  <div className="mainBox">
                     <div>
                       <div className="row">
                         <div className="col">
                           <div className="row">
                             <div className="col">
-                              <h6>RO</h6>
+                              <h6 className="small-grey-text">RO</h6>
                             </div>
                             <div className="col">
-                              <p>Central</p>
+                              <p className="font-weight-bold">Central</p>
                             </div>
                           </div>
                           <div className="row">
                             <div className="col">
-                              <h6>Address of Premises</h6>
+                              <h6 className="small-grey-text">Address of Premises</h6>
                             </div>
                             <div className="col">
-                              <p>Blk 300, Ang Mo Kio Street 10, #10-10, S123456</p>
+                              <p className="font-weight-bold">Blk 300, Ang Mo Kio Street 10, #10-10, S123456</p>
                             </div>
                           </div>
                         </div>
                         <div className="col">
                           <div className="row">
                             <div className="col">
-                              <h6>Name of owner/occupier</h6>
+                              <h6 className="small-grey-text">Name of owner/occupier</h6>
                             </div>
                             <div className="col">
-                              <p>None.</p>
-                            </div>
-                          </div>
-                          <div className="row">
-                            <div className="col">
-                              <h6>NRIC/FIN/UEN No.</h6>
-                            </div>
-                            <div className="col">
-                              <p>None.</p>
+                              <p className="font-weight-bold">None.</p>
                             </div>
                           </div>
                           <div className="row">
                             <div className="col">
-                              <h6>Address of owner/occupier</h6>
+                              <h6 className="small-grey-text">NRIC/FIN/UEN No.</h6>
                             </div>
                             <div className="col">
-                              <p>None.</p>
+                              <p className="font-weight-bold">None.</p>
+                            </div>
+                          </div>
+                          <div className="row">
+                            <div className="col">
+                              <h6 className="small-grey-text">Address of owner/occupier</h6>
+                            </div>
+                            <div className="col">
+                              <p className="font-weight-bold">None.</p>
                             </div>
                           </div>
                         </div>
                       </div>
                       <hr />
                       <div>
-                        <h3>
+                        <h3 className="small-grey-text">
                           Inspection ID: VC-20215-11700
                           <Button color="primary" outline style={{ margin: '10px' }} onClick={() => {}}>
                             Statement of Officer
                           </Button>
                         </h3>
-                        <h3>
+                        <h3 className="small-grey-text marginBottom30">
                           Inspection ID: VC-20215-11710
                           <Button color="primary" outline style={{ margin: '10px' }} onClick={() => {}}>
                             Statement of Officer
                           </Button>
                         </h3>
-                        <h3>Recommend for Enforcement</h3>
-                        <input type="radio" name="recommendForEnforcement" id="IEU" value="IEU" />
+                        <h3 className="small-grey-text marginBottom10">Recommend for Enforcement</h3>
+                        {/* <input type="radio" name="recommendForEnforcement" id="IEU" value="IEU" />
                         <label htmlFor="IEU"> Route to IEU</label>
 
                         <input type="radio" name="recommendForEnforcement" id="TL" value="TL" />
-                        <label htmlFor="TL">Route to TL</label>
+                        <label htmlFor="TL">Route to TL</label> */}
+                        <div className="custom-radio paddingBottom5">
+                          <input type="radio" className="form-input" id="IEU" value="IEU" name="radio-group" checked/>
+                          <label className="form-label" htmlFor="IEU">Route to IEU</label>
+                        </div>
+                        <div className="custom-radio paddingBottom5">
+                          <input type="radio" className="form-input" id="TL" value="IEU" name="radio-group"/>
+                          <label className="form-label" htmlFor="TL">Route to TL</label>
+                        </div>
                       </div>
                     </div>
-                  </>
+                  </div>
                 )}
                 {activeTabNav === '1' && (
-                  <DataTable
-                    data={[]}
-                    columns={sectionRequestColumn}
-                    title="Specimen: Mosquito"
-                    pageSizeHidden
-                    pageSize={3}
-                  />
+                  <div className="marginTop30">
+                    <DataTable 
+                      data={[]}
+                      columns={sectionRequestColumn}
+                      title="Specimen: Mosquito"
+                      pageSizeHidden
+                      pageSize={3}
+                    />
+                  </div>
                 )}
               </div>
             </div>
