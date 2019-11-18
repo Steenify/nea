@@ -49,6 +49,7 @@ import BlockSummaryDetail from 'modules/vectorInspection/blockSummary/blockSumma
 import BlockSummaryLandedDetail from 'modules/vectorInspection/blockSummary/blockSummaryLandedDetail';
 import BlockSummaryLandedList from 'modules/vectorInspection/blockSummary/blockSummaryLandedList';
 import ViewS36 from 'modules/vectorInspection/S36';
+import PrintCallLetter from 'modules/vectorInspection/printCallLetter';
 
 const App = () => (
   <Router>
@@ -93,6 +94,7 @@ const App = () => (
         <Route exact path="/vector-inspection/deposit-send-samples" component={DepositSendSamples} />
         <Route exact path="/vector-inspection/officer-sof" component={OfficerSof} />
         <Route exact path="/vector-inspection/insert-call-letter" component={InsertCallLetter} />
+        <Route exact path="/vector-inspection/print-call-letter" component={PrintCallLetter} />
         <Route exact path="/vector-inspection/latest-inspection" component={LatestInspection} />
         <Route exact path="/vector-inspection/latest-inspection1" component={LatestInspection1} />
         <Route exact path="/vector-inspection/latest-inspection3" component={LatestInspection3} />
