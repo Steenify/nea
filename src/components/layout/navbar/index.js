@@ -236,7 +236,7 @@ const RO_Officer_Menu = [
       },
       {
         name: 'Latest Inspection',
-        href: '/vector-inspection/latest-inspection/search',
+        href: '/vector-inspection/latest-inspection',
       },
       {
         name: 'Query Inspection Form Status',
@@ -295,7 +295,7 @@ const RO_TL_Menu = [
       },
       {
         name: 'Latest Inspection',
-        href: '/vector-inspection/latest-inspection/search',
+        href: '/vector-inspection/latest-inspection',
       },
       {
         name: 'Query Inspection Form Status',
@@ -354,7 +354,7 @@ const Manager_Menu = [
       },
       {
         name: 'Latest Inspection',
-        href: '/vector-inspection/latest-inspection/search',
+        href: '/vector-inspection/latest-inspection',
       },
       {
         name: 'Query Form 3 Status',
@@ -424,7 +424,7 @@ const RCU_Officer_Menu = [
       },
       {
         name: 'Latest Inspection',
-        href: '/vector-inspection/latest-inspection/search',
+        href: '/vector-inspection/latest-inspection',
       },
       {
         name: 'Query Form 3 Status',
@@ -469,7 +469,7 @@ const RCU_TL_Menu = [
       },
       {
         name: 'Latest Inspection',
-        href: '/vector-inspection/latest-inspection/search',
+        href: '/vector-inspection/latest-inspection',
       },
       {
         name: 'Query Form 3 Status',
