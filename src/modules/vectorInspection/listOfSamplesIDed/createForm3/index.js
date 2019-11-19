@@ -68,10 +68,10 @@ const CreateForm3 = props => {
             <div className="main-title">
               <h1>
                 Form 3 ID : 014989{' '}
-                <Button color="primary" outline style={{ margin: '10px' }} onClick={() => {}}>
+                <Button color="sec" style={{ margin: '10px' }} onClick={() => {}}>
                   Save
                 </Button>
-                <Button color="primary" outline style={{ margin: '10px' }} onClick={() => {}}>
+                <Button color="pri" style={{ margin: '10px' }} onClick={() => {}}>
                   Submit
                 </Button>
               </h1>
@@ -136,13 +136,13 @@ const CreateForm3 = props => {
                       <div>
                         <h3 className="small-grey-text">
                           Inspection ID: VC-20215-11700
-                          <Button color="primary" outline style={{ margin: '10px' }} onClick={() => {}}>
+                          <Button color="sec" style={{ margin: '10px' }} onClick={() => {}}>
                             Statement of Officer
                           </Button>
                         </h3>
                         <h3 className="small-grey-text marginBottom30">
                           Inspection ID: VC-20215-11710
-                          <Button color="primary" outline style={{ margin: '10px' }} onClick={() => {}}>
+                          <Button color="sec" style={{ margin: '10px' }} onClick={() => {}}>
                             Statement of Officer
                           </Button>
                         </h3>
@@ -166,7 +166,7 @@ const CreateForm3 = props => {
                 )}
                 {activeTabNav === '1' && (
                   <div className="marginTop30">
-                    <DataTable 
+                    <DataTable
                       data={[]}
                       columns={sectionRequestColumn}
                       title="Specimen: Mosquito"
