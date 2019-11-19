@@ -302,3 +302,41 @@ export const API_URLS = {
     },
   },
 };
+
+export const WEB_URLS = {
+  HOME: '/',
+  BLOCKED: '/blocked',
+  LOGIN: '/login',
+  DASHBOARD: '/dashboard',
+  CLAIM_TASK: '/claim-task',
+  MY_WORKSPACE: '/my-workspace',
+  SAMPLE_IDENTIFICATION: {
+    QUERY_SAMPLE_STATUS: '/sample-identification/query-sample-status',
+    QUERY_INSPECTION_FORM_STATUS: '/sample-identification/query-inspection-form-status',
+    DETAIL: '/sample-identification/detail',
+    RECEIVE_SAMPLE: '/sample-identification/receive-sample',
+  },
+  VECTOR_INSPECTION: {
+    NOTICE_OF_ENTRY: '/vector-inspection/notice-of-entry',
+    GROUND_SURVEILLANCE_FOR_RED_CLUSTER: '/vector-inspection/ground-surveillance-for-rcc',
+    GROUND_SURVEILLANCE_FOR_RED_CLUSTER_DETAIL: '/vector-inspection/ground-surveillance-for-rcc/detail',
+    QUERY_INSPECTION_FORM_STATUS: '/vector-inspection/query-inspection-form-status',
+    QUERY_INSPECTION_FORM_STATUS_DETAIL: '/vector-inspection/query-inspection-form-status/detail',
+    DEPOSIT_SEND_SAMPLE: '/vector-inspection/deposit-send-samples',
+    OFFICER_SOF: '/vector-inspection/officer-sof',
+    INSERT_CALL_LETTER: '/vector-inspection/insert-call-letter',
+    QUERY_RODENT_INSPECTION: '/vector-inspection/query-rodent-inspection',
+    QUERY_RODENT_INSPECTION_DETAIL: '/vector-inspection/query-rodent-inspection/detail',
+    TRACK_SAMPLE_STATUS: '/vector-inspection/track-sample-status',
+  },
+  FOGGING_AUDIT: {
+    AD_HOC: '/fogging-audit/ad-hoc',
+    AD_HOC_DETAIL: '/fogging-audit/ad-hoc/detail',
+    AD_HOC_UPCOMING_FOGGING: '/fogging-audit/ad-hoc/upcoming-fogging',
+    QUERY_FOGGING: '/fogging-audit/query-fogging',
+  },
+  RODENT_AUDIT: {
+    QUERY_AUDIT_TASK: '/rodent-audit/query-audit-task',
+    QUERY_LATE_SUBMISSION: '/rodent-audit/query-late-submission',
+  },
+};

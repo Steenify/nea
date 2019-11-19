@@ -22,6 +22,17 @@ class AnalysisTab extends React.Component {
     addFindingAction(sampleId);
   };
 
+  onSubmitFindings = params => {
+    const { submitFindingAction } = this.props;
+    // console.log(params);
+    submitFindingAction(params);
+  };
+
+  onRemoveFindings = finding => {
+    const { removeFindingAction } = this.props;
+    removeFindingAction(finding);
+  };
+
   getClassNameFromSampleStatus = status => {
     let headerColor = '';
     let badgeClass = '';
@@ -63,17 +74,6 @@ class AnalysisTab extends React.Component {
     return { headerColor, badgeClass, isSampleEdittable };
   };
 
-  onSubmitFindings = params => {
-    const { submitFindingAction } = this.props;
-    // console.log(params);
-    submitFindingAction(params);
-  };
-
-  onRemoveFindings = finding => {
-    const { removeFindingAction } = this.props;
-    removeFindingAction(finding);
-  };
-
   render() {
     const { habitatGroups } = this.state;
     const {
@@ -113,7 +113,7 @@ class AnalysisTab extends React.Component {
                   const { headerColor, badgeClass } = this.getClassNameFromSampleStatus(sampleStatus);
                   const headerChildren = (
                     <>
-                      <h3 className="mr-2 bold-font">Barcode ID: </h3>
+                      <h3 className="mr-2">Barcode ID: </h3>
                       <h3 className="bold-font">{barcodeId}</h3>
                       <span className={`badge ${badgeClass}`}>{sampleStatus}</span>
                     </>
@@ -125,12 +125,11 @@ class AnalysisTab extends React.Component {
                       isEdit={update}
                       isOpen={scannedBarcodeId === barcodeId}
                       headerColor={headerColor}
-                      headerChildren={headerChildren}
-                    >
+                      headerChildren={headerChildren}>
                       <div className="row section">
                         <div className="col-xl-3 col-5 mb-2">
                           <p className="small-grey-text mb-0">Sample ID:</p>
-                          <p className="mb-0 font-weight-bold">{sampleId}</p>
+                          <p className="mb-0">{sampleId}</p>
                         </div>
                         <div className="col-xl-9 col-7">
                           <div className="row">
@@ -201,8 +200,7 @@ class AnalysisTab extends React.Component {
                             <button
                               className="btn btn-sec marginBottom40"
                               type="button"
-                              onClick={() => this.onAddFindingForSample(sampleId)}
-                            >
+                              onClick={() => this.onAddFindingForSample(sampleId)}>
                               Add Findings
                             </button>
                           </div>
@@ -220,9 +218,9 @@ class AnalysisTab extends React.Component {
 
 // export default AnalysisTab;
 
-const mapStateToProps = ({ global, sampleIdentificationReducers: { formDetail } }, ownProps) => ({
+const mapStateToProps = ({ global, inspectionFormReducer }, ownProps) => ({
   ...ownProps,
-  ...formDetail,
+  ...inspectionFormReducer,
   fontSize: global.ui.fontSize,
 });
 
@@ -233,7 +231,4 @@ const mapDispatchToProps = {
   removeFindingAction,
 };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(AnalysisTab);
+export default connect(mapStateToProps, mapDispatchToProps)(AnalysisTab);

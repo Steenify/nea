@@ -7,7 +7,8 @@ export const defaultFilterValue = {
     label: 'Breeding Detection',
     desc: false,
   },
-  selectedRegion: '',
+  region: '',
+  searchText: '',
 };
 
 export const SAMPLE_TASK_FILTER = 'SAMPLE_TASK_FILTER';
@@ -20,7 +21,7 @@ export const sampleTaskFilter = data => (dispatch, getState) => {
     },
   } = getState();
   const regionList = taskList.filter(item => {
-    const region = data.selectedRegion;
+    const { region } = data;
     return region === '' || item.regionOfficeCode === region;
   });
   const urgentList = regionList.filter(item => item.isUrgentCase).sort((a, b) => sortFunc(a, b, data.sortValue));

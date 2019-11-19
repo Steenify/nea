@@ -44,7 +44,6 @@ class ReceiveSample extends Component {
       rejReasonOth: '',
       rejFileList: [],
       isReviewReason: false,
-      modalStep: 1,
     };
   }
 
@@ -118,7 +117,6 @@ class ReceiveSample extends Component {
       rejReasonOth: isClearData ? '' : prevState.rejReasonOth,
       rejReasonCdList: isClearData ? [] : prevState.rejReasonCdList,
       rejFileList: isClearData ? [] : prevState.rejFileList,
-      modalStep: 1,
       workingSample: sample,
     }));
   };
@@ -139,31 +137,25 @@ class ReceiveSample extends Component {
     return { className };
   };
 
-  onNextReasonModal = () => {
-    const { modalStep, rejReasonCdList, rejReasonOth, workingSample } = this.state;
-    if (modalStep === 1) {
-      if (rejReasonCdList.length > 0 || rejReasonOth) {
-        this.setState({
-          modalStep: 2,
-        });
-      } else {
-        toast.error('Please select at least one reason');
-      }
-    } else {
+  onSubmitReasonModal = () => {
+    const { rejReasonCdList, rejReasonOth, workingSample } = this.state;
+    if (rejReasonCdList.length > 0 || rejReasonOth) {
       const rejFileList = this.dropBoxRef.getFileList().map(file => file.fileId);
       this.onRejectSample({
         ...workingSample,
         rejReasonCdList,
         rejReasonOth,
         rejFileList,
+      }).then(() => {
+        this.toggleReasonModal({ isClearData: true });
       });
-      this.toggleReasonModal({ isClearData: true });
+    } else {
+      toast.error('Please select at least one reason');
     }
   };
 
   onEditReason = () => {
     this.setState({
-      modalStep: 1,
       isShowRejectModal: true,
       isReviewReason: false,
     });
@@ -241,20 +233,6 @@ class ReceiveSample extends Component {
     );
   };
 
-  renderReasonModalStep2 = () => {
-    const { rejFileList, workingSample } = this.state;
-    return (
-      <DropBox
-        submissionType="SAMPLEID"
-        submissionId={workingSample.sampleId}
-        fileList={rejFileList}
-        ref={ref => {
-          this.dropBoxRef = ref;
-        }}
-      />
-    );
-  };
-
   toggleReviewReasonModal = data => {
     const rejReasonCdList = (data && data.rejReasonCdList) || [];
     const rejReasonOth = (data && data.rejReasonOth) || '';
@@ -325,14 +303,7 @@ class ReceiveSample extends Component {
   };
 
   render() {
-    const {
-      isShowConfirmModal,
-      isReacceptSample,
-      isShowRejectModal,
-      isReviewReason,
-      modalStep,
-      barcodeId,
-    } = this.state;
+    const { isShowConfirmModal, isReacceptSample, isShowRejectModal, isReviewReason, barcodeId } = this.state;
     const {
       ui: { isLoading, loadingText, isSubmitted },
       data: { filteredTaskList, scannedSample },
@@ -458,6 +429,7 @@ class ReceiveSample extends Component {
         },
       },
     ];
+
     const columnPostSubmit = [
       {
         Header: 'Send Date',
@@ -567,20 +539,19 @@ class ReceiveSample extends Component {
             <InPageLoading isLoading={isLoading} text={loadingText} />
             <Footer />
             <CustomModal
-              // size="lg"
               isOpen={isShowRejectModal && !isReviewReason}
               type="action-modal"
               headerTitle="Reason & Image (optional)"
               cancelTitle="Cancel"
               onCancel={() => this.toggleReasonModal({ isClearData: true })}
               confirmTitle="Submit"
-              onConfirm={this.onNextReasonModal}
+              onConfirm={this.onSubmitReasonModal}
               content={this.renderReasonModal()}
             />
             <CustomModal
               isOpen={isShowRejectModal && isReviewReason}
               type="action-modal"
-              headerTitle="Reason"
+              headerTitle="Reason & Image (optional)"
               cancelTitle="Cancel"
               onCancel={() => this.toggleReviewReasonModal()}
               confirmTitle="Edit reason"

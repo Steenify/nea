@@ -1,4 +1,4 @@
-import React, { Component } from 'react';
+import React, { useState, useEffect } from 'react';
 import { withRouter } from 'react-router-dom';
 
 import Header from 'components/ui/header';
@@ -11,7 +11,6 @@ import BreadCrumb from 'components/ui/breadcrumb';
 import InPageLoading from 'components/common/inPageLoading';
 import { connect } from 'react-redux';
 import DataTable from 'components/common/data-table';
-import { debounce } from 'lodash';
 import {
   sampleTaskSearch,
   sampleTaskFilter,
@@ -22,61 +21,34 @@ import {
 
 import './style.scss';
 
-class ClaimTask extends Component {
-  constructor(props) {
-    super(props);
-    this.state = {
-      ...defaultFilterValue,
-      barcodeId: '',
-      activeTabNav: '0',
-    };
+const ClaimTask = props => {
+  const {
+    history,
+    sampleTaskSearchAction,
+    sampleTaskFilterAction,
+    claimSampleAction,
+    resetClaimTaskReducerAction,
+    ui: { isLoading },
+    data: { filteredTaskList, taskList },
+    fontSize,
+  } = props;
 
-    this.filterTaskList = debounce(this.filterTaskList, 500);
-  }
+  const [sortValue, setSortValue] = useState(defaultFilterValue.sortValue);
+  const [searchText, setSearchTextValue] = useState(defaultFilterValue.searchText);
 
-  componentDidMount() {
+  const [activeTabNav, setActiveTabNav] = useState('0');
+  const [region, setRegion] = useState(defaultFilterValue.region);
+
+  useEffect(() => {
     document.title = 'NEA | Claim Tasks';
-    const { sampleTaskSearchAction } = this.props;
     sampleTaskSearchAction();
-  }
+  }, [sampleTaskSearchAction]);
 
-  filterTaskList = () => {
-    const { sampleTaskFilterAction } = this.props;
-    const { sortValue, selectedRegion } = this.state;
-    sampleTaskFilterAction({ sortValue, selectedRegion });
-  };
+  useEffect(() => {
+    sampleTaskFilterAction({ sortValue, region });
+  }, [sampleTaskFilterAction, sortValue, region]);
 
-  onSubmitBarcode = event => {
-    event.preventDefault();
-    const { barcodeId } = this.state;
-    const { claimSampleAction } = this.props;
-
-    if (barcodeId && barcodeId.trim()) {
-      claimSampleAction({ barcodeId: barcodeId.trim() }).then(() => {
-        // TODO: need to get Sample Id in order to push to detail
-        this.navigateToDetail(barcodeId);
-      });
-    }
-  };
-
-  onChangeSort = sortValue => {
-    this.setState(
-      {
-        sortValue,
-      },
-      () => {
-        this.filterTaskList();
-      },
-    );
-  };
-
-  onSelectRegion = selectedRegion => {
-    this.setState({ selectedRegion }, () => {
-      this.filterTaskList();
-    });
-  };
-
-  getTrProps = (state, rowInfo) => {
+  const getTrProps = (state, rowInfo) => {
     if (rowInfo) {
       if (rowInfo.row._original.isUrgentCase) {
         return { className: 'bg-danger' };
@@ -88,16 +60,23 @@ class ClaimTask extends Component {
     return {};
   };
 
-  navigateToDetail = barcodeId => {
-    const { resetClaimTaskReducerAction, history } = this.props;
+  const navigateToDetail = barcodeId => {
     resetClaimTaskReducerAction();
-    this.setState({
-      barcodeId: '',
-    });
+    setSearchTextValue('');
     history.push(`/sample-identification/detail?barcodeId=${barcodeId}`);
   };
 
-  toggleTabNav = tab => {
+  const submitBarcode = e => {
+    e.preventDefault();
+    if (searchText && searchText.trim()) {
+      const barcodeId = searchText.trim();
+      claimSampleAction({ barcodeId }).then(() => {
+        navigateToDetail(barcodeId);
+      });
+    }
+  };
+
+  const toggleTabNav = tab => {
     let selectedRegion = '';
     switch (tab) {
       case '1':
@@ -113,103 +92,93 @@ class ClaimTask extends Component {
         selectedRegion = '';
         break;
     }
-    this.setState({ selectedRegion, activeTabNav: tab }, () => {
-      this.filterTaskList();
-    });
+    setActiveTabNav(tab);
+    setRegion(selectedRegion);
   };
 
-  render() {
-    const { sortValue, barcodeId, activeTabNav } = this.state;
-    const {
-      ui: { isLoading },
-      data: { filteredTaskList, taskList },
-      fontSize,
-    } = this.props;
+  const allCount = taskList.length;
+  const centralCount = taskList.filter(item => item.regionOfficeCode === 'CRO').length;
+  const eastCount = taskList.filter(item => item.regionOfficeCode === 'ERO').length;
+  const westCount = taskList.filter(item => item.regionOfficeCode === 'WRO').length;
+  const tabNavMenu = [`All (${allCount})`, `CRO (${centralCount})`, `ERO (${eastCount})`, `WRO (${westCount})`];
 
-    const allCount = taskList.length;
-    const centralCount = taskList.filter(item => item.regionOfficeCode === 'CRO').length;
-    const eastCount = taskList.filter(item => item.regionOfficeCode === 'ERO').length;
-    const westCount = taskList.filter(item => item.regionOfficeCode === 'WRO').length;
-    const tabNavMenu = [`All (${allCount})`, `CRO (${centralCount})`, `ERO (${eastCount})`, `WRO (${westCount})`];
+  const columns = [
+    {
+      Header: 'Breeding Detection',
+      accessor: 'breedingDectionDate',
+      headerClassName: 'header-right',
+    },
+    {
+      Header: 'Received at',
+      accessor: 'receivedDate',
+    },
+    {
+      Header: 'RO',
+      accessor: 'regionOfficeCode',
+      width: 200,
+    },
+    {
+      Header: 'Officer Name',
+      accessor: 'officerName',
+    },
+    {
+      Header: 'Barcode ID',
+      accessor: 'barcodeId',
+      Cell: cellInfo => (
+        <a className="text-blue cursor-pointer" onClick={() => navigateToDetail(cellInfo.row.barcodeId)}>
+          {cellInfo.row.barcodeId}
+        </a>
+      ),
+    },
+  ];
 
-    const columns = [
-      {
-        Header: 'Breeding Detection',
-        accessor: 'breedingDectionDate',
-        headerClassName: 'header-right',
-      },
-      {
-        Header: 'Received at',
-        accessor: 'receivedDate',
-      },
-      {
-        Header: 'RO',
-        accessor: 'regionOfficeCode',
-        width: 200,
-      },
-      {
-        Header: 'Officer Name',
-        accessor: 'officerName',
-      },
-      {
-        Header: 'Barcode ID',
-        accessor: 'barcodeId',
-        Cell: cellInfo => (
-          <a className="text-blue cursor-pointer" onClick={() => this.navigateToDetail(cellInfo.row.barcodeId)}>
-            {cellInfo.row.barcodeId}
-          </a>
-        ),
-      },
-    ];
-
-    return (
-      <>
-        <Header />
-        <div className="main-content workspace__main" style={{ fontSize: `${fontSize}px` }}>
-          <NavBar active="Claim Task" />
-          <div className="contentWrapper">
-            <BreadCrumb page="Claim Task" parent="Sample Management" />
-            <div className="main-title">
-              <h1>Claim Task</h1>
-            </div>
-            <nav className="tab__main">
-              <div className="tabsContainer">
-                <TabNav onToggleTab={this.toggleTabNav} activeTab={activeTabNav} menu={tabNavMenu} />
-              </div>
-            </nav>
-            <div className="navbar navbar-expand filterMainWrapper">
-              <div className="collapse navbar-collapse" id="navbarSupportedContent">
-                <SearchBox
-                  autoFocus
-                  name="barcode"
-                  placeholder="Please scan or enter Barcode ID"
-                  value={barcodeId}
-                  onSubmit={this.onSubmitBarcode}
-                  onChangeText={text => this.setState({ barcodeId: text })}
-                />
-                <Sort
-                  className="navbar-nav sortWrapper ml-auto"
-                  data={columns}
-                  value={sortValue}
-                  desc={sortValue.desc}
-                  onChange={this.onChangeSort}
-                />
-              </div>
-            </div>
-
-            <div className="paddingBottom50 tabsContainer">
-              <div style={{ fontSize: `${fontSize}px` }}>
-                <DataTable data={filteredTaskList} columns={columns} getTrProps={this.getTrProps} />
-              </div>
-            </div>
-            <InPageLoading isLoading={isLoading} />
-            <Footer />
+  return (
+    <>
+      <Header />
+      <div className="main-content workspace__main" style={{ fontSize: `${fontSize}px` }}>
+        <NavBar active="Claim Task" />
+        <div className="contentWrapper">
+          <BreadCrumb page="Claim Task" parent="Sample Management" />
+          <div className="main-title">
+            <h1>Claim Task</h1>
           </div>
+          <nav className="tab__main">
+            <div className="tabsContainer">
+              <TabNav onToggleTab={toggleTabNav} activeTab={activeTabNav} menu={tabNavMenu} />
+            </div>
+          </nav>
+          <div className="navbar navbar-expand filterMainWrapper">
+            <div className="collapse navbar-collapse" id="navbarSupportedContent">
+              <SearchBox
+                autoFocus
+                name="barcode"
+                placeholder="Please scan or enter Barcode ID"
+                value={searchText}
+                onSubmit={submitBarcode}
+                onChangeText={setSearchTextValue}
+              />
+              <Sort
+                className="navbar-nav sortWrapper ml-auto"
+                data={columns}
+                value={sortValue}
+                desc={sortValue.desc}
+                onChange={setSortValue}
+              />
+            </div>
+          </div>
+
+          <div className="paddingBottom50 tabsContainer">
+            <div style={{ fontSize: `${fontSize}px` }}>
+              <DataTable data={filteredTaskList} columns={columns} getTrProps={getTrProps} />
+            </div>
+          </div>
+          <InPageLoading isLoading={isLoading} />
+          <Footer />
         </div>
-      </>
-    );
-  }
-}
+      </div>
+    </>
+  );
+};
 
 const mapStateToProps = ({ global, claimTaskReducers: { ehiAnalyst } }, ownProps) => ({
   ...ownProps,

@@ -11,9 +11,10 @@ import BreadCrumb from 'components/ui/breadcrumb';
 import Footer from 'components/ui/footer';
 import InPageLoading from 'components/common/inPageLoading';
 
-import InfoTab from './info';
-import AnalysisTab from './analysis';
-import CertificationTab from './certification';
+import CertificationTab from 'components/pages/inspectionForm/certificationTab';
+import InfoTab from 'components/pages/inspectionForm/infoTab';
+import AnalysisTab from 'components/pages/inspectionForm/analysis';
+
 import { getFormDetailAction, certifyFindingWithEmails, resetFormDetailReducer } from './action';
 
 import './style.scss';
@@ -33,7 +34,6 @@ class FormDetail extends Component {
     const {
       resetFormDetailReducerAction,
       getFormDetailAction,
-      // match: { params },
       location: { search },
     } = this.props;
 
@@ -66,11 +66,6 @@ class FormDetail extends Component {
     }
   };
 
-  handleBack = () => {
-    const { history } = this.props;
-    history.goBack();
-  };
-
   onCeritfyFindings = emails => {
     const {
       certifyFindingWithEmailsAction,
@@ -83,6 +78,7 @@ class FormDetail extends Component {
   render() {
     const { activeTab, isDetailLoaded, scannedBarcodeId } = this.state;
     const {
+      history,
       ui: { isLoading, isSubmitted },
       data: { formDetail },
     } = this.props;
@@ -90,15 +86,13 @@ class FormDetail extends Component {
       <>
         <Header />
         <div className="main-content workspace__main">
-          <NavBar active="form-detail" />
+          <NavBar active="Inspection Form Detail" />
           <div className="contentWrapper">
-            <BreadCrumb page="Detail" parent="Sample Management" />
+            <BreadCrumb page="Inspection Form Detail" parent="Sample Management" />
             {isDetailLoaded && (
               <div className="paddingBottom50">
                 <div className="go-back">
-                  <a onClick={this.handleBack}>
-                    Back to Inspection ID: {formDetail && formDetail.info && formDetail.info.inspectionId}
-                  </a>
+                  <a onClick={() => history.goBack()}>Back to Inspection ID: {formDetail?.info?.inspectionId}</a>
                 </div>
                 <div className="tabsContainer">
                   <TabNav
@@ -145,7 +139,4 @@ const mapDispatchToProps = {
   resetFormDetailReducerAction: resetFormDetailReducer,
 };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(withRouter(FormDetail));
+export default connect(mapStateToProps, mapDispatchToProps)(withRouter(FormDetail));

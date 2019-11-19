@@ -13,9 +13,9 @@ import InPageLoading from 'components/common/inPageLoading';
 
 import CertificationTab from 'components/pages/inspectionForm/certificationTab';
 import InfoTab from 'components/pages/inspectionForm/infoTab';
+import AnalysisTab from 'components/pages/inspectionForm/analysis';
 import { UserRole } from 'constants/index';
 
-import AnalysisTab from './analysis';
 import { getQueryInspectionFormDetailAction } from './action';
 
 import './style.scss';
@@ -30,7 +30,7 @@ class FormDetail extends Component {
   }
 
   componentDidMount() {
-    document.title = 'NEA | Query Inspection Form Detail';
+    document.title = 'NEA | Inspection Form Detail';
 
     const {
       getQueryInspectionFormDetailAction,
@@ -57,11 +57,6 @@ class FormDetail extends Component {
     }
   };
 
-  handleBack = () => {
-    const { history } = this.props;
-    history.goBack();
-  };
-
   goToSOF = () => {
     const { history } = this.props;
     const { inspectionId } = this.state;
@@ -71,6 +66,7 @@ class FormDetail extends Component {
   render() {
     const { activeTab, isDetailLoaded } = this.state;
     const {
+      history,
       ui: { isLoading },
       data: { formDetail },
       userRole,
@@ -79,13 +75,13 @@ class FormDetail extends Component {
       <>
         <Header />
         <div className="main-content workspace__main">
-          <NavBar active="form-detail" />
+          <NavBar active="Inspection Form Detail" />
           <div className="contentWrapper">
             <BreadCrumb page="Inspection Form Detail" parent="Vector Inspection" />
             {isDetailLoaded && (
               <div className="paddingBottom50">
                 <div className="go-back">
-                  <a onClick={this.handleBack}>
+                  <a onClick={() => history.goBack()}>
                     Inspection ID: {formDetail && formDetail.info && formDetail.info.inspectionId}
                   </a>
                 </div>

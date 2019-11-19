@@ -1,5 +1,3 @@
-/* eslint-disable no-console */
-/* eslint-disable operator-linebreak */
 import { getQueryInspectionFormDetail } from 'services/vectorInspection';
 import { actionCreator, actionTryCatchCreator } from 'utils';
 

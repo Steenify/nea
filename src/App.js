@@ -1,5 +1,7 @@
 import React from 'react';
 import { BrowserRouter as Router, Route, Switch } from 'react-router-dom';
+import { WEB_URLS } from 'constants/index';
+
 // import PrivateRoute from 'components/common/PrivateRoute';
 import Blocked from 'pages/blocked';
 import NotFound from 'pages/404';
@@ -63,44 +65,51 @@ const App = () => (
   <Router>
     <div className="app__main">
       <Switch>
-        <Route exact path="/blocked" component={Blocked} />
+        <Route exact path={WEB_URLS.BLOCKED} component={Blocked} />
+        <Route exact path={WEB_URLS.LOGIN} component={Login} />
+        <Route exact path={WEB_URLS.DASHBOARD} component={Dashboard} />
+        <Route exact path={WEB_URLS.CLAIM_TASK} component={ClaimTask} />
+        <Route exact path={WEB_URLS.MY_WORKSPACE} component={MyWorkspace} />
         <Route exact path="/" component={FlashScreen} />
         <Route exact path="/ui" component={Ui} />
         <Route exact path="/task/:id" component={TaskDetail} />
-        <Route exact path="/my-workspace" component={MyWorkspace} />
-        <Route exact path="/claim-task" component={ClaimTask} />
         <Route exact path="/detail" component={DetailPage} />
-        <Route exact path="/vector-inspection/notice-of-entry" component={NoticeOfEntry} />
-        <Route exact path="/login" component={Login} />
-        <Route exact path="/dashboard" component={Dashboard} />
 
         {/* Sample Identification */}
-        <Route exact path="/sample-identification/query-sample-status" component={QuerySampleStatus} />
-        <Route exact path="/sample-identification/query-inspection-form-status" component={QueryInspectionFormStatus} />
-        <Route exact path="/sample-identification/detail" component={SampleDetail} />
-        <Route exact path="/sample-identification/receive-sample" component={ReceiveSample} />
-
-        {/* Vector Inspection */}
-
-        <Route exact path="/vector-inspection/ground-surveillance-for-rcc" component={GroundSurveillanceListing} />
+        <Route exact path={WEB_URLS.SAMPLE_IDENTIFICATION.QUERY_SAMPLE_STATUS} component={QuerySampleStatus} />
         <Route
           exact
-          path="/vector-inspection/ground-surveillance-for-rcc/detail"
+          path={WEB_URLS.SAMPLE_IDENTIFICATION.QUERY_INSPECTION_FORM_STATUS}
+          component={QueryInspectionFormStatus}
+        />
+        <Route exact path={WEB_URLS.SAMPLE_IDENTIFICATION.DETAIL} component={SampleDetail} />
+        <Route exact path={WEB_URLS.SAMPLE_IDENTIFICATION.RECEIVE_SAMPLE} component={ReceiveSample} />
+
+        {/* Vector Inspection */}
+        <Route exact path={WEB_URLS.VECTOR_INSPECTION.NOTICE_OF_ENTRY} component={NoticeOfEntry} />
+        <Route
+          exact
+          path={WEB_URLS.VECTOR_INSPECTION.GROUND_SURVEILLANCE_FOR_RED_CLUSTER}
+          component={GroundSurveillanceListing}
+        />
+        <Route
+          exact
+          path={WEB_URLS.VECTOR_INSPECTION.GROUND_SURVEILLANCE_FOR_RED_CLUSTER_DETAIL}
           component={GroundSurveillanceDetail}
         />
         <Route
           exact
-          path="/vector-inspection/query-inspection-form-status"
+          path={WEB_URLS.VECTOR_INSPECTION.QUERY_INSPECTION_FORM_STATUS}
           component={VectorQueryInspectionFormStatus}
         />
         <Route
           exact
-          path="/vector-inspection/query-inspection-form-status/detail"
+          path={WEB_URLS.VECTOR_INSPECTION.QUERY_INSPECTION_FORM_STATUS_DETAIL}
           component={VectorQueryInspectionFormDetail}
         />
-        <Route exact path="/vector-inspection/deposit-send-samples" component={DepositSendSamples} />
-        <Route exact path="/vector-inspection/officer-sof" component={OfficerSof} />
-        <Route exact path="/vector-inspection/insert-call-letter" component={InsertCallLetter} />
+        <Route exact path={WEB_URLS.VECTOR_INSPECTION.DEPOSIT_SEND_SAMPLE} component={DepositSendSamples} />
+        <Route exact path={WEB_URLS.VECTOR_INSPECTION.OFFICER_SOF} component={OfficerSof} />
+        <Route exact path={WEB_URLS.VECTOR_INSPECTION.INSERT_CALL_LETTER} component={InsertCallLetter} />
         <Route exact path="/vector-inspection/print-call-letter" component={PrintCallLetter} />
         <Route exact path="/vector-inspection/latest-inspection" component={LatestInspection} />
         <Route exact path="/vector-inspection/latest-inspection1" component={LatestInspection1} />
@@ -109,12 +118,18 @@ const App = () => (
         <Route exact path="/vector-inspection/query-form-3-detail" component={QueryForm3Detail} />
         <Route exact path="/vector-inspection/query-rodent-inspection" component={QueryRodentInspection} />
         <Route exact path="/vector-inspection/query-rodent-inspection/detail" component={QueryRodentInspectionDetail} />
+        <Route exact path={WEB_URLS.VECTOR_INSPECTION.QUERY_RODENT_INSPECTION} component={QueryRodentInspection} />
+        <Route
+          exact
+          path={WEB_URLS.VECTOR_INSPECTION.QUERY_RODENT_INSPECTION_DETAIL}
+          component={QueryRodentInspectionDetail}
+        />
         <Route exact path="/vector-inspection/block-summary" component={BlockSummary} />
         <Route exact path="/vector-inspection/block-summary/search" component={BlockSummarySearch} />
         <Route exact path="/vector-inspection/latest-inspection/search" component={BlockSummarySearch} />
         <Route exact path="/vector-inspection/block-summary/block-chart" component={BlockChart} />
         <Route exact path="/vector-inspection/latest-inspection/block-chart" component={BlockChart} />
-        <Route exact path="/vector-inspection/track-sample-status" component={TrackSampleStatus} />
+        <Route exact path={WEB_URLS.VECTOR_INSPECTION.TRACK_SAMPLE_STATUS} component={TrackSampleStatus} />
         <Route exact path="/vector-inspection/list-of-samples-id-ed" component={ListSamplesIDed} />
         <Route exact path="/vector-inspection/list-of-samples-id-ed/create-form3" component={CreateForm3} />
         <Route exact path="/vector-inspection/block-summary/breeding-summary" component={BreedingSummary} />
@@ -127,14 +142,18 @@ const App = () => (
         <Route exact path="/vector-inspection/latest-inspection/detail" component={BlockSummaryDetail} />
 
         {/* Rodent Audit */}
-        <Route exact path="/rodent-audit/query-audit-task" component={QueryAuditTask} />
-        <Route exact path="/rodent-audit/query-late-submission" component={QueryLateSubmission} />
+        <Route exact path={WEB_URLS.RODENT_AUDIT.QUERY_AUDIT_TASK} component={QueryAuditTask} />
+        <Route exact path={WEB_URLS.RODENT_AUDIT.QUERY_LATE_SUBMISSION} component={QueryLateSubmission} />
 
         {/* Fogging Audit */}
-        <Route exact path="/fogging-audit/ad-hoc" component={AdHocFoggingAudit} />
-        <Route exact path="/fogging-audit/ad-hoc/detail" component={AdHocFoggingAuditDetail} />
-        <Route exact path="/fogging-audit/ad-hoc/upcoming-fogging" component={AdHocFoggingAuditUpcomingDetail} />
-        <Route exact path="/fogging-audit/query-fogging" component={QueryFogging} />
+        <Route exact path={WEB_URLS.FOGGING_AUDIT.AD_HOC} component={AdHocFoggingAudit} />
+        <Route exact path={WEB_URLS.FOGGING_AUDIT.AD_HOC_DETAIL} component={AdHocFoggingAuditDetail} />
+        <Route
+          exact
+          path={WEB_URLS.FOGGING_AUDIT.AD_HOC_UPCOMING_FOGGING}
+          component={AdHocFoggingAuditUpcomingDetail}
+        />
+        <Route exact path={WEB_URLS.FOGGING_AUDIT.QUERY_FOGGING} component={QueryFogging} />
 
         {/* Others */}
         <Route component={NotFound} />

@@ -4,6 +4,7 @@ import { combineReducers } from 'redux';
 import { getData } from 'utils';
 
 import uiReducer from 'pages/ui/reducer';
+import inspectionFormReducer from 'components/pages/inspectionForm/reducer';
 import myWorkspaceReducers from 'modules/myWorkspace/reducer';
 import sampleIdentificationReducers from 'modules/sampleIdentification/reducer';
 import vectorInspectionReducers from 'modules/vectorInspection/reducer';
@@ -57,4 +58,5 @@ export default combineReducers({
   sampleIdentificationReducers,
   vectorInspectionReducers,
   foggingAuditReducers,
+  inspectionFormReducer,
 });

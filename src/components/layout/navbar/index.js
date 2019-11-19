@@ -5,7 +5,7 @@ import React from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'react-router-dom';
 
-import { UserRole } from 'constants/index';
+import { UserRole, WEB_URLS } from 'constants/index';
 
 import NavbarItem from './navbarItem';
 
@@ -16,25 +16,25 @@ const { EHI_Admin, EHI_Analyst, RO_Officer, RO_TL, Manager, RCU_Officer, RCU_TL,
 const NavBarMenu = [
   {
     name: 'Dashboard',
-    href: '/dashboard',
+    href: WEB_URLS.DASHBOARD,
     className: 'dashboard',
     roles: [EHI_Admin, EHI_Analyst, RO_Officer, RO_TL, Manager, RCU_Officer, RCU_TL, EPI_Inspector, EPI_COB1],
   },
   {
     name: 'Claim Task',
-    href: '/claim-task',
+    href: WEB_URLS.CLAIM_TASK,
     className: 'cPool',
     roles: [EHI_Analyst, EPI_Inspector, EPI_COB1],
   },
   {
     name: 'Deposit/Send Samples',
-    href: '/vector-inspection/deposit-send-samples',
+    href: WEB_URLS.VECTOR_INSPECTION.DEPOSIT_SEND_SAMPLE,
     className: 'depositSendSample',
     roles: [RO_Officer, RCU_Officer],
   },
   {
     name: 'My Workspace',
-    href: '/my-workspace',
+    href: WEB_URLS.MY_WORKSPACE,
     className: 'workspace',
     roles: [EHI_Analyst, RO_Officer, RO_TL, Manager, RCU_Officer, RCU_TL, EPI_Inspector, EPI_COB1],
   },
@@ -45,22 +45,22 @@ const NavBarMenu = [
     subMenus: [
       {
         name: 'Receive Sample',
-        href: '/sample-identification/receive-sample',
+        href: WEB_URLS.SAMPLE_IDENTIFICATION.RECEIVE_SAMPLE,
         roles: [EHI_Admin],
       },
       {
         name: 'Query Sample Status',
-        href: '/sample-identification/query-sample-status',
+        href: WEB_URLS.SAMPLE_IDENTIFICATION.QUERY_SAMPLE_STATUS,
         roles: [EHI_Analyst],
       },
       {
         name: 'Query Inspection Form Status',
-        href: '/sample-identification/query-inspection-form-status',
+        href: WEB_URLS.SAMPLE_IDENTIFICATION.QUERY_INSPECTION_FORM_STATUS,
         roles: [EHI_Analyst],
       },
       {
         name: 'Track Sample Status',
-        href: '/vector-inspection/track-sample-status',
+        href: WEB_URLS.VECTOR_INSPECTION.TRACK_SAMPLE_STATUS,
         roles: [RO_Officer, RO_TL, RCU_Officer, RCU_TL],
       },
       {
@@ -87,7 +87,7 @@ const NavBarMenu = [
       },
       {
         name: 'Query Inspection Form Status',
-        href: '/vector-inspection/query-inspection-form-status',
+        href: WEB_URLS.VECTOR_INSPECTION.QUERY_INSPECTION_FORM_STATUS,
         roles: [RO_Officer, RO_TL],
       },
       {
@@ -97,12 +97,12 @@ const NavBarMenu = [
       },
       {
         name: 'Query Rodent Inspection',
-        href: '/vector-inspection/query-rodent-inspection',
+        href: WEB_URLS.VECTOR_INSPECTION.QUERY_RODENT_INSPECTION,
         roles: [RO_Officer, RO_TL, RCU_Officer, RCU_TL],
       },
       {
         name: 'Ground Surveillance for RCC',
-        href: '/vector-inspection/ground-surveillance-for-rcc',
+        href: WEB_URLS.VECTOR_INSPECTION.GROUND_SURVEILLANCE_FOR_RED_CLUSTER,
         roles: [RO_Officer, RO_TL, RCU_Officer, RCU_TL],
       },
     ],
@@ -114,12 +114,12 @@ const NavBarMenu = [
     subMenus: [
       {
         name: 'Ad Hoc Fogging Audit',
-        href: '/fogging-audit/ad-hoc',
+        href: WEB_URLS.FOGGING_AUDIT.AD_HOC,
         roles: [Manager],
       },
       {
         name: 'Query Fogging',
-        href: '/fogging-audit/query-fogging',
+        href: WEB_URLS.FOGGING_AUDIT.QUERY_FOGGING,
         roles: [RO_Officer, RO_TL, Manager],
       },
     ],
@@ -136,12 +136,12 @@ const NavBarMenu = [
       },
       {
         name: 'Query Audit Task',
-        href: '/rodent-audit/query-audit-task',
+        href: WEB_URLS.RODENT_AUDIT.QUERY_AUDIT_TASK,
         roles: [RO_TL, Manager],
       },
       {
         name: 'Query Late Submission',
-        href: '/rodent-audit/query-late-submission',
+        href: WEB_URLS.RODENT_AUDIT.QUERY_LATE_SUBMISSION,
         roles: [RO_TL, Manager],
       },
     ],
@@ -150,19 +150,19 @@ const NavBarMenu = [
 
 const Dashboard = {
   name: 'Dashboard',
-  href: '/dashboard',
+  href: WEB_URLS.DASHBOARD,
   className: 'dashboard',
 };
 
 const MyWorkspace = {
   name: 'My Workspace',
-  href: '/my-workspace',
+  href: WEB_URLS.MY_WORKSPACE,
   className: 'workspace',
 };
 
 const ClaimTask = {
   name: 'Claim Task',
-  href: '/claim-task',
+  href: WEB_URLS.CLAIM_TASK,
   className: 'cPool',
 };
 
@@ -194,11 +194,11 @@ const EHI_Analyst_Menu = [
       // },
       {
         name: 'Query Sample Status',
-        href: '/sample-identification/query-sample-status',
+        href: WEB_URLS.SAMPLE_IDENTIFICATION.QUERY_SAMPLE_STATUS,
       },
       {
         name: 'Query Inspection Form Status',
-        href: '/sample-identification/query-inspection-form-status',
+        href: WEB_URLS.SAMPLE_IDENTIFICATION.QUERY_INSPECTION_FORM_STATUS,
       },
     ],
   },
@@ -208,7 +208,7 @@ const RO_Officer_Menu = [
   Dashboard,
   {
     name: 'Deposit/Send Samples',
-    href: '/vector-inspection/deposit-send-samples',
+    href: WEB_URLS.VECTOR_INSPECTION.DEPOSIT_SEND_SAMPLE,
     className: 'depositSendSample',
   },
   MyWorkspace,
@@ -240,7 +240,7 @@ const RO_Officer_Menu = [
       },
       {
         name: 'Query Inspection Form Status',
-        href: '/vector-inspection/query-inspection-form-status',
+        href: WEB_URLS.VECTOR_INSPECTION.QUERY_INSPECTION_FORM_STATUS,
       },
       {
         name: 'Query Form 3 Status',
@@ -248,11 +248,11 @@ const RO_Officer_Menu = [
       },
       {
         name: 'Query Rodent Inspection',
-        href: '/vector-inspection/query-rodent-inspection',
+        href: WEB_URLS.VECTOR_INSPECTION.QUERY_RODENT_INSPECTION,
       },
       {
         name: 'Ground Surveillance for RCC',
-        href: '/vector-inspection/ground-surveillance-for-rcc',
+        href: WEB_URLS.VECTOR_INSPECTION.GROUND_SURVEILLANCE_FOR_RED_CLUSTER,
       },
     ],
   },
@@ -262,7 +262,7 @@ const RO_Officer_Menu = [
     subMenus: [
       {
         name: 'Query Fogging',
-        href: '/fogging-audit/query-fogging',
+        href: WEB_URLS.FOGGING_AUDIT.QUERY_FOGGING,
       },
     ],
   },
@@ -299,7 +299,7 @@ const RO_TL_Menu = [
       },
       {
         name: 'Query Inspection Form Status',
-        href: '/vector-inspection/query-inspection-form-status',
+        href: WEB_URLS.VECTOR_INSPECTION.QUERY_INSPECTION_FORM_STATUS,
       },
       {
         name: 'Query Form 3 Status',
@@ -307,11 +307,11 @@ const RO_TL_Menu = [
       },
       {
         name: 'Query Rodent Inspection',
-        href: '/vector-inspection/query-rodent-inspection',
+        href: WEB_URLS.VECTOR_INSPECTION.QUERY_RODENT_INSPECTION,
       },
       {
         name: 'Ground Surveillance for RCC',
-        href: '/vector-inspection/ground-surveillance-for-rcc',
+        href: WEB_URLS.VECTOR_INSPECTION.GROUND_SURVEILLANCE_FOR_RED_CLUSTER,
       },
     ],
   },
@@ -321,7 +321,7 @@ const RO_TL_Menu = [
     subMenus: [
       {
         name: 'Query Fogging',
-        href: '/fogging-audit/query-fogging',
+        href: WEB_URLS.FOGGING_AUDIT.QUERY_FOGGING,
       },
     ],
   },
@@ -331,11 +331,11 @@ const RO_TL_Menu = [
     subMenus: [
       {
         name: 'Query Audit Task',
-        href: '/rodent-audit/query-audit-task',
+        href: WEB_URLS.RODENT_AUDIT.QUERY_AUDIT_TASK,
       },
       {
         name: 'Query Late Submission',
-        href: '/rodent-audit/query-late-submission',
+        href: WEB_URLS.RODENT_AUDIT.QUERY_LATE_SUBMISSION,
       },
     ],
   },
@@ -368,11 +368,11 @@ const Manager_Menu = [
     subMenus: [
       {
         name: 'Ad Hoc Fogging Audit',
-        href: '/fogging-audit/ad-hoc',
+        href: WEB_URLS.FOGGING_AUDIT.AD_HOC,
       },
       {
         name: 'Query Fogging',
-        href: '/fogging-audit/query-fogging',
+        href: WEB_URLS.FOGGING_AUDIT.QUERY_FOGGING,
       },
     ],
   },
@@ -386,11 +386,11 @@ const Manager_Menu = [
       },
       {
         name: 'Query Audit Task',
-        href: '/rodent-audit/query-audit-task',
+        href: WEB_URLS.RODENT_AUDIT.QUERY_AUDIT_TASK,
       },
       {
         name: 'Query Late Submission',
-        href: '/rodent-audit/query-late-submission',
+        href: WEB_URLS.RODENT_AUDIT.QUERY_LATE_SUBMISSION,
       },
     ],
   },
@@ -400,7 +400,7 @@ const RCU_Officer_Menu = [
   Dashboard,
   {
     name: 'Deposit/Send Samples',
-    href: '/vector-inspection/deposit-send-samples',
+    href: WEB_URLS.VECTOR_INSPECTION.DEPOSIT_SEND_SAMPLE,
     className: 'depositSendSample',
   },
   MyWorkspace,
@@ -432,11 +432,11 @@ const RCU_Officer_Menu = [
       },
       {
         name: 'Query Rodent Inspection',
-        href: '/vector-inspection/query-rodent-inspection',
+        href: WEB_URLS.VECTOR_INSPECTION.QUERY_RODENT_INSPECTION,
       },
       {
         name: 'Ground Surveillance for RCC',
-        href: '/vector-inspection/ground-surveillance-for-rcc',
+        href: WEB_URLS.VECTOR_INSPECTION.GROUND_SURVEILLANCE_FOR_RED_CLUSTER,
       },
     ],
   },
@@ -477,11 +477,11 @@ const RCU_TL_Menu = [
       },
       {
         name: 'Query Rodent Inspection',
-        href: '/vector-inspection/query-rodent-inspection',
+        href: WEB_URLS.VECTOR_INSPECTION.QUERY_RODENT_INSPECTION,
       },
       {
         name: 'Ground Surveillance for RCC',
-        href: '/vector-inspection/ground-surveillance-for-rcc',
+        href: WEB_URLS.VECTOR_INSPECTION.GROUND_SURVEILLANCE_FOR_RED_CLUSTER,
       },
     ],
   },
