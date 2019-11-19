@@ -39,7 +39,7 @@ class ReceiveSample extends Component {
       barcodeId: '',
       isShowConfirmModal: false,
       isReacceptSample: false,
-      isShowRejectModal: false,
+      isShowRejectModal: true,
       rejReasonCdList: [],
       rejReasonOth: '',
       rejFileList: [],
@@ -183,57 +183,61 @@ class ReceiveSample extends Component {
     });
   };
 
-  renderReasonModalStep1 = () => {
+  renderReasonModal = () => {
     const { rejReasonOth, rejReasonCdList, rejFileList, workingSample } = this.state;
     return (
-      <form>
-        <div className="form-nea__checkgroup">
-          {SampleRejectReasons.map((value, i) => {
-            const isChecked = rejReasonCdList.includes(value);
-            const isOthers = value === 'Others';
-            return (
-              <div className="form-nea__block" key={`reject_reason__${i.toString()}`}>
-                <div className={`nea-chkbx form-group ${isOthers ? 'mb-0' : ''}`}>
-                  <label className="custom-chckbbox">
-                    {value}
-                    <input
-                      className={`form-control ${isChecked ? 'checked' : ''}`}
-                      type="checkbox"
-                      checked={isChecked}
-                      onChange={() => this.onCheckReason(value)}
-                    />
-                    <span className="checkmark" />
-                  </label>
-                </div>
-                {isOthers && (
-                  <div className="form-nea__checkgroup-ul show">
-                    <div className="form-group modal-others">
-                      <label className="custom-textbox d-block">
-                        <textarea
-                          className="form-control textField modal-reason"
-                          type="text"
-                          placeholder="Please state reason"
-                          value={rejReasonOth}
-                          disabled={!isChecked}
-                          onChange={e => this.setState({ rejReasonOth: e.target.value })}
-                        />
-                      </label>
-                    </div>
+      <div className="row">
+        <div className="col-lg-6 mb-4">
+          <div className="form-nea__checkgroup">
+            {SampleRejectReasons.map((value, i) => {
+              const isChecked = rejReasonCdList.includes(value);
+              const isOthers = value === 'Others';
+              return (
+                <div className="form-nea__block" key={`reject_reason__${i.toString()}`}>
+                  <div className={`nea-chkbx form-group ${isOthers ? 'mb-0' : ''}`}>
+                    <label className="custom-chckbbox">
+                      {value}
+                      <input
+                        className={`form-control ${isChecked ? 'checked' : ''}`}
+                        type="checkbox"
+                        checked={isChecked}
+                        onChange={() => this.onCheckReason(value)}
+                      />
+                      <span className="checkmark" />
+                    </label>
                   </div>
-                )}
-              </div>
-            );
-          })}
+                  {isOthers && (
+                    <div className="form-nea__checkgroup-ul show">
+                      <div className="form-group modal-others">
+                        <label className="custom-textbox d-block">
+                          <textarea
+                            className="form-control textField modal-reason"
+                            type="text"
+                            placeholder="Please state reason"
+                            value={rejReasonOth}
+                            disabled={!isChecked}
+                            onChange={e => this.setState({ rejReasonOth: e.target.value })}
+                          />
+                        </label>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
-        <DropBox
-          submissionType="SAMPLEID"
-          submissionId={workingSample?.sampleId}
-          fileList={rejFileList}
-          ref={ref => {
-            this.dropBoxRef = ref;
-          }}
-        />
-      </form>
+        <div className="col-lg-6 mb-4">
+          <DropBox
+            submissionType="SAMPLEID"
+            submissionId={workingSample?.sampleId}
+            fileList={rejFileList}
+            ref={ref => {
+              this.dropBoxRef = ref;
+            }}
+          />
+        </div>
+      </div>
     );
   };
 
@@ -563,14 +567,15 @@ class ReceiveSample extends Component {
             <InPageLoading isLoading={isLoading} text={loadingText} />
             <Footer />
             <CustomModal
+              // size="lg"
               isOpen={isShowRejectModal && !isReviewReason}
               type="action-modal"
-              headerTitle={modalStep === 1 ? 'Reason' : 'Image (optional)'}
+              headerTitle="Reason & Image (optional)"
               cancelTitle="Cancel"
               onCancel={() => this.toggleReasonModal({ isClearData: true })}
-              confirmTitle={modalStep === 1 ? 'Next' : 'Submit'}
+              confirmTitle="Submit"
               onConfirm={this.onNextReasonModal}
-              content={modalStep === 1 ? this.renderReasonModalStep1() : this.renderReasonModalStep2()}
+              content={this.renderReasonModal()}
             />
             <CustomModal
               isOpen={isShowRejectModal && isReviewReason}

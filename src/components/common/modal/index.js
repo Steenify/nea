@@ -161,10 +161,10 @@ class CustomModal extends Component {
   };
 
   render() {
-    const { className, type, isOpen, onCancel } = this.props;
+    const { className, type, isOpen, onCancel, size } = this.props;
     const modalClass = type !== 'action-modal' ? `${className} modal-dialog-centered` : className;
     return (
-      <Modal isOpen={isOpen} toggle={onCancel} className={modalClass}>
+      <Modal isOpen={isOpen} toggle={onCancel} className={modalClass} size={size}>
         {type === 'action-modal'
           ? this.renderActionModal()
           : type === 'system-modal'

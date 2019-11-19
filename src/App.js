@@ -17,7 +17,6 @@ import Dashboard from 'pages/dashboard';
 // import DetailPage from 'pages/detail';
 
 // Sample Identification
-import SampleClaimTask from 'modules/sampleIdentification/claimTask';
 import QuerySampleStatus from 'modules/sampleIdentification/querySampleStatus';
 import QueryInspectionFormStatus from 'modules/sampleIdentification/queryInspectionFormStatus';
 import SampleDetail from 'modules/sampleIdentification/formDetail';
@@ -51,7 +50,6 @@ import BlockSummaryLandedDetail from 'modules/vectorInspection/blockSummary/bloc
 import BlockSummaryLandedList from 'modules/vectorInspection/blockSummary/blockSummaryLandedList';
 import ViewS36 from 'modules/vectorInspection/S36';
 import PrintCallLetter from 'modules/vectorInspection/printCallLetter';
-import LetterOfIntent from 'modules/vectorInspection/letterOfIntent';
 
 // Fogging Audit
 import AdHocFoggingAudit from 'modules/fogging-audit/ad-hoc-fogging-audit';
@@ -74,7 +72,6 @@ const App = () => (
         <Route exact path="/dashboard" component={Dashboard} />
 
         {/* Sample Identification */}
-        <Route exact path="/sample-identification/claim-task" component={SampleClaimTask} />
         <Route exact path="/sample-identification/query-sample-status" component={QuerySampleStatus} />
         <Route exact path="/sample-identification/query-inspection-form-status" component={QueryInspectionFormStatus} />
         <Route exact path="/sample-identification/detail" component={SampleDetail} />
@@ -119,7 +116,6 @@ const App = () => (
         <Route exact path="/vector-inspection/block-summary/detail" component={BlockSummaryDetail} />
         <Route exact path="/vector-inspection/block-summary/landed-detail" component={BlockSummaryLandedDetail} />
         <Route exact path="/vector-inspection/view-s36" component={ViewS36} />
-        <Route exact path="/vector-inspection/letter-of-intent" component={LetterOfIntent} />
         {/* <Route exact path="/vector-inspection/block-summary-landed-list" component={BlockSummaryLandedList} /> */}
         <Route exact path="/vector-inspection/latest-inspection/detail" component={BlockSummaryDetail} />
 

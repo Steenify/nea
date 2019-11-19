@@ -13,8 +13,8 @@ export const defaultFilterValue = {
 export const SAMPLE_TASK_FILTER = 'SAMPLE_TASK_FILTER';
 export const sampleTaskFilter = data => (dispatch, getState) => {
   const {
-    sampleIdentificationReducers: {
-      claimTask: {
+    claimTaskReducers: {
+      ehiAnalyst: {
         data: { taskList },
       },
     },
