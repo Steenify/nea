@@ -49,6 +49,8 @@ import BlockSummarySearch from 'modules/vectorInspection/blockSummary/blockSumma
 import BlockSummaryLandedDetail from 'modules/vectorInspection/blockSummary/blockSummaryLandedDetail';
 import BlockSummaryLandedList from 'modules/vectorInspection/blockSummary/blockSummaryLandedList';
 import ViewS36 from 'modules/vectorInspection/S36';
+import InsertS35 from 'modules/vectorInspection/insertS35';
+import LetterOfIntent from 'modules/vectorInspection/letterOfIntent';
 import PrintCallLetter from 'modules/vectorInspection/printCallLetter';
 
 // Fogging Audit
@@ -116,6 +118,8 @@ const App = () => (
         <Route exact path="/vector-inspection/block-summary/detail" component={BlockSummaryDetail} />
         <Route exact path="/vector-inspection/block-summary/landed-detail" component={BlockSummaryLandedDetail} />
         <Route exact path="/vector-inspection/view-s36" component={ViewS36} />
+        <Route exact path="/vector-inspection/insert-s35" component={InsertS35} />
+        <Route exact path="/vector-inspection/letter-of-intent" component={LetterOfIntent} />
         {/* <Route exact path="/vector-inspection/block-summary-landed-list" component={BlockSummaryLandedList} /> */}
         <Route exact path="/vector-inspection/latest-inspection/detail" component={BlockSummaryDetail} />
 
