@@ -35,6 +35,7 @@ import LatestInspection from 'modules/vectorInspection/latestInspection';
 import LatestInspection1 from 'modules/vectorInspection/latestInspection1';
 import LatestInspection3 from 'modules/vectorInspection/latestInspection3';
 import QueryForm3Status from 'modules/vectorInspection/queryForm3Status';
+import QueryForm3Detail from 'modules/vectorInspection/queryForm3Detail';
 import QueryRodentInspection from 'modules/vectorInspection/queryRodentInspection';
 import QueryRodentInspectionDetail from 'modules/vectorInspection/queryRodentInspectionDetail';
 import QueryFogging from 'modules/vectorInspection/queryFogging';
@@ -103,6 +104,7 @@ const App = () => (
         <Route exact path="/vector-inspection/latest-inspection1" component={LatestInspection1} />
         <Route exact path="/vector-inspection/latest-inspection3" component={LatestInspection3} />
         <Route exact path="/vector-inspection/query-form-3-status" component={QueryForm3Status} />
+        <Route exact path="/vector-inspection/query-form-3-detail" component={QueryForm3Detail} />
         <Route exact path="/vector-inspection/query-rodent-inspection" component={QueryRodentInspection} />
         <Route exact path="/vector-inspection/query-rodent-inspection/detail" component={QueryRodentInspectionDetail} />
         <Route exact path="/vector-inspection/block-summary" component={BlockSummary} />
