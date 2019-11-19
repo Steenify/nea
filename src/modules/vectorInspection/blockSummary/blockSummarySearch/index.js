@@ -14,17 +14,9 @@ import './style.scss';
 import { ReactComponent as SearchIcon } from 'assets/svg/search.svg';
 import SingleDatePickerInput from 'components/common/singleDatePicker';
 import { dateStringFromDate } from 'utils';
-import moment from '../../../../../../../../../../../Library/Caches/typescript/3.6/node_modules/moment/moment';
-import { from } from 'rxjs';
-
-const defaultFilterValue = {
-  searchText: '',
-  searchType: 'ROAD_NAME',
-  premiseType: 'BLOCK',
-  roType: 'CRO',
-  datePickerValue: {},
-  selectedDivisions: [],
-};
+import moment from 'moment';
+import { getBlockSummaryListAction } from '../action';
+import InPageLoading from 'components/common/inPageLoading';
 
 const searchOptions = [
   { label: 'Road Name', value: 'ROAD_NAME' },
@@ -44,17 +36,21 @@ const roOptions = [
 
 const divisionOptions = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
 
-const BlockSummarySearch = ({ fontSize }) => {
+const BlockSummarySearch = ({ history }) => {
   const [showMore, setShowMore] = useState(false);
-  const [searchText, setSearchTextValue] = useState(defaultFilterValue.searchText);
-  const [searchType, setSearchTypeValue] = useState(defaultFilterValue.searchType);
-  const [premiseType, setPremiseTypeValue] = useState(defaultFilterValue.premiseType);
-  const [roType, setRoTypeValue] = useState(defaultFilterValue.roType);
-  const [selectedDivisions, setSelectedDivisions] = useState(defaultFilterValue.selectedDivisions);
-  const [filterValue, setFilterValue] = useState(defaultFilterValue.filterValue);
+  const [searchText, setSearchTextValue] = useState('');
+  const [searchType, setSearchTypeValue] = useState('ROAD_NAME');
+  const [premiseType, setPremiseTypeValue] = useState('BLOCK');
+  const [roType, setRoTypeValue] = useState('CRO');
+  const [selectedDivisions, setSelectedDivisions] = useState([]);
   const [divisionSearchText, setDivisionSearchText] = useState('');
-  const [fromDate, setFromDate] = useState(null);
-  const [toDate, setToDate] = useState(null);
+  const [inspectors, setInspectors] = useState([]);
+  const [fromDate, setFromDate] = useState(moment().add(-30, 'days'));
+  const [toDate, setToDate] = useState(moment());
+
+  useEffect(() => {
+    document.title = 'NEA | Block Search';
+  }, []);
 
   const renderSelectOptions = options =>
     options.map((opt, index) => (
@@ -94,22 +90,29 @@ const BlockSummarySearch = ({ fontSize }) => {
 
   const onSearch = e => {
     e.preventDefault();
-    console.log('====================================');
-    console.log('Searching');
-    console.log('TCL: BlockSummarySearch -> searchType', searchType);
-    console.log('TCL: BlockSummarySearch -> searchText', searchText);
-    console.log('TCL: BlockSummarySearch -> premiseType', premiseType);
-    console.log('TCL: BlockSummarySearch -> roType', roType);
-    console.log('TCL: BlockSummarySearch -> selectedDivisions', selectedDivisions.join(', '));
-    console.log('TCL: BlockSummarySearch -> fromDate', dateStringFromDate(fromDate));
-    console.log('TCL: BlockSummarySearch -> toDate', dateStringFromDate(toDate));
-    console.log('====================================');
+
+    const defaultValue = {
+      searchTextDefault: searchText,
+      searchTypeDefault: searchType,
+      datePickerDefaultValue: {
+        startDateValueOf: fromDate.valueOf(),
+        endDateValueOf: toDate.valueOf(),
+      },
+      filterDefaultValue: {
+        inspectors,
+        divisions: selectedDivisions,
+        regionOffice: [roType],
+      },
+      premiseType,
+    };
+
+    history.push('/vector-inspection/block-summary', { defaultValue });
   };
   return (
     <Fragment>
       <Header />
-      <div className="main-content" style={{ fontSize: `${fontSize}px` }}>
-        <NavBar active="task" />
+      <div className="main-content">
+        <NavBar active={'Block Summary'} />
         <div className="contentWrapper">
           <Breadcrumb />
           <div className="main-title">
@@ -146,6 +149,7 @@ const BlockSummarySearch = ({ fontSize }) => {
                       Add to date
                     </button> */}
                   </div>
+
                   <SingleDatePickerInput
                     placeholder={'Add from date'}
                     date={fromDate}
@@ -244,11 +248,7 @@ const BlockSummarySearch = ({ fontSize }) => {
   );
 };
 
-const mapStateToProps = ({ global, vectorInspectionReducers: { blockSummary } }, ownProps) => ({
-  ...ownProps,
-  ...blockSummary,
-  fontSize: global.ui.fontSize,
-});
+const mapStateToProps = ({ global }, ownProps) => ({});
 
 const mapDispatchToProps = {};
 

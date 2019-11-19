@@ -103,7 +103,8 @@ const App = () => (
         <Route exact path="/vector-inspection/query-rodent-inspection" component={QueryRodentInspection} />
         <Route exact path="/vector-inspection/query-rodent-inspection/detail" component={QueryRodentInspectionDetail} />
         <Route exact path="/vector-inspection/block-summary" component={BlockSummary} />
-        <Route exact path="/vector-inspection/block-summary/block-summary-search" component={BlockSummarySearch} />
+        <Route exact path="/vector-inspection/block-summary/search" component={BlockSummarySearch} />
+        <Route exact path="/vector-inspection/latest-inspection/search" component={BlockSummarySearch} />
         <Route exact path="/vector-inspection/block-summary/block-chart" component={BlockChart} />
         <Route exact path="/vector-inspection/latest-inspection/block-chart" component={BlockChart} />
         <Route exact path="/vector-inspection/track-sample-status" component={TrackSampleStatus} />

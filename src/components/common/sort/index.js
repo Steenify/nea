@@ -74,13 +74,14 @@ class Sort extends Component {
                       <li key={`popup_sort__${index.toString()}`}>
                         <a
                           href="#"
-                          onClick={() =>
+                          onClick={e => {
+                            e.preventDefault();
                             onChange({
                               id: item.accessor,
                               label: item.Header,
                               desc,
-                            })
-                          }
+                            });
+                          }}
                         >
                           {item.Header}
                         </a>
@@ -131,7 +132,4 @@ const mapStateToProps = () => ({});
 
 const mapDispatchToProps = {};
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(Sort);
+export default connect(mapStateToProps, mapDispatchToProps)(Sort);

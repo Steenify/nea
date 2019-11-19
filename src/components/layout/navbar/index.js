@@ -118,11 +118,11 @@ const RO_Officer_Menu = [
     subMenus: [
       {
         name: 'Block Summary',
-        href: '/vector-inspection/block-summary',
+        href: '/vector-inspection/block-summary/search',
       },
       {
         name: 'Latest Inspection',
-        href: '/vector-inspection/latest-inspection',
+        href: '/vector-inspection/latest-inspection/search',
       },
       {
         name: 'Query Inspection Form Status',
@@ -177,11 +177,11 @@ const RO_TL_Menu = [
     subMenus: [
       {
         name: 'Block Summary',
-        href: '/vector-inspection/block-summary',
+        href: '/vector-inspection/block-summary/search',
       },
       {
         name: 'Latest Inspection',
-        href: '/vector-inspection/latest-inspection',
+        href: '/vector-inspection/latest-inspection/search',
       },
       {
         name: 'Query Inspection Form Status',
@@ -236,11 +236,11 @@ const Manager_Menu = [
     subMenus: [
       {
         name: 'Block Summary',
-        href: '/vector-inspection/block-summary',
+        href: '/vector-inspection/block-summary/search',
       },
       {
         name: 'Latest Inspection',
-        href: '/vector-inspection/latest-inspection',
+        href: '/vector-inspection/latest-inspection/search',
       },
       {
         name: 'Query Form 3 Status',
@@ -306,11 +306,11 @@ const RCU_Officer_Menu = [
     subMenus: [
       {
         name: 'Block Summary',
-        href: '/vector-inspection/block-summary',
+        href: '/vector-inspection/block-summary/search',
       },
       {
         name: 'Latest Inspection',
-        href: '/vector-inspection/latest-inspection',
+        href: '/vector-inspection/latest-inspection/search',
       },
       {
         name: 'Query Form 3 Status',
@@ -351,11 +351,11 @@ const RCU_TL_Menu = [
     subMenus: [
       {
         name: 'Block Summary',
-        href: '/vector-inspection/block-summary',
+        href: '/vector-inspection/block-summary/search',
       },
       {
         name: 'Latest Inspection',
-        href: '/vector-inspection/latest-inspection',
+        href: '/vector-inspection/latest-inspection/search',
       },
       {
         name: 'Query Form 3 Status',
