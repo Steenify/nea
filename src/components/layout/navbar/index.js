@@ -27,7 +27,7 @@ const NavBarMenu = [
     roles: [EHI_Analyst, EPI_Inspector, EPI_COB1],
   },
   {
-    name: 'Deposit/Send Sample',
+    name: 'Deposit/Send Samples',
     href: '/vector-inspection/deposit-send-samples',
     className: 'depositSendSample',
     roles: [RO_Officer, RCU_Officer],
@@ -207,7 +207,7 @@ const EHI_Analyst_Menu = [
 const RO_Officer_Menu = [
   Dashboard,
   {
-    name: 'Deposit/Send Sample',
+    name: 'Deposit/Send Samples',
     href: '/vector-inspection/deposit-send-samples',
     className: 'depositSendSample',
   },
@@ -399,7 +399,7 @@ const Manager_Menu = [
 const RCU_Officer_Menu = [
   Dashboard,
   {
-    name: 'Deposit/Send Sample',
+    name: 'Deposit/Send Samples',
     href: '/vector-inspection/deposit-send-samples',
     className: 'depositSendSample',
   },

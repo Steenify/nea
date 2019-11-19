@@ -170,7 +170,7 @@ const CreateForm3 = props => {
                       data={[]}
                       columns={sectionRequestColumn}
                       title="Specimen: Mosquito"
-                      pageSizeHidden
+                      showListHidden
                       pageSize={3}
                     />
                   </div>

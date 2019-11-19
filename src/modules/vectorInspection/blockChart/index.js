@@ -86,7 +86,7 @@ const BlockChart = ({
         </div>
       </div>
       <div className="row">
-        <div className="col-md-12 offset-md-10 paddingTop30">
+        <div className="col-md-2 offset-md-10 paddingTop30">
           <a style={{ color: '#0077ff' }} className="text-blue" onClick={toggleConfirmModal}>
             View Legend
           </a>
@@ -152,8 +152,7 @@ const BlockChart = ({
         <div className="col-md-3 offset-md-2 marginTop30 text-right">
           <Link
             to={{ pathname: '/vector-inspection/block-summary/breeding-summary', state: { block } }}
-            className="btn btn-sec"
-          >
+            className="btn btn-sec">
             Breeding Summary
           </Link>
         </div>
@@ -331,8 +330,7 @@ const BlockChart = ({
                   align="middle"
                   key={key}
                   style={{ backgroundColor: isSelected(selected) ? '#0077ff' : 'skyblue' }}
-                  onClick={() => onSelectUnit(selected)}
-                >
+                  onClick={() => onSelectUnit(selected)}>
                   <div className={`legendValue ${accessColor}`}>
                     <div className="sup text-red">{subText}</div>
                     {accessibilityText}
@@ -348,8 +346,7 @@ const BlockChart = ({
                   to={{
                     pathname: '/vector-inspection/block-summary/detail',
                     state: { unit: { ...block, floorNo, unit } },
-                  }}
-                >
+                  }}>
                   <div className={`legendValue ${accessColor}`}>
                     <div className="sup text-red">{subText}</div>
                     {accessibilityText}
@@ -367,7 +364,7 @@ const BlockChart = ({
 
   const BlockChartTable = () => {
     return (
-      <div className={'tables__main tabsContainer'}>
+      <div className="tables__main tabsContainer">
         <div className="tblCompo blkTbl">
           <table>
             <BlockChartTableHeader />
@@ -379,16 +376,15 @@ const BlockChart = ({
   };
 
   return (
-    <Fragment>
+    <>
       <Header />
       <div className="main-content">
         <NavBar active="task" />
         <div className="contentWrapper">
-          <Breadcrumb page={'Block Chart'} parent={'Block Summary'} />
+          <Breadcrumb page="Block Chart" parent="Block Summary" />
           <TitleDiv />
           <BodyDiv />
           {columns.length > 0 && <BlockChartTable />}
-          {/* <BlockChartTable1 /> */}
           <div className="blkChartSummaryCont">
             <BlockChartSummary />
             <BlockChartSubSummary />
@@ -399,7 +395,7 @@ const BlockChart = ({
           <InPageLoading isLoading={isLoading} />
         </div>
       </div>
-    </Fragment>
+    </>
   );
 };
 
@@ -481,7 +477,7 @@ const BlockChartTable1 = ({ data = [] }) => {
     ));
   };
   return (
-    <div className={'tables__main tabsContainer'}>
+    <div className="tables__main tabsContainer">
       <div className="tblCompo blkTbl">
         <table>
           <thead>

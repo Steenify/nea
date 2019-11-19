@@ -302,7 +302,7 @@ const MyWorkspace = ({
               data={[{ section: 'Click here' }]}
               columns={entryRequestColumn}
               title="Request for S35/S35R/S36"
-              pageSizeHidden
+              showListHidden
               pageSize={3}
               getTrProps={entryRequestTrProps}
             />
@@ -310,7 +310,7 @@ const MyWorkspace = ({
               data={forms}
               columns={form3PendingColumn}
               title="Form 3 pending actions"
-              pageSizeHidden
+              showListHidden
               pageSize={3}
               getTrProps={form3TrProps}
             />
@@ -323,7 +323,7 @@ const MyWorkspace = ({
               data={rodentTasks}
               columns={rodentAuditExpiredTaskColumns}
               title="Expired Tasks - Pending Explanation"
-              pageSizeHidden
+              showListHidden
               pageSize={3}
               getTrProps={queryAuditTrProps}
             />
@@ -331,7 +331,7 @@ const MyWorkspace = ({
               data={rodentShowCause}
               columns={rodentAuditRecommendShowCause}
               title="Recommend Show Cause"
-              pageSizeHidden
+              showListHidden
               pageSize={3}
               getTrProps={queryAuditTrProps}
             />
@@ -344,7 +344,7 @@ const MyWorkspace = ({
               data={foggingTasks}
               columns={foggingAuditExpiredTaskColumns}
               title="Expired Tasks - Pending Explanation"
-              pageSizeHidden
+              showListHidden
               pageSize={3}
               getTrProps={activeFoggingAuditTrProps}
             />
@@ -352,7 +352,7 @@ const MyWorkspace = ({
               data={foggingRecommendations}
               columns={foggingAuditRecommendationForEnforcement}
               title="Recommendation for Enforcement"
-              pageSizeHidden
+              showListHidden
               pageSize={3}
               getTrProps={enforcementFoggingAuditTrProps}
             />

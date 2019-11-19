@@ -200,7 +200,7 @@ const BlockSummary = ({
   )} to ${dateStringFromDate(datePickerValue?.endDate || toDateDefault)}`;
 
   return (
-    <Fragment>
+    <>
       <Header />
       <div className="main-content workspace__main">
         <NavBar active={'Block Summary'} />
@@ -244,13 +244,19 @@ const BlockSummary = ({
             </div>
           </nav>
           <div className="tabsContainer" style={{ fontSize: `${fontSize}px` }}>
-            <DataTable data={list} columns={columns} getTrProps={getTrProps} title={tableTitle} />
+            <DataTable
+              data={list}
+              columns={columns}
+              getTrProps={getTrProps}
+              title={tableTitle}
+              showListPosition="end"
+            />
           </div>
           <InPageLoading isLoading={isLoading} />
           <Footer />
         </div>
       </div>
-    </Fragment>
+    </>
   );
 };
 

@@ -184,7 +184,7 @@ class ReceiveSample extends Component {
   };
 
   renderReasonModalStep1 = () => {
-    const { rejReasonOth, rejReasonCdList } = this.state;
+    const { rejReasonOth, rejReasonCdList, rejFileList, workingSample } = this.state;
     return (
       <form>
         <div className="form-nea__checkgroup">
@@ -225,6 +225,14 @@ class ReceiveSample extends Component {
             );
           })}
         </div>
+        <DropBox
+          submissionType="SAMPLEID"
+          submissionId={workingSample?.sampleId}
+          fileList={rejFileList}
+          ref={ref => {
+            this.dropBoxRef = ref;
+          }}
+        />
       </form>
     );
   };
@@ -541,7 +549,7 @@ class ReceiveSample extends Component {
                   data={filteredTaskList}
                   columns={isSubmitted ? columnPostSubmit : columnPreSubmit}
                   getTrProps={this.getTrProps}
-                  pageSizeHidden
+                  showListHidden
                 />
                 {(acceptedCount > 0 || rejectedCount > 0) && (
                   <div className="text-center mb-5">

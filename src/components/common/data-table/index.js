@@ -43,16 +43,17 @@ class DataTable extends Component {
 
   render() {
     const { page, pageSize, data } = this.state;
-    const { columns, getTrProps, pageSizeHidden, title, tableClassName } = this.props;
+    const { columns, getTrProps, showListHidden, title, tableClassName, showListPosition } = this.props;
     return (
       <>
-        {(!pageSizeHidden || title) && (
+        {(!showListHidden || title) && (
           <ShowList
             pageSize={pageSize}
             totalItems={data.length}
             onChangePageSize={this.onChangePageSize}
-            pageSizeHidden={pageSizeHidden}
+            showListHidden={showListHidden}
             title={title}
+            showListPosition={showListPosition}
           />
         )}
         <ReactTableFixedColumns

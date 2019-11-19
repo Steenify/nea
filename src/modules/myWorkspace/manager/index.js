@@ -264,12 +264,12 @@ const MyWorkspace = ({
       case '0':
         return (
           <>
-            <DataTable data={[]} columns={LOIPendingColumns} title="LOI Pending Approval" pageSizeHidden pageSize={3} />
+            <DataTable data={[]} columns={LOIPendingColumns} title="LOI Pending Approval" showListHidden pageSize={3} />
             <DataTable
               data={[]}
               columns={noEnforcementPendingColumns}
               title="Pending Approval for No Enforcement"
-              pageSizeHidden
+              showListHidden
               pageSize={3}
             />
           </>
@@ -281,14 +281,14 @@ const MyWorkspace = ({
               data={[]}
               columns={rodentAuditExpiredTaskColumns}
               title="Expired Tasks - Explanation Pending Approval"
-              pageSizeHidden
+              showListHidden
               pageSize={3}
             />
             <DataTable
               data={[]}
               columns={rodentAuditRecommendShowCause}
               title="Pending Show Cause Approval"
-              pageSizeHidden
+              showListHidden
               pageSize={3}
             />
           </>
@@ -300,14 +300,14 @@ const MyWorkspace = ({
               data={[]}
               columns={foggingAuditExpiredTaskColumns}
               title="Expired Tasks - Explanation Pending Approval"
-              pageSizeHidden
+              showListHidden
               pageSize={3}
             />
             <DataTable
               data={[]}
               columns={foggingAuditRecommendationForEnforcement}
               title="Recommendation for Enforcement"
-              pageSizeHidden
+              showListHidden
               pageSize={3}
             />
           </>
