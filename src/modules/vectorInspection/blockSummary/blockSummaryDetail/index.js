@@ -1,21 +1,15 @@
-import React, { Fragment, Component, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { withRouter, Redirect } from 'react-router-dom';
-import { storeData } from 'utils';
 
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
 import Footer from 'components/ui/footer';
-import Sort from 'components/common/sort';
-import SearchBox from 'components/common/searchBox';
 import DataTable from 'components/common/data-table';
 import { connect } from 'react-redux';
-import { debounce } from 'lodash';
-import DateRangePickerSelect from 'components/common/dateRangPickerSelect';
-import Filter, { FilterType } from 'components/common/filter';
 import InPageLoading from 'components/common/inPageLoading';
-import { getBlockSummaryDetailAction } from './action';
 import Breadcrumb from 'components/ui/breadcrumb';
-import { Level } from 'chalk';
+
+import { getBlockSummaryDetailAction } from './action';
 
 const columns = [
   {
@@ -72,34 +66,37 @@ const BlockSummaryDetail = ({
     if (!unit) return;
     // const { inspectionDateFrom, inspectionDateTo, postalCode, blockHouseNo, floorNo, unitNo } = unit;
     getBlockSummaryDetailAction(unit);
-  }, []);
+  }, [getBlockSummaryDetailAction, unit]);
 
   if (!unit) {
     return <Redirect to={pathname.slice(0, pathname.lastIndexOf('/'))} />;
   }
 
   return (
-    <Fragment>
+    <>
       <Header />
       <div className="main-content workspace__main">
-        <NavBar active={'Block Summary'} />
+        <NavBar active="Block Summary" />
         <div className="contentWrapper">
-          <Breadcrumb page={'Detail'} parent={'Block Summary'} />
+          <Breadcrumb page="Detail" parent="Block Summary" />
           <div className="go-back">
-            <a onClick={goBack}>{`Back to ${[blockHouseNo, roadName, postalCode, `#${floorNo} - ${unitNo}`]
-              .filter(i => i)
-              .join(', ')}`}</a>
+            <a onClick={goBack}>
+              {`Back to ${[blockHouseNo, roadName, postalCode, `#${floorNo} - ${unitNo}`].filter(i => i).join(', ')}`}
+            </a>
           </div>
-
-          <div className="paddingLeft30">{`Inspection Date: ${inspectionDateFrom} to ${inspectionDateTo}`}</div>
           <div className="tabsContainer" style={{ fontSize: `${fontSize}px` }}>
-            <DataTable data={inspectionDetails} columns={columns} />
+            <DataTable
+              data={inspectionDetails}
+              columns={columns}
+              title={`Inspection Date: ${inspectionDateFrom} to ${inspectionDateTo}`}
+              showListHidden
+            />
           </div>
           <InPageLoading isLoading={isLoading} />
           <Footer />
         </div>
       </div>
-    </Fragment>
+    </>
   );
 };
 

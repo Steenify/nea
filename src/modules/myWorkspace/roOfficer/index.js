@@ -61,7 +61,7 @@ const OfficerWorkspace = props => {
     <>
       <Header />
       <div className="main-content workspace__main">
-        <NavBar active="task" />
+        <NavBar active="My Workspace" />
         <div className="contentWrapper">
           <div className="main-title">
             <h1>My Workspace</h1>
@@ -84,7 +84,13 @@ const OfficerWorkspace = props => {
             </div>
           </div>
           <div className="tabsContainer" style={{ fontSize: `${fontSize}px` }}>
-            <DataTable data={inspections} columns={columns} title="Pending SOF" getTrProps={getTrProps} />
+            <DataTable
+              data={inspections}
+              columns={columns}
+              title="Pending SOF"
+              getTrProps={getTrProps}
+              showListPosition="end"
+            />
           </div>
           <InPageLoading isLoading={isLoading} />
           <Footer />
@@ -104,7 +110,4 @@ const mapDispatchToProps = {
   getPendingSOFListingAction,
 };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(withRouter(OfficerWorkspace));
+export default connect(mapStateToProps, mapDispatchToProps)(withRouter(OfficerWorkspace));

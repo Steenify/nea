@@ -211,9 +211,9 @@ class ClaimTask extends Component {
   }
 }
 
-const mapStateToProps = ({ global, sampleIdentificationReducers: { claimTask } }, ownProps) => ({
+const mapStateToProps = ({ global, claimTaskReducers: { ehiAnalyst } }, ownProps) => ({
   ...ownProps,
-  ...claimTask,
+  ...ehiAnalyst,
   fontSize: global.ui.fontSize,
 });
 
@@ -224,7 +224,4 @@ const mapDispatchToProps = {
   resetClaimTaskReducerAction: resetClaimTaskReducer,
 };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(withRouter(ClaimTask));
+export default connect(mapStateToProps, mapDispatchToProps)(withRouter(ClaimTask));

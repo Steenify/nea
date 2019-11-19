@@ -59,9 +59,9 @@ const TrackSampleStatus = props => {
     global: {
       ui: { fontSize },
     },
-    trackStatus: {
+    trackSampleStatus: {
       ui: { isLoading },
-      data: { filteredSamples, samples },
+      data: { filteredSamples, samples, totalCollected, totalDeposited, totalSent, totalReceived },
     },
     history,
   } = props;
@@ -101,7 +101,7 @@ const TrackSampleStatus = props => {
   useEffect(() => {
     document.title = 'NEA | Track Sample Status';
     getSamples();
-  }, []);
+  }, [datePickerValue]);
 
   useEffect(() => {
     getTrackListingFilterAction({
@@ -298,13 +298,13 @@ const TrackSampleStatus = props => {
 
           <div className="main-title">
             <div className="receive__numbers">
-              <FloatingNumber title="Total Sample Collected" number={30} />
+              <FloatingNumber title="Total Sample Collected" number={totalCollected} />
               <Arrow className="receive__arrow" />
-              <FloatingNumber title="Total Sample Deposited" number={20} />
+              <FloatingNumber title="Total Sample Deposited" number={totalDeposited} />
               <Arrow className="receive__arrow" />
-              <FloatingNumber title="Collected by Sender" number={20} />
+              <FloatingNumber title="Collected by Sender" number={totalSent} />
               <Arrow className="receive__arrow" />
-              <FloatingNumber title="Received by EHI" number={0} />
+              <FloatingNumber title="Received by EHI" number={totalReceived} />
             </div>
           </div>
 
@@ -359,9 +359,9 @@ const TrackSampleStatus = props => {
   );
 };
 
-const mapStateToProps = ({ global, vectorInspectionReducers: { trackStatus } }) => ({
+const mapStateToProps = ({ global, sampleIdentificationReducers: { trackSampleStatus } }) => ({
   global,
-  trackStatus,
+  trackSampleStatus,
 });
 
 const mapDispatchToProps = {

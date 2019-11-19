@@ -17,11 +17,11 @@ import Dashboard from 'pages/dashboard';
 // import DetailPage from 'pages/detail';
 
 // Sample Identification
-import SampleClaimTask from 'modules/sampleIdentification/claimTask';
 import QuerySampleStatus from 'modules/sampleIdentification/querySampleStatus';
 import QueryInspectionFormStatus from 'modules/sampleIdentification/queryInspectionFormStatus';
 import SampleDetail from 'modules/sampleIdentification/formDetail';
 import ReceiveSample from 'modules/sampleIdentification/receiveSample';
+import TrackSampleStatus from 'modules/sampleIdentification/trackSampleStatus';
 
 // Vector Inspection
 import GroundSurveillanceDetail from 'modules/vectorInspection/groundSurveillanceDetail';
@@ -39,7 +39,6 @@ import QueryRodentInspection from 'modules/vectorInspection/queryRodentInspectio
 import QueryRodentInspectionDetail from 'modules/vectorInspection/queryRodentInspectionDetail';
 import QueryFogging from 'modules/vectorInspection/queryFogging';
 import QueryAuditTask from 'modules/vectorInspection/queryAuditTask';
-import TrackSampleStatus from 'modules/vectorInspection/trackSampleStatus';
 import ListSamplesIDed from 'modules/vectorInspection/listOfSamplesIDed';
 import CreateForm3 from 'modules/vectorInspection/listOfSamplesIDed/createForm3';
 import BlockChart from 'modules/vectorInspection/blockChart';
@@ -51,6 +50,11 @@ import BlockSummaryLandedDetail from 'modules/vectorInspection/blockSummary/bloc
 import BlockSummaryLandedList from 'modules/vectorInspection/blockSummary/blockSummaryLandedList';
 import ViewS36 from 'modules/vectorInspection/S36';
 import PrintCallLetter from 'modules/vectorInspection/printCallLetter';
+
+// Fogging Audit
+import AdHocFoggingAudit from 'modules/fogging-audit/ad-hoc-fogging-audit';
+import AdHocFoggingAuditDetail from 'modules/fogging-audit/ad-hoc-detail';
+import AdHocFoggingAuditUpcomingDetail from 'modules/fogging-audit/ad-hoc-upcoming-fogging';
 
 const App = () => (
   <Router>
@@ -68,7 +72,6 @@ const App = () => (
         <Route exact path="/dashboard" component={Dashboard} />
 
         {/* Sample Identification */}
-        <Route exact path="/sample-identification/claim-task" component={SampleClaimTask} />
         <Route exact path="/sample-identification/query-sample-status" component={QuerySampleStatus} />
         <Route exact path="/sample-identification/query-inspection-form-status" component={QueryInspectionFormStatus} />
         <Route exact path="/sample-identification/detail" component={SampleDetail} />
@@ -115,12 +118,16 @@ const App = () => (
         <Route exact path="/vector-inspection/block-summary/landed-detail" component={BlockSummaryLandedDetail} />
         <Route exact path="/vector-inspection/view-s36" component={ViewS36} />
         {/* <Route exact path="/vector-inspection/block-summary-landed-list" component={BlockSummaryLandedList} /> */}
-        {/* Fogging Audit */}
         <Route exact path="/vector-inspection/latest-inspection/detail" component={BlockSummaryDetail} />
+
+        {/* Rodent Audit */}
         <Route exact path="/rodent-audit/query-audit-task" component={QueryAuditTask} />
         <Route exact path="/rodent-audit/query-late-submission" component={QueryLateSubmission} />
 
         {/* Fogging Audit */}
+        <Route exact path="/fogging-audit/ad-hoc" component={AdHocFoggingAudit} />
+        <Route exact path="/fogging-audit/ad-hoc/detail" component={AdHocFoggingAuditDetail} />
+        <Route exact path="/fogging-audit/ad-hoc/upcoming-fogging" component={AdHocFoggingAuditUpcomingDetail} />
         <Route exact path="/fogging-audit/query-fogging" component={QueryFogging} />
 
         {/* Others */}

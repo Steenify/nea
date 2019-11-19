@@ -11,7 +11,7 @@ export const FilterType = {
   SELECT: 'SELECT',
   SINGLE_SELECT: 'SINGLE_SELECT',
   SEARCH: 'SEARCH',
-  // SEARCH_ALL: 'SEARCH_ALL'
+  COMPARE: 'COMPARE',
 };
 
 class Filter extends Component {
@@ -24,7 +24,10 @@ class Filter extends Component {
       }
       return null;
     });
-    const selectedValues = data.map(d => d?.default || []);
+    const selectedValues = data.map(item => {
+      if (item.type === FilterType.COMPARE) return { type: FilterType.COMPARE, values: [] };
+      return item?.default || [];
+    });
     this.state = {
       filteredDataValues,
       selectedValues,
@@ -74,15 +77,26 @@ class Filter extends Component {
 
   onChangeValue = (index, value) => {
     const { selectedValues } = this.state;
-    const temp = selectedValues;
-    const i = temp[index].indexOf(value);
-    if (i >= 0) {
-      temp[index].splice(i, 1);
+    // const temp = selectedValues;
+    if (selectedValues[index].type === FilterType.COMPARE) {
+      const { values } = selectedValues[index];
+      const i = values.map(item => item.comparision).indexOf(value.comparision);
+      if (i >= 0) {
+        values.splice(i, 1);
+      } else {
+        values.push(value);
+      }
+      selectedValues[index].values = values;
     } else {
-      temp[index].push(value);
+      const i = selectedValues[index].indexOf(value);
+      if (i >= 0) {
+        selectedValues[index].splice(i, 1);
+      } else {
+        selectedValues[index].push(value);
+      }
     }
     this.setState({
-      selectedValues: temp,
+      selectedValues,
     });
   };
 
@@ -103,8 +117,13 @@ class Filter extends Component {
   onCheckAll = index => {
     const { data } = this.props;
     const { selectedValues } = this.state;
-    const isCheckedAll = selectedValues[index].length === data[index].values.length;
-    selectedValues[index] = isCheckedAll ? [] : [...data[index].values];
+    if (data[index].type === FilterType.COMPARE) {
+      const isCheckedAll = selectedValues[index].values.length === data[index].values.length;
+      selectedValues[index].values = isCheckedAll ? [] : data[index].values.map(item => item);
+    } else {
+      const isCheckedAll = selectedValues[index].length === data[index].values.length;
+      selectedValues[index] = isCheckedAll ? [] : data[index].values;
+    }
     this.setState({
       selectedValues,
     });
@@ -117,7 +136,7 @@ class Filter extends Component {
     const filteredDataValues = [];
 
     data.forEach(item => {
-      selectedValues.push([]);
+      selectedValues.push(item.type === FilterType.COMPARE ? { values: [], type: FilterType.COMPARE } : []);
       filteredDataValues.push(item.type === FilterType.SEARCH ? item.values : null);
       returnData[item.id] = [];
     });
@@ -154,13 +173,19 @@ class Filter extends Component {
     return (
       <ul className={`filter__toggle  ${className || ''}`}>
         <li className={`nav-item dropdown position-static ${open ? 'show' : ''}`}>
-          <a className="nav-link dropdown-toggle" href="#" onClick={this.handleToggleState} role="button">
+          <a
+            id="navbarFilterDropdown"
+            className="nav-link dropdown-toggle"
+            href="#"
+            onClick={this.handleToggleState}
+            role="button"
+          >
             Filter
             <div style={{ marginLeft: 8, display: 'inline-block' }}>
               {open ? <FiltersWhiteIcon /> : <FiltersIcon />}
             </div>
           </a>
-          <div className={`dropdown-menu ${open ? 'show' : ''}`} aria-labelledby="navbarDropdown">
+          <div className={`dropdown-menu ${open ? 'show' : ''}`} aria-labelledby="navbarFilterDropdown">
             <div className="filterColsCont">
               {data.map((item, index) => (
                 <div
@@ -235,6 +260,41 @@ class Filter extends Component {
                       </div>
                     </>
                   )}
+                  {item.type === FilterType.COMPARE && (
+                    <>
+                      <div className="custom-control custom-checkbox paddingBottom5" key="filter_compare_value__All">
+                        <input
+                          type="checkbox"
+                          className="custom-control-input"
+                          id={`custom_compare_check__${index}_All`}
+                          checked={selectedValues[index] && selectedValues[index].values.length === item.values.length}
+                          onChange={() => this.onCheckAll(index)}
+                        />
+                        <label className="custom-control-label" htmlFor={`custom_compare_check__${index}_All`}>
+                          All
+                        </label>
+                      </div>
+                      <div style={{ overflowY: 'auto', height: 152 }}>
+                        {item.values.map((value, i) => (
+                          <div
+                            className="custom-control custom-checkbox paddingBottom5"
+                            key={`filter_compare_value__${i + 1}`}
+                          >
+                            <input
+                              type="checkbox"
+                              className="custom-control-input"
+                              id={`custom_compare_check__${index}_${i}`}
+                              checked={selectedValues[index].values.map(a => a.comparision).includes(value.comparision)}
+                              onChange={() => this.onChangeValue(index, value)}
+                            />
+                            <label className="custom-control-label" htmlFor={`custom_compare_check__${index}_${i}`}>
+                              {value.title}
+                            </label>
+                          </div>
+                        ))}
+                      </div>
+                    </>
+                  )}
                   {item.type === FilterType.SINGLE_SELECT && (
                     <>
                       <div style={{ overflowY: 'auto', height: 175 }}>
@@ -260,7 +320,7 @@ class Filter extends Component {
                   )}
                 </div>
               ))}
-              <div className="clearfix"></div>
+              <div className="clearfix" />
             </div>
 
             <div className="filterBtnsCont">
@@ -274,7 +334,7 @@ class Filter extends Component {
                   Reset
                 </a>
               </div>
-              <div className="clearfix"></div>
+              <div className="clearfix" />
             </div>
           </div>
         </li>

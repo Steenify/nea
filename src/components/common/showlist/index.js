@@ -5,16 +5,20 @@ import { connect } from 'react-redux';
 import './style.scss';
 
 const ShowList = props => {
-  const { className, pageSize, totalItems, onChangePageSize, title, pageSizeHidden } = props;
+  const { className, pageSize, totalItems, onChangePageSize, title, showListHidden, showListPosition } = props;
 
   return (
     <div className={`showlist__main ${className || ''}`}>
-      <div className="showListCont">
-        {!pageSizeHidden ? (
-          <>
+      <div className="showListCont d-flex align-items-center">
+        {title && (
+          <div className="showingTxt">
+            <h3 className="d-inline mr-1">{title}</h3>
+          </div>
+        )}
+        {!showListHidden && (
+          <div className={`d-flex align-items-center justify-content-${showListPosition}`} style={{ flex: 1 }}>
             <div className="showingTxt">
-              {title && <h3 className="d-inline mr-1">{title}</h3>}
-              Showing {pageSize} of {totalItems}{' '}
+              Showing {pageSize > totalItems ? totalItems : pageSize} of {totalItems}{' '}
             </div>
             <div className="form-group showList">
               <select className="form-control" id="sel1" onChange={onChangePageSize}>
@@ -23,9 +27,7 @@ const ShowList = props => {
                 <option value={50}>Show 50</option>
               </select>
             </div>
-          </>
-        ) : (
-          <div className="showingTxt">{title && <h3 className="d-inline mr-1">{title}</h3>}</div>
+          </div>
         )}
       </div>
     </div>
@@ -36,7 +38,4 @@ const mapStateToProps = () => ({});
 
 const mapDispatchToProps = {};
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(ShowList);
+export default connect(mapStateToProps, mapDispatchToProps)(ShowList);

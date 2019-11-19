@@ -8,6 +8,7 @@ import myWorkspaceReducers from 'modules/myWorkspace/reducer';
 import sampleIdentificationReducers from 'modules/sampleIdentification/reducer';
 import vectorInspectionReducers from 'modules/vectorInspection/reducer';
 import claimTaskReducers from 'modules/claim-task/reducer';
+import foggingAuditReducers from 'modules/fogging-audit/reducer';
 import { GLOBAL_ACTIONS } from './actions';
 
 const initialState = {
@@ -55,4 +56,5 @@ export default combineReducers({
   myWorkspaceReducers,
   sampleIdentificationReducers,
   vectorInspectionReducers,
+  foggingAuditReducers,
 });

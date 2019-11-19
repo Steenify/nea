@@ -12,6 +12,12 @@
 	&:first-child {
 		text-align: left;
 		padding: 0;
+		width: 184px;
+		min-width: 184px;
+	}
+	&:not(:first-child) {
+		width: 132px;
+		min-width: 132px;
 	}
 }
 
@@ -21,6 +27,13 @@
 
 	&:first-child {
 		text-align: left;
+		width: 184px;
+		min-width: 184px;
+	}
+
+	&:not(:first-child) {
+		width: 132px;
+		min-width: 132px;
 	}
 }
 
@@ -33,23 +46,23 @@
 }
 
 .line {
-  width: 198px;
-  height: 47px;
-  border-bottom: 1px solid $border-grey;
-  transform: translateY(-20px) translateX(0px) rotate(22deg);
-  position: absolute;
+	width: 198px;
+	height: 47px;
+	border-bottom: 1px solid $border-grey;
+	transform: translateY(-20px) translateX(0px) rotate(22deg);
+	position: absolute;
 }
 
 .bottom {
-  position: absolute;
-  bottom: 1px;
-  left: 30px;
+	position: absolute;
+	bottom: 1px;
+	left: 30px;
 }
 
 .top {
-  position: absolute;
-  top: 1px;
-  right: 30px;
+	position: absolute;
+	top: 1px;
+	right: 30px;
 }
 
 .legendValue {
@@ -114,7 +127,7 @@
 	& .gravitrapLHS {
 		color: $text-white;
 		background-color: #7988a1;
-		padding:12px 0;
+		padding: 12px 0;
 		width: 30%;
 		display: inline-block;
 		border-top-left-radius: 10px;
@@ -123,8 +136,8 @@
 
 	& .gravitrapRHS {
 		color: $text-bondi-blue;
-		background-color: #BED73B;
-		padding:12px 0;
+		background-color: #bed73b;
+		padding: 12px 0;
 		width: 70%;
 		display: inline-block;
 		border-top-right-radius: 10px;

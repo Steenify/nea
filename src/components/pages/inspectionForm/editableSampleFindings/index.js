@@ -33,6 +33,8 @@ const initialState = {
   isShowRemoveModal: false,
 };
 
+// TODO: RO Team Leader can enter remarks if Status is "Others". Check chapter 6.6 in FSD file.
+
 class EditableFindings extends React.Component {
   constructor(props) {
     super(props);

@@ -25,7 +25,6 @@ export const hostConfigs = {
 };
 
 export const UserRole = {
-  Admin: 'Admin',
   EHI_Analyst: 'EHI_Analyst',
   EHI_Admin: 'EHI_Admin',
   RO_Officer: 'RO_Officer',
@@ -248,6 +247,21 @@ export const API_URLS = {
   FOGGING_AUDIT: {
     ADHOC_LISTING: {
       url: '/FoggingAudit/foggingaudit/adhoc/listing',
+      functionName: '',
+      method: 'GET',
+    },
+    ADHOC_DETAIL: {
+      url: '/FoggingAudit/foggingaudit/adhoc/detail/view',
+      functionName: '',
+      method: 'GET',
+    },
+    ADHOC_UPCOMING_DETAIL: {
+      url: '/FoggingAudit/foggingaudit/adhoc/upcoming/detail/view',
+      functionName: '',
+      method: 'GET',
+    },
+    ADHOC_PAST_DETAIL: {
+      url: '/FoggingAudit/foggingaudit/adhoc/past/detail/view',
       functionName: '',
       method: 'GET',
     },

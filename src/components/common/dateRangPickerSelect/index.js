@@ -95,6 +95,7 @@ class DateRangePickerSelect extends Component {
       <ul className={`datepicker__toggle  ${className || ''}`}>
         <li className={`nav-item dropdown position-static ${open ? 'show' : ''}`}>
           <a
+            id="navbarDateRangePickerDropdown"
             className="nav-link dropdown-toggle"
             href=""
             onClick={e => {
@@ -108,7 +109,7 @@ class DateRangePickerSelect extends Component {
               {open ? <CalendarWhiteIcon /> : <CalendarIcon />}
             </div>
           </a>
-          <div className={`dropdown-menu ${open ? 'show' : ''}`} aria-labelledby="navbarDropdown">
+          <div className={`dropdown-menu ${open ? 'show' : ''}`} aria-labelledby="navbarDateRangePickerDropdown">
             <div className="row">
               {dataLength > 0 &&
                 selectData.map((item, index) => {

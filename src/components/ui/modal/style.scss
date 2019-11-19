@@ -2,43 +2,45 @@
 @import 'styles/helper/buttons.scss';
 
 .modal {
-    .modal-dialog {
-        width: -webkit-min-content;
-        width: -moz-min-content;
-        width: min-content;
-        min-width: 420px;
-        max-width: 1000px;
-        @include max-ml {
-            margin: auto;
-            min-width: 400px;
-            max-width: 400px;
+	.modal-dialog {
+		width: -webkit-min-content;
+		width: -moz-min-content;
+		// width: min-content;
+		min-width: 420px;
+		max-width: 1000px;
+		@include max-ml {
+			margin: auto;
+			min-width: 400px;
+			max-width: 400px;
 		}
 		@include max-md {
-            margin: auto;
-            min-width: 320px;
-            max-width: 320px;
-        }
-    }
-    .modal-header, .modal-body, .modal-content {
-        border: none;
-        padding: 0;
-    }
+			margin: auto;
+			min-width: 320px;
+			max-width: 320px;
+		}
+	}
+	.modal-header,
+	.modal-body,
+	.modal-content {
+		border: none;
+		padding: 0;
+	}
 
-    .modal-body {
-        @include max-ml {
-            padding: 0;
-        }
-    }
-    .modal-content {
-        // @include max-ml {
-        //     padding: 1rem;
+	.modal-body {
+		@include max-ml {
+			padding: 0;
+		}
+	}
+	.modal-content {
+		// @include max-ml {
+		//     padding: 1rem;
 		// }
 
 		.system-modal {
 			.modal-footer {
-                border: none;
-                padding: 0;
-            }
+				border: none;
+				padding: 0;
+			}
 		}
 
 		.action-modal {
@@ -51,28 +53,36 @@
 						width: 100%;
 					}
 				}
-				.slick-slider { padding: 0 30px; }
+				.slick-slider {
+					padding: 0 30px;
+				}
 				.slick-slide {
 					img {
-						height: 287px; margin-bottom: 10px;
+						height: 287px;
+						margin-bottom: 10px;
 						@include max-md {
 							height: 145px;
 						}
 					}
 				}
 			}
-			.modal-header { display: none; }
-			.modal-footer { padding: 2rem; border-top: 1px solid $border-grey; }
+			.modal-header {
+				display: none;
+			}
+			.modal-footer {
+				padding: 2rem;
+				border-top: 1px solid $border-grey;
+			}
 		}
 
-        .modal-reason {
-            border: 1px solid $border-grey;
-            border-radius: 10px;
-						resize:none;
-						padding: 10px;
-						background-color: $bg-white;
-        }
-    }
+		.modal-reason {
+			border: 1px solid $border-grey;
+			border-radius: 10px;
+			resize: none;
+			padding: 10px;
+			background-color: $bg-white;
+		}
+	}
 }
 
 .upload-drop-zone {
@@ -81,25 +91,25 @@
 	display: flex;
 	-webkit-box-orient: vertical;
 	-webkit-box-direction: normal;
-	    -ms-flex-direction: column;
-	        flex-direction: column;
+	-ms-flex-direction: column;
+	flex-direction: column;
 	width: 600px;
 	height: 280px;
 	background-color: $bg-light-grey2;
 	border-style: dashed;
 	-webkit-box-pack: center;
-	    -ms-flex-pack: center;
-			justify-content: center;
-    -webkit-box-align: center;
-        -ms-flex-align: center;
-            align-items: center;
+	-ms-flex-pack: center;
+	justify-content: center;
+	-webkit-box-align: center;
+	-ms-flex-align: center;
+	align-items: center;
 	.form-group {
 		position: relative;
 		width: auto;
 	}
 
-	& input[type=file] {
-		opacity:0;
+	& input[type='file'] {
+		opacity: 0;
 		width: 70px;
 		position: absolute;
 		top: 0;
@@ -131,8 +141,8 @@
 		width: auto;
 		height: auto;
 		-webkit-box-align: start;
-		    -ms-flex-align: start;
-				align-items: flex-start;
+		-ms-flex-align: start;
+		align-items: flex-start;
 	}
 }
 

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Collapse } from 'reactstrap';
 
 const NavbarItem = props => {
-  const { item, active } = props;
+  const { item, active, userRole } = props;
   const hasSubMenu = item.subMenus?.length > 0;
   const openActive = active === item.name || item.subMenus?.find(subMenu => subMenu.name === active) != null;
 
@@ -21,14 +21,15 @@ const NavbarItem = props => {
           <Collapse isOpen={isOpen}>
             <ul className="subNav subNavCont">
               {item.subMenus &&
-                item.subMenus.map((subMenu, sIndex) => (
-                  <li
-                    key={`navbar_menu_${item.name}_submenu_${sIndex + 1}`}
-                    className={`${active === subMenu.name ? 'active' : ''}`}
-                  >
-                    <Link to={subMenu.href}>{subMenu.name}</Link>
-                  </li>
-                ))}
+                item.subMenus
+                  .filter(subMenu => subMenu.roles.includes(userRole))
+                  .map((subMenu, sIndex) => (
+                    <li
+                      key={`navbar_menu_${item.name}_submenu_${sIndex + 1}`}
+                      className={`${active === subMenu.name ? 'active' : ''}`}>
+                      <Link to={subMenu.href}>{subMenu.name}</Link>
+                    </li>
+                  ))}
             </ul>
           </Collapse>
         </>

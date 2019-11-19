@@ -155,10 +155,10 @@ const DepositSendSamples = props => {
     <>
       <Header />
       <div className="main-content workspace__main">
-        <NavBar active="Deposit / Send Samples" />
+        <NavBar active="Deposit/Send Samples" />
         <div className="contentWrapper">
           <div className="main-title">
-            <h1>Deposit / Send Samples</h1>
+            <h1>Deposit/Send Samples</h1>
           </div>
           <div className="navbar navbar-expand filterMainWrapper">
             <div className="filterWrapper">

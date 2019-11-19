@@ -2,6 +2,7 @@ import React from 'react';
 import { getData } from 'utils';
 import { UserRole } from 'constants/index';
 
+import EHIAnalyst from 'modules/claim-task/ehi-analyst';
 import EPIInspector from 'modules/claim-task/epi-inspector';
 import EPICOB1 from 'modules/claim-task/epi-cob1';
 
@@ -10,7 +11,7 @@ const ClaimTask = props => {
 
   switch (userRole) {
     case UserRole.EHI_Analyst: {
-      return <></>;
+      return <EHIAnalyst />;
     }
     case UserRole.RCU_Officer:
     case UserRole.RO_Officer: {

@@ -78,16 +78,19 @@
 				}
 			}
 			&.bg-danger {
+				background-color: white !important;
 				.rt-td {
 					background-color: $bg-light-pink !important;
 				}
 			}
 			&.bg-warning {
+				background-color: white !important;
 				.rt-td {
 					background-color: $bg-light-yellow !important;
 				}
 			}
 			&.bg-scanned {
+				background-color: white !important;
 				.rt-td {
 					background-color: rgba(242, 242, 242, 1) !important;
 				}
