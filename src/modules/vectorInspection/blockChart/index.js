@@ -12,7 +12,8 @@ import { getBlockChartAction } from './action';
 import InPageLoading from 'components/common/inPageLoading';
 import './style.scss';
 import CustomModal from 'components/common/modal';
-import { getData } from 'utils';
+import { getData, dateStringFromDate } from 'utils';
+import moment from 'moment';
 
 const BlockChart = ({
   getBlockChartAction,
@@ -59,7 +60,12 @@ const BlockChart = ({
     if (!block) return;
     const { inspectionDateFrom, inspectionDateTo, postalCode, blockHouseNo } = block;
 
-    getBlockChartAction({ inspectionDateFrom, inspectionDateTo, postalCode, blockHouseNo });
+    getBlockChartAction({
+      inspectionDateFrom,
+      inspectionDateTo: inspectionDateTo || dateStringFromDate(moment()),
+      postalCode,
+      blockHouseNo,
+    });
   }, []);
 
   if (!block) {

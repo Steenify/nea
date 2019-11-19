@@ -166,7 +166,7 @@ const BlockSummary = ({
     const block = rowInfo?.original;
     const index = rowInfo?.index || 0;
     if (!block) return;
-    storeData('selectedBlock', block);
+    // storeData('selectedBlock', block);
     const path =
       activeTab === '0'
         ? '/vector-inspection/block-summary/block-chart'

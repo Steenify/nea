@@ -1,6 +1,6 @@
 import React, { Fragment, Component, useEffect } from 'react';
 import { withRouter, Redirect } from 'react-router-dom';
-import { storeData } from 'utils';
+import { storeData, dateStringFromDate } from 'utils';
 
 import Header from 'components/ui/header';
 import NavBar from 'components/layout/navbar';
@@ -15,6 +15,7 @@ import Filter, { FilterType } from 'components/common/filter';
 import InPageLoading from 'components/common/inPageLoading';
 import { getBreedingSummaryAction } from './action';
 import Breadcrumb from 'components/ui/breadcrumb';
+import moment from 'moment';
 
 const columns = [
   {
@@ -60,7 +61,7 @@ const BreedingSummary = ({
     const { inspectionDateFrom, inspectionDateTo, postalCode, blockHouseNo } = block;
     getBreedingSummaryAction({
       inspectionDateFrom,
-      inspectionDateTo,
+      inspectionDateTo: inspectionDateTo || dateStringFromDate(moment()),
       postalCode,
       blockHouseNo,
     });
