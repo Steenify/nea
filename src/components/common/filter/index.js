@@ -9,7 +9,7 @@ import { ReactComponent as FiltersWhiteIcon } from 'assets/svg/filter-white.svg'
 
 export const FilterType = {
   SELECT: 'SELECT',
-  // SELECT_ALL: 'SELECT_ALL',
+  SINGLE_SELECT: 'SINGLE_SELECT',
   SEARCH: 'SEARCH',
   // SEARCH_ALL: 'SEARCH_ALL'
 };
@@ -24,7 +24,7 @@ class Filter extends Component {
       }
       return null;
     });
-    const selectedValues = data.map(() => []);
+    const selectedValues = data.map(d => d?.default || []);
     this.state = {
       filteredDataValues,
       selectedValues,
@@ -81,6 +81,20 @@ class Filter extends Component {
     } else {
       temp[index].push(value);
     }
+    this.setState({
+      selectedValues: temp,
+    });
+  };
+
+  onChangeSingleValue = (index, value) => {
+    const { selectedValues } = this.state;
+    const i = selectedValues[index].indexOf(value);
+    const temp = selectedValues.map((item, index1) => {
+      if (index === index1) {
+        return i >= 0 ? [] : [value];
+      }
+      return item;
+    });
     this.setState({
       selectedValues: temp,
     });
@@ -212,6 +226,29 @@ class Filter extends Component {
                               id={`custom_select_check__${index}_${i}`}
                               checked={selectedValues[index].includes(value)}
                               onChange={() => this.onChangeValue(index, value)}
+                            />
+                            <label className="custom-control-label" htmlFor={`custom_select_check__${index}_${i}`}>
+                              {value}
+                            </label>
+                          </div>
+                        ))}
+                      </div>
+                    </>
+                  )}
+                  {item.type === FilterType.SINGLE_SELECT && (
+                    <>
+                      <div style={{ overflowY: 'auto', height: 175 }}>
+                        {item.values.map((value, i) => (
+                          <div
+                            className="custom-control custom-checkbox paddingBottom5"
+                            key={`filter_select_value__${i + 1}`}
+                          >
+                            <input
+                              type="checkbox"
+                              className="custom-control-input"
+                              id={`custom_select_check__${index}_${i}`}
+                              checked={selectedValues[index].includes(value)}
+                              onChange={() => this.onChangeSingleValue(index, value)}
                             />
                             <label className="custom-control-label" htmlFor={`custom_select_check__${index}_${i}`}>
                               {value}

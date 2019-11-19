@@ -1,7 +1,9 @@
 import update from 'react-addons-update';
 import { GET_BREEDING_SUMMARY } from './action';
 
-const defaultResponseData = {};
+const defaultResponseData = {
+  breedingSummary: [],
+};
 const initialState = {
   ui: {
     isLoading: false,
@@ -32,9 +34,7 @@ const reducer = (state = initialState, action) => {
         ui: {
           isLoading: { $set: false },
         },
-        data: {
-          list: { $set: defaultResponseData },
-        },
+        data: { $set: defaultResponseData },
       });
     default:
       return state;

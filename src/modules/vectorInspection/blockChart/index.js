@@ -261,14 +261,14 @@ const BlockChart = ({
               <div>
                 <u>Gravitrap</u>
               </div>
-              {gravitrapPositive > 0 && (
+              {gravitrapPositive !== 0 && (
                 <div className="label1">
-                  <span>Positive</span> - {gravitrapPositive}
+                  <span>{`Positive ${gravitrapPositive}`}</span>
                 </div>
               )}
-              {gravitrapTotal > 0 && (
+              {gravitrapTotal !== 0 && (
                 <div className="label1">
-                  <span>Total</span> - {gravitrapTotal}
+                  <span>{`Total ${gravitrapTotal}`}</span>
                 </div>
               )}
             </div>
@@ -289,7 +289,7 @@ const BlockChart = ({
               isSection36Issued,
             } = unit;
             let accessColor = '';
-            const accessibilityText = accessibility || 'N/A';
+            const accessibilityText = accessibility || '';
             switch (accessibilityText.toLowerCase()) {
               case 'ac':
                 accessColor = 'text-blue';
@@ -329,7 +329,7 @@ const BlockChart = ({
                     <div className="sup text-red">{subText}</div>
                     {accessibilityText}
                   </div>
-                  <div>{inspectionDate || 'No date'}</div>
+                  <div>{inspectionDate || ''}</div>
                 </td>
               ) : (
                 <td
@@ -343,7 +343,7 @@ const BlockChart = ({
                     <div className="sup text-red">{subText}</div>
                     {accessibilityText}
                   </div>
-                  <div>{inspectionDate || 'No date'}</div>
+                  <div>{inspectionDate || ''}</div>
                 </td>
               );
             }
@@ -360,7 +360,7 @@ const BlockChart = ({
                     <div className="sup text-red">{subText}</div>
                     {accessibilityText}
                   </div>
-                  <div>{inspectionDate || 'No date'}</div>
+                  <div>{inspectionDate || ''}</div>
                 </Link>
               </td>
             );

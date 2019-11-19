@@ -96,17 +96,6 @@ const BlockSummary = ({
   history,
   location: { state },
 }) => {
-  const defaultValue = {
-    searchText: '',
-    searchType: 'ROAD_NAME',
-    datePickerValue: {},
-    filterValue: {
-      regionOffice: [],
-      inspectors: [],
-      divisions: [],
-    },
-  };
-
   const { searchTextDefault, searchTypeDefault, datePickerDefaultValue, filterDefaultValue, premiseType } =
     state?.defaultValue || {};
   const searchData = searchDataDefault.sort(a => (a.value === searchTypeDefault ? -1 : 1));
@@ -126,11 +115,6 @@ const BlockSummary = ({
   const toDateDefault = moment();
 
   useEffect(() => {
-    console.log('TCL: searchType', searchType);
-    console.log('TCL: searchText', searchText);
-    console.log('TCL: datePickerValue', datePickerValue);
-    console.log('TCL: filterValue', filterValue);
-
     const searchTextParam =
       searchText === ''
         ? {}
@@ -144,15 +128,17 @@ const BlockSummary = ({
         inspectionDateFrom: dateStringFromDate(datePickerValue?.startDate || fromDateDefault),
         inspectionDateTo: dateStringFromDate(datePickerValue?.endDate || toDateDefault),
         propertyType: activeTab === '1' ? 'LANDED' : 'BLOCK',
-        // regionOffice: 'CRO',
-        // divisions: [],
-        // inspectors: [],
+        regionOffice: filterValue?.regionOffices[0] || '',
+        divisions: filterDefaultValue?.divisions || [],
+        inspectors: filterValue?.inspectors || [],
       },
       sortValue,
     );
   }, [debounceSearchText, searchType, filterValue, datePickerValue, getBlockSummaryListAction, activeTab]);
 
   useEffect(() => {
+    console.log('TCL: filterValue', filterValue);
+
     sortBlockSummaryAction(sortValue);
   }, [sortValue]);
 
@@ -176,22 +162,25 @@ const BlockSummary = ({
 
   const filterData = [
     {
-      type: FilterType.SELECT,
-      id: 'regionOffice',
+      type: FilterType.SINGLE_SELECT,
+      id: 'regionOffices',
       title: 'RO',
-      values: getFilterArrayOfListForKey(list, 'regionOffice'),
+      values: ['CRO', 'ERO', 'WRO'],
+      default: filterDefaultValue?.regionOffices || [],
     },
     {
       type: FilterType.SEARCH,
       id: 'inspectors',
-      title: 'inspector',
-      values: getFilterArrayOfListForKey(list, 'inspector'),
+      title: 'Inspector',
+      values: [],
+      default: filterDefaultValue?.inspectors || [],
     },
     {
       type: FilterType.SEARCH,
       id: 'divisions',
       title: 'Division',
-      values: getFilterArrayOfListForKey(list, 'division'),
+      values: [],
+      default: filterDefaultValue?.divisions || [],
     },
   ];
 
@@ -222,7 +211,7 @@ const BlockSummary = ({
                 onChangeText={setSearchTextValue}
                 searchTypes={searchData}
                 value={searchText}
-                onChangeSearchType={e => setSearchTypeValue(e.target.value)}
+                onChangeSearchType={e => setSearchTypeValue(e?.target?.value || 'ROAD_NAME')}
               />
               <DateRangePickerSelect
                 className="navbar-nav filterWrapper ml-auto"

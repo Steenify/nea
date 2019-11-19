@@ -34,7 +34,8 @@ const roOptions = [
   { label: 'Western', value: 'WRO' },
 ];
 
-const divisionOptions = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+const divisionOptions = [];
+const inspectorOptions = [];
 
 const BlockSummarySearch = ({ history }) => {
   const [showMore, setShowMore] = useState(false);
@@ -45,6 +46,7 @@ const BlockSummarySearch = ({ history }) => {
   const [selectedDivisions, setSelectedDivisions] = useState([]);
   const [divisionSearchText, setDivisionSearchText] = useState('');
   const [inspectors, setInspectors] = useState([]);
+  const [inspectorSearchText, setInspectorSearchText] = useState('');
   const [fromDate, setFromDate] = useState(moment().add(-30, 'days'));
   const [toDate, setToDate] = useState(moment());
 
@@ -59,7 +61,7 @@ const BlockSummarySearch = ({ history }) => {
       </option>
     ));
 
-  const renderMultipleCheckBox = options => (
+  const renderMultipleCheckBox = (options, onChecked, selectedList) => (
     <div className="chkboxCont shadow-sm" style={{ maxHeight: '120px' }}>
       {options
         .filter(item => item.toLowerCase().includes(divisionSearchText.toLowerCase()))
@@ -68,11 +70,11 @@ const BlockSummarySearch = ({ history }) => {
             <input
               type="checkbox"
               className="custom-control-input"
-              id={`customCheck${index}`}
-              checked={selectedDivisions.includes(opt)}
-              onChange={e => onSelectDivision(opt)}
+              id={`customCheck${index}${opt}`}
+              checked={selectedList.includes(opt)}
+              onChange={e => onChecked(opt)}
             />
-            <label className="custom-control-label" htmlFor={`customCheck${index}`}>
+            <label className="custom-control-label" htmlFor={`customCheck${index}${opt}`}>
               <p className="mb-0">{opt}</p>
             </label>
           </div>
@@ -85,6 +87,14 @@ const BlockSummarySearch = ({ history }) => {
       setSelectedDivisions(selectedDivisions.filter(item => item !== division));
     } else {
       setSelectedDivisions([...selectedDivisions, division]);
+    }
+  };
+
+  const onSelectInspector = inspector => {
+    if (inspectors.includes(inspector)) {
+      setInspectors(inspectors.filter(item => item !== inspector));
+    } else {
+      setInspectors([...inspectors, inspector]);
     }
   };
 
@@ -101,7 +111,7 @@ const BlockSummarySearch = ({ history }) => {
       filterDefaultValue: {
         inspectors,
         divisions: selectedDivisions,
-        regionOffice: [roType],
+        regionOffices: [roType],
       },
       premiseType,
     };
@@ -208,14 +218,29 @@ const BlockSummarySearch = ({ history }) => {
                           onChange={e => setDivisionSearchText(e.target.value)}
                         />
                       </div>
-                      {renderMultipleCheckBox(divisionOptions)}
+                      {renderMultipleCheckBox(divisionOptions, onSelectDivision, selectedDivisions)}
                     </div>
                   </div>
                   <div className="form-group form-group__stacked">
+                    <div className="searchToken show">
+                      <div className="searchWrapper">
+                        <label className="small-grey-text">Officer Name</label>
+                        <input
+                          type="text"
+                          className="searchTextfield"
+                          placeholder="Inspector"
+                          value={inspectorSearchText}
+                          onChange={e => setInspectorSearchText(e.target.value)}
+                        />
+                      </div>
+                      {renderMultipleCheckBox(inspectorOptions, onSelectInspector, inspectors)}
+                    </div>
+                  </div>
+                  {/* <div className="form-group form-group__stacked">
                     <label className="small-grey-text">Officer Name</label>
                     <input type="text" className="form-control" />
                     <SearchIcon className="searchIcon" />
-                  </div>
+                  </div> */}
 
                   <div className="button-group text-right">
                     <button type="submit" className="btn btn-pri marginTop30" onClick={onSearch}>

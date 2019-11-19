@@ -61,7 +61,7 @@ const BreedingSummary = ({
     const { inspectionDateFrom, inspectionDateTo, postalCode, blockHouseNo } = block;
     getBreedingSummaryAction({
       inspectionDateFrom,
-      inspectionDateTo: inspectionDateTo || dateStringFromDate(moment()),
+      inspectionDateTo, //: inspectionDateTo || dateStringFromDate(moment()),
       postalCode,
       blockHouseNo,
     });
@@ -82,9 +82,13 @@ const BreedingSummary = ({
             <a onClick={goBack}>{`Back to ${[blockHouseNo, roadName, postalCode].filter(i => i).join(', ')}`}</a>
           </div>
 
-          <div className="paddingLeft30">{`Inspection Date: ${inspectionDateFrom} to ${inspectionDateTo}`}</div>
+          {/* <div className="paddingLeft30">{`Inspection Date: ${inspectionDateFrom} to ${inspectionDateTo}`}</div> */}
           <div className="tabsContainer" style={{ fontSize: `${fontSize}px` }}>
-            <DataTable data={breedingSummary} columns={columns} />
+            <DataTable
+              data={breedingSummary}
+              columns={columns}
+              title={`Inspection Date: ${inspectionDateFrom} to ${inspectionDateTo}`}
+            />
           </div>
           <InPageLoading isLoading={isLoading} />
           <Footer />
