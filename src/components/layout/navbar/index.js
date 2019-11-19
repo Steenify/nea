@@ -232,7 +232,7 @@ const RO_Officer_Menu = [
     subMenus: [
       {
         name: 'Block Summary',
-        href: '/vector-inspection/block-summary',
+        href: '/vector-inspection/block-summary/search',
       },
       {
         name: 'Latest Inspection',
@@ -291,7 +291,7 @@ const RO_TL_Menu = [
     subMenus: [
       {
         name: 'Block Summary',
-        href: '/vector-inspection/block-summary',
+        href: '/vector-inspection/block-summary/search',
       },
       {
         name: 'Latest Inspection',
@@ -350,7 +350,7 @@ const Manager_Menu = [
     subMenus: [
       {
         name: 'Block Summary',
-        href: '/vector-inspection/block-summary',
+        href: '/vector-inspection/block-summary/search',
       },
       {
         name: 'Latest Inspection',
@@ -420,7 +420,7 @@ const RCU_Officer_Menu = [
     subMenus: [
       {
         name: 'Block Summary',
-        href: '/vector-inspection/block-summary',
+        href: '/vector-inspection/block-summary/search',
       },
       {
         name: 'Latest Inspection',
@@ -465,7 +465,7 @@ const RCU_TL_Menu = [
     subMenus: [
       {
         name: 'Block Summary',
-        href: '/vector-inspection/block-summary',
+        href: '/vector-inspection/block-summary/search',
       },
       {
         name: 'Latest Inspection',

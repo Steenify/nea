@@ -12,7 +12,8 @@ import { getBlockChartAction } from './action';
 import InPageLoading from 'components/common/inPageLoading';
 import './style.scss';
 import CustomModal from 'components/common/modal';
-import { getData } from 'utils';
+import { getData, dateStringFromDate } from 'utils';
+import moment from 'moment';
 
 const BlockChart = ({
   getBlockChartAction,
@@ -59,7 +60,12 @@ const BlockChart = ({
     if (!block) return;
     const { inspectionDateFrom, inspectionDateTo, postalCode, blockHouseNo } = block;
 
-    getBlockChartAction({ inspectionDateFrom, inspectionDateTo, postalCode, blockHouseNo });
+    getBlockChartAction({
+      inspectionDateFrom,
+      inspectionDateTo: inspectionDateTo || dateStringFromDate(moment()),
+      postalCode,
+      blockHouseNo,
+    });
   }, []);
 
   if (!block) {
@@ -254,14 +260,14 @@ const BlockChart = ({
               <div>
                 <u>Gravitrap</u>
               </div>
-              {gravitrapPositive > 0 && (
+              {gravitrapPositive !== 0 && (
                 <div className="label1">
-                  <span>Positive</span> - {gravitrapPositive}
+                  <span>{`Positive ${gravitrapPositive}`}</span>
                 </div>
               )}
-              {gravitrapTotal > 0 && (
+              {gravitrapTotal !== 0 && (
                 <div className="label1">
-                  <span>Total</span> - {gravitrapTotal}
+                  <span>{`Total ${gravitrapTotal}`}</span>
                 </div>
               )}
             </div>
@@ -282,7 +288,7 @@ const BlockChart = ({
               isSection36Issued,
             } = unit;
             let accessColor = '';
-            const accessibilityText = accessibility || 'N/A';
+            const accessibilityText = accessibility || '';
             switch (accessibilityText.toLowerCase()) {
               case 'ac':
                 accessColor = 'text-blue';
@@ -322,7 +328,7 @@ const BlockChart = ({
                     <div className="sup text-red">{subText}</div>
                     {accessibilityText}
                   </div>
-                  <div>{inspectionDate || 'No date'}</div>
+                  <div>{inspectionDate || ''}</div>
                 </td>
               ) : (
                 <td
@@ -335,7 +341,7 @@ const BlockChart = ({
                     <div className="sup text-red">{subText}</div>
                     {accessibilityText}
                   </div>
-                  <div>{inspectionDate || 'No date'}</div>
+                  <div>{inspectionDate || ''}</div>
                 </td>
               );
             }
@@ -351,7 +357,7 @@ const BlockChart = ({
                     <div className="sup text-red">{subText}</div>
                     {accessibilityText}
                   </div>
-                  <div>{inspectionDate || 'No date'}</div>
+                  <div>{inspectionDate || ''}</div>
                 </Link>
               </td>
             );

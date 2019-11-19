@@ -58,7 +58,8 @@ class Sort extends Component {
             role="button"
             data-toggle="dropdown"
             aria-haspopup="true"
-            aria-expanded="false">
+            aria-expanded="false"
+          >
             Sort: {value.label}
             <div style={{ marginLeft: 8, display: 'inline' }}>
               {desc ? open ? <SortDescWhite /> : <SortDescBlue /> : open ? <SortAscWhite /> : <SortAscBlue />}
@@ -74,7 +75,11 @@ class Sort extends Component {
                       <li key={`popup_sort__${index.toString()}`}>
                         <a
                           className={`text-blue cursor-pointer ${value.label === item.Header ? 'active' : ''}`}
-                          onClick={() => onChange({ id: item.accessor, label: item.Header, desc })}>
+                          onClick={e => {
+                            e.preventDefault();
+                            onChange({ id: item.accessor, label: item.Header, desc });
+                          }}
+                        >
                           {item.Header}
                         </a>
                       </li>

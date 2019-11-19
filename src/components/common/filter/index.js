@@ -9,6 +9,7 @@ import { ReactComponent as FiltersWhiteIcon } from 'assets/svg/filter-white.svg'
 
 export const FilterType = {
   SELECT: 'SELECT',
+  SINGLE_SELECT: 'SINGLE_SELECT',
   SEARCH: 'SEARCH',
   COMPARE: 'COMPARE',
 };
@@ -25,7 +26,7 @@ class Filter extends Component {
     });
     const selectedValues = data.map(item => {
       if (item.type === FilterType.COMPARE) return { type: FilterType.COMPARE, values: [] };
-      return [];
+      return item?.default || [];
     });
     this.state = {
       filteredDataValues,
@@ -99,6 +100,20 @@ class Filter extends Component {
     });
   };
 
+  onChangeSingleValue = (index, value) => {
+    const { selectedValues } = this.state;
+    const i = selectedValues[index].indexOf(value);
+    const temp = selectedValues.map((item, index1) => {
+      if (index === index1) {
+        return i >= 0 ? [] : [value];
+      }
+      return item;
+    });
+    this.setState({
+      selectedValues: temp,
+    });
+  };
+
   onCheckAll = index => {
     const { data } = this.props;
     const { selectedValues } = this.state;
@@ -163,7 +178,8 @@ class Filter extends Component {
             className="nav-link dropdown-toggle"
             href="#"
             onClick={this.handleToggleState}
-            role="button">
+            role="button"
+          >
             Filter
             <div style={{ marginLeft: 8, display: 'inline-block' }}>
               {open ? <FiltersWhiteIcon /> : <FiltersIcon />}
@@ -175,7 +191,8 @@ class Filter extends Component {
                 <div
                   // className={`col-md-${12 / data.length}`}
                   className={`filterCols ${index === data.length - 1 ? 'filterColsLastItem' : ''}`}
-                  key={`filter_item__${index.toString()}`}>
+                  key={`filter_item__${index.toString()}`}
+                >
                   <div className="paddingBottom10 bold-font">{item.title}</div>
                   {item.type === FilterType.SEARCH && (
                     <div>
@@ -191,7 +208,8 @@ class Filter extends Component {
                         {filteredDataValues[index].map((value, i) => (
                           <div
                             className="custom-control custom-checkbox paddingBottom5"
-                            key={`filter_search_value__${index.toString()}_${i.toString()}`}>
+                            key={`filter_search_value__${index.toString()}_${i.toString()}`}
+                          >
                             <input
                               type="checkbox"
                               className="custom-control-input"
@@ -225,7 +243,8 @@ class Filter extends Component {
                         {item.values.map((value, i) => (
                           <div
                             className="custom-control custom-checkbox paddingBottom5"
-                            key={`filter_select_value__${i + 1}`}>
+                            key={`filter_select_value__${i + 1}`}
+                          >
                             <input
                               type="checkbox"
                               className="custom-control-input"
@@ -259,7 +278,8 @@ class Filter extends Component {
                         {item.values.map((value, i) => (
                           <div
                             className="custom-control custom-checkbox paddingBottom5"
-                            key={`filter_compare_value__${i + 1}`}>
+                            key={`filter_compare_value__${i + 1}`}
+                          >
                             <input
                               type="checkbox"
                               className="custom-control-input"
@@ -269,6 +289,29 @@ class Filter extends Component {
                             />
                             <label className="custom-control-label" htmlFor={`custom_compare_check__${index}_${i}`}>
                               {value.title}
+                            </label>
+                          </div>
+                        ))}
+                      </div>
+                    </>
+                  )}
+                  {item.type === FilterType.SINGLE_SELECT && (
+                    <>
+                      <div style={{ overflowY: 'auto', height: 175 }}>
+                        {item.values.map((value, i) => (
+                          <div
+                            className="custom-control custom-checkbox paddingBottom5"
+                            key={`filter_select_value__${i + 1}`}
+                          >
+                            <input
+                              type="checkbox"
+                              className="custom-control-input"
+                              id={`custom_select_check__${index}_${i}`}
+                              checked={selectedValues[index].includes(value)}
+                              onChange={() => this.onChangeSingleValue(index, value)}
+                            />
+                            <label className="custom-control-label" htmlFor={`custom_select_check__${index}_${i}`}>
+                              {value}
                             </label>
                           </div>
                         ))}

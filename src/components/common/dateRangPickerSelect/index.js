@@ -97,9 +97,13 @@ class DateRangePickerSelect extends Component {
           <a
             id="navbarDateRangePickerDropdown"
             className="nav-link dropdown-toggle"
-            href="#"
-            onClick={() => this.toggle(!open)}
-            role="button">
+            href=""
+            onClick={e => {
+              e.preventDefault();
+              this.toggle(!open);
+            }}
+            role="button"
+          >
             Custom Date Range
             <div style={{ marginLeft: 8, display: 'inline-block' }}>
               {open ? <CalendarWhiteIcon /> : <CalendarIcon />}

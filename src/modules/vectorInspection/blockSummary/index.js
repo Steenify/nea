@@ -1,6 +1,6 @@
 import React, { Fragment, Component, useState, useEffect, useRef } from 'react';
-import { withRouter } from 'react-router-dom';
-import { storeData, getFilterArrayOfListForKey, dateStringFromDate } from 'utils';
+import { withRouter, Redirect } from 'react-router-dom';
+import { storeData, getFilterArrayOfListForKey, dateStringFromDate, dateFromString, dateFormatString } from 'utils';
 import { useDebounce } from 'use-debounce';
 import Header from 'components/ui/header';
 import TabNav from 'components/ui/tabnav';
@@ -16,7 +16,7 @@ import Filter, { FilterType } from 'components/common/filter';
 import InPageLoading from 'components/common/inPageLoading';
 import moment from 'moment';
 import { getBlockSummaryListAction, sortBlockSummaryAction } from './action';
-const searchData = [
+const searchDataDefault = [
   {
     label: 'Road Name',
     value: 'ROAD_NAME',
@@ -80,21 +80,11 @@ const columns = [
     accessor: 'inspector',
   },
 ];
-const defaultFilterValue = {
-  searchText: '',
-  searchType: 'ROAD_NAME',
-  datePickerValue: {},
-  filterValue: {
-    regionOffice: [],
-    premisesType: [],
-    inspectors: [],
-    divisions: [],
-  },
-  sortValue: {
-    id: 'inspectionDateFrom',
-    label: 'Inspection Date From',
-    desc: false,
-  },
+
+const sortDefaultValue = {
+  id: 'inspectionDateFrom',
+  label: 'Inspection Date From',
+  desc: false,
 };
 
 const BlockSummary = ({
@@ -104,13 +94,20 @@ const BlockSummary = ({
   ui: { isLoading },
   data: { filteredList = [], list = [] },
   history,
+  location: { state },
 }) => {
-  const [sortValue, setSortValue] = useState(defaultFilterValue.sortValue);
-  const [searchType, setSearchTypeValue] = useState(defaultFilterValue.searchType);
-  const [searchText, setSearchTextValue] = useState(defaultFilterValue.searchText);
-  const [filterValue, setFilterValue] = useState(defaultFilterValue.filterValue);
-  const [datePickerValue, setDatePickerValue] = useState(defaultFilterValue.datePickerValue);
-  const [activeTab, setActiveTab] = useState('0');
+  const { searchTextDefault, searchTypeDefault, datePickerDefaultValue, filterDefaultValue, premiseType } =
+    state?.defaultValue || {};
+  const searchData = searchDataDefault.sort(a => (a.value === searchTypeDefault ? -1 : 1));
+  const [sortValue, setSortValue] = useState(sortDefaultValue);
+  const [searchType, setSearchTypeValue] = useState(searchTypeDefault);
+  const [searchText, setSearchTextValue] = useState(searchTextDefault);
+  const [filterValue, setFilterValue] = useState(filterDefaultValue);
+  const [datePickerValue, setDatePickerValue] = useState({
+    startDate: moment(datePickerDefaultValue?.startDateValueOf) || fromDateDefault,
+    endDate: moment(datePickerDefaultValue?.endDateValueOf) || toDateDefault,
+  });
+  const [activeTab, setActiveTab] = useState(premiseType === 'BLOCK' ? '0' : '1');
   const filterRef = useRef(null);
   const [debounceSearchText] = useDebounce(searchText, 1000);
 
@@ -118,11 +115,6 @@ const BlockSummary = ({
   const toDateDefault = moment();
 
   useEffect(() => {
-    console.log('TCL: searchType', searchType);
-    console.log('TCL: searchText', searchText);
-    console.log('TCL: datePickerValue', datePickerValue);
-    console.log('TCL: filterValue', filterValue);
-
     const searchTextParam =
       searchText === ''
         ? {}
@@ -136,15 +128,17 @@ const BlockSummary = ({
         inspectionDateFrom: dateStringFromDate(datePickerValue?.startDate || fromDateDefault),
         inspectionDateTo: dateStringFromDate(datePickerValue?.endDate || toDateDefault),
         propertyType: activeTab === '1' ? 'LANDED' : 'BLOCK',
-        // regionOffice: 'CRO',
-        // divisions: [],
-        // inspectors: [],
+        regionOffice: filterValue?.regionOffices[0] || '',
+        divisions: filterDefaultValue?.divisions || [],
+        inspectors: filterValue?.inspectors || [],
       },
       sortValue,
     );
   }, [debounceSearchText, searchType, filterValue, datePickerValue, getBlockSummaryListAction, activeTab]);
 
   useEffect(() => {
+    console.log('TCL: filterValue', filterValue);
+
     sortBlockSummaryAction(sortValue);
   }, [sortValue]);
 
@@ -158,7 +152,7 @@ const BlockSummary = ({
     const block = rowInfo?.original;
     const index = rowInfo?.index || 0;
     if (!block) return;
-    storeData('selectedBlock', block);
+    // storeData('selectedBlock', block);
     const path =
       activeTab === '0'
         ? '/vector-inspection/block-summary/block-chart'
@@ -168,28 +162,25 @@ const BlockSummary = ({
 
   const filterData = [
     {
-      type: FilterType.SELECT,
-      id: 'regionOffice',
+      type: FilterType.SINGLE_SELECT,
+      id: 'regionOffices',
       title: 'RO',
-      values: getFilterArrayOfListForKey(list, 'regionOffice'),
+      values: ['CRO', 'ERO', 'WRO'],
+      default: filterDefaultValue?.regionOffices || [],
     },
-    // {
-    //   type: FilterType.SELECT,
-    //   id: 'premisesType',
-    //   title: 'Premise Type',
-    //   values: getFilterArrayOfListForKey(list, 'premisesType'),
-    // },
     {
       type: FilterType.SEARCH,
       id: 'inspectors',
-      title: 'inspector',
-      values: getFilterArrayOfListForKey(list, 'inspector'),
+      title: 'Inspector',
+      values: [],
+      default: filterDefaultValue?.inspectors || [],
     },
     {
       type: FilterType.SEARCH,
       id: 'divisions',
       title: 'Division',
-      values: getFilterArrayOfListForKey(list, 'division'),
+      values: [],
+      default: filterDefaultValue?.divisions || [],
     },
   ];
 
@@ -198,6 +189,10 @@ const BlockSummary = ({
   const tableTitle = `Inspection date: ${dateStringFromDate(
     datePickerValue?.startDate || fromDateDefault,
   )} to ${dateStringFromDate(datePickerValue?.endDate || toDateDefault)}`;
+
+  if (!premiseType) {
+    return <Redirect to={'/vector-inspection/block-summary/search'} />;
+  }
 
   return (
     <>
@@ -216,19 +211,19 @@ const BlockSummary = ({
                 onChangeText={setSearchTextValue}
                 searchTypes={searchData}
                 value={searchText}
-                onChangeSearchType={e => setSearchTypeValue(e.target.value)}
+                onChangeSearchType={e => setSearchTypeValue(e?.target?.value || 'ROAD_NAME')}
               />
               <DateRangePickerSelect
                 className="navbar-nav filterWrapper ml-auto"
                 onChange={setDatePickerValue}
                 selectData={dateSelectData}
               />
-              {/* <Filter
+              <Filter
                 ref={filterRef}
                 className="navbar-nav filterWrapper"
                 onChange={setFilterValue}
                 data={filterData}
-              /> */}
+              />
               <Sort
                 className="navbar-nav sortWrapper"
                 data={columns}

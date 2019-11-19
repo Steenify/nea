@@ -159,7 +159,7 @@ export const getBlockSummaryList = data =>
 
 export const getBlockChartData = (data = {}) =>
   request({
-    host: hostConfigs.swagger.HostAPI,
+    // host: hostConfigs.swagger.HostAPI,
     data,
     ...VECTOR_INSPECTION.BLOCK_SUMMARY_BLOCK_BLOCK_CHART,
   });
@@ -178,7 +178,6 @@ export const saveUrgentSampleService = data =>
 
 export const getBreedingSummaryService = (data = {}) =>
   request({
-    host: hostConfigs.swagger.HostAPI,
     data,
     ...VECTOR_INSPECTION.BLOCK_SUMMARY_BLOCK_BREEDING,
   });

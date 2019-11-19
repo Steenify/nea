@@ -212,13 +212,13 @@ export const API_URLS = {
       method: 'POST',
     },
     BLOCK_SUMMARY_BLOCK_BLOCK_CHART: {
-      url: '/InspectionManagement/inspMgmt/blockSummary/block/blockChart',
-      functionName: '',
+      url: '/inspMgmt/blockSummary/block/blockChart',
+      functionName: 'getBlockChart',
       method: 'POST',
     },
     BLOCK_SUMMARY_BLOCK_BREEDING: {
-      url: '/InspectionManagement/inspMgmt/blockSummary/block/breedingSummary',
-      functionName: '',
+      url: '/inspMgmt/blockSummary/block/breedingSummary',
+      functionName: 'getBreedingSummary',
       method: 'POST',
     },
     BLOCK_SUMMARY_BLOCK_DETAIL: {

@@ -9,7 +9,7 @@ import { randomString } from 'utils';
 import { ReactComponent as CalendarIcon } from 'assets/svg/calendar.svg';
 
 const SingleDatePickerInput = props => {
-  const { date, onChangeDate } = props;
+  const { date, onChangeDate, placeholder, isOutsideRange = day => moment().diff(day) < 1 } = props;
 
   const [selectedDate, setDate] = useState(date);
   const [focused, setFocused] = useState(false);
@@ -33,6 +33,10 @@ const SingleDatePickerInput = props => {
   });
 
   const handleDateChange = date => {
+    if (!date) {
+      console.log('TCL: date hehe', date);
+      return;
+    }
     setDate(date);
     if (onChangeDate) onChangeDate(date);
   };
@@ -49,9 +53,10 @@ const SingleDatePickerInput = props => {
       displayFormat="DD/MM/YYYY"
       firstDayOfWeek={1}
       numberOfMonths={1}
-      isOutsideRange={day => today.diff(day) < 1}
+      isOutsideRange={isOutsideRange}
       customInputIcon={<CalendarIcon />}
       inputIconPosition="after"
+      placeholder={placeholder}
     />
   );
 };

@@ -11,7 +11,7 @@ export const getBreedingSummaryAction = (data = {}) => async dispatch => {
   const onSuccess = data => {
     dispatch({
       type: GET_BREEDING_SUMMARY.SUCCESS,
-      payload: data?.blockChart,
+      payload: data,
     });
   };
   const onError = error => {
