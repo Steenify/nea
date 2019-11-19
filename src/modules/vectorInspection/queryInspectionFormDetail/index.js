@@ -13,6 +13,7 @@ import InPageLoading from 'components/common/inPageLoading';
 
 import CertificationTab from 'components/pages/inspectionForm/certificationTab';
 import InfoTab from 'components/pages/inspectionForm/infoTab';
+import { UserRole } from 'constants/index';
 
 import AnalysisTab from './analysis';
 import { getQueryInspectionFormDetailAction } from './action';
@@ -40,6 +41,7 @@ class FormDetail extends Component {
     if (inspectionId) {
       getQueryInspectionFormDetailAction({ inspectionId }).then(() => {
         this.setState({
+          inspectionId,
           isDetailLoaded: true,
         });
       });
@@ -60,11 +62,18 @@ class FormDetail extends Component {
     history.goBack();
   };
 
+  goToSOF = () => {
+    const { history } = this.props;
+    const { inspectionId } = this.state;
+    history.push(`/vector-inspection/officer-sof?inspectionId=${inspectionId}`);
+  };
+
   render() {
     const { activeTab, isDetailLoaded } = this.state;
     const {
-      ui: { isLoading, isSubmitted },
+      ui: { isLoading },
       data: { formDetail },
+      userRole,
     } = this.props;
     return (
       <>
@@ -88,13 +97,17 @@ class FormDetail extends Component {
                   />
                   <TabContent activeTab={activeTab}>
                     <TabPane tabId="0">
-                      <InfoTab detail={formDetail.info} />
+                      <InfoTab
+                        detail={formDetail.info}
+                        showSOFButton={userRole === UserRole.RO_Officer}
+                        onClickSOF={this.goToSOF}
+                      />
                     </TabPane>
                     <TabPane tabId="1">
                       <AnalysisTab detail={formDetail.analysis} />
                     </TabPane>
                     <TabPane tabId="2">
-                      <CertificationTab isSubmitted={isSubmitted} detail={formDetail.certification} />
+                      <CertificationTab isSubmitted detail={formDetail.certification} />
                     </TabPane>
                   </TabContent>
                 </div>
@@ -119,7 +132,4 @@ const mapDispatchToProps = {
   getQueryInspectionFormDetailAction,
 };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(withRouter(FormDetail));
+export default connect(mapStateToProps, mapDispatchToProps)(withRouter(FormDetail));

@@ -158,13 +158,18 @@ class Filter extends Component {
     return (
       <ul className={`filter__toggle  ${className || ''}`}>
         <li className={`nav-item dropdown position-static ${open ? 'show' : ''}`}>
-          <a className="nav-link dropdown-toggle" href="#" onClick={this.handleToggleState} role="button">
+          <a
+            id="navbarFilterDropdown"
+            className="nav-link dropdown-toggle"
+            href="#"
+            onClick={this.handleToggleState}
+            role="button">
             Filter
             <div style={{ marginLeft: 8, display: 'inline-block' }}>
               {open ? <FiltersWhiteIcon /> : <FiltersIcon />}
             </div>
           </a>
-          <div className={`dropdown-menu ${open ? 'show' : ''}`} aria-labelledby="navbarDropdown">
+          <div className={`dropdown-menu ${open ? 'show' : ''}`} aria-labelledby="navbarFilterDropdown">
             <div className="filterColsCont">
               {data.map((item, index) => (
                 <div

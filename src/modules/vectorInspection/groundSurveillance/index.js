@@ -122,7 +122,7 @@ class GroundSurveillanceListing extends Component {
       },
       {
         Header: '1st mth from date of verification',
-        width: 300,
+        // width: 300,
         Cell: cellInfo => {
           const {
             firstMonthDate,
@@ -147,7 +147,7 @@ class GroundSurveillanceListing extends Component {
       },
       {
         Header: '2nd mth from date of verification',
-        width: 300,
+        // width: 300,
         Cell: cellInfo => {
           const {
             secondMonthDate,
@@ -172,7 +172,7 @@ class GroundSurveillanceListing extends Component {
       },
       {
         Header: '3rd mth from date of verification',
-        width: 300,
+        // width: 300,
         Cell: cellInfo => {
           const {
             thirdMonthDate,
@@ -248,7 +248,4 @@ const mapDispatchToProps = {
   groundSurveillanceListingFilterAction,
 };
 
-export default connect(
-  mapStateToProps,
-  mapDispatchToProps,
-)(withRouter(GroundSurveillanceListing));
+export default connect(mapStateToProps, mapDispatchToProps)(withRouter(GroundSurveillanceListing));

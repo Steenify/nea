@@ -54,7 +54,7 @@ class Sort extends Component {
             className="nav-link dropdown-toggle"
             href="#"
             onClick={this.handleToggleState}
-            id="navbarDropdown"
+            id="navbarSortDropdown"
             role="button"
             data-toggle="dropdown"
             aria-haspopup="true"
@@ -64,7 +64,7 @@ class Sort extends Component {
               {desc ? open ? <SortDescWhite /> : <SortDescBlue /> : open ? <SortAscWhite /> : <SortAscBlue />}
             </div>
           </a>
-          <div className={`dropdown-menu ${open ? 'show' : ''}`} aria-labelledby="navbarDropdown">
+          <div className={`dropdown-menu ${open ? 'show' : ''}`} aria-labelledby="navbarSortDropdown">
             <div className="clearfix">
               <div className="sortList">
                 <ul>
@@ -73,7 +73,7 @@ class Sort extends Component {
                     .map((item, index) => (
                       <li key={`popup_sort__${index.toString()}`}>
                         <a
-                          className="text-blue cursor-pointer"
+                          className={`text-blue cursor-pointer ${value.label === item.Header ? 'active' : ''}`}
                           onClick={() => onChange({ id: item.accessor, label: item.Header, desc })}>
                           {item.Header}
                         </a>

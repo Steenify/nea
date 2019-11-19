@@ -3,7 +3,7 @@ import React from 'react';
 // import './style.scss';
 
 const InfoTab = props => {
-  const { detail } = props;
+  const { detail, showSOFButton, onClickSOF } = props;
   if (!detail) {
     return <div />;
   }
@@ -17,7 +17,7 @@ const InfoTab = props => {
     surveyPurpose,
   } = detail;
   // TODO: show VOID in upper right corner
-  // TODO: add "Statement of Officer" for role Officer based on FSD file page 55
+  // TODO: add Action for "Statement of Officer"(role RO Officer) based on FSD file page 55
   return (
     <div className="inspection_form_info">
       {/* <p className="tab-pane__title text-bold">FORM 3 ID: </p> */}
@@ -47,7 +47,7 @@ const InfoTab = props => {
               </div>
               <div className="col-4">
                 <div className="label-group mb-4">
-                  <label className="small-grey-text mb-0">Disease Control</label>
+                  <label className="small-grey-text mb-0">Survey Purpose</label>
                   <p className="col-form-label font-weight-bold">{surveyPurpose}</p>
                 </div>
               </div>
@@ -61,6 +61,11 @@ const InfoTab = props => {
           </div>
         </div>
       </div>
+      {showSOFButton && (
+        <button type="button" className="btn btn-pri" onClick={() => onClickSOF && onClickSOF()}>
+          Statement of Officer
+        </button>
+      )}
     </div>
   );
 };

@@ -19,13 +19,16 @@ class CertificationTab extends Component {
   }
 
   async componentDidMount() {
-    const statusResponse = await getEmailGroupsLOV();
-    const emailGroupLOV = statusResponse.status === 200 ? statusResponse.data : [];
+    const { isSubmitted } = this.props;
+    if (!isSubmitted) {
+      const statusResponse = await getEmailGroupsLOV();
+      const emailGroupLOV = statusResponse.status === 200 ? statusResponse.data : [];
 
-    this.setState({
-      emailGroupLOV,
-      filteredEmailGroups: emailGroupLOV,
-    });
+      this.setState({
+        emailGroupLOV,
+        filteredEmailGroups: emailGroupLOV,
+      });
+    }
   }
 
   toggleEmail = () => {

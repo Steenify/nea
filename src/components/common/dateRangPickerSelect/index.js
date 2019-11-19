@@ -45,7 +45,6 @@ class DateRangePickerSelect extends Component {
   };
 
   toggle = open => {
-
     this.setState({
       open,
       focusedInput: 'startDate',
@@ -95,13 +94,18 @@ class DateRangePickerSelect extends Component {
     return (
       <ul className={`datepicker__toggle  ${className || ''}`}>
         <li className={`nav-item dropdown position-static ${open ? 'show' : ''}`}>
-          <a className="nav-link dropdown-toggle" href="#" onClick={() => this.toggle(!open)} role="button">
+          <a
+            id="navbarDateRangePickerDropdown"
+            className="nav-link dropdown-toggle"
+            href="#"
+            onClick={() => this.toggle(!open)}
+            role="button">
             Custom Date Range
             <div style={{ marginLeft: 8, display: 'inline-block' }}>
               {open ? <CalendarWhiteIcon /> : <CalendarIcon />}
             </div>
           </a>
-          <div className={`dropdown-menu ${open ? 'show' : ''}`} aria-labelledby="navbarDropdown">
+          <div className={`dropdown-menu ${open ? 'show' : ''}`} aria-labelledby="navbarDateRangePickerDropdown">
             <div className="row">
               {dataLength > 0 &&
                 selectData.map((item, index) => {
