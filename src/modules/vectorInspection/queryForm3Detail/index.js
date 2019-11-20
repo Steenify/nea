@@ -148,7 +148,7 @@ const CreateForm3 = props => {
                                           </div>
                                         </div>
                                         <div className="col-6">
-                                          <input type="text" class="form-control"/>
+                                          <input type="text" className="form-control"/>
                                         </div>
                                       </div>
                                     </div>
@@ -158,7 +158,7 @@ const CreateForm3 = props => {
                                       <h6 className="small-grey-text">Address of owner/occupier</h6>
                                     </div>
                                     <div className="col-6">
-                                      <textarea class="form-control" rows="5"></textarea>
+                                      <textarea className="form-control" rows="5"></textarea>
                                     </div>
                                   </div>
                                 </div>
@@ -236,7 +236,6 @@ const CreateForm3 = props => {
                       title="Habitat Information"
                       pageSizeHidden
                       pageSize={3}
-                      className="small"
                     />
                     <div className="tab-content">
                       <div className="tab-pane__group">
@@ -271,10 +270,99 @@ const CreateForm3 = props => {
                                     <p className="font-weight-bold">02/01/2019 15:30</p>
                                   </div>
                                 </div>
-                                <div className="row">
-                                  <div className="col-12">
-                                    <p className="font-weight-bold">I hereby certify that I have examined</p>
+                              </div>
+                            </div>
+                            <div className="row">
+                              <div className="col-12">
+                                <p className="font-weight-bold">I hereby certify that I have examined the specimen(s) below and the results of my findings is indicated:</p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <DataTable
+                          data={[]}
+                          columns={columns}
+                          title="Specimen Mosquito"
+                          pageSizeHidden
+                          pageSize={3}
+                        />
+                        <DataTable
+                          data={[]}
+                          columns={columns}
+                          title="Specimen Rodent"
+                          pageSizeHidden
+                          pageSize={3}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                )}
+                {activeTabNav == '2' && (
+                  <div className="tab-content">
+                    <div className="tab-pane__group">
+                      <p className="tab-pane__title text-bold text-white"> Form 3 ID: 014989 </p>
+                      <div className="card bg-white">
+                        <div className="card-body">
+                          <div className="row">
+                            <div className="col-lg-4 col-md-6">
+                              <h6 className="small-grey-text">Breeding Detection</h6>
+                              <p className="font-weight-bold">LOI for Domestic Requesting for Tenancy</p>
+                            </div>
+                            <div className="col-lg-4 col-md-6">
+                              <h6 className="small-grey-text">Submit for approval at</h6>
+                              <p className="font-weight-bold">02/01/2019 15:30</p>
+                              <a href="">Preview</a>
+                            </div>
+                            <div className="col-lg-4 col-md-6">
+                              <h6 className="small-grey-text">LOI Status</h6>
+                              <p className="font-weight-bold">Approved</p>
+                            </div>
+                            <div className="col-lg-4 col-md-12">
+                              <button type="button" className="btn btn-sec" style={{ margin: '10px' }}>Download</button>
+                              <button type="button" className="btn btn-pri" style={{ margin: '10px' }}>View all LOIs</button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <DataTable
+                          data={[]}
+                          columns={columns}
+                          title="Cases under this address"
+                          pageSizeHidden
+                          pageSize={3}
+                      />
+                      <div className="card bg-white">
+                        <div className="card-body">
+                          <div className="row">
+                            <div className="col-6">
+                              <div className="row marginBottom10">
+                                  <div className="col">
+                                  <h6 className="small-grey-text">Offender ID Type</h6>
+                                </div>
+                                <div className="col">
+                                  <div className="nea-select-box navtab-select form-group">
+                                    <select className="form-control text-blue" placeholder="Please select" style={{height: '38px'}}>
+                                        <option>NRIC</option>
+                                        <option>FIN</option>
+                                        <option>Passport</option>
+                                    </select>
                                   </div>
+                                </div>
+                              </div>
+                              <div className="row marginBottom10">
+                                  <div className="col">
+                                  <h6 className="small-grey-text">Offender ID</h6>
+                                </div>
+                                <div className="col">
+                                  <input type="text" className="form-control"/>
+                                </div>
+                              </div>
+                              <div className="row marginBottom10">
+                                  <div className="col">
+                                  <h6 className="small-grey-text">Offence Code</h6>
+                                </div>
+                                <div className="col">
+                                  <input type="text" className="form-control" placeholder="Code 1; Code 2; Code 3; etc"/>
                                 </div>
                               </div>
                             </div>
